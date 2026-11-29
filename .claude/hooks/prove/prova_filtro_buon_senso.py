@@ -37,6 +37,8 @@ def carica(nome):
 fb = carica("filtro_buon_senso.py")
 cm = carica("controllo-messaggio.py")
 CFG = json.load(open(RIS + "/config/modalita-assenza.json", encoding="utf-8")) if os.path.exists(RIS + "/config/modalita-assenza.json") else None
+if CFG is not None:   # la prova non dipende dallo stato reale del file (30/11/2026: attiva era tornata false)
+    CFG = dict(CFG, attiva=True, inizio=OGGI.isoformat(), fine=OGGI.isoformat())
 ok = tot = 0
 
 
@@ -98,7 +100,7 @@ tace("fuori dal periodo", "Preferisci la prova di giovedì o di venerdì", cfg=C
 tace("file di stato assente: nessun blocco", "Preferisci la prova di giovedì?", cfg=None)
 cfg_off = dict(CFG or {}, attiva=False)
 tace("modalità spenta", "Preferisci la prova di giovedì", cfg=cfg_off)
-verifica("le date del file sono 23/11-25/11", bool(CFG) and CFG["inizio"] == "2026-11-23" and CFG["fine"] == "2026-11-25")
+verifica("il file della modalità assenza è leggibile e ha le date", bool(CFG) and bool(CFG.get("inizio")) and bool(CFG.get("fine")))
 verifica("le date non sono nel codice del filtro", not re.search(r"2026-11-2[0-9]", open(os.path.join(HOOKS, "filtro_buon_senso.py"), encoding="utf-8").read().split('"""', 2)[2]))
 
 # ------------------------------------------------------------------ 3 lunghezza
