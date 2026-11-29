@@ -1,6 +1,17 @@
 # Prossime lezioni
 
-**Versione 2.6** — 27/11/2026, notte (prima: 2.5, 26/11/2026, notte)
+**Versione 2.7** — 29/11/2026, sera (prima: 2.6, 27/11/2026, notte)
+
+## Lunedì 30 novembre 2026 (visione dei quindici giorni e tre proposte per blocco, nulla sviluppato)
+
+Orario CONFERMATO dal registro DIDAweb (screenshot del prof, 29/11 ore 21:53, file `orario/settimana-2026-11-30.md`): prima informatica dalle 8 alle 10, Tecnologia professionale, aula 11; seconda informatica dalle 11 alle 14, Laboratorio professionale, aula 10. La terza informatica è in stage fino al 18 febbraio. Il prof rientra dopo una settimana di malattia: dal 23 al 27 novembre nessuna lezione provata. Nulla è sviluppato e nulla è pubblicato su Classroom: il prof sceglie, poi si sviluppa solo la scelta.
+
+Prima informatica, ore 8-10, Tecnologia professionale, teoria a schede e quiz. Fatto: il 12 novembre il modello di Von Neumann; il 18 novembre l'architettura del PC; il 20 novembre, in Laboratorio, la diagnosi dei guasti. Aperto: dieci assenti il 20 novembre su 23 (dato delle 10:45, non riletto) e i recuperi del 6 e del 13 novembre; l'«if» non è mai stato svolto. Primo passo fisso: dieci minuti di recuperi. Prima proposta, preferita, «Il metodo del tecnico»: la diagnosi dei guasti a schede e un quiz su Moduli. Seconda proposta, «Il programma che decide»: l'«if» a schede, senza Lazarus. Terza proposta, Computer Essentials: file, cartelle e sistema operativo. Pagine in italiano, arabo e cinese.
+
+Seconda informatica, ore 11-14, Laboratorio professionale. Fatto: il 16 novembre l'account GitHub e il sito personale; il 17 novembre HTML e CSS con il quiz di teoria; il 20 novembre il negozio in HTML con carrello ed e-mail di conferma simulata. Aperto: cinque assenti il 20 novembre e quattro il 17; sei ragazzi senza il sito «mio-sito» su GitHub (dato del 19/11); il compito sul CSS mai pubblicato; il quiz di Sicurezza del 19 novembre da recuperare. Primo passo fisso: dieci minuti di recuperi e di ripasso. Prima proposta, preferita, «Il negozio sul telefono»: il sito su GitHub, il negozio dentro il sito, il negozio aperto dal telefono (le lezioni del 24 e del 26 non si sono tenute). Seconda proposta, «Dal negozio ai dati»: la lista dei prodotti in una tabella, con obiettivo «Prodotti letti da una tabella»; tecnica da chiedere al prof. Terza proposta, «Il programma che decide»: il cassiere con lo sconto in Lazarus, con postazioni di riserva. Voce più vicina: Il Web; nessuna voce aggiunta.
+
+Martedì 1 dicembre, solo promemoria: prima informatica 8-10 Laboratorio professionale; quarta 10-13 Laboratorio professionale (la terza riga è tagliata nello screenshot). Sicurezza: nessuna ora di lunedì; il titolo lo mette la direzione.
+
 
 Per la Sicurezza i titoli del registro li mette la direzione: noi non li proponiamo e non li cambiamo. Per ogni ora di Sicurezza si tengono affiancati ciò che abbiamo dichiarato nell'Allegato A e il titolo del registro, nel capitolo 4b di Argomenti svolti.
 
@@ -150,6 +161,7 @@ Ogni ora della prima si dà qualcosa da ricopiare sul quaderno. I quiz si fanno 
 13. v2.4 (23/11/2026, pomeriggio): bozza dei 7 giorni da martedì 24 a lunedì 30 novembre, orario ipotizzato dalla settimana precedente (non provato), nessuna lezione sviluppata.
 14. v2.5 (26/11/2026, notte): sezione di giovedì 26 novembre con proposte per le ipotesi dell'orario (non verificato), nessuna sviluppata, nulla pubblicato.
 15. v2.6 (27/11/2026, notte): sezione di venerdì 27 novembre con tre proposte per la prima informatica 11-14 (orario non verificato), nessuna sviluppata, nulla pubblicato.
+16. v2.7 (29/11/2026, sera): sezione di lunedì 30 novembre con l'orario confermato dal registro (prima informatica 8-10 Tecnologia professionale; seconda informatica 11-14 Laboratorio professionale), visione dei quindici giorni e tre proposte per blocco, nessuna sviluppata, nulla pubblicato; nuovo `orario/settimana-2026-11-30.md`.
 
 ## Mercoledì 18 novembre (lezioni scelte dal docente il 17/11)
 

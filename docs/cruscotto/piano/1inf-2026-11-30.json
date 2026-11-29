@@ -1,0 +1,30 @@
+{
+ "classe": "1INF",
+ "giorno": "2026-11-30",
+ "modalita": [
+  "teoria-quiz"
+ ],
+ "proposte": [
+  {
+   "n": 1,
+   "titolo": "Il metodo del tecnico: la diagnosi dei guasti a schede e quiz (ore 1-2, 8-10, Tecnologia professionale)",
+   "descrizione": "Primo passo fisso: dieci minuti di recuperi. Ora 1: le fasi del metodo. Ora 2: cause probabili e quiz su Moduli. Per chi ha perso il 20 novembre. Voce più vicina: manutenzione ordinaria del PC, da confermare. Pagine in italiano, arabo e cinese. Orario confermato dal registro (29/11, 21:53).",
+   "preferita": true
+  },
+  {
+   "n": 2,
+   "titolo": "Il programma che decide: l'if a schede, senza Lazarus (ore 1-2)",
+   "descrizione": "L'if non è mai stato svolto in prima. Teoria a schede con esempi della vita reale e quiz. Voce più vicina: Programmazione a eventi con Lazarus.",
+   "preferita": false
+  },
+  {
+   "n": 3,
+   "titolo": "Computer Essentials: file, cartelle e sistema operativo (ore 1-2)",
+   "descrizione": "Teoria a schede con quiz, in italiano, arabo e cinese.",
+   "preferita": false
+  }
+ ],
+ "scelta": null,
+ "link": [],
+ "mancanze": "Mancanze per allievo nel riservato. Dati dopo il 20/11 non letti: non provato."
+}

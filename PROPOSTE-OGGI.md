@@ -1,18 +1,14 @@
 # Proposte di lezione di oggi
 
-**Versione 1.15** — 29/11/2026 (sera; prima: 1.14, 27/11/2026). Lunedì 30 novembre 2026. L'orario NON è verificato sul registro DIDAweb: ipotesi dai lunedì 2, 9 e 16 novembre, tutti confermati dal registro (non provato per il 30/11). Il prof rientra dopo una settimana di malattia: dal 23 al 27 novembre nessuna lezione provata. Nulla è sviluppato e nulla è pubblicato su Classroom: il prof sceglie, poi serve il PUBB n, un'ora per volta. Senza nomi; il bilancio per allievo sta nel riservato.
+**Versione 1.15** — 29/11/2026 (sera, orario corretto alle 21:5x; prima: 1.14, 27/11/2026). Lunedì 30 novembre 2026. Orario CONFERMATO dal registro DIDAweb (screenshot del prof, 29/11 ore 21:53, `orario/settimana-2026-11-30.md`): prima informatica 8-10 Tecnologia professionale (aula 11); seconda informatica 11-14 Laboratorio professionale (aula 10). Il prof rientra dopo una settimana di malattia: dal 23 al 27 novembre nessuna lezione provata. Nulla è sviluppato e nulla è pubblicato su Classroom: il prof sceglie, poi serve il PUBB n, un'ora per volta. Senza nomi; il bilancio per allievo sta nel riservato.
 
-Lunedì: solo la seconda informatica, ore 4-6 (11-14), Laboratorio professionale. La terza informatica è in stage fino al 18 febbraio. Prima informatica e quarta non hanno lezione il lunedì (3 lunedì controllati sul registro).
+Prima informatica, ore 1-2 (8-10), Tecnologia professionale, teoria a schede e quiz. Primo passo fisso: dieci minuti di recuperi (dieci assenti il 20 novembre su 23, dato delle 10:45, non riletto). Proposta 1 (preferita), «Il metodo del tecnico»: le fasi della diagnosi dei guasti a schede e un quiz su Moduli, per chi ha perso il 20 novembre; voce più vicina: manutenzione ordinaria del PC, da confermare. Proposta 2, «Il programma che decide»: l'«if» a schede, senza Lazarus (non è mai stato svolto). Proposta 3, Computer Essentials: file, cartelle e sistema operativo. Pagine in italiano, arabo e cinese.
 
-Primo passo fisso: dieci minuti di recuperi e di ripasso («dove eravamo il 20 novembre»). Assenti il 20 novembre: cinque. Senza il sito «mio-sito» su GitHub (dato del 19/11, non riletto): sei ragazzi.
+Seconda informatica, ore 4-6 (11-14), Laboratorio professionale. Primo passo fisso: dieci minuti di recuperi e ripasso. Assenti il 20 novembre: cinque; senza il sito «mio-sito» su GitHub (dato del 19/11): sei. Proposta 1 (preferita), «Il negozio sul telefono»: il sito su GitHub, il negozio dentro il sito, il negozio aperto dal telefono; preferita perché le lezioni del 24 e del 26 non si sono tenute. Voce più vicina: Il Web. Proposta 2, «Dal negozio ai dati»: la lista dei prodotti in una tabella; tecnica da chiedere al prof. Proposta 3, «Il programma che decide»: il cassiere con lo sconto in Lazarus, con postazioni di riserva.
 
-Proposta 1 (preferita), «Il negozio sul telefono»: il mio sito su GitHub, il negozio dentro il mio sito, il negozio aperto dal telefono. Preferita perché le lezioni del 24 e del 26 non si sono tenute e chi era assente riparte da qui. Voce più vicina: Il Web.
-Proposta 2, «Dal negozio ai dati»: la lista dei prodotti in una tabella; obiettivo «Prodotti letti da una tabella». Tecnica da chiedere al prof.
-Proposta 3, «Il programma che decide»: il cassiere con lo sconto in Lazarus. Servono postazioni di riserva se Lazarus non parte.
+Sicurezza: nessuna ora di lunedì; il titolo del registro lo mette la direzione. Martedì 1 dicembre, solo promemoria: prima informatica 8-10 Laboratorio professionale; quarta 10-13 Laboratorio professionale (terza riga tagliata nello screenshot).
 
-Sicurezza: nessuna ora di lunedì. Il titolo del registro lo mette la direzione.
-
-Piano nel cruscotto: `docs/cruscotto/piano/2inf-2026-11-30.json`, scelta vuota.
+Piani nel cruscotto: `docs/cruscotto/piano/1inf-2026-11-30.json` e `2inf-2026-11-30.json`, scelta vuota.
 
 ---
 
