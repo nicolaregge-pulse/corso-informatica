@@ -1,5 +1,25 @@
 # Proposte di lezione di oggi
 
+**Versione 1.15** — 29/11/2026 (sera; prima: 1.14, 27/11/2026). Lunedì 30 novembre 2026. L'orario NON è verificato sul registro DIDAweb: ipotesi dai lunedì 2, 9 e 16 novembre, tutti confermati dal registro (non provato per il 30/11). Il prof rientra dopo una settimana di malattia: dal 23 al 27 novembre nessuna lezione provata. Nulla è sviluppato e nulla è pubblicato su Classroom: il prof sceglie, poi serve il PUBB n, un'ora per volta. Senza nomi; il bilancio per allievo sta nel riservato.
+
+Lunedì: solo la seconda informatica, ore 4-6 (11-14), Laboratorio professionale. La terza informatica è in stage fino al 18 febbraio. Prima informatica e quarta non hanno lezione il lunedì (3 lunedì controllati sul registro).
+
+Primo passo fisso: dieci minuti di recuperi e di ripasso («dove eravamo il 20 novembre»). Assenti il 20 novembre: cinque. Senza il sito «mio-sito» su GitHub (dato del 19/11, non riletto): sei ragazzi.
+
+Proposta 1 (preferita), «Il negozio sul telefono»: il mio sito su GitHub, il negozio dentro il mio sito, il negozio aperto dal telefono. Preferita perché le lezioni del 24 e del 26 non si sono tenute e chi era assente riparte da qui. Voce più vicina: Il Web.
+Proposta 2, «Dal negozio ai dati»: la lista dei prodotti in una tabella; obiettivo «Prodotti letti da una tabella». Tecnica da chiedere al prof.
+Proposta 3, «Il programma che decide»: il cassiere con lo sconto in Lazarus. Servono postazioni di riserva se Lazarus non parte.
+
+Sicurezza: nessuna ora di lunedì. Il titolo del registro lo mette la direzione.
+
+Piano nel cruscotto: `docs/cruscotto/piano/2inf-2026-11-30.json`, scelta vuota.
+
+---
+
+Versione precedente (27/11/2026), conservata sotto.
+
+# Proposte di lezione di oggi
+
 **Versione 1.14** — 27/11/2026 (notte; prima: 1.13, 26/11/2026). Venerdì 27 novembre 2026. L'orario NON è verificato sul registro DIDAweb: ipotesi dalla bozza di `PROSSIME-LEZIONI.md` v2.6 (non provato). Nulla è sviluppato e nulla è pubblicato su Classroom: il prof sceglie, poi serve il PUBB n, un'ora per volta. Senza nomi; il bilancio per allievo sta nel riservato.
 
 Seconda informatica, ore 8-9 (ipotesi: Sicurezza professionale). Titolo dalla direzione, non lo proponiamo. Una sola proposta: l'ora nuova più il recupero dei quiz precedenti; quale ora nuova, da chiedere al prof.
