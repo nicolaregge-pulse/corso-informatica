@@ -1,0 +1,19 @@
+{
+ "classe": "1INF",
+ "giorno": "2026-12-01",
+ "modalita": [
+  "guidato",
+  "teoria-quiz"
+ ],
+ "proposte": [
+  {
+   "n": 1,
+   "titolo": "Rifacciamo bene: dal binario al download (ore 1-2, 8-10, aula 11)",
+   "descrizione": "Scelta dal docente: percorso dal binario al download, ampliato con esercizi personalizzati e piani A, B e C. Pagine in italiano, arabo e cinese. Non ancora pubblicato su Classroom.",
+   "preferita": true
+  }
+ ],
+ "scelta": 1,
+ "link": [],
+ "mancanze": "Mancanze per allievo nel riservato. Dati di consegna non letti: non provato."
+}

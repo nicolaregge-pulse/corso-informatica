@@ -1,0 +1,18 @@
+{
+ "classe": "4TI",
+ "giorno": "2026-12-01",
+ "modalita": [
+  "guidato"
+ ],
+ "proposte": [
+  {
+   "n": 1,
+   "titolo": "Dispositivi Zyxel: tre ore di laboratorio con Packet Tracer di supporto (ore 3-5, 10-13, aula 11)",
+   "descrizione": "Scelta dal docente: tre ore sui dispositivi Zyxel, con Packet Tracer come supporto. Solo italiano. Non ancora pubblicato su Classroom.",
+   "preferita": true
+  }
+ ],
+ "scelta": 1,
+ "link": [],
+ "mancanze": "Mancanze per allievo nel riservato. Dati di consegna non letti: non provato."
+}
