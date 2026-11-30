@@ -268,6 +268,21 @@
    "file": "quiz-1inf-3011-ora2-verifica-ripasso-zh.txt",
    "lingua": "zh",
    "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-2inf-3011-ora4-cassiere-if",
+   "file": "quiz-2inf-3011-ora4-cassiere-if.txt",
+   "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-2inf-3011-ora5-repository-sito",
+   "file": "quiz-2inf-3011-ora5-repository-sito.txt",
+   "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-2inf-3011-ora6-esercizio-finale",
+   "file": "quiz-2inf-3011-ora6-esercizio-finale.txt",
+   "tipologia_lezione": "quiz"
   }
  ],
  "cruscotto": {
