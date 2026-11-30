@@ -250,6 +250,24 @@
    "id": "quiz-1inf-3011-ora2-verifica-ripasso-c",
    "file": "quiz-1inf-3011-ora2-verifica-ripasso-c.txt",
    "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-3011-ora2-verifica-ripasso-it",
+   "file": "quiz-1inf-3011-ora2-verifica-ripasso-it.txt",
+   "lingua": "it",
+   "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-3011-ora2-verifica-ripasso-ar",
+   "file": "quiz-1inf-3011-ora2-verifica-ripasso-ar.txt",
+   "lingua": "ar",
+   "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-3011-ora2-verifica-ripasso-zh",
+   "file": "quiz-1inf-3011-ora2-verifica-ripasso-zh.txt",
+   "lingua": "zh",
+   "tipologia_lezione": "quiz"
   }
  ],
  "cruscotto": {

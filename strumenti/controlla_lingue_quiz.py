@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Controlla che i quiz della 1INF (id con '1inf') abbiano italiano, arabo e cinese (R6).
+"""v1.2 (30/11/2026): un lavoro 1INF puo' dichiarare in indice.json il campo "lingua": "it" | "ar" | "zh" (verifica monolingua, una per
+lingua): allora si controlla che ci sia SOLO quella scrittura (it: ne' arabo ne' cinese; ar: arabo e niente cinese; zh: cinese e
+niente arabo) e non «MANCA arabo e cinese». Senza il campo tutto come prima. Il motore della Fabbrica ignora il campo.
+Controlla che i quiz della 1INF (id con '1inf') abbiano italiano, arabo e cinese (R6).
 v1.1 (23/11/2026, errore #292): i quiz della 2INF (id con '2inf', solo italiano, R6) non hanno le sigle inglesi dell'interfaccia di
 Windows (Settings, Network & internet, Apps, Start...): i PC hanno Windows in italiano. Per le altre classi la lista non si applica
 finche' il docente non lo conferma (R7.6).
@@ -45,6 +48,16 @@ def main():
         raw = open(os.path.join(RADICE, 'fabbrica', l['file']), encoding='utf-8').read().strip()
         q = json.loads(base64.b64decode(raw).decode('utf-8'))
         t = testo(q)
+        lingua = l.get('lingua')
+        if lingua in ('it', 'ar', 'zh'):
+            ha_ar, ha_zh = bool(AR.search(t)), bool(ZH.search(t))
+            attesi = {'it': (False, False), 'ar': (True, False), 'zh': (False, True)}[lingua]
+            if (ha_ar, ha_zh) != attesi:
+                errori += 1
+                print('LINGUA SBAGLIATA (dichiarata %s, arabo=%s cinese=%s): %s' % (lingua, ha_ar, ha_zh, l['id']))
+            else:
+                print('ok (solo %s): %s' % (lingua, l['id']))
+            continue
         mancano = [n for n, r in (('arabo', AR), ('cinese', ZH)) if not r.search(t)]
         if mancano:
             errori += 1
