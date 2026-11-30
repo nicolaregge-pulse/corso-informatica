@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Piano B: calcoli 1INF</title></head>
+<body><div class="w" id="app"></div>
+<noscript>Serve JavaScript. · يتطلب JavaScript · 需要 JavaScript</noscript>
+<!-- PIANO B v1.0 (30/11/2026): file unico, nessuna dipendenza esterna, nessuna rete. Motore e pagina sono incorporati. -->
+<script>
+/* motore.js v1.0 (30/11/2026) - 1INF, lezione del 1/12/2026: dal binario al download.
+   Esercizi personalizzati da un codice (per esempio «Nome I.» o il numero del PC), controllo GIUSTO/SBAGLIATO
+   con suggerimenti sugli errori tipici. Non mostra mai la soluzione.
+   CONVENZIONE (decisione del docente, 30/11/2026): standard SI, 1 KB = 1000 byte, 1 MB = 1000 KB, 1 GB = 1000 MB.
+   TOLLERANZA: i risultati interi si accettano solo esatti; gli altri entro lo 0,5% o entro l'arrotondamento scritto
+   (al massimo 5%). Funziona nel browser e in Node. */
+(function (root) {
+  'use strict';
+  var M = { versione: '1.0', BASE: 1000 };
+  function T(it, ar, zh) { return { it: it, ar: ar, zh: zh }; }
+  M.T = T;
+
+  /* ---------- messaggi (italiano, arabo, cinese) ---------- */
+  M.MSG = {
+    ok: T('GIUSTO', 'صحيح', '正确'),
+    ko: T('SBAGLIATO', 'خطأ', '错误'),
+    nan: T('Scrivi un numero.', 'اكتب رقمًا.', '请写一个数字。'),
+    siNo: T('Rispondi SI oppure NO.', 'أجب بـ SI أو NO (نعم أو لا).', '请回答 SI(是)或 NO(否)。'),
+    virgola: T('Per i decimali usa la virgola (per esempio 2,5). Il punto separa le migliaia.', 'للكسور العشرية استخدم الفاصلة (مثلًا 2,5). النقطة تفصل الآلاف.', '小数用逗号(例如 2,5)。点号用来分隔千位。'),
+    arrot: T('Ci sei vicino: controlla gli arrotondamenti (scrivi almeno 2 decimali).', 'أنت قريب: راجع التقريب (اكتب رقمين عشريين على الأقل).', '很接近了:检查四舍五入(至少写两位小数)。'),
+    generico: T('Non ci siamo. Rifai il conto un passo per volta.', 'هذه ليست الإجابة الصحيحة. أعد الحساب خطوة بخطوة.', '不对。一步一步重新算。'),
+    unita: T('Controlla le unità: tra byte, KB, MB e GB si moltiplica o si divide per 1000.', 'راجع الوحدات: بين البايت وKB وMB وGB نضرب أو نقسم على 1000.', '检查单位:字节、KB、MB、GB 之间要乘或除以 1000。'),
+    div8: T('Hai dimenticato di dividere per 8: 1 byte = 8 bit.', 'نسيت القسمة على 8: 1 بايت = 8 بت.', '你忘了除以 8:1 字节 = 8 位。'),
+    molt8: T('Qui non si divide per 8: si moltiplica per 8 (1 byte = 8 bit).', 'هنا لا نقسم على 8 بل نضرب في 8 (1 بايت = 8 بت).', '这里不是除以 8,而是乘以 8(1 字节 = 8 位)。'),
+    mb_mbps: T('Hai confuso MB (byte) e Mbps (bit): prima porta il file in megabit (×8).', 'خلطت بين MB (بايت) وMbps (بت): حوّل الملف أولًا إلى ميغابت (×8).', '你把 MB(字节)和 Mbps(位)弄混了:先把文件换成兆位(×8)。'),
+    gia8: T('Hai già diviso per 8: qui chiedo i bit, il ÷8 viene dopo.', 'قسمت على 8 بالفعل: هنا أسأل عن البتات، والقسمة على 8 تأتي بعد.', '你已经除以 8 了:这里问的是位,÷8 在后面。'),
+    kb_da_byte: T('Questi sono byte: per passare ai KB si divide per 1000.', 'هذه بايتات: للانتقال إلى KB نقسم على 1000.', '这是字节:换成 KB 要除以 1000。'),
+    mb_da_kb: T('Questi sono KB: per passare ai MB si divide ancora per 1000.', 'هذه KB: للانتقال إلى MB نقسم على 1000 مرة أخرى.', '这是 KB:换成 MB 还要再除以 1000。'),
+    sono_mb: T('Questo numero è in MB, non in KB.', 'هذا الرقم بـ MB وليس بـ KB.', '这个数字是 MB,不是 KB。'),
+    sono_gb: T('Questo numero è in GB, non in MB.', 'هذا الرقم بـ GB وليس بـ MB.', '这个数字是 GB,不是 MB。'),
+    gb_da_mb: T('Questi sono MB: per i GB dividi per 1000.', 'هذه MB: للحصول على GB اقسم على 1000.', '这是 MB:换成 GB 要除以 1000。'),
+    parti_bit: T('Sei partito dai bit: prima passa ai byte (÷8).', 'بدأت من البتات: حوّل أولًا إلى بايتات (÷8).', '你是从位开始算的:先换成字节(÷8)。'),
+    mille: T('Qui si conta 1000 (1 KB = 1000 byte), non 1024.', 'هنا نعدّ بـ 1000 (1 KB = 1000 بايت) وليس 1024.', '这里按 1000 计算(1 KB = 1000 字节),不是 1024。'),
+    somma_px: T('Hai sommato: i pixel si trovano moltiplicando larghezza × altezza.', 'جمعت: نجد البكسلات بضرب العرض × الارتفاع.', '你做了加法:像素总数要用宽度 × 高度相乘。'),
+    due_volte: T('Hai usato due volte la stessa misura: servono larghezza E altezza.', 'استخدمت القياس نفسه مرتين: نحتاج العرض والارتفاع معًا.', '你把同一个数用了两次:需要宽度和高度。'),
+    no_bitpx: T('Hai dimenticato i bit di ogni pixel: moltiplica per la profondità del colore.', 'نسيت بتات كل بكسل: اضرب في عمق اللون.', '你忘了每个像素的位数:要乘以颜色深度。'),
+    no_fps: T('Hai dimenticato i fotogrammi al secondo (fps).', 'نسيت الإطارات في الثانية (fps).', '你忘了每秒帧数(fps)。'),
+    un_secondo: T('Questo vale per 1 secondo: un minuto ha 60 secondi.', 'هذا لثانية واحدة: الدقيقة 60 ثانية.', '这是 1 秒的量:1 分钟有 60 秒。'),
+    scambio_wh: T("Hai scritto l'altezza: la larghezza è il primo numero della risoluzione.", 'كتبت الارتفاع: العرض هو الرقم الأول في الدقة.', '你写的是高度:宽度是分辨率里的第一个数。'),
+    n_colori: T('Questo è il numero di bit, non di colori: i colori sono 2 per se stesso tante volte quanti sono i bit.', 'هذا عدد البتات وليس عدد الألوان: الألوان = 2 مضروبة في نفسها بعدد البتات.', '这是位数,不是颜色数:颜色数 = 2 连乘「位数」次。'),
+    molt_colori: T('Non si moltiplica per i bit: i colori sono 2 × 2 × 2 … (tante volte quanti sono i bit).', 'لا نضرب في عدد البتات: الألوان 2 × 2 × 2 … (بعدد البتات).', '不是乘以位数:颜色数是 2 × 2 × 2 …(乘「位数」次)。'),
+    capovolto: T('Hai capovolto la divisione: tempo = quantità ÷ velocità.', 'قلبت القسمة: الزمن = الكمية ÷ السرعة.', '除法颠倒了:时间 = 数量 ÷ 速度。'),
+    minuti: T('Questo sembra in minuti: ti chiedo i secondi.', 'يبدو هذا بالدقائق: أطلب الثواني.', '这看起来是分钟:我要的是秒。'),
+    un_minuto: T("Hai contato un minuto, non un'ora.", 'حسبت دقيقة وليس ساعة.', '你算的是 1 分钟,不是 1 小时。'),
+    confronto: T('Confronta i Mbps della linea con i Mbps del video: stessa unità, e la linea deve essere almeno uguale.', 'قارن Mbps الخط مع Mbps الفيديو: الوحدة نفسها، ويجب أن يكون الخط مساويًا على الأقل.', '比较线路的 Mbps 和视频的 Mbps:单位要一样,线路至少要不小于视频。'),
+    bit_non_byte: T('Qui i dati si contano in bit al secondo: non dividere per 8.', 'هنا نعدّ البيانات بالبت في الثانية: لا تقسم على 8.', '这里数据按每秒位数计算:不要除以 8。'),
+    mega: T('Hai scritto bit al secondo: dividi per 1.000.000 per avere i Mbps.', 'كتبت بت في الثانية: اقسم على 1.000.000 للحصول على Mbps.', '你写的是每秒位数:除以 1.000.000 才是 Mbps。'),
+    gbps: T('Questo è in Gbps: ti chiedo i Mbps.', 'هذا بـ Gbps: أطلب Mbps.', '这是 Gbps:我要的是 Mbps。'),
+    mille_mbps: T('Qui si conta 1000: 1 Mbps = 1.000.000 bit al secondo.', 'هنا نعدّ بـ 1000: 1 Mbps = 1.000.000 بت في الثانية.', '这里按 1000 计算:1 Mbps = 1.000.000 位/秒。'),
+    no_24: T('Hai dimenticato i 24 bit di ogni pixel.', 'نسيت 24 بت لكل بكسل.', '你忘了每个像素的 24 位。'),
+    inverso: T('Hai letto le caselle al contrario: la prima a sinistra vale 128.', 'قرأت الخانات بالعكس: الخانة الأولى من اليسار قيمتها 128.', '你把格子读反了:最左边的格子是 128。'),
+    conta1: T('Hai contato gli 1: devi sommare i valori delle caselle accese.', 'عددت الواحدات: يجب أن تجمع قيم الخانات المضاءة.', '你数了 1 的个数:应该把亮着的格子的数值加起来。'),
+    come_dec: T('Hai letto il numero binario come se fosse decimale.', 'قرأت الرقم الثنائي كأنه عشري.', '你把二进制数当成十进制数读了。'),
+    troppo_grande: T('La somma delle caselle accese è più grande del numero.', 'مجموع الخانات المضاءة أكبر من الرقم.', '亮着的格子之和比这个数大。'),
+    troppo_piccola: T('La somma delle caselle accese è più piccola del numero.', 'مجموع الخانات المضاءة أصغر من الرقم.', '亮着的格子之和比这个数小。'),
+    otto_cifre: T('Il byte ha 8 cifre: metti gli zeri davanti.', 'البايت له 8 أرقام: ضع الأصفار في البداية.', '一个字节有 8 位:前面要补 0。'),
+    solo01: T('Nel binario ci sono solo 0 e 1.', 'في النظام الثنائي توجد فقط 0 و1.', '二进制里只有 0 和 1。'),
+    fuori: T('Scegli un numero da 1 a 255.', 'اختر رقمًا من 1 إلى 255.', '请选一个 1 到 255 的数。'),
+    scelta: T('Scegli uno dei tuoi giochi.', 'اختر إحدى ألعابك.', '请选择你的一个游戏。'),
+    scelta_ko: T('Confronta i Mbps che hai calcolato per i tuoi giochi: qual è il più grande?', 'قارن قيم Mbps التي حسبتها لألعابك: أيها الأكبر؟', '比较你为各个游戏算出的 Mbps:哪个最大?')
+  };
+
+  /* ---------- dati di ESEMPIO (non sono dati reali) ---------- */
+  M.RES = [[640, 480], [1024, 768], [1280, 720], [1600, 900], [1920, 1080]];
+  M.RESG = [[1280, 720], [1920, 1080], [2560, 1440], [3840, 2160]];
+  M.BIT = [8, 16, 24];
+  M.FPS = [24, 25, 30, 60];
+  M.FPSG = [30, 60, 120, 144];
+  M.FILE = [250, 400, 600, 800, 1200, 2500];
+  M.BITRATE = [3, 5, 8, 15, 25];
+  M.LINEE = [
+    [T('Telefono con 4G', 'الهاتف مع 4G', '手机用 4G'), 40],
+    [T('Computer con ADSL di casa', 'كمبيوتر مع ADSL في البيت', '家里 ADSL 的电脑'), 8],
+    [T('Computer con Wi-Fi della scuola', 'كمبيوتر مع Wi-Fi المدرسة', '用学校 Wi-Fi 的电脑'), 100],
+    [T('Console con fibra di casa', 'جهاز ألعاب مع الألياف الضوئية في البيت', '家里光纤的游戏机'), 300],
+    [T('Smart TV con fibra veloce', 'تلفزيون ذكي مع ألياف ضوئية سريعة', '光纤很快的智能电视'), 1000]
+  ];
+  /* giochi del corso, giocabili nel browser, nessuna installazione (file in docs/) */
+  M.GIOCHI = [
+    ['Torre di Hanoi', '../1inf-giochi/hanoi.html'],
+    ['Labirinto', '../1inf-giochi/labirinto.html'],
+    ['Memory', '../1inf-giochi/memory.html'],
+    ['Tris', '../1inf-giochi/tris.html'],
+    ['Giochi dei byte', '../1inf-byte-giochi/']
+  ];
+
+  /* ---------- codice, seme, generatore ---------- */
+  M.norm = function (c) {
+    var s = String(c == null ? '' : c).toLowerCase();
+    try { s = s.normalize('NFD').replace(/[̀-ͯ]/g, ''); } catch (e) { }
+    return s.replace(/[^a-z0-9]+/g, '');
+  };
+  M.seme = function (s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; };
+  M.rng = function (a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+
+  function isPow2(n) { return n > 0 && (n & (n - 1)) === 0; }
+
+  /* cfg (dal pannello del docente): {res:[[w,h]..], bit:[..], fps:[..]}; fps [0] = senza video */
+  M.genera = function (codice, cfg) {
+    cfg = cfg || {};
+    var n = M.norm(codice), r = M.rng(M.seme('1inf-calcoli-2026-12-01|' + n));
+    function pick(a) { return a[Math.floor(r() * a.length)]; }
+    function lst(x, d) { return x && x.length ? x : d; }
+    var res = pick(lst(cfg.res, M.RES)), B = pick(lst(cfg.bit, M.BIT)), F = pick(lst(cfg.fps, M.FPS));
+    var i1 = Math.floor(r() * M.LINEE.length), i2 = (i1 + 1 + Math.floor(r() * (M.LINEE.length - 1))) % M.LINEE.length;
+    var S = pick(M.FILE), R = pick(M.BITRATE);
+    var idx = [0, 1, 2, 3, 4];
+    for (var i = idx.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
+    var giochi = idx.slice(0, 3).map(function (k) {
+      var rg = pick(M.RESG);
+      return { nome: M.GIOCHI[k][0], url: M.GIOCHI[k][1], W: rg[0], H: rg[1], F: pick(M.FPSG), attivo: true };
+    });
+    var t1 = 1 + Math.floor(r() * 15), t2 = 16 + Math.floor(r() * 84), t3 = 100 + Math.floor(r() * 156);
+    var ranges = [[5, 63], [5, 63], [64, 127], [64, 127], [128, 254], [128, 254]], letti = [];
+    ranges.forEach(function (rg) {
+      var v, g = 0;
+      do { v = rg[0] + Math.floor(r() * (rg[1] - rg[0] + 1)); g++; } while ((isPow2(v) || letti.indexOf(v) >= 0 || [t1, t2, t3].indexOf(v) >= 0) && g < 200);
+      letti.push(v);
+    });
+    return {
+      codice: String(codice == null ? '' : codice).trim(), norm: n,
+      W: res[0], H: res[1], B: B, F: F,
+      l1: { n: M.LINEE[i1][0], v: M.LINEE[i1][1] }, l2: { n: M.LINEE[i2][0], v: M.LINEE[i2][1] },
+      S: S, R: R, giochi: giochi,
+      bin: { targets: [t1, t2, t3], letti: letti }
+    };
+  };
+
+  /* ---------- i conti veri ---------- */
+  M.calc = function (P, base) {
+    var px = P.W * P.H, bt = px * P.B, by = bt / 8, kb = by / base, mb = kb / base, mbs = mb * P.F, gbm = mbs * 60 / base;
+    var mbit = P.S * 8;
+    return {
+      colori: Math.pow(2, P.B), px: px, bt: bt, by: by, kb: kb, mb: mb, mbs: mbs, gbm: gbm,
+      mbit: mbit, t1: mbit / P.l1.v, t2: mbit / P.l2.v, r1: P.l1.v >= P.R, r2: P.l2.v >= P.R,
+      gbh: P.R * 3600 / 8 / base
+    };
+  };
+  M.flusso = function (g) { return g.W * g.H * 24 * g.F / 1e6; };   /* Mbps, senza compressione, 24 bit per pixel */
+
+  function bin8(n) { return ('00000000' + n.toString(2)).slice(-8); }
+  M.bin8 = bin8;
+  function rev(s) { return s.split('').reverse().join(''); }
+
+  /* parametri del pannello del docente nell'indirizzo: ?res=640x480,1280x720&bit=8,24&fps=24,30 (fps=0: senza video) */
+  M.cfgDaUrl = function (qs) {
+    var o = {}, q = String(qs || '').replace(/^\?/, '').split('&');
+    q.forEach(function (kv) {
+      var p = kv.split('='), k = p[0], v = decodeURIComponent(p[1] || '');
+      if (!v) return;
+      if (k === 'res') o.res = v.split(',').map(function (x) { var a = x.split('x'); return [parseInt(a[0], 10), parseInt(a[1], 10)]; }).filter(function (a) { return a[0] > 0 && a[1] > 0; });
+      if (k === 'bit') o.bit = v.split(',').map(function (x) { return parseInt(x, 10); }).filter(function (a) { return a > 0 && a <= 32; });
+      if (k === 'fps') o.fps = v.split(',').map(function (x) { return parseInt(x, 10); }).filter(function (a) { return a >= 0 && a <= 240; });
+    });
+    return o;
+  };
+
+  /* ---------- le domande (Parte 1, 2, 3) ---------- */
+  M.domande = function (P) {
+    var c = M.calc(P, 1000), a = M.calc(P, 1024), D = [];
+    function q(id, gr, img, unita, tipo, E, esatto, hints, text) { D.push({ id: id, gr: gr, img: img, unita: unita, tipo: tipo, E: E, esatto: !!esatto, hints: hints || [], q: text }); }
+    function alt(k, hs) { if (Math.abs(a[k] - c[k]) > 1e-9 * Math.abs(c[k])) hs.push([a[k], 'mille']); return hs; }
+    var W = P.W, H = P.H, B = P.B, F = P.F;
+    /* Parte 1: immagine */
+    q('A0', 'A', 'colori', '', 'num', c.colori, true, [[B, 'n_colori'], [2 * B, 'molt_colori'], [B * B, 'molt_colori']],
+      M.TL(function (l) { return { it: 'Con ' + B + ' bit per pixel, quanti colori diversi si possono fare?', ar: 'مع ' + B + ' بت لكل بكسل، كم لونًا مختلفًا يمكن الحصول عليه؟', zh: '每个像素 ' + B + ' 位,一共能表示多少种不同的颜色?' }[l]; }));
+    q('A1w', 'A', 'pixel', 'pixel', 'num', W, true, [[H, 'scambio_wh']],
+      T('Quanti pixel ci sono in orizzontale (la larghezza)?', 'كم بكسل في الاتجاه الأفقي (العرض)؟', '水平方向有多少像素(宽度)?'));
+    q('A1', 'A', 'pixel', 'pixel', 'num', c.px, true, [[W + H, 'somma_px'], [2 * (W + H), 'somma_px'], [W * W, 'due_volte'], [H * H, 'due_volte']],
+      T("Quanti pixel ha tutta l'immagine?", 'كم بكسل في الصورة كلها؟', '整张图片一共有多少像素?'));
+    q('A2', 'A', 'bit', 'bit', 'num', c.bt, true, [[c.px, 'no_bitpx'], [c.by, 'gia8'], [c.px * 8, 'no_bitpx']],
+      T("Quanti bit servono per tutta l'immagine?", 'كم بتًا نحتاج للصورة كلها؟', '整张图片一共需要多少位?'));
+    q('A3', 'A', 'byte', 'byte', 'num', c.by, true, [[c.bt, 'div8'], [c.px / 8, 'no_bitpx'], [c.bt * 8, 'div8']],
+      T('Quanti byte sono?', 'كم بايتًا هذا؟', '这是多少字节?'));
+    q('A4', 'A', 'scala', 'KB', 'num', c.kb, false, alt('kb', [[c.by, 'kb_da_byte'], [c.by / 1e6, 'sono_mb'], [c.bt / 1000, 'parti_bit']]),
+      T('Quanti KB sono?', 'كم KB هذا؟', '这是多少 KB?'));
+    q('A5', 'A', 'scala', 'MB', 'num', c.mb, false, alt('mb', [[c.kb, 'mb_da_kb'], [c.by / 1e9, 'sono_gb'], [c.bt / 1e6, 'parti_bit']]),
+      T('Quanti MB sono?', 'كم MB هذا؟', '这是多少 MB?'));
+    if (F > 0) {
+      q('A6', 'A', 'video', 'MB', 'num', c.mbs, false, alt('mbs', [[c.mb, 'no_fps'], [c.mb * F * 8, 'molt8'], [c.kb * F, 'unita']]),
+        M.TL(function (l) { return { it: 'Il video ha ' + F + ' immagini al secondo (fps). Quanti MB passano in 1 secondo?', ar: 'الفيديو فيه ' + F + ' صورة في الثانية (fps). كم MB تمر في ثانية واحدة؟', zh: '视频每秒 ' + F + ' 张图片(fps)。1 秒有多少 MB?' }[l]; }));
+      q('A7', 'A', 'video', 'GB', 'num', c.gbm, false, alt('gbm', [[c.mbs * 60, 'gb_da_mb'], [c.mbs / 1000, 'un_secondo'], [c.mb * 60 / 1000, 'no_fps']]),
+        T('Quanti GB pesa 1 minuto di video?', 'كم GB يزن دقيقة واحدة من الفيديو؟', '1 分钟视频有多少 GB?'));
+    }
+    /* Parte 2: download e streaming */
+    var S = P.S, R = P.R, L1 = P.l1.v, L2 = P.l2.v;
+    q('B1', 'B', 'download', 'Mb', 'num', c.mbit, true, [[S, 'molt8'], [S / 8, 'molt8']],
+      M.TL(function (l) { return { it: 'Il file pesa ' + S + ' MB. Quanti megabit (Mb) sono?', ar: 'يزن الملف ' + S + ' MB. كم ميغابت (Mb) هذا؟', zh: '文件大小 ' + S + ' MB。等于多少兆位(Mb)?' }[l]; }));
+    function tq(id, key, L, nome) {
+      q(id, 'B', 'download', 's', 'num', c[key], false, [[S / L, 'mb_mbps'], [S / 8 / L, 'mb_mbps'], [L / c.mbit, 'capovolto'], [c[key] / 60, 'minuti'], [S * 8 * L, 'capovolto']],
+        M.TL(function (l) { return { it: 'Quanti secondi ci vogliono a scaricarlo con: ' + nome.it + ' (' + L + ' Mbps)?', ar: 'كم ثانية يستغرق تحميله مع: ' + nome.ar + ' (' + L + ' Mbps)؟', zh: '用「' + nome.zh + '」(' + L + ' Mbps)下载需要多少秒?' }[l]; }));
+    }
+    tq('B2', 't1', L1, P.l1.n); tq('B3', 't2', L2, P.l2.n);
+    function sq(id, ok, L, nome) {
+      q(id, 'B', 'streaming', '', 'sino', ok, false, [],
+        M.TL(function (l) { return { it: 'Un video in streaming usa ' + R + ' Mbps. «' + nome.it + '» (' + L + ' Mbps) lo regge? SI o NO', ar: 'فيديو بث يستخدم ' + R + ' Mbps. هل يتحمله «' + nome.ar + '» (' + L + ' Mbps)؟ SI أو NO', zh: '一个流媒体视频用 ' + R + ' Mbps。「' + nome.zh + '」(' + L + ' Mbps)撑得住吗?SI(是)或 NO(否)' }[l]; }));
+    }
+    sq('B4', c.r1, L1, P.l1.n); sq('B5', c.r2, L2, P.l2.n);
+    q('B6', 'B', 'download', 'GB', 'num', c.gbh, false, alt('gbh', [[R * 3600 / 8, 'gb_da_mb'], [R * 3600 / 1000, 'div8'], [R * 60 / 8 / 1000, 'un_minuto']]),
+      M.TL(function (l) { return { it: 'Quanti GB scarica 1 ora di quel video (' + R + ' Mbps)?', ar: 'كم GB تحمّل ساعة واحدة من ذلك الفيديو (' + R + ' Mbps)؟', zh: '那个视频(' + R + ' Mbps)看 1 小时要下载多少 GB?' }[l]; }));
+    /* Parte 3: giochi (scelti dall'allievo) */
+    var att = P.giochi.filter(function (g) { return g.attivo; }), best = 0;
+    att.forEach(function (g) { best = Math.max(best, M.flusso(g)); });
+    P.giochi.forEach(function (g, k) {
+      if (!g.attivo) return;
+      var fl = M.flusso(g), px = g.W * g.H;
+      q('C' + k + 'a', 'C', 'cavo', 'Mbps', 'num', fl, false, [[fl / 8, 'bit_non_byte'], [px * 24 / 1e6, 'no_fps'], [px * g.F / 1e6, 'no_24'], [fl * 1e6, 'mega'], [fl / 1000, 'gbps'], [fl * 1e6 / 1048576, 'mille_mbps']],
+        M.TL(function (l) { return { it: g.nome + ': ' + g.W + '×' + g.H + ' a ' + g.F + ' fps, colore a 24 bit. Quanti Mbps passano verso il monitor (senza compressione)?', ar: g.nome + ': ' + g.W + '×' + g.H + ' عند ' + g.F + ' fps، لون 24 بت. كم Mbps تمر إلى الشاشة (بدون ضغط)؟', zh: g.nome + ':' + g.W + '×' + g.H + ',' + g.F + ' fps,24 位色。无压缩时每秒有多少 Mbps 传到显示器?' }[l]; }));
+      q('C' + k + 'b', 'C', 'cavo', '', 'sino', L1 >= fl, false, [],
+        M.TL(function (l) { return { it: 'Il flusso di «' + g.nome + '» entra nella tua linea («' + P.l1.n.it + '», ' + L1 + ' Mbps)? SI o NO', ar: 'هل يتسع تدفق «' + g.nome + '» في خطك («' + P.l1.n.ar + '»، ' + L1 + ' Mbps)؟ SI أو NO', zh: '「' + g.nome + '」的数据流能放进你的线路(「' + P.l1.n.zh + '」,' + L1 + ' Mbps)吗?SI(是)或 NO(否)' }[l]; }));
+    });
+    if (att.length >= 1) {
+      var win = att.filter(function (g) { return Math.abs(M.flusso(g) - best) < 1e-9; }).map(function (g) { return g.nome; });
+      q('Cmax', 'C', 'cavo', '', 'scelta', win, false, [], T('Quale dei tuoi giochi passa più dati?', 'أي من ألعابك تمرّ منه بيانات أكثر؟', '你的哪个游戏传输的数据最多?'));
+    }
+    return D;
+  };
+
+  M.TL = function (f) { return { it: f('it'), ar: f('ar'), zh: f('zh') }; };
+
+  /* ---------- parte 0: binario (ora 1) ---------- */
+  M.domandeBin = function (P) {
+    var D = [];
+    P.bin.targets.forEach(function (t, i) {
+      D.push({ id: 'T' + (i + 1), gr: '0', tipo: 'caselle', E: t });
+    });
+    P.bin.letti.forEach(function (v, i) {
+      var s = bin8(v), cnt = s.split('1').length - 1;
+      D.push({ id: 'L' + (i + 1), gr: '0', tipo: 'num', esatto: true, E: v, bin: s, unita: '',
+        hints: [[parseInt(rev(s), 2), 'inverso'], [cnt, 'conta1'], [Number(s), 'come_dec']] });
+    });
+    D.push({ id: 'F', gr: '0', tipo: 'fallo' });
+    return D;
+  };
+
+  /* ---------- lettura e controllo ---------- */
+  M.leggi = function (s) {
+    s = String(s == null ? '' : s).trim();
+    var m = s.match(/^([0-9][0-9.,\s]*)/);
+    if (!m) return { n: NaN, dec: 0, mig: false };
+    var t = m[1].replace(/\s+/g, '').replace(/[.,]+$/, ''), dec = 0, mig = false, n;
+    if (t.indexOf(',') >= 0) {
+      var p = t.split(',');
+      if (p.length > 2) return { n: NaN, dec: 0, mig: false };
+      n = parseFloat(p[0].replace(/\./g, '') + '.' + p[1]); dec = p[1].length;
+    } else if (t.indexOf('.') >= 0) {
+      if (/^[0-9]{1,3}(\.[0-9]{3})+$/.test(t)) { n = parseFloat(t.replace(/\./g, '')); mig = true; }
+      else { var q = t.split('.'); if (q.length > 2) return { n: NaN, dec: 0, mig: false }; n = parseFloat(t); dec = q[1].length; }
+    } else n = parseFloat(t);
+    return { n: n, dec: dec, mig: mig };
+  };
+  function tolleranza(E, dec, esatto) {
+    if (esatto) return 0;
+    return Math.max(0.005 * Math.abs(E), Math.min(0.5 * Math.pow(10, -dec), 0.05 * Math.abs(E)));
+  }
+  M.tolleranza = tolleranza;
+
+  /* ritorna {s:'ok'|'ko'|'vuoto', k:[chiavi dei messaggi]} - mai la soluzione */
+  M.giudica = function (d, testo) {
+    testo = String(testo == null ? '' : testo).trim();
+    if (!testo) return { s: 'vuoto', k: [] };
+    if (d.tipo === 'sino') {
+      var t = testo.toLowerCase().replace(/[^a-zì]/g, '');
+      if (t !== 'si' && t !== 'sì' && t !== 'no') return { s: 'ko', k: ['siNo'] };
+      return ((t !== 'no') === d.E) ? { s: 'ok', k: [] } : { s: 'ko', k: ['confronto'] };
+    }
+    if (d.tipo === 'scelta') {
+      var nn = M.norm(testo);
+      if (!nn) return { s: 'ko', k: ['scelta'] };
+      var okk = d.E.some(function (x) { return M.norm(x) === nn; });
+      return okk ? { s: 'ok', k: [] } : { s: 'ko', k: ['scelta_ko'] };
+    }
+    var p = M.leggi(testo);
+    if (isNaN(p.n)) return { s: 'ko', k: ['nan'] };
+    var E = d.E, tol = tolleranza(E, p.dec, d.esatto);
+    if (Math.abs(p.n - E) <= tol + 1e-9) return { s: 'ok', k: [] };
+    if (d.tipo === 'num' && d.bin && p.n > 255) return { s: 'ko', k: ['come_dec'] };
+    var hs = d.hints || [];
+    for (var i = 0; i < hs.length; i++) {
+      var v = hs[i][0], tv = tolleranza(v, p.dec, Number.isInteger(v) && d.esatto);
+      if (isFinite(v) && Math.abs(p.n - v) <= tv + 1e-9 && Math.abs(v - E) > 1e-9) return { s: 'ko', k: [hs[i][1]] };
+    }
+    if (p.mig && Math.abs(p.n / 1000 - E) <= tolleranza(E, 3, false)) return { s: 'ko', k: ['virgola'] };
+    if (!d.esatto && E !== 0 && Math.abs(p.n / E - 1) < 0.2) return { s: 'ko', k: ['arrot'] };
+    var r = p.n / E;
+    if (Math.abs(r / 1000 - 1) < 0.02 || Math.abs(r * 1000 - 1) < 0.02 || Math.abs(r / 1e6 - 1) < 0.02 || Math.abs(r * 1e6 - 1) < 0.02) return { s: 'ko', k: ['unita'] };
+    return { s: 'ko', k: ['generico'] };
+  };
+
+  /* caselle: bits e' una stringa di 8 cifre */
+  M.giudicaCaselle = function (E, bits) {
+    if (!/^[01]{8}$/.test(bits)) return { s: 'vuoto', k: [] };
+    var v = parseInt(bits, 2);
+    if (v === E) return { s: 'ok', k: [] };
+    if (parseInt(rev(bits), 2) === E) return { s: 'ko', k: ['inverso'] };
+    return { s: 'ko', k: [v > E ? 'troppo_grande' : 'troppo_piccola'] };
+  };
+  /* fallo tuo: n = numero scelto, testo = binario scritto */
+  M.giudicaFallo = function (n, testo) {
+    n = parseInt(n, 10); testo = String(testo == null ? '' : testo).trim();
+    if (!(n >= 1 && n <= 255)) return { s: 'ko', k: ['fuori'] };
+    if (!testo) return { s: 'vuoto', k: [] };
+    if (/[^01]/.test(testo)) return { s: 'ko', k: ['solo01'] };
+    var E = bin8(n);
+    if (testo === E) return { s: 'ok', k: [] };
+    if (rev(testo) === E || rev('00000000'.slice(testo.length) + testo) === E) return { s: 'ko', k: ['inverso'] };
+    if (testo.length < 8 && ('00000000' + testo).slice(-8) === E) return { s: 'ko', k: ['otto_cifre'] };
+    return { s: 'ko', k: ['generico'] };
+  };
+
+  /* risultati attesi (per il docente e per il pacchetto): mai mostrati all'allievo */
+  M.attesi = function (P) {
+    var o = {};
+    M.domande(P).forEach(function (d) { o[d.id] = (d.tipo === 'sino') ? (d.E ? 'SI' : 'NO') : (d.tipo === 'scelta' ? d.E.join(' / ') : d.E); });
+    M.domandeBin(P).forEach(function (d) { if (d.tipo !== 'fallo') o[d.id] = d.tipo === 'caselle' ? bin8(d.E) : d.E; });
+    return o;
+  };
+
+  /* voto proposto 40-80 sulle domande di una lista (proposta, la decide il docente) */
+  M.voto = function (doms, ris) {
+    var tot = doms.length, ok = 0;
+    doms.forEach(function (d) { if (ris[d.id] && ris[d.id].s === 'ok') ok++; });
+    return { giuste: ok, totale: tot, voto: tot ? Math.round(40 + 40 * ok / tot) : 40 };
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = M;
+  root.M1 = M;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* ui.js v1.0 (30/11/2026) - pagina dei ragazzi 1INF, lezione del 1/12/2026 (italiano, arabo, cinese).
+   Usa motore.js (M1). Opzioni: parte 'ora1' | 'ora2' | 'tutto'; consegna true = piano A (consegna con bottone),
+   false = piano B (file autonomo: il riepilogo si scarica e si carica a mano su Classroom). */
+(function () {
+  'use strict';
+  var M = window.M1, O = {}, S = { P: null, ris: {}, conc: '', codice: '' }, CONF = {}, $ = function (i) { return document.getElementById(i); };
+  var LAB = {};
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function t3(o) { return '<div class="it">' + esc(o.it) + '</div><div class="ar" lang="ar" dir="rtl">' + esc(o.ar) + '</div><div class="zh" lang="zh">' + esc(o.zh) + '</div>'; }
+  function tl(it, ar, zh) { return t3({ it: it, ar: ar, zh: zh }); }
+  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lw(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
+
+  var CSS = ':root{--blu:#1f6fa5;--verde:#1a7f37;--rosso:#c0392b;--gi:#ffcf4a;--fg:#1b2430;--mu:#5c6672;--bg:#f4f7fb}' +
+    '*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:"Segoe UI",system-ui,Arial,sans-serif;line-height:1.45}' +
+    '.w{max-width:820px;margin:0 auto;padding:16px}h1{margin:6px 0;font-size:26px;color:#12467a}h2{margin:0 0 8px;font-size:21px;color:#12467a}' +
+    '.card{background:#fff;border-radius:14px;padding:14px 16px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.1)}' +
+    '.ar{direction:rtl;text-align:right;font-family:"Amiri","Traditional Arabic",serif;font-size:1.06em;color:#3d4753}.zh{font-family:"WenQuanYi Zen Hei","Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:#3d4753}' +
+    '.mu{color:var(--mu);font-size:.92em}.f5{background:#fff4c2;border:2px solid var(--gi)}.giallo{background:#fff4c2;border:2px solid var(--gi)}' +
+    '.conv{background:#eafaf0;border:2px solid var(--verde)}.ko{color:var(--rosso)}.okk{color:var(--verde)}' +
+    '.prog{position:sticky;top:0;z-index:5;background:#12467a;color:#fff;border-radius:0 0 12px 12px;padding:8px 14px}.prog .b{height:10px;background:#5b83ab;border-radius:6px;margin:6px 0}.prog .b i{display:block;height:10px;background:#7be08f;border-radius:6px}' +
+    '.prog button{background:#fff;color:#12467a;padding:6px 12px;font-size:15px}' +
+    'input,select,textarea{font-size:18px;padding:8px 10px;border-radius:9px;border:2px solid #9cc0e4;font-family:inherit;max-width:100%}input{width:200px}textarea{width:100%;min-height:110px}' +
+    'button{font-size:17px;font-weight:700;padding:10px 16px;border-radius:10px;border:0;background:var(--blu);color:#fff;cursor:pointer}button.v{background:var(--verde)}button.r{background:var(--rosso)}button:disabled{background:#aab4bf;cursor:not-allowed}' +
+    '.dom{border-top:1px solid #e3e9f0;padding:10px 0}.riga{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.un{font-weight:700;color:#12467a}' +
+    '.fb{margin-top:4px;font-size:.95em}.fb .m{margin:4px 0;padding:6px 8px;background:#fdecea;border-radius:8px}.fb .m .ar,.fb .m .zh{font-size:.95em}' +
+    '.dom.ok input{border-color:var(--verde);background:#eafaf0}.dom.ko input{border-color:var(--rosso);background:#fdecea}' +
+    'table.dati{border-collapse:collapse;width:100%}table.dati td,table.dati th{border-bottom:1px solid #e3e9f0;padding:6px 8px;text-align:left;vertical-align:top}' +
+    '.cas{display:flex;gap:4px;margin:6px 0}.cas div,.cas button{flex:1;min-width:30px;max-width:58px;text-align:center}.cas .pe{font-size:12px;color:var(--mu);padding:0}' +
+    '.cas button.bt{padding:8px 0;font-size:20px;background:#fff;color:#12467a;border:2px solid #12467a}.cas button.bt.on{background:#12467a;color:#ffcf4a}.cas .bv{border:2px solid #12467a;border-radius:8px;padding:6px 0;font-size:20px;font-weight:700;background:#fff}.cas .bv.on{background:#12467a;color:#ffcf4a}' +
+    'svg{width:100%;max-width:420px;height:auto;display:block;margin:6px 0}.cap{font-size:12px;color:var(--mu)}' +
+    'pre.doc{white-space:pre-wrap;background:#f6f8fa;border:1px solid #d5dbe3;border-radius:10px;padding:10px;font-size:14px;max-height:340px;overflow:auto}' +
+    '.gioco{border:2px solid #d5dbe3;border-radius:12px;padding:10px;margin:8px 0}.gioco.off{opacity:.55}.gioco a{font-weight:700}' +
+    '.pb{background:#fff0e0;border:2px solid #e08a1e}@media(max-width:520px){h1{font-size:22px}input{width:100%}.w{padding:12px 16px}}';
+
+  /* ---------- schemi disegnati ---------- */
+  function svg(t, P) {
+    var o = '<svg viewBox="0 0 340 100" role="img" aria-label="schema"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#12467a"/></marker></defs>';
+    function R(x, y, w, h, f) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="6" fill="' + (f || '#eaf3fb') + '" stroke="#1f6fa5" stroke-width="2"/>'; }
+    function X(x, y, s, sz, a) { return '<text x="' + x + '" y="' + y + '" font-size="' + (sz || 13) + '" text-anchor="' + (a || 'middle') + '" fill="#12304a" font-family="Segoe UI,Arial,sans-serif">' + s + '</text>'; }
+    function A(x1, y1, x2, y2) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#12467a" stroke-width="2.5" marker-end="url(#ah)"/>'; }
+    var i;
+    if (t === 'colori') {
+      o += X(60, 14, '1 bit', 12) + R(30, 22, 60, 24); o += R(30, 22, 30, 24, '#ffcf4a'); o += X(60, 62, '2', 16);
+      o += X(170, 14, '2 bit', 12); for (i = 0; i < 4; i++) o += R(140 + i * 15, 22, 15, 24, ['#ffcf4a', '#7be08f', '#f28b82', '#9cc0e4'][i]); o += X(170, 62, '2×2 = 4', 15);
+      o += X(285, 14, '3 bit', 12); for (i = 0; i < 8; i++) o += R(225 + i * 7.5, 22, 7.5, 24, ['#ffcf4a', '#7be08f', '#f28b82', '#9cc0e4', '#c9a0dc', '#f6b26b', '#76a5af', '#ddd'][i]); o += X(285, 62, '2×2×2 = 8', 15);
+      o += X(170, 90, 'bit = 2 × 2 × … × 2', 13);
+    } else if (t === 'pixel') {
+      o += R(95, 14, 150, 72, '#fff');
+      for (i = 1; i < 8; i++) o += '<line x1="' + (95 + i * 18.75) + '" y1="14" x2="' + (95 + i * 18.75) + '" y2="86" stroke="#9cc0e4"/>';
+      for (i = 1; i < 4; i++) o += '<line x1="95" y1="' + (14 + i * 18) + '" x2="245" y2="' + (14 + i * 18) + '" stroke="#9cc0e4"/>';
+      o += A(160, 8, 245, 8).replace('marker-end="url(#ah)"', '') + X(170, 10, '', 1) + X(170, 99, '← larghezza · العرض · 宽 →', 11);
+      o += X(48, 54, 'altezza', 11) + X(48, 68, 'ارتفاع · 高', 11) + A(78, 20, 78, 84);
+      o += X(170, 56, 'W × H', 18);
+    } else if (t === 'bit') {
+      o += R(10, 30, 60, 40) + X(40, 55, '1 pixel', 13) + A(76, 50, 100, 50);
+      var n = Math.min(P.B, 24), w = Math.min(10, 220 / n);
+      for (i = 0; i < n; i++) o += R(106 + i * w, 36, w - 1, 28, i % 2 ? '#ffcf4a' : '#7be08f');
+      o += X(106 + n * w / 2, 84, '= ' + P.B + ' bit', 13);
+    } else if (t === 'byte') {
+      for (i = 0; i < 8; i++) o += R(30 + i * 22, 22, 20, 28, i % 2 ? '#ffcf4a' : '#7be08f');
+      o += X(30 + 88, 70, '8 bit = 1 byte', 15) + X(170, 92, '÷ 8', 14);
+    } else if (t === 'scala') {
+      var nm = ['byte', 'KB', 'MB', 'GB'];
+      for (i = 0; i < 4; i++) { o += R(8 + i * 86, 30, 60, 34) + X(38 + i * 86, 53, nm[i], 16); if (i < 3) o += A(70 + i * 86, 47, 92 + i * 86, 47) + X(81 + i * 86, 24, '÷1000', 11); }
+      o += X(170, 90, '1 KB = 1000 byte · 1 MB = 1000 KB · 1 GB = 1000 MB', 11);
+    } else if (t === 'video') {
+      for (i = 2; i >= 0; i--) o += R(14 + i * 9, 18 + i * 9, 70, 44, i === 0 ? '#fff' : '#eaf3fb');
+      o += X(49, 45, 'immagine', 11) + A(110, 50, 140, 50) + X(125, 40, '× fps', 12);
+      o += R(146, 30, 70, 40) + X(181, 54, '1 secondo', 12) + A(222, 50, 252, 50) + X(237, 40, '× 60', 12) + R(258, 30, 74, 40) + X(295, 54, '1 minuto', 12);
+    } else if (t === 'download') {
+      o += R(6, 30, 58, 40) + X(35, 54, 'MB', 15) + A(66, 50, 92, 50) + X(79, 40, '× 8', 12);
+      o += R(96, 30, 58, 40) + X(125, 54, 'Mb', 15) + A(156, 50, 182, 50) + X(169, 40, '÷ Mbps', 11);
+      o += R(186, 30, 58, 40) + X(215, 54, 'secondi', 13) + A(246, 50, 272, 50) + X(259, 40, '÷ 60', 11) + R(276, 30, 58, 40) + X(305, 54, 'minuti', 13);
+      o += X(170, 92, '1 byte = 8 bit', 13);
+    } else if (t === 'streaming') {
+      o += R(10, 24, 120, 46) + X(70, 44, 'video', 14) + X(70, 62, 'Mbps', 13) + X(170, 52, '≤ ?', 20) + R(210, 24, 120, 46) + X(270, 44, 'linea', 14) + X(270, 62, 'Mbps', 13);
+      o += X(170, 92, 'stessa unità: Mbps con Mbps', 12);
+    } else if (t === 'cavo') {
+      o += R(8, 26, 76, 46) + X(46, 54, 'gioco', 14) + '<line x1="86" y1="49" x2="250" y2="49" stroke="#12467a" stroke-width="6"/>' + R(252, 22, 80, 54) + X(292, 54, 'monitor', 14);
+      o += X(170, 38, 'bit al secondo →', 12) + X(170, 92, 'larghezza × altezza × 24 bit × fps', 12);
+    } else if (t === 'caselle') {
+      var pw = [128, 64, 32, 16, 8, 4, 2, 1];
+      for (i = 0; i < 8; i++) { o += R(8 + i * 41, 34, 38, 32, i % 2 ? '#fff' : '#eaf3fb') + X(27 + i * 41, 56, pw[i], 15) + X(27 + i * 41, 28, '2^' + (7 - i), 10); }
+      o += X(170, 88, '1 = acceso: conta · 0 = spento: non conta', 12);
+    }
+    return o + '</svg><div class="cap">Schema disegnato (non è uno screenshot) · رسم تخطيطي (ليس لقطة شاشة) · 示意图(不是截图)</div>';
+  }
+
+  /* ---------- testi fissi ---------- */
+  var TXT = {
+    ora1: { it: 'Ora 1: dal binario al decimale, passo per passo', ar: 'الحصة 1: من الثنائي إلى العشري خطوة بخطوة', zh: '第 1 节:从二进制到十进制,一步一步来' },
+    ora2: { it: 'Ora 2: quanto pesa e quanto ci mette? MB e Mbps', ar: 'الحصة 2: كم يزن وكم يستغرق؟ MB وMbps', zh: '第 2 节:有多大?要多久?MB 和 Mbps' },
+    tutto: { it: 'Piano B: dal binario al download (funziona senza internet)', ar: 'الخطة ب: من الثنائي إلى التحميل (تعمل بدون إنترنت)', zh: '方案 B:从二进制到下载(不用网络也能用)' }
+  };
+  var CONV = {
+    it: 'In questo corso contiamo come lo standard internazionale: 1 KB = 1000 byte, 1 MB = 1000 KB, 1 GB = 1000 MB. Esistono anche KiB, MiB e GiB: lì si conta 1024. Alcuni programmi li usano, e Windows spesso mostra valori in 1024 ma scrive «KB». Qui contiamo SEMPRE 1000.',
+    ar: 'في هذه الدورة نعدّ حسب المعيار الدولي: 1 KB = 1000 بايت، 1 MB = 1000 KB، 1 GB = 1000 MB. توجد أيضًا KiB وMiB وGiB: هناك العدّ بـ 1024. بعض البرامج تستخدمها، وويندوز يعرض غالبًا قيمًا بـ 1024 لكنه يكتب «KB». هنا نعدّ دائمًا بـ 1000.',
+    zh: '本课按国际标准计算:1 KB = 1000 字节,1 MB = 1000 KB,1 GB = 1000 MB。另外还有 KiB、MiB 和 GiB,它们按 1024 计算。有些程序会用它们,Windows 常常按 1024 显示数值却写成“KB”。在这里我们永远按 1000 计算。'
+  };
+
+  /* ---------- stato ---------- */
+  function chiave() { return 'c1inf-v1-' + M.norm(S.codice); }
+  function salva() {
+    lw(chiave(), JSON.stringify({ ris: S.ris, conc: S.conc, g: S.P.giochi.map(function (g) { return [g.attivo, g.W, g.H, g.F]; }) }));
+  }
+  function carica() {
+    var s = ls(chiave()); if (!s) return;
+    try {
+      var d = JSON.parse(s); S.ris = d.ris || {}; S.conc = d.conc || '';
+      (d.g || []).forEach(function (x, i) { if (S.P.giochi[i]) { var g = S.P.giochi[i]; g.attivo = !!x[0]; g.W = x[1]; g.H = x[2]; g.F = x[3]; } });
+    } catch (e) { }
+  }
+
+  function doms() {
+    var D = [];
+    if (O.parte !== 'ora2') D = D.concat(M.domandeBin(S.P));
+    if (O.parte !== 'ora1') D = D.concat(M.domande(S.P));
+    return D;
+  }
+  function trova(id) { return doms().filter(function (d) { return d.id === id; })[0]; }
+  function richieste() { return doms().filter(function (d) { return d.tipo !== 'fallo' || true; }); }
+
+  /* ---------- etichette per il documento ---------- */
+  function etichette() {
+    var P = S.P, n1 = P.l1.n.it, n2 = P.l2.n.it;
+    LAB = { A0: 'Colori possibili', A1w: 'Larghezza (pixel)', A1: 'Pixel totali', A2: 'Bit totali', A3: 'Byte', A4: 'KB', A5: 'MB', A6: 'MB al secondo', A7: 'GB in 1 minuto',
+      B1: 'File in megabit (Mb)', B2: 'Secondi con ' + n1, B3: 'Secondi con ' + n2, B4: 'Lo streaming regge con ' + n1 + '? (SI/NO)', B5: 'Lo streaming regge con ' + n2 + '? (SI/NO)', B6: 'GB in 1 ora di video', Cmax: 'Il gioco che passa più dati' };
+    P.giochi.forEach(function (g, k) { LAB['C' + k + 'a'] = 'Mbps verso il monitor: ' + g.nome; LAB['C' + k + 'b'] = 'Entra nella mia linea? ' + g.nome + ' (SI/NO)'; });
+  }
+  function valoreDi(id) { var r = S.ris[id]; return r && r.v ? r.v : ''; }
+
+  function documento() {
+    var P = S.P, L = [], D = doms();
+    L.push('RELAZIONE 1INF · 1/12/2026 · codice: ' + S.codice);
+    if (O.parte !== 'ora2') {
+      L.push(''); L.push('PARTE 0 - BINARIO E DECIMALE');
+      P.bin.targets.forEach(function (t, i) { L.push('Caselle accese per fare ' + t + ': ' + (valoreDi('T' + (i + 1)) || '________') + ' (' + stato('T' + (i + 1)) + ')'); });
+      P.bin.letti.forEach(function (v, i) { L.push('Il binario ' + M.bin8(v) + ' in decimale = ' + (valoreDi('L' + (i + 1)) || '________') + ' (' + stato('L' + (i + 1)) + ')'); });
+      var f = (valoreDi('F') || '|').split('|');
+      L.push('Il mio numero: ' + (f[0] || '____') + ' in binario = ' + (f[1] || '________') + ' (' + stato('F') + ')');
+    }
+    if (O.parte !== 'ora1') {
+      L.push(''); L.push('I MIEI DATI (esempi, non dati reali)');
+      L.push('Risoluzione: ' + P.W + ' × ' + P.H + ' pixel · colore: ' + P.B + ' bit' + (P.F > 0 ? ' · ' + P.F + ' fps' : ''));
+      L.push('File: ' + P.S + ' MB · video in streaming: ' + P.R + ' Mbps');
+      L.push('Linea 1: ' + P.l1.n.it + ' (' + P.l1.v + ' Mbps) · Linea 2: ' + P.l2.n.it + ' (' + P.l2.v + ' Mbps)');
+      L.push('Convenzione: 1 KB = 1000 byte, 1 MB = 1000 KB, 1 GB = 1000 MB');
+      L.push(''); L.push('I MIEI CALCOLI');
+      D.forEach(function (d) {
+        if (d.gr === '0') return;
+        if (d.gr === 'C' && d.id === 'Cmax') L.push('');
+        L.push('[' + d.id + '] ' + LAB[d.id] + ' = ' + (valoreDi(d.id) ? valoreDi(d.id) + (d.unita ? ' ' + d.unita : '') : '________') + ' (' + stato(d.id) + ')');
+      });
+      L.push(''); L.push('I MIEI GIOCHI (scelti da me; risoluzioni e fps sono esempi)');
+      P.giochi.forEach(function (g) { L.push((g.attivo ? '- ' : '- (non scelto) ') + g.nome + ': ' + g.W + '×' + g.H + ' a ' + g.F + ' fps'); });
+      L.push(''); L.push('LA MIA CONCLUSIONE');
+      L.push(S.conc.trim() || '________________________________');
+    }
+    return L.join('\n');
+  }
+  function stato(id) { var r = S.ris[id]; return !r || !r.s || r.s === 'vuoto' ? 'da fare' : (r.s === 'ok' ? 'giusto' : 'da rivedere'); }
+
+  /* ---------- disegno ---------- */
+  function msgBlock(k) { var m = M.MSG[k]; return m ? '<div class="m">' + t3(m) + '</div>' : ''; }
+  function fbHtml(id) {
+    var r = S.ris[id]; if (!r || !r.s || r.s === 'vuoto') return '';
+    if (r.s === 'ok') return '<div class="okk"><b>✔ ' + esc(M.MSG.ok.it) + ' · ' + esc(M.MSG.ok.ar) + ' · ' + esc(M.MSG.ok.zh) + '</b></div>';
+    return '<div class="ko"><b>✘ ' + esc(M.MSG.ko.it) + ' · ' + esc(M.MSG.ko.ar) + ' · ' + esc(M.MSG.ko.zh) + '</b></div>' + (r.k || []).map(msgBlock).join('');
+  }
+  function btnC() { return 'Controlla · تحقّق · 检查'; }
+  function rigaDom(d) {
+    var r = S.ris[d.id] || {}, cl = r.s === 'ok' ? 'ok' : (r.s === 'ko' ? 'ko' : ''), h = '<div class="dom ' + cl + '" id="d-' + d.id + '">' + t3(d.q) + '<div class="riga">';
+    if (d.tipo === 'sino') h += '<button class="v" data-act="sn" data-id="' + d.id + '" data-v="SI">SI · نعم · 是</button><button class="r" data-act="sn" data-id="' + d.id + '" data-v="NO">NO · لا · 否</button>' + (r.v ? '<span class="un">' + esc(r.v) + '</span>' : '');
+    else if (d.tipo === 'scelta') {
+      h += '<select id="i-' + d.id + '"><option value="">?</option>' + S.P.giochi.filter(function (g) { return g.attivo; }).map(function (g) { return '<option' + (r.v === g.nome ? ' selected' : '') + '>' + esc(g.nome) + '</option>'; }).join('') + '</select><button data-act="chk" data-id="' + d.id + '">' + btnC() + '</button>';
+    } else h += '<input id="i-' + d.id + '" inputmode="decimal" autocomplete="off" value="' + esc(r.v || '') + '"> <span class="un">' + esc(d.unita || '') + '</span><button data-act="chk" data-id="' + d.id + '">' + btnC() + '</button>';
+    return h + '</div><div class="fb" id="f-' + d.id + '">' + fbHtml(d.id) + '</div></div>';
+  }
+  function sezioni() {
+    var h = '', D = M.domande(S.P), ult = '', gr = '';
+    var tit = {
+      A: tl('Parte 1 · Quanto pesa un\'immagine (e un video)?', 'الجزء 1 · كم تزن الصورة (والفيديو)؟', '第 1 部分 · 一张图片(和一段视频)有多大?'),
+      B: tl('Parte 2 · Quanto ci mette a scaricare? Lo streaming regge?', 'الجزء 2 · كم يستغرق التحميل؟ هل يتحمل البث؟', '第 2 部分 · 下载要多久?流媒体撑得住吗?'),
+      C: tl('Parte 3 (Fallo tuo) · I giochi e i dati verso il monitor', 'الجزء 3 (اصنعها بنفسك) · الألعاب والبيانات نحو الشاشة', '第 3 部分(自己来) · 游戏和传到显示器的数据')
+    };
+    D.forEach(function (d) {
+      if (d.gr !== gr) { if (gr) h += '</div>'; gr = d.gr; ult = ''; h += '<div class="card" id="sez-' + gr + '"><h2>' + t3(tit[gr]).replace(/<div class="(it|ar|zh)"/g, '<span class="$1" style="display:block"').replace(/<\/div>/g, '</span>') + '</h2>'; if (gr === 'C') h += giochiHtml(); }
+      if (d.img !== ult) { ult = d.img; h += svg(d.img, S.P); }
+      h += rigaDom(d);
+    });
+    return h + (gr ? '</div>' : '');
+  }
+  function giochiHtml() {
+    var h = tl('Scegli almeno 2 giochi (si aprono in una scheda nuova: poi torni qui). Le risoluzioni e i fps sono esempi: scegli tu. Il gioco non cambia il numero: contano risoluzione e fps.', 'اختر لعبتين على الأقل (تفتح في تبويب جديد ثم تعود إلى هنا). الدقة والإطارات أمثلة: أنت تختار. اللعبة لا تغيّر الرقم: المهم الدقة وfps.', '至少选 2 个游戏(会在新标签页打开,然后回到这里)。分辨率和 fps 只是例子,由你选择。游戏本身不改变数字:只看分辨率和 fps。');
+    h += '<div class="riga"><button data-act="schermo">Leggi il mio schermo · اقرأ شاشتي · 读取我的屏幕</button><span id="mioschermo" class="mu"></span></div>';
+    S.P.giochi.forEach(function (g, k) {
+      var res = M.RESG.slice(); if (S.mio) res.push(S.mio);
+      var cur = g.W + 'x' + g.H;
+      if (!res.some(function (r) { return r[0] + 'x' + r[1] === cur; })) res.push([g.W, g.H]);
+      h += '<div class="gioco ' + (g.attivo ? '' : 'off') + '"><label><input type="checkbox" style="width:auto" data-act="gat" data-k="' + k + '"' + (g.attivo ? ' checked' : '') + '> <b>' + esc(g.nome) + '</b></label> · <a href="' + esc(g.url) + '" target="_blank" rel="noopener">Apri · افتح · 打开</a>' +
+        '<div class="riga"><select data-act="gres" data-k="' + k + '">' + res.map(function (r) { return '<option value="' + r[0] + 'x' + r[1] + '"' + (r[0] + 'x' + r[1] === cur ? ' selected' : '') + '>' + r[0] + '×' + r[1] + '</option>'; }).join('') + '</select>' +
+        '<select data-act="gfps" data-k="' + k + '">' + M.FPSG.map(function (f) { return '<option' + (f === g.F ? ' selected' : '') + '>' + f + '</option>'; }).join('') + '</select> fps</div></div>';
+    });
+    return h + '<div class="cap">Si apre una scheda nuova: quando hai finito, chiudila e torni qui. · تُفتح في تبويب جديد: عند الانتهاء أغلقه وعد إلى هنا. · 会在新标签页打开:看完后关闭它,回到这里。</div>';
+  }
+  function binHtml() {
+    var h = '<div class="card" id="sez-0"><h2>' + tl('Parte 0 · Il binario con la tabella a caselle', 'الجزء 0 · النظام الثنائي بجدول الخانات', '第 0 部分 · 用格子表读二进制').replace(/<div/g, '<span style="display:block"').replace(/<\/div>/g, '</span>') + '</h2>' + svg('caselle', S.P);
+    h += '<div class="giallo card">' + tl('Ogni casella ha un valore: 128, 64, 32, 16, 8, 4, 2, 1. Casella accesa (1) = il valore si somma. Casella spenta (0) = non si somma. Il byte ha 8 caselle.', 'لكل خانة قيمة: 128 و64 و32 و16 و8 و4 و2 و1. الخانة المضاءة (1) تُجمع قيمتها. الخانة المطفأة (0) لا تُجمع. البايت له 8 خانات.', '每个格子有一个数值:128、64、32、16、8、4、2、1。亮着的格子(1)要加上它的数值,灭着的格子(0)不加。一个字节有 8 个格子。') + '</div>';
+    h += '<h2>' + tl('Passo 1 · Vinci subito: accendi le caselle', 'الخطوة 1 · اربح فورًا: أضئ الخانات', '第 1 步 · 先赢一局:点亮格子').replace(/<div/g, '<span style="display:block"').replace(/<\/div>/g, '</span>') + '</h2>';
+    S.P.bin.targets.forEach(function (t, i) {
+      var id = 'T' + (i + 1), r = S.ris[id] || {}, bits = r.v || '00000000', cl = r.s === 'ok' ? 'ok' : (r.s === 'ko' ? 'ko' : '');
+      h += '<div class="dom ' + cl + '" id="d-' + id + '"><div class="it"><b>' + (i + 1) + '. Fai il numero ' + t + '</b></div><div class="ar" lang="ar" dir="rtl">كوّن الرقم ' + t + '</div><div class="zh" lang="zh">做出数字 ' + t + '</div>';
+      h += '<div class="cas">' + [128, 64, 32, 16, 8, 4, 2, 1].map(function (p) { return '<div class="pe">' + p + '</div>'; }).join('') + '</div><div class="cas">' + bits.split('').map(function (b, j) { return '<button class="bt ' + (b === '1' ? 'on' : '') + '" data-act="tog" data-id="' + id + '" data-j="' + j + '">' + b + '</button>'; }).join('') + '</div>';
+      h += '<div class="riga"><button data-act="chkc" data-id="' + id + '">' + btnC() + '</button></div><div class="fb" id="f-' + id + '">' + fbHtml(id) + '</div></div>';
+    });
+    h += '<h2>' + tl('Passo 2 · Leggi le caselle e scrivi il numero', 'الخطوة 2 · اقرأ الخانات واكتب الرقم', '第 2 步 · 读格子,写出数字').replace(/<div/g, '<span style="display:block"').replace(/<\/div>/g, '</span>') + '</h2>';
+    S.P.bin.letti.forEach(function (v, i) {
+      var id = 'L' + (i + 1), d = trova(id), r = S.ris[id] || {}, cl = r.s === 'ok' ? 'ok' : (r.s === 'ko' ? 'ko' : '');
+      h += '<div class="dom ' + cl + '" id="d-' + id + '"><div class="it"><b>' + (i + 1) + '. Quale numero è?</b></div><div class="ar" lang="ar" dir="rtl">ما هو هذا الرقم؟</div><div class="zh" lang="zh">这是哪个数?</div>';
+      h += '<div class="cas">' + [128, 64, 32, 16, 8, 4, 2, 1].map(function (p) { return '<div class="pe">' + p + '</div>'; }).join('') + '</div><div class="cas">' + d.bin.split('').map(function (b) { return '<div class="bv ' + (b === '1' ? 'on' : '') + '">' + b + '</div>'; }).join('') + '</div>';
+      h += '<div class="riga"><input id="i-' + id + '" inputmode="numeric" autocomplete="off" value="' + esc(r.v || '') + '"><button data-act="chk" data-id="' + id + '">' + btnC() + '</button></div><div class="fb" id="f-' + id + '">' + fbHtml(id) + '</div></div>';
+    });
+    var fr = S.ris.F || {}, fv = (fr.v || '|').split('|'), clf = fr.s === 'ok' ? 'ok' : (fr.s === 'ko' ? 'ko' : '');
+    h += '<h2>' + tl('Passo 3 · Fallo tuo: il tuo numero', 'الخطوة 3 · اصنعها بنفسك: رقمك', '第 3 步 · 自己来:你的数字').replace(/<div/g, '<span style="display:block"').replace(/<\/div>/g, '</span>') + '</h2>';
+    h += '<div class="dom ' + clf + '" id="d-F">' + tl('Scegli un numero da 1 a 255 (per esempio il giorno del tuo compleanno) e scrivilo in binario con 8 cifre.', 'اختر رقمًا من 1 إلى 255 (مثلًا يوم ميلادك) واكتبه بالثنائي بـ 8 أرقام.', '选一个 1 到 255 的数(比如你的生日日期),把它写成 8 位二进制。') +
+      '<div class="riga"><input id="iFn" inputmode="numeric" placeholder="1-255" style="width:110px" value="' + esc(fv[0] || '') + '"> = <input id="iFb" inputmode="numeric" placeholder="00000000" maxlength="8" style="width:170px;letter-spacing:3px" value="' + esc(fv[1] || '') + '"><button data-act="chkf">' + btnC() + '</button></div><div class="fb" id="f-F">' + fbHtml('F') + '</div></div></div>';
+    return h;
+  }
+
+  function progresso() {
+    var D = doms(), ok = D.filter(function (d) { return S.ris[d.id] && S.ris[d.id].s === 'ok'; }).length, tot = D.length, next = D.filter(function (d) { return !(S.ris[d.id] && S.ris[d.id].s === 'ok'); })[0];
+    var per = { '0': 0, A: 0, B: 0, C: 0 }, pt = { '0': 0, A: 0, B: 0, C: 0 };
+    D.forEach(function (d) { var g = d.gr || '0'; pt[g]++; if (S.ris[d.id] && S.ris[d.id].s === 'ok') per[g]++; });
+    var parti = ['0', 'A', 'B', 'C'].filter(function (g) { return pt[g]; }).map(function (g) { return (g === '0' ? 'Parte 0' : 'Parte ' + ({ A: 1, B: 2, C: 3 }[g])) + ': ' + per[g] + '/' + pt[g]; }).join(' · ');
+    var h = '<div><b>Fatto: ' + ok + ' su ' + tot + '</b> · ' + parti + '</div><div class="b"><i style="width:' + (tot ? Math.round(100 * ok / tot) : 0) + '%"></i></div>';
+    h += next ? '<div>Adesso · الآن · 现在: <button data-act="vai" data-id="' + next.id + '">' + (next.gr === '0' ? 'Parte 0' : 'Parte ' + ({ A: 1, B: 2, C: 3 }[next.gr])) + ' → ' + next.id + '</button></div>' : '<div>✔ Tutto fatto: ora scrivi la conclusione e consegna. · أكملت كل شيء · 全部完成</div>';
+    return h;
+  }
+  function aggiorna() {
+    var p = $('prog'); if (p) p.innerHTML = progresso();
+    var d = $('doc'); if (d) d.textContent = documento();
+    var m = $('manca'); if (m) { var D = doms(), n = D.filter(function (x) { return !(S.ris[x.id] && S.ris[x.id].s === 'ok'); }).length; m.textContent = n ? 'Mancano ancora ' + n + ' risposte giuste. Puoi consegnare lo stesso: il prof vede a che punto sei.' : 'Tutte le risposte sono giuste.'; }
+  }
+
+  /* ---------- consegna (piano A) e riepilogo (piano B) ---------- */
+  function completo() { var D = doms(); return D.every(function (d) { return S.ris[d.id] && S.ris[d.id].s === 'ok'; }) && (O.parte === 'ora1' || S.conc.trim().length >= 20); }
+  function payload(modo) {
+    var P = S.P, D = doms(), att = M.attesi(P), v = M.voto(D, S.ris), comp = completo();
+    return {
+      id: O.id, modo: modo || 'verifica', classe: '1INF', nome: 'codice ' + S.codice, codice: S.codice, quando: new Date().toISOString(),
+      ora: new Date().toLocaleString('it-IT'), consegnata: comp, parziale: !comp, parte: O.parte, versione_pagina: M.versione, convenzione: '1 KB = 1000 byte (SI)',
+      parametri: { W: P.W, H: P.H, B: P.B, F: P.F, linea1: P.l1.n.it + ' ' + P.l1.v + ' Mbps', linea2: P.l2.n.it + ' ' + P.l2.v + ' Mbps', file_MB: P.S, streaming_Mbps: P.R,
+        giochi: P.giochi.map(function (g) { return { nome: g.nome, W: g.W, H: g.H, fps: g.F, scelto: g.attivo }; }), binario: P.bin },
+      risposte: D.map(function (d) { var r = S.ris[d.id] || {}; return { id: d.id, scritto: r.v || '', stato: r.s || '', tentativi: r.t || 0, atteso: att[d.id] }; }),
+      documento: documento(), voto_pagina: v.voto, voto_conto: '40 + 40 × ' + v.giuste + '/' + v.totale + ' (proposta, la decide il docente)'
+    };
+  }
+  function manda(d) {
+    if (!CONF.invio) return Promise.reject(new Error('manca invio'));
+    return fetch(CONF.invio, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'd=' + encodeURIComponent(JSON.stringify(d)) });
+  }
+  function segnale(id) {
+    if (!O.consegna || !CONF.invio) return;
+    var r = S.ris[id] || {}, D = doms(), ok = D.filter(function (d) { return S.ris[d.id] && S.ris[d.id].s === 'ok'; }).length;
+    try { manda({ id: O.id, modo: 'avanzamento', classe: '1INF', nome: 'codice ' + S.codice, scheda: id, stato: r.s, fatti: ok, totale: D.length, quando: new Date().toISOString() }).catch(function () { }); } catch (e) { }
+  }
+  function consegna() {
+    var st = $('esito'); st.className = 'mu'; st.textContent = '…';
+    manda(payload()).then(function () {
+      var t = new Date().toLocaleTimeString('it-IT'); st.className = 'okk'; st.innerHTML = '<b>✔ Consegna partita alle ' + t + '.</b> Non chiudere la pagina. (La pagina non può leggere la risposta del server: il prof controlla che sia arrivata.) · انطلق التسليم · 已提交';
+    }).catch(function () {
+      st.className = 'ko'; st.innerHTML = '<b>✘ Non è partita.</b> Premi ancora «Consegna». Se non va, apri il piano B (bottone arancione). · لم يُرسل · 没有发出去';
+    });
+  }
+  function scarica() {
+    var P = payload('riepilogo'), txt = documento() + '\n\n--- DATI PER IL PROF (non modificare) ---\n' + JSON.stringify({ codice: P.codice, parte: P.parte, voto_pagina: P.voto_pagina, voto_conto: P.voto_conto, risposte: P.risposte, parametri: P.parametri }) + '\n';
+    var b = new Blob([txt], { type: 'text/plain;charset=utf-8' }), a = document.createElement('a'), nome = 'riepilogo-1inf-' + (M.norm(S.codice) || 'codice') + '.txt';
+    a.href = URL.createObjectURL(b); a.download = nome; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    $('esito').className = 'okk'; $('esito').innerHTML = '<b>✔ File «' + esc(nome) + '» scaricato nella cartella Download.</b> Adesso caricalo su Classroom (passi qui sotto). · تم التنزيل · 已下载';
+  }
+  function consegnaHtml() {
+    var h = '<div class="card" id="cons"><h2>' + (O.parte === 'ora1' ? tl('Mostralo · Consegna', 'اعرضه · التسليم', '展示 · 提交') : tl('Il mio documento · Consegna', 'وثيقتي · التسليم', '我的文档 · 提交')).replace(/<div/g, '<span style="display:block"').replace(/<\/div>/g, '</span>') + '</h2>';
+    if (O.parte !== 'ora1') h += tl('Scrivi la tua conclusione (almeno 2 frasi). Per esempio: il mio gioco che passa più dati manda ... Mbps verso il monitor: ci sta nella mia linea? Perché?', 'اكتب خلاصتك (جملتان على الأقل). مثلًا: لعبتي التي تمرّر أكبر قدر من البيانات ترسل ... Mbps إلى الشاشة: هل تتسع في خطي؟ لماذا؟', '写下你的结论(至少 2 句话)。例如:我的数据最多的游戏向显示器传 ... Mbps:我的线路放得下吗?为什么?') + '<textarea id="conc" placeholder="…">' + esc(S.conc) + '</textarea>';
+    h += '<div class="mu" style="margin-top:8px">Il tuo documento (si riempie da solo con i tuoi dati e le tue risposte) · وثيقتك · 你的文档:</div><pre class="doc" id="doc"></pre><div id="manca" class="mu"></div>';
+    if (O.consegna) {
+      h += '<div class="riga"><button class="v" data-act="cons" id="bcons" style="width:100%;font-size:20px">Consegna il documento · سلّم الوثيقة · 提交文档</button></div><div id="esito" class="mu" aria-live="polite"></div>';
+      h += '<div class="card pb"><b>Se il bottone non funziona · إذا لم يعمل الزر · 如果按钮不能用:</b> <a href="' + esc(O.piano) + '">Piano B</a> (bottone arancione). </div>';
+    } else {
+      h += '<div class="riga"><button class="v" data-act="scarica" style="width:100%;font-size:20px">1. Scarica il mio riepilogo · نزّل ملخصي · 下载我的总结</button></div><div id="esito" class="mu" aria-live="polite"></div>';
+      h += '<div class="card pb"><b>2. Come lo carichi su Classroom (non provato in aula):</b><ol><li>Apri Classroom nel browser e clicca il riquadro del compito di oggi (1/12).</li><li>Clicca il bottone «Aggiungi o crea» nel riquadro «Il tuo lavoro».</li><li>Clicca «File», poi «Scegli i file dal dispositivo» e scegli il file che finisce con .txt nella cartella Download.</li><li>Clicca il bottone blu «Carica», poi il bottone blu «Consegna».</li></ol>' +
+        '<div class="ar" lang="ar" dir="rtl">افتح Classroom ← الواجب ← «إضافة أو إنشاء» ← «ملف» ← اختر الملف .txt من مجلد التنزيلات ← «تحميل» ← «تسليم».</div><div class="zh" lang="zh">打开 Classroom → 今天的作业 →「添加或创建」→「文件」→ 在“下载”文件夹里选 .txt 文件 →「上传」→「提交」。</div></div>';
+    }
+    return h + '</div>';
+  }
+
+  /* ---------- pagina ---------- */
+  function intestazione() {
+    var h = '<h1>' + esc(TXT[O.parte].it) + '</h1><div class="ar" lang="ar" dir="rtl">' + esc(TXT[O.parte].ar) + '</div><div class="zh" lang="zh">' + esc(TXT[O.parte].zh) + '</div>';
+    h += '<div class="card f5">' + tl('La pagina viene aggiornata spesso durante la lezione: premi F5 per vedere la versione nuova. I tuoi dati restano salvati su questo computer.', 'يتم تحديث الصفحة كثيرًا أثناء الدرس: اضغط F5 لرؤية النسخة الجديدة. بياناتك تبقى محفوظة على هذا الكمبيوتر.', '课上页面会经常更新:按 F5 查看新版本。你的数据保存在这台电脑上。') + '</div>';
+    return h;
+  }
+  function schedaDati() {
+    var P = S.P, h = '<div class="card"><h2>' + tl('I tuoi dati (esempi, non dati reali)', 'بياناتك (أمثلة وليست بيانات حقيقية)', '你的数据(例子,不是真实数据)').replace(/<div/g, '<span style="display:block"').replace(/<\/div>/g, '</span>') + '</h2><table class="dati">';
+    h += '<tr><td>Risoluzione · الدقة · 分辨率</td><td><b>' + P.W + ' × ' + P.H + '</b> pixel</td></tr><tr><td>Colore · اللون · 颜色</td><td><b>' + P.B + '</b> bit per pixel</td></tr>';
+    if (P.F > 0) h += '<tr><td>Fotogrammi · الإطارات · 帧率</td><td><b>' + P.F + '</b> fps</td></tr>';
+    h += '<tr><td>File · الملف · 文件</td><td><b>' + P.S + '</b> MB</td></tr><tr><td>Video in streaming · بث الفيديو · 流媒体视频</td><td><b>' + P.R + '</b> Mbps</td></tr>';
+    h += '<tr><td>Linea 1 · الخط 1 · 线路 1</td><td><b>' + esc(P.l1.n.it) + '</b> · ' + esc(P.l1.n.ar) + ' · ' + esc(P.l1.n.zh) + ': <b>' + P.l1.v + '</b> Mbps</td></tr><tr><td>Linea 2 · الخط 2 · 线路 2</td><td><b>' + esc(P.l2.n.it) + '</b> · ' + esc(P.l2.n.ar) + ' · ' + esc(P.l2.n.zh) + ': <b>' + P.l2.v + '</b> Mbps</td></tr></table>';
+    return h + '<div class="cap">' + tl('Velocità di ESEMPIO: non sono i dati reali di nessun operatore. I calcoli li fai tu, con la tua calcolatrice.', 'سرعات كأمثلة فقط: ليست بيانات حقيقية لأي مشغّل. الحسابات تقوم بها أنت بآلتك الحاسبة.', '速度只是例子:不是任何运营商的真实数据。计算由你自己用计算器完成。') + '</div></div>';
+  }
+  function pagina() {
+    etichette();
+    var h = intestazione();
+    h += '<div class="prog" id="prog"></div>';
+    h += '<div class="card"><b>Codice · الرمز · 代码:</b> ' + esc(S.codice) + ' <button data-act="cambia" class="r" style="padding:4px 10px;font-size:14px">Cambia · تغيير · 更换</button></div>';
+    if (O.parte !== 'ora1') {
+      h += '<div class="card conv"><h2>1 KB = 1000 byte</h2>' + t3(CONV) + '</div>' + schedaDati();
+    }
+    if (O.parte !== 'ora2') h += binHtml();
+    if (O.parte !== 'ora1') h += sezioni();
+    if (O.parte !== 'ora1' && O.quiz) h += '<div class="card"><h2>Quiz</h2><div class="riga"><button class="v" id="bquiz" disabled>Quiz (si apre in una scheda nuova) · الاختبار · 测验</button></div><div class="mu" id="quizmsg">Il quiz si apre quando il prof lo attiva: premi F5. · الاختبار يُفتح عندما يفعّله الأستاذ: اضغط F5. · 老师开启测验后会打开:请按 F5。</div></div>';
+    h += consegnaHtml();
+    h += '<div class="f5 card">' + tl('La pagina viene aggiornata spesso durante la lezione: premi F5.', 'يتم تحديث الصفحة كثيرًا: اضغط F5.', '页面会经常更新:按 F5。') + '</div>';
+    $('app').innerHTML = h; aggiorna();
+    var cc = $('conc'); if (cc) cc.addEventListener('input', function () { S.conc = cc.value; salva(); aggiorna(); });
+    if (O.quiz && CONF.quiz_1inf_0112) { var b = $('bquiz'); b.disabled = false; b.onclick = function () { window.open(CONF.quiz_1inf_0112, '_blank', 'noopener'); }; $('quizmsg').textContent = 'Quando hai finito il quiz, chiudi la scheda e torna qui. · عند الانتهاء أغلق التبويب وعد إلى هنا. · 完成测验后关闭标签页回到这里。'; }
+  }
+  function inizio() {
+    var cod = ls('c1inf-codice') || '';
+    $('app').innerHTML = intestazione() + '<div class="card"><h2>' + tl('1. Scrivi il tuo codice', 'اكتب رمزك', '1. 写下你的代码').replace(/<div/g, '<span style="display:block"').replace(/<\/div>/g, '</span>') + '</h2>' +
+      tl('Il codice è il tuo nome e l\'iniziale del cognome (per esempio «Anna B.») oppure il numero del tuo PC. Con lo stesso codice trovi sempre gli stessi esercizi. Non scrivere il cognome intero.', 'الرمز هو اسمك وأول حرف من اللقب (مثلًا «Anna B.») أو رقم جهازك. مع الرمز نفسه تجد التمارين نفسها دائمًا. لا تكتب اللقب كاملًا.', '代码是你的名字加姓氏首字母(例如「Anna B.」)或你电脑的编号。同一个代码总是得到同样的练习。不要写完整的姓。') +
+      '<div class="riga"><input id="cod" autocomplete="off" maxlength="24" value="' + esc(cod) + '" placeholder="Anna B."><button data-act="parti" class="v">Comincia · ابدأ · 开始</button></div><div id="cerr" class="ko"></div></div>';
+  }
+
+  function controlla(id, valore) {
+    var d = trova(id), prev = S.ris[id] || {}, g = M.giudica(d, valore);
+    S.ris[id] = { v: valore, s: g.s, k: g.k, t: (prev.t || 0) + (g.s === 'vuoto' ? 0 : 1) };
+    salva(); ridisegna(id); segnale(id);
+  }
+  function ridisegna(id) {
+    var el = $('d-' + id); if (!el) return;
+    var r = S.ris[id] || {}; el.className = 'dom ' + (r.s === 'ok' ? 'ok' : (r.s === 'ko' ? 'ko' : ''));
+    var f = $('f-' + id); if (f) f.innerHTML = fbHtml(id);
+    aggiorna();
+  }
+  function reset(prefisso) { Object.keys(S.ris).forEach(function (k) { if (k.indexOf(prefisso) === 0) delete S.ris[k]; }); }
+
+  function evento(e) {
+    var t = e.target, a = t.getAttribute && t.getAttribute('data-act'); if (!a) return;
+    if (e.type === 'change') {
+      if (a === 'gat' || a === 'gres' || a === 'gfps') {
+        var k = +t.getAttribute('data-k'), g = S.P.giochi[k];
+        if (a === 'gat') g.attivo = t.checked; if (a === 'gres') { var p = t.value.split('x'); g.W = +p[0]; g.H = +p[1]; } if (a === 'gfps') g.F = +t.value;
+        reset('C' + k); delete S.ris.Cmax; salva();
+        var y = window.scrollY; pagina(); window.scrollTo(0, y);
+      }
+      return;
+    }
+    if (e.type !== 'click') return;
+    var id = t.getAttribute('data-id');
+    if (a === 'parti') {
+      var c = $('cod').value.trim();
+      if (M.norm(c).length < 1) { $('cerr').textContent = 'Scrivi il codice. · اكتب الرمز · 请写代码'; return; }
+      avviaCodice(c);
+    } else if (a === 'cambia') { inizio(); }
+    else if (a === 'chk') { var el = $('i-' + id); controlla(id, el ? el.value : ''); }
+    else if (a === 'sn') controlla(id, t.getAttribute('data-v'));
+    else if (a === 'tog') {
+      var r = S.ris[id] || { v: '00000000' }, bits = (r.v || '00000000').split(''), j = +t.getAttribute('data-j'); bits[j] = bits[j] === '1' ? '0' : '1';
+      S.ris[id] = { v: bits.join(''), s: '', k: [], t: r.t || 0 }; salva();
+      var cas = t.parentNode.children; for (var q = 0; q < 8; q++) { cas[q].textContent = bits[q]; cas[q].className = 'bt ' + (bits[q] === '1' ? 'on' : ''); } ridisegna(id);
+    } else if (a === 'chkc') {
+      var rr = S.ris[id] || { v: '00000000' }, gg = M.giudicaCaselle(trova(id).E, rr.v || '00000000');
+      S.ris[id] = { v: rr.v || '00000000', s: gg.s, k: gg.k, t: (rr.t || 0) + 1 }; salva(); ridisegna(id); segnale(id);
+    } else if (a === 'chkf') {
+      var n = $('iFn').value.trim(), b = $('iFb').value.trim(), g2 = M.giudicaFallo(n, b), rf = S.ris.F || {};
+      S.ris.F = { v: n + '|' + b, s: g2.s, k: g2.k, t: (rf.t || 0) + (g2.s === 'vuoto' ? 0 : 1) }; salva(); ridisegna('F'); segnale('F');
+    } else if (a === 'vai') { var x = $('d-' + id) || $('sez-' + id); if (x) { x.scrollIntoView({ behavior: 'smooth', block: 'center' }); var i2 = $('i-' + id); if (i2) i2.focus(); } }
+    else if (a === 'schermo') {
+      var dpr = window.devicePixelRatio || 1, w = Math.round(screen.width * dpr), hh = Math.round(screen.height * dpr);
+      S.mio = [w, hh]; $('mioschermo').textContent = 'Il browser dice: ' + w + ' × ' + hh + ' (può essere diverso se lo schermo è ingrandito)'; var y2 = window.scrollY;
+      var msg = $('mioschermo').textContent; pagina(); $('mioschermo').textContent = msg; window.scrollTo(0, y2);
+    } else if (a === 'cons') consegna();
+    else if (a === 'scarica') scarica();
+  }
+  function avviaCodice(c) {
+    S.codice = c; lw('c1inf-codice', c); S.P = M.genera(c, O.cfg); S.ris = {}; S.conc = ''; S.mio = null; carica(); pagina();
+    window.scrollTo(0, 0);
+  }
+
+  UI = window.UI1 = {
+    avvia: function (o) {
+      O = o || {}; O.parte = O.parte || 'ora2'; O.piano = O.piano || 'piano-b.html';
+      if (O.cfg === 'url') O.cfg = M.cfgDaUrl(location.search);
+      var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+      var app = $('app'); app.addEventListener('click', evento); app.addEventListener('change', evento);
+      app.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.id && e.target.id.indexOf('i-') === 0) { var b = e.target.parentNode.querySelector('button[data-act=chk]'); if (b) b.click(); } else if (e.key === 'Enter' && (e.target.id === 'iFn' || e.target.id === 'iFb')) { var b2 = document.querySelector('button[data-act=chkf]'); if (b2) b2.click(); } else if (e.key === 'Enter' && e.target.id === 'cod') document.querySelector('button[data-act=parti]').click(); });
+      inizio();
+      if (O.consegna || O.quiz) {
+        try { fetch('../verifica/config.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (c) { CONF = c || {}; if (O.quiz && CONF.quiz_1inf_0112 && $('bquiz')) { $('bquiz').disabled = false; $('bquiz').onclick = function () { window.open(CONF.quiz_1inf_0112, '_blank', 'noopener'); }; } }).catch(function () { }); } catch (e) { }
+      }
+    },
+    _stato: S
+  };
+  var UI;
+})();
+
+</script>
+<script>UI1.avvia({parte:"tutto",consegna:false,id:"piano-b",cfg:"url"});</script>
+</body></html>
