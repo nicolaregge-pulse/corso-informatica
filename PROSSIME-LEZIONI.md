@@ -1,6 +1,6 @@
 # Prossime lezioni
 
-**Versione 2.8** — 30/11/2026 (prima: 2.7, 29/11/2026, sera)
+**Versione 2.9** — 30/11/2026, sera (prima: 2.8, 30/11/2026; 2.7, 29/11/2026, sera)
 
 Programma 2INF da dicembre (retrospettiva Agile del 30/11, voci confermate dal docente, ordine provvisorio in attesa dei desideri della classe): hardware (montare, smontare, configurare il PC), sistema operativo, rete con Packet Tracer, requisiti e sito, sicurezza informatica e intelligenza artificiale, GitHub di meno. Le tre proposte per la prossima lezione, non sviluppate: assemblaggio e smontaggio di un PC; installazione del sistema operativo; simulazione di una rete con Packet Tracer. Orario di giovedì 3 dicembre non provato. Nessuna voce aggiunta all'Allegato A; per i linguaggi leggeri la voce non c'è.
 
@@ -20,6 +20,8 @@ Per la Sicurezza i titoli del registro li mette la direzione: noi non li proponi
 Aggiornato mercoledì 11 novembre 2026, sera: le sezioni dell'11 e del 12 novembre seguono il registro DIDAweb firmato. Regola decisa dal prof il 4 novembre 2026: un file unico con le cose fatte, le ore dei prossimi giorni e tre proposte per ogni blocco di ore della stessa classe. Il prof sceglie la sera o la mattina e si prepara solo la proposta scelta. Nulla è pubblicato per i ragazzi: si pubblica all'inizio di ogni lezione, un'ora per volta.
 
 ## Le cose fatte nelle ultime due settimane
+
+Lunedì 30 novembre, fatto. Prima informatica, Tecnologia professionale: alle 8 il ripasso su hardware, informazione e reti; alle 9 la verifica sugli stessi argomenti, in tre versioni, con diciotto presenti su ventidue e quattro assenti da recuperare. I voti della verifica, diciotto, sono sul registro e non ancora pubblicati. Seconda informatica, Laboratorio professionale: dalle 11 alle 14 la metodologia Agile, cioè la retrospettiva di classe, le priorità del programma e il piano del prossimo periodo, con sedici presenti su venti e quattro assenti da recuperare; ogni presente ha consegnato il compito con i suoi tre desideri e la correzione è proposta, da confermare. In più, sul registro sono state inserite oggi le colonne di voti dei quiz di Sicurezza: per la prima informatica quelli del 29 ottobre e dell'11 novembre, per la seconda quelli del primo e del 21 ottobre; sono tutte non pubblicate. La terza informatica è in stage e la quarta non ha avuto lezione.
 
 Prima informatica. Il 21 ottobre quanto pesa un file e quanto va veloce la rete, con i giochi dei byte e il quiz, voce «Rappresentazione dell'informazione», competenza 8, e «Reti locali domestiche», competenza 16. Il 22 ottobre la prima ora di Sicurezza, rischio e danno. Il 23 ottobre rete e gamer, con l'app «Le misure del mio PC». Il 27 ottobre la scheda video e i cavi video, voce «Architettura del PC», competenza 13. Il 28 ottobre il primo programma in Lazarus, voce «Programmazione a eventi con Lazarus», competenza 15. Il 29 ottobre la seconda e la terza ora di Sicurezza, competenza 14. Il 30 ottobre Unicode, interi e stringhe, e in laboratorio le variabili String e Integer con StrToInt e IntToStr. Il 3 novembre deepfake e privacy, da confermare, competenza 8. Il 4 novembre tre ore di Lazarus per far girare il programma, con il file eseguibile nella cartella del progetto, da confermare dal prof, e la quarta ora di Sicurezza, organi di vigilanza, controllo e assistenza, con i recuperi.
 

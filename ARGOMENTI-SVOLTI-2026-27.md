@@ -1,6 +1,6 @@
 # Argomenti Svolti 2026-27 — Registro delle attività (per Allegato A)
 
-**Versione 1.23** — 30/11/2026 (v1.23: nuovo capitolo 4c, 106 titoli del registro DIDAweb letti il 19/11 per le date che non avevano riga, audit dei dati di registro; prima v1.22: 2INF ore 4-6 del 30/11 con i titoli del registro, firmate, retrospettiva Agile; prima v1.21: righe 2INF ore 4-6 del 30/11, proposte non confermate; prima v1.20: presenti 18 su 22 in elenco alle 08:55 per le ore 8-9 e 9-10 del 30/11; prima v1.19: titoli esatti del registro per le ore 8-9 e 9-10 del 30/11, letti alle 08:40; prima v1.18: riga 1INF del 30/11 ora 8-9; prima v1.17, 20/11: righe del 20/11, 2INF ore 1-2 e 1INF ore 4-6, titoli del registro; prima v1.16)
+**Versione 1.24** — 30/11/2026 (v1.24: nuovo capitolo 4d, presenti e assenti di oggi in numeri e colonne di voti Sicurezza inserite sul registro; prima v1.23: nuovo capitolo 4c, 106 titoli del registro DIDAweb letti il 19/11 per le date che non avevano riga, audit dei dati di registro; prima v1.22: 2INF ore 4-6 del 30/11 con i titoli del registro, firmate, retrospettiva Agile; prima v1.21: righe 2INF ore 4-6 del 30/11, proposte non confermate; prima v1.20: presenti 18 su 22 in elenco alle 08:55 per le ore 8-9 e 9-10 del 30/11; prima v1.19: titoli esatti del registro per le ore 8-9 e 9-10 del 30/11, letti alle 08:40; prima v1.18: riga 1INF del 30/11 ora 8-9; prima v1.17, 20/11: righe del 20/11, 2INF ore 1-2 e 1INF ore 4-6, titoli del registro; prima v1.16)
 *Il registro di quello che facciamo DAVVERO in aula, anno per anno, agganciato
 alle competenze dell'Allegato A. Si aggiorna a ogni lezione: una riga per
 attività svolta, con la classe, il materiale usato e la competenza corrispondente.
@@ -272,6 +272,24 @@ Fonte: DIDAweb, scheda ARGOMENTI del Registro del docente, screenshot letti il 1
 | 27/10/2026 | 4TI | 4 (11-12) | Laboratorio professionale | Reti e architettura di rete |
 | 27/10/2026 | 4TI | 5 (12-13) | Laboratorio professionale | Ideazione del progetto, analisi difficoltà |
 
+## 4d. Presenti, assenti e voti del 30/11/2026 (numeri, senza nomi)
+
+Fonti: presenze da screenshot del docente (1INF 08:55; 2INF ora non visibile), non riletti dal registro; colonne di voti lette sulle immagini del registro DIDAweb del 30/11/2026 (15:47-15:53). I nomi e i voti per allievo stanno nel riservato. Le voci dell'Allegato A non cambiano: nessuna voce aggiunta.
+
+| Classe | Ore | Argomento sul registro | Presenti | Assenti | Voti sul registro |
+|---|---|---|---|---|---|
+| 1INF | 8-9 | «Ripasso: hardware, informazione, reti» | 18 su 22 | 4 | nessuno in questa ora |
+| 1INF | 9-10 | «Verifica: hardware, informazione, reti» | 18 su 22 | 4 | verifica di ripasso, colonna 30/11 ora 2: 18 voti, non pubblicati (letti alle 14:42) |
+| 2INF | 11-12 | «Metodologia Agile: retrospettiva di classe» | 16 su 20 | 4 | compito dell'ora 6: 16 voti PROPOSTI, inserimento dichiarato dal docente e non letto sul registro (non provato) |
+| 2INF | 12-13 | «Metodologia Agile: priorità del programma» | 16 su 20 (una sola lettura per le ore 4-6) | 4 | nessuno |
+| 2INF | 13-14 | «Metodologia Agile: piano del prossimo periodo» | 16 su 20 (una sola lettura per le ore 4-6) | 4 | compito «retrospettiva Agile» (vedi sopra) |
+| 3INF | — | stage, nessuna ora | — | — | — |
+| 4TI | — | nessuna lezione il 30/11 | — | — | — |
+
+Sicurezza professionale: colonne di voti di lezioni passate inserite sul registro oggi, tutte non pubblicate: 1INF quiz del 29/10 (ora 6, 17 voti) e dell'11/11 (ora 6, 19 voti); 2INF quiz del 01/10 (ora 6, 20 voti) e del 21/10 (ora 4, 19 voti). Gli argomenti delle ore di Sicurezza restano quelli della direzione (R5 2bis): sulle colonne c'è l'etichetta del quiz, non il titolo del registro.
+
+---
+
 ## 5. Collegamenti
 1. `ARGOMENTI-SVOLTI` — lo svolto dell'anno precedente (2025/26), riorganizzato per macro-argomento.
 2. `MIE-PARTI-ALLEGATO-A` — le parti di Regge nell'Allegato A (per agganciare i numeri di competenza).
@@ -311,3 +329,4 @@ Fonte: DIDAweb, scheda ARGOMENTI del Registro del docente, screenshot letti il 1
 32. **v1.21 (30/11/2026)**: righe 2INF ore 4-6 del 30/11 come PROPOSTE non confermate (nessuno screenshot del registro); nessuna voce aggiunta.
 31. **v1.20 (30/11/2026)**: presenti 1INF 18 su 22 in elenco alle 08:55 (4 allievi rientrati, «Altro» = presente); senza nomi; nessuna voce aggiunta.
 34. **v1.23 (30/11/2026)**: capitolo 4c con i titoli del registro DIDAweb (letti il 19/11, 10:22-10:25) per le 106 ore di 1INF, 2INF, 3INF e 4TI che non avevano nessuna riga del giorno in questo file; nessuna voce dell'Allegato A aggiunta; audit `report/2026-11-30/AUDIT-DATI-REGISTRO-NEI-FILE-v1.0.md` (riservato).
+35. **v1.24 (30/11/2026)**: capitolo 4d, presenti e assenti del 30/11 in numeri (1INF 18 su 22, 2INF 16 su 20) e colonne di voti Sicurezza inserite sul registro (1INF 29/10 e 11/11, 2INF 01/10 e 21/10); senza nomi; nessuna voce dell'Allegato A aggiunta.
