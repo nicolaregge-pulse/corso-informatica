@@ -1,6 +1,6 @@
 # Allegati A: audit dei file nuovi della sera del 30/11/2026
 
-**Versione 1.0** — 30/11/2026, ora del sistema 16:02 UTC — Area Docente, **pubblico** (nessun nome di allievo e nessun nome di collega: i colleghi sono indicati col ruolo). Versione completa, con i nomi delle etichette del Word, le regole lette con file e riga e il dettaglio riga per riga: nel riservato `report/2026-11-30/ALLEGATI-A-AUDIT-FILE-NUOVI-SERA-v1.0.md`. **Niente caricato su Drive, nessuna mail inviata, nessun Word modificato.**
+**Versione 1.0** — 30/11/2026, ora del sistema 16:03 UTC — Area Docente, **pubblico** (nessun nome di allievo e nessun nome di collega: i colleghi sono indicati col ruolo). Versione completa, con i nomi delle etichette del Word, le regole lette con file e riga e il dettaglio riga per riga: nel riservato `report/2026-11-30/ALLEGATI-A-AUDIT-FILE-NUOVI-SERA-v1.0.md`. **Niente caricato su Drive, nessuna mail inviata, nessun Word modificato.** I capitoli hanno lo stesso numero del riservato; il capitolo 02 («Regole lette») c'è solo là.
 
 > **Come si cita.** «par» = numero di paragrafo (da 1) del file nuovo; «voce» = riga dentro un blocco «Regge», esclusa l'etichetta «Regge»; «evidenziata» = qualunque colore (giallo, verde, altro), regola del docente del 30/11/2026 17:12; l'evidenziazione BIANCA esplicita (highlight white) conta come NON evidenziata e si dice a parte. Strumenti: `strumenti/audit_allegato_a_file_nuovi.py` (questo audit, rilanciabile), `strumenti/confronto_allegato_a.py`, `strumenti/annualita_pfp.py`. Riferimento «02/11» = `programmi-ufficiali/2026-27/20261102_ALLEGATO_A__PFP_*.docx`; file «sera» = `programmi-ufficiali/2026-27/nuovi-20261130-sera/20261130_sera_ALLEGATO_A__PFP_*.docx`.
 
@@ -15,7 +15,7 @@
 3. **Righe di Regge: nessuna cambiata dagli altri in 1INF, 2INF, 3INF** (testo e colori identici al 02/11, controllato paragrafo per paragrafo). **4TI: «Etica professionale» è in comp. 15**, nel blocco «Regge» «IV Anno», dopo «Sicurezza dell'informazione» (4 righe, tutte gialle); in comp. 7 non c'è più né «Regge» né «Etica»: come nel Google Doc del 18/11.
 4. **Voci di Regge evidenziate (qualunque colore), anno 2026-27 / non evidenziate:** 1INF 62 / 26; 2INF 80 / 14; 3INF 41 / 11; 4TI 51 / 4 (etichette «Regge» escluse). **Annualità vecchie (verde, invariate):** 2INF I annualità 85 voci verdi + 5 etichette; 3INF I annualità 20 + 1, II annualità 55 + 6.
 5. **Da ricolorare:** annualità vecchie secondo la mail: **172 righe** (2INF I: 90 = 85 voci + 5 etichette; 3INF I e II: 82 = 75 voci + 7 etichette; capitolo 07); anno 2026-27, classe A (svolte e sul registro): **41 righe** (1INF 19, 2INF 14, 3INF 2, 4TI 6), più 38 da decidere (B) e 155 che restano (C). Le A sono le stesse del rapporto delle 17:30: nessuna riga di Regge è cambiata, quindi la classificazione regge.
-6. **Sorprese** (capitolo 08): lo strumento `togli_evidenziatura_allegato_a.py` v1.0 non copre le annualità vecchie e si ferma su 6 righe di testo ripetuto (2INF); `COME-SI-AGGIORNA-ALLEGATO-A.md` v1.7 dice ancora «il verde resta», contro la regola (a) di oggi; il bianco esplicito conta «altro = evidenziata» nello strumento; il giallo lasciato da altri nelle annualità vecchie (2INF: 27 righe, 3INF: 17) non è di Regge e la mail resta in parte aperta.
+6. **Sorprese** (capitoli 08 e 09): lo strumento `togli_evidenziatura_allegato_a.py` v1.0 non copre le annualità vecchie e si ferma su 6 righe di testo ripetuto (2INF); `COME-SI-AGGIORNA-ALLEGATO-A.md` v1.7 dice ancora «il verde resta», contro la regola (a) di oggi; il bianco esplicito conta «altro = evidenziata» nello strumento; il giallo lasciato da altri nelle annualità vecchie (2INF: 27 righe, 3INF: 17) non è di Regge e la mail resta in parte aperta.
 
 ## 01 I file e la fonte (originali letti)
 
@@ -38,40 +38,40 @@ Confronto paragrafo per paragrafo (`confronto_allegato_a.py --riferimento`, rifa
 
 | Competenza e annualità | Chi | Che cosa | Righe | Colori |
 |---|---|---|---|---|
-| c.5 I | docente di Scienze (etichetta «SCIENZE») | blocco aggiunto «SCIENZE» | 16 | dopo: 11 giallo, 5 senza evidenziazione |
+| c.5 I | docente di Scienze | blocco aggiunto «SCIENZE» | 16 | dopo: 11 giallo, 5 senza evidenziazione |
 | c.6 I | coordinatore (per la mail del 27/11; il docx non ha autore) | righe da «senza evidenziazione» a giallo | 7 |  |
 | c.7 I | coordinatore (per la mail del 27/11; il docx non ha autore) | righe da «senza evidenziazione» a giallo | 13 |  |
-| c.12 I | altro docente di laboratorio (etichetta «altro docente di laboratorio») | riga riscritta | 1 | prima: 1 giallo; dopo: 1 giallo |
+| c.12 I | altro docente di laboratorio | righe riscritte (1 -> 1) | 1 | prima: 1 giallo; dopo: 1 giallo |
 
 ### 03.2 2INF (1114 -> 1132 paragrafi)
 
 | Competenza e annualità | Chi | Che cosa | Righe | Colori |
 |---|---|---|---|---|
-| c.5 II | docente di Scienze (etichetta «SCIENZE») | blocco aggiunto «SCIENZE» | 16 | dopo: 9 giallo, 7 senza evidenziazione |
+| c.5 II | docente di Scienze | blocco aggiunto «SCIENZE» | 16 | dopo: 9 giallo, 7 senza evidenziazione |
 | c.6 II | coordinatore (per la mail del 27/11; il docx non ha autore) | righe da «senza evidenziazione» a giallo | 6 |  |
 | c.7 II | coordinatore (per la mail del 27/11; il docx non ha autore) | righe da «bianco esplicito» a giallo | 12 |  |
 | c.12 I | altro docente di laboratorio (non provato: righe senza etichetta) | righe da giallo a bianco esplicito | 8 |  |
 | c.12 I | altro docente di laboratorio (non provato: righe senza etichetta) | righe tolte | 33 | prima: 33 giallo |
-| c.12 I | altro docente di laboratorio (non provato: righe senza etichetta) | righe riscritte | 1 | prima: 6 giallo; dopo: 1 bianco esplicito |
-| c.12 II | altro docente di laboratorio (etichetta «altro docente di laboratorio») | blocco aggiunto | 28 | dopo: 20 bianco esplicito, 6 giallo, 2 misto:bianco esplicito+senza evidenziazione |
+| c.12 I | altro docente di laboratorio (non provato: righe senza etichetta) | righe riscritte (6 -> 1) | 1 | prima: 6 giallo; dopo: 1 bianco esplicito |
+| c.12 II | altro docente di laboratorio | blocco aggiunto | 28 | dopo: 20 bianco esplicito, 6 giallo, 2 in parte bianco esplicito+senza evidenziazione |
 
 ### 03.3 3INF (1274 -> 1317 paragrafi)
 
 | Competenza e annualità | Chi | Che cosa | Righe | Colori |
 |---|---|---|---|---|
 | c.5 II | docente di Scienze | riga da giallo a senza evidenziazione («Proteine, zuccheri, lipidi.») | 1 |  |
-| c.5 III | docente di Scienze (etichetta «SCIENZE») | blocco aggiunto «SCIENZE» | 16 | dopo: 9 giallo, 7 senza evidenziazione |
+| c.5 III | docente di Scienze | blocco aggiunto «SCIENZE» | 16 | dopo: 9 giallo, 7 senza evidenziazione |
 | c.6 III | coordinatore (per la mail del 27/11; il docx non ha autore) | righe da «senza evidenziazione» a giallo | 5 |  |
 | c.7 III | coordinatore (per la mail del 27/11; il docx non ha autore) | righe da «senza evidenziazione» a giallo | 8 |  |
-| c.8 II | altro docente di laboratorio (etichetta «altro docente di laboratorio») | righe tolte | 4 | prima: 4 giallo |
-| c.12 III | altro docente di laboratorio (etichetta «altro docente di laboratorio») | blocco aggiunto | 21 | dopo: 18 giallo, 3 senza evidenziazione |
+| c.8 II | altro docente di laboratorio | righe tolte | 4 | prima: 4 giallo |
+| c.12 III | altro docente di laboratorio | blocco aggiunto | 21 | dopo: 18 giallo, 3 senza evidenziazione |
 
 ### 03.4 4TI (688 -> 692 paragrafi)
 
 | Competenza e annualità | Chi | Che cosa | Righe | Colori |
 |---|---|---|---|---|
-| c.1 IV | docente di Italiano (non provato) | righe riscritte | 7 | prima: 3 giallo, 2 bianco esplicito; dopo: 4 giallo, 2 bianco esplicito, 1 misto:bianco esplicito+giallo |
-| c.2 - | non provato | tolto un blocco duplicato «COMPETENZA LINGUISTICA» (inglese, IV Anno vuoto) | 17 | prima: 17 senza evidenziazione |
+| c.1 IV | docente di Italiano (non provato) | righe riscritte (5 -> 7) | 7 | prima: 3 giallo, 2 bianco esplicito; dopo: 4 giallo, 2 bianco esplicito, 1 in parte bianco esplicito+giallo |
+| c.3 (inglese) | non provato | tolto un blocco duplicato «COMPETENZA LINGUISTICA» (inglese, IV Anno vuoto) | 17 | prima: 17 senza evidenziazione |
 | c.7 IV | altro docente (senza etichetta) | al posto del blocco «Regge / Etica» (5 righe) ora 16 righe di altro docente | 16 | prima: 5 giallo; dopo: 10 giallo, 6 senza evidenziazione |
 | c.10 IV | non provato | aggiunti 2 paragrafi vuoti | 0 |  |
 | c.13 IV | non provato | un paragrafo vuoto diventa «1» in fondo al blocco «Regge» (presente anche nel Google Doc del 18/11) | 1 | dopo: 1 senza evidenziazione |
@@ -459,7 +459,7 @@ Totali: 2INF 90 righe (85 voci + 5 etichette); 3INF 82 righe (75 voci + 7 etiche
 4. **Claude rimanda il file** con SendUserFile e una riga: «tolte N righe, testo identico, nessun'altra riga cambiata» e l'ora annotata dal docente.
 5. **Docente, controllo e caricamento:** riguarda l'ora dell'ultima modifica; se è cambiata NON carica e riparte dal punto 1; se è uguale carica il file come NUOVA VERSIONE dello stesso file (tasto destro, Gestisci versioni, Carica nuova versione), poi lo riscarica e lo manda.
 6. **Claude, rilettura:** `confronto_allegato_a.py --attese … FRESCA.docx RICARICATA.docx` deve dire «OK»; solo allora scrive «fatto», con l'ora del dato (R7.1). Per le annualità vecchie si rilegge anche con `annualita_pfp.py` (verde 0).
-7. **Risposta al coordinatore (bozza, non inviata, decisione del docente):** dopo i caricamenti si può dire che in 2INF e 3INF le voci di Regge evidenziate nel «1 anno» sono state tolte; restano da sistemare, e non sono di Regge, comp. 4, 5 (giallo di altri), 2, 4, 6, 10 (vuote). Il passaggio «solo in terza» per comp. 2 è una decisione del docente.
+7. **Risposta al coordinatore (bozza, non inviata, decisione del docente):** dopo i caricamenti si può dire che in 2INF e 3INF le voci di Regge evidenziate nel «1 anno» sono state tolte; restano da sistemare, e non sono di Regge: comp. 4 e 5 della 3INF (giallo di altri), comp. 2 (1INF e 2INF), comp. 4 (1INF e 3INF) e comp. 6 e 10 della 4TI (senza argomenti). Il passaggio «solo in terza» per comp. 2 è una decisione del docente.
 
 ### 08.2 Coordinamento con l'altro lavoro (agente `ab15dd008eb6772e4`): che cosa ho letto e che cosa NON ho toccato
 
@@ -498,4 +498,4 @@ Letti (non modificati): `programmi-ufficiali/2026-27/consegna/20261130_ATTESE-{1
 
 ## 11 Registro delle versioni
 
-1. v1.0 (30/11/2026, ore 16:02 UTC): prima versione, su richiesta del docente. Strumento nuovo `strumenti/audit_allegato_a_file_nuovi.py` v1.0; elenchi di input per le annualità precedenti `consegna/20261130_ATTESE-ANNUALITA-PRECEDENTI-*_v1.0.json`.
+1. v1.0 (30/11/2026, ore 16:03 UTC): prima versione, su richiesta del docente. Strumento nuovo `strumenti/audit_allegato_a_file_nuovi.py` v1.0; elenchi di input per le annualità precedenti `consegna/20261130_ATTESE-ANNUALITA-PRECEDENTI-*_v1.0.json`.
