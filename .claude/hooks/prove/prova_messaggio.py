@@ -218,10 +218,11 @@ _spec = _iu.spec_from_file_location("fb_ass", os.path.join(H, "filtro_buon_senso
 _fb = _iu.module_from_spec(_spec)
 _spec.loader.exec_module(_fb)
 _ASS = _fb.assenza_attiva(_fb.carica_assenza(), _dt.date.today())
-caso("ii: main non blocca, scrive un avviso", main_con({"last_assistant_message": _lungo_c}), False)
+# 30/11/2026: dal controllo regole_messaggio.py (oltre 5 righe) un messaggio di 11 righe e' BLOCCATO, non solo avvisato.
+caso("ii: 11 righe: blocca la regola dei messaggi (oltre 5 righe, 30/11/2026)", main_con({"last_assistant_message": _lungo_c}), True)
 _r = subprocess.run([sys.executable, os.path.join(H, "controllo-messaggio.py")],
                     input=json.dumps({"last_assistant_message": _lungo_c}), capture_output=True, text=True)
-caso("ii: main stampa systemMessage con le righe (solo se non bloccato)", _ASS or ("systemMessage" in _r.stdout and "R4.2" in _r.stdout), True)
+caso("ii: il blocco dice «Regole messaggi (1, lunghezza)»", _ASS or ("Regole messaggi (1" in _r.stdout), True)
 
 # codice non in fondo (17/11/2026, non bloccante, #350)
 caso("jj: passi, poi riquadro in fondo: nessun avviso",
