@@ -1,0 +1,160 @@
+{
+ "versione": "1.0",
+ "data": "30/11/2026",
+ "classe": "3INF",
+ "anno": "I",
+ "annualita_precedente": true,
+ "file_scuola": "ALLEGATO A PFP 3°Operatore Informatico 2026-2027",
+ "nota": "Elenco di INPUT per le annualità PRECEDENTI (regola (a) del docente, 30/11/2026, dalla mail del coordinatore del 27/11): tutte le righe evidenziate di Regge (voci ed etichetta «Regge») nei blocchi dell'annualità I. Testo copiato dal file scaricato la sera del 30/11/2026; nessun nome di allievo. par_riferimento_sera è solo un riferimento: la ricerca avviene per competenza, annualità e testo. Mai righe di altri docenti.",
+ "righe": [
+  {
+   "comp": 12,
+   "testo": "Regge",
+   "classe_riga": "A",
+   "par_riferimento_sera": 905,
+   "etichetta": true
+  },
+  {
+   "comp": 12,
+   "testo": "Presentazione corso",
+   "classe_riga": "A",
+   "par_riferimento_sera": 907,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "Creazione Area Logica",
+   "classe_riga": "A",
+   "par_riferimento_sera": 908,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "Norme comuni",
+   "classe_riga": "A",
+   "par_riferimento_sera": 909,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "Inizializzazione Log book, regole e regolamento.",
+   "classe_riga": "A",
+   "par_riferimento_sera": 910,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "\"Cosa faremo quest'anno.",
+   "classe_riga": "A",
+   "par_riferimento_sera": 911,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "Memorie di massa e RAM in biblioteca JOBS\"",
+   "classe_riga": "A",
+   "par_riferimento_sera": 912,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "Interrogazione su video di Jobs",
+   "classe_riga": "A",
+   "par_riferimento_sera": 913,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "Introduzione Glossario informatico",
+   "classe_riga": "A",
+   "par_riferimento_sera": 914,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "Intervento Policy Fumo",
+   "classe_riga": "A",
+   "par_riferimento_sera": 915,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "Interrogazione Steve Jobs",
+   "classe_riga": "A",
+   "par_riferimento_sera": 916,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "INTERVENTO SUL BULLISMO DA PARTE DELLA REFERENTE MAZZOLA",
+   "classe_riga": "A",
+   "par_riferimento_sera": 917,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "The Great Hack",
+   "classe_riga": "A",
+   "par_riferimento_sera": 918,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "NVIDIA analisi azienda",
+   "classe_riga": "A",
+   "par_riferimento_sera": 919,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "Computer Graphic",
+   "classe_riga": "A",
+   "par_riferimento_sera": 920,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "Supplenza, visione del film The Imitation game",
+   "classe_riga": "A",
+   "par_riferimento_sera": 921,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "Creazione Glossario",
+   "classe_riga": "A",
+   "par_riferimento_sera": 922,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "Curriculum Vitae",
+   "classe_riga": "A",
+   "par_riferimento_sera": 923,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "RAE brainstorm",
+   "classe_riga": "A",
+   "par_riferimento_sera": 924,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "Monitor LCD",
+   "classe_riga": "A",
+   "par_riferimento_sera": 925,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "Progetto RAE",
+   "classe_riga": "A",
+   "par_riferimento_sera": 926,
+   "etichetta": false
+  }
+ ],
+ "ora_file": "file scaricato dal docente il 30/11/2026 sera (circa 17:50, detto dal docente)",
+ "avviso_per_lo_strumento": "Alcune righe hanno testo ripetuto nello stesso blocco (campo occorrenze_nel_blocco): togli_evidenziatura_allegato_a.py v1.0 le rifiuta come «ambigue». Serve una modifica dello strumento: accettare tutte le occorrenze quando il numero trovato è uguale a occorrenze_nel_blocco. Lo strumento v1.0 accetta inoltre una sola annualità per elenco: per questo i file sono uno per annualità."
+}

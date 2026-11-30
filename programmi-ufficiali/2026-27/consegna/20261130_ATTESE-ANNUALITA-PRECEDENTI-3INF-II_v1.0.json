@@ -1,0 +1,440 @@
+{
+ "versione": "1.0",
+ "data": "30/11/2026",
+ "classe": "3INF",
+ "anno": "II",
+ "annualita_precedente": true,
+ "file_scuola": "ALLEGATO A PFP 3°Operatore Informatico 2026-2027",
+ "nota": "Elenco di INPUT per le annualità PRECEDENTI (regola (a) del docente, 30/11/2026, dalla mail del coordinatore del 27/11): tutte le righe evidenziate di Regge (voci ed etichetta «Regge») nei blocchi dell'annualità II. Testo copiato dal file scaricato la sera del 30/11/2026; nessun nome di allievo. par_riferimento_sera è solo un riferimento: la ricerca avviene per competenza, annualità e testo. Mai righe di altri docenti.",
+ "righe": [
+  {
+   "comp": 8,
+   "testo": "Regge",
+   "classe_riga": "A",
+   "par_riferimento_sera": 569,
+   "etichetta": true
+  },
+  {
+   "comp": 8,
+   "testo": "L’ambiente Windows",
+   "classe_riga": "A",
+   "par_riferimento_sera": 570,
+   "etichetta": false
+  },
+  {
+   "comp": 8,
+   "testo": "Creazioni di applicazioni con Lazarus",
+   "classe_riga": "A",
+   "par_riferimento_sera": 571,
+   "etichetta": false
+  },
+  {
+   "comp": 8,
+   "testo": "Programmazione e Sviluppo Software Lazarus;  funzioni, progetto, tipi di file,",
+   "classe_riga": "A",
+   "par_riferimento_sera": 573,
+   "etichetta": false
+  },
+  {
+   "comp": 8,
+   "testo": "Esercizi: Master Mind e Slide Show",
+   "classe_riga": "A",
+   "par_riferimento_sera": 575,
+   "etichetta": false
+  },
+  {
+   "comp": 8,
+   "testo": "Componenti UI Lazarus: RadioButton RadioGroup CheckGroup ComboBox PageControl",
+   "classe_riga": "A",
+   "par_riferimento_sera": 576,
+   "etichetta": false
+  },
+  {
+   "comp": 8,
+   "testo": "Logica e Algoritmi generazione numeri casuali random risolutore prodotti notevoli",
+   "classe_riga": "A",
+   "par_riferimento_sera": 578,
+   "etichetta": false
+  },
+  {
+   "comp": 8,
+   "testo": "Gestione dati stringhe array di caratteri variabili intere numeri",
+   "classe_riga": "A",
+   "par_riferimento_sera": 580,
+   "etichetta": false
+  },
+  {
+   "comp": 8,
+   "testo": "Confronto ambienti Delphi vs Lazarus Rad Studio 12",
+   "classe_riga": "A",
+   "par_riferimento_sera": 582,
+   "etichetta": false
+  },
+  {
+   "comp": 8,
+   "testo": "Conversione coordinate polari e rettangolari con Lazarus Software App Web Legacy Cookie e Project Management Check Code stringa e Informatica Path Lazarus calcolatrice somme e moltiplicazioni",
+   "classe_riga": "A",
+   "par_riferimento_sera": 583,
+   "etichetta": false
+  },
+  {
+   "comp": 8,
+   "testo": "Il mondo del lavoro: configurare, assemblare e riparare",
+   "classe_riga": "A",
+   "par_riferimento_sera": 585,
+   "etichetta": false
+  },
+  {
+   "comp": 8,
+   "testo": "Hardware e Architettura Assemblaggio e componenti del PC inclusi modelli economici Configurazione PC e interrogazione stampante Dischi RAID e partizione Internet hardware e software Switch di rete Bus e cicli di clock Analogia Biblioteca PC",
+   "classe_riga": "A",
+   "par_riferimento_sera": 587,
+   "etichetta": false
+  },
+  {
+   "comp": 8,
+   "testo": "Scheda di intervento e fatturazione",
+   "classe_riga": "A",
+   "par_riferimento_sera": 589,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "Regge",
+   "classe_riga": "A",
+   "par_riferimento_sera": 930,
+   "etichetta": true
+  },
+  {
+   "comp": 12,
+   "testo": "Il mondo del lavoro: configurare, assemblare e riparare",
+   "classe_riga": "A",
+   "par_riferimento_sera": 932,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "Scheda di intervento e fatturazione",
+   "classe_riga": "A",
+   "par_riferimento_sera": 933,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "Rapporto col cliente",
+   "classe_riga": "A",
+   "par_riferimento_sera": 934,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "Cittadinanza Digitale e Web Gestione contenuti Ban Spam UK Apple Fake news e pubblicità sul Web",
+   "classe_riga": "A",
+   "par_riferimento_sera": 937,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "Google Sites Moduli",
+   "classe_riga": "A",
+   "par_riferimento_sera": 938,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "Documents e Classroom",
+   "classe_riga": "A",
+   "par_riferimento_sera": 939,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "Mobilità e informatica",
+   "classe_riga": "A",
+   "par_riferimento_sera": 940,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "Algoritmo CRC su mail e codice fiscale Edit e caption su immagini Simulazione ufficio acquisti per acquisto stampante Simulazione moderatore per BAN e BOT sui social Cisco PT YouTube",
+   "classe_riga": "A",
+   "par_riferimento_sera": 941,
+   "etichetta": false
+  },
+  {
+   "comp": 12,
+   "testo": "Cartografia e Grafica Rappresentazione della terra e algoritmi Coordinate Google Windows e vari portali Misure e algoritmi dei continenti Grafica 2D e 3D Creazione personale computer graphic Map Earth misure sulla terra La terra non è piatta algoritmi",
+   "classe_riga": "A",
+   "par_riferimento_sera": 943,
+   "etichetta": false
+  },
+  {
+   "comp": 13,
+   "testo": "Regge",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1016,
+   "etichetta": true
+  },
+  {
+   "comp": 13,
+   "testo": "Configurare, assemblare e riparare",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1017,
+   "etichetta": false
+  },
+  {
+   "comp": 13,
+   "testo": "Scheda di intervento e fatturazione",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1018,
+   "etichetta": false
+  },
+  {
+   "comp": 13,
+   "testo": "Attività Didattiche e Orientamento Accoglienza presentazione classe e programma secondo anno Regolamento laboratorio e conoscenza classe Ripasso correzione verifiche e preparazione PanQuiz informatica e lavori di gruppo tavola rotonda",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1020,
+   "etichetta": false
+  },
+  {
+   "comp": 13,
+   "testo": "Visione film Yesterday Alien",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1022,
+   "etichetta": false
+  },
+  {
+   "comp": 13,
+   "testo": "Robinson Marcatore e discorso di Steve Jobs Glossario di informatica e formattazione Bit e byte",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1023,
+   "etichetta": false
+  },
+  {
+   "comp": 13,
+   "testo": "Individuare malfunzionamenti su applicativi. Debug e risoluzioni problemi con Lazarus",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1025,
+   "etichetta": false
+  },
+  {
+   "comp": 13,
+   "testo": "Lazarus vs Delphi",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1026,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "Regge",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1073,
+   "etichetta": true
+  },
+  {
+   "comp": 14,
+   "testo": "Concetti di rischio e danno",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1075,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "Prevenzione e protezione",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1076,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "Organizzazione della prevenzione aziendale",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1077,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "rischio-infortuni",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1078,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "Meccanici e elettrici generali",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1079,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "Macchine attrezzature",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1080,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "Etichettatura rischi biologici e nucleari",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1081,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "Rischi fisici vibrazioni rumore e radiazioni",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1082,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "Microclima illuminazione videoterminali",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1083,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "dpi",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1084,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "organizzazione del lavoro",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1085,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "ambiente di lavoro",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1086,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "stress da lavoro correlato",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1087,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "Movimentazione manuali carichi",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1088,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "Movimentazione merci",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1089,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "Segnaletica e emergenza",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1090,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "rischio incendi e procedure di esodo",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1091,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "procedure di sicurezza in base al profilo di rischio",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1092,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "Rischio procedure organizzative primo soccorso",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1093,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "incendi e infortuni mancati",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1094,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "rischio agricoltura",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1095,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Regge",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1150,
+   "etichetta": true
+  },
+  {
+   "comp": 15,
+   "testo": "Windows",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1152,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Creazioni di applicazioni semplici con Lazarus",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1153,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Il mondo del lavoro: configurare, assemblare e riparare",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1154,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Prove di alcuni Software disponibili in rete",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1155,
+   "etichetta": false
+  },
+  {
+   "comp": 16,
+   "testo": "Regge",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1218,
+   "etichetta": true
+  },
+  {
+   "comp": 16,
+   "testo": "Reti Hardware e software",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1220,
+   "etichetta": false
+  },
+  {
+   "comp": 16,
+   "testo": "Assemblare e riparare un PC",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1221,
+   "etichetta": false
+  }
+ ],
+ "ora_file": "file scaricato dal docente il 30/11/2026 sera (circa 17:50, detto dal docente)",
+ "avviso_per_lo_strumento": "Alcune righe hanno testo ripetuto nello stesso blocco (campo occorrenze_nel_blocco): togli_evidenziatura_allegato_a.py v1.0 le rifiuta come «ambigue». Serve una modifica dello strumento: accettare tutte le occorrenze quando il numero trovato è uguale a occorrenze_nel_blocco. Lo strumento v1.0 accetta inoltre una sola annualità per elenco: per questo i file sono uno per annualità."
+}

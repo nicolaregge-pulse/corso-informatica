@@ -1,0 +1,655 @@
+{
+ "versione": "1.0",
+ "data": "30/11/2026",
+ "classe": "2INF",
+ "anno": "I",
+ "annualita_precedente": true,
+ "file_scuola": "ALLEGATO A PFP 2°Operatore Informatico 2026-2027",
+ "nota": "Elenco di INPUT per le annualità PRECEDENTI (regola (a) del docente, 30/11/2026, dalla mail del coordinatore del 27/11): tutte le righe evidenziate di Regge (voci ed etichetta «Regge») nei blocchi dell'annualità I. Testo copiato dal file scaricato la sera del 30/11/2026; nessun nome di allievo. par_riferimento_sera è solo un riferimento: la ricerca avviene per competenza, annualità e testo. Mai righe di altri docenti.",
+ "righe": [
+  {
+   "comp": 8,
+   "testo": "Regge",
+   "classe_riga": "A",
+   "par_riferimento_sera": 458,
+   "etichetta": true
+  },
+  {
+   "comp": 8,
+   "testo": "Presentazione corso",
+   "classe_riga": "A",
+   "par_riferimento_sera": 460,
+   "etichetta": false
+  },
+  {
+   "comp": 8,
+   "testo": "Creazione Area Logica",
+   "classe_riga": "A",
+   "par_riferimento_sera": 461,
+   "etichetta": false
+  },
+  {
+   "comp": 8,
+   "testo": "Norme comuni",
+   "classe_riga": "A",
+   "par_riferimento_sera": 462,
+   "etichetta": false
+  },
+  {
+   "comp": 8,
+   "testo": "Cosa faremo quest'anno.",
+   "classe_riga": "A",
+   "par_riferimento_sera": 463,
+   "etichetta": false
+  },
+  {
+   "comp": 8,
+   "testo": "Memorie di massa e RAM",
+   "classe_riga": "A",
+   "par_riferimento_sera": 464,
+   "etichetta": false
+  },
+  {
+   "comp": 8,
+   "testo": "Video di Jobs",
+   "classe_riga": "A",
+   "par_riferimento_sera": 465,
+   "etichetta": false
+  },
+  {
+   "comp": 8,
+   "testo": "Introduzione Glossario informatico",
+   "classe_riga": "A",
+   "par_riferimento_sera": 466,
+   "etichetta": false
+  },
+  {
+   "comp": 8,
+   "testo": "Creazione Glossario",
+   "classe_riga": "A",
+   "par_riferimento_sera": 468,
+   "etichetta": false
+  },
+  {
+   "comp": 8,
+   "testo": "Architettura del PC",
+   "classe_riga": "A",
+   "par_riferimento_sera": 470,
+   "etichetta": false
+  },
+  {
+   "comp": 8,
+   "testo": "Utilizzo della Suite Google",
+   "classe_riga": "A",
+   "par_riferimento_sera": 472,
+   "etichetta": false
+  },
+  {
+   "comp": 8,
+   "testo": "La rete: Hardware e software",
+   "classe_riga": "A",
+   "par_riferimento_sera": 474,
+   "etichetta": false
+  },
+  {
+   "comp": 8,
+   "testo": "Reti e cittadinanza digitale Tipologie di reti LAN e WAN, protocolli di rete e funzionamento del web, sicurezza informatica, privacy e uso consapevole della tecnologia.",
+   "classe_riga": "A",
+   "par_riferimento_sera": 475,
+   "etichetta": false
+  },
+  {
+   "comp": 8,
+   "testo": "Social e comunicazione sulla rete",
+   "classe_riga": "A",
+   "par_riferimento_sera": 477,
+   "etichetta": false
+  },
+  {
+   "comp": 8,
+   "testo": "Rischi in rete",
+   "classe_riga": "A",
+   "par_riferimento_sera": 478,
+   "etichetta": false
+  },
+  {
+   "comp": 13,
+   "testo": "Regge",
+   "classe_riga": "A",
+   "par_riferimento_sera": 834,
+   "etichetta": true
+  },
+  {
+   "comp": 13,
+   "testo": "Le parti fondamentali di un PC",
+   "classe_riga": "A",
+   "par_riferimento_sera": 836,
+   "etichetta": false
+  },
+  {
+   "comp": 13,
+   "testo": "Hardware e architettura Architettura di Von Neumann, componenti della CPU, memorie RAM e ROM, memorie di massa, periferiche di input e output, evoluzione storica dei calcolatori.",
+   "classe_riga": "A",
+   "par_riferimento_sera": 837,
+   "etichetta": false
+  },
+  {
+   "comp": 13,
+   "testo": "Rappresentazione delle informazioni Sistemi di numerazione binario decimale ed esadecimale, codifica del testo ASCII e Unicode, digitalizzazione di immagini e suoni, bit byte e unità di misura.",
+   "classe_riga": "A",
+   "par_riferimento_sera": 838,
+   "etichetta": false
+  },
+  {
+   "comp": 13,
+   "testo": "Assemblare un PC",
+   "classe_riga": "A",
+   "par_riferimento_sera": 840,
+   "etichetta": false
+  },
+  {
+   "comp": 13,
+   "testo": "Informazioni di base sulle reti",
+   "classe_riga": "A",
+   "par_riferimento_sera": 843,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "Regge",
+   "classe_riga": "A",
+   "par_riferimento_sera": 891,
+   "etichetta": true
+  },
+  {
+   "comp": 14,
+   "testo": "Prevenzione e protezione",
+   "classe_riga": "A",
+   "par_riferimento_sera": 892,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "Organizzazione della prevenzione aziendale",
+   "classe_riga": "A",
+   "par_riferimento_sera": 893,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "rischio-infortuni",
+   "classe_riga": "A",
+   "par_riferimento_sera": 894,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "Meccanici e elettrici generali",
+   "classe_riga": "A",
+   "par_riferimento_sera": 895,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "Macchine attrezzature",
+   "classe_riga": "A",
+   "par_riferimento_sera": 896,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "Etichettatura rischi biologici e nucleari",
+   "classe_riga": "A",
+   "par_riferimento_sera": 897,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "Rischi fisici vibrazioni rumore e radiazioni",
+   "classe_riga": "A",
+   "par_riferimento_sera": 898,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "Microclima illuminazione videoterminali",
+   "classe_riga": "A",
+   "par_riferimento_sera": 899,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "dpi",
+   "classe_riga": "A",
+   "par_riferimento_sera": 900,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "organizzazione del lavoro",
+   "classe_riga": "A",
+   "par_riferimento_sera": 901,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "ambiente di lavoro",
+   "classe_riga": "A",
+   "par_riferimento_sera": 902,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "stress da lavoro correlato",
+   "classe_riga": "A",
+   "par_riferimento_sera": 903,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "Movimentazione manuali carichi",
+   "classe_riga": "A",
+   "par_riferimento_sera": 904,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "Movimentazione merci",
+   "classe_riga": "A",
+   "par_riferimento_sera": 905,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "Segnaletica e emergenza",
+   "classe_riga": "A",
+   "par_riferimento_sera": 906,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "rischio incendi e procedure di esodo",
+   "classe_riga": "A",
+   "par_riferimento_sera": 907,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "procedure di sicurezza in base al profilo di rischio",
+   "classe_riga": "A",
+   "par_riferimento_sera": 908,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "Rischio procedure organizzative primo soccorso",
+   "classe_riga": "A",
+   "par_riferimento_sera": 909,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "incendi e infortuni mancati",
+   "classe_riga": "A",
+   "par_riferimento_sera": 910,
+   "etichetta": false
+  },
+  {
+   "comp": 14,
+   "testo": "rischio agricoltura",
+   "classe_riga": "A",
+   "par_riferimento_sera": 911,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Regge",
+   "classe_riga": "A",
+   "par_riferimento_sera": 955,
+   "etichetta": true
+  },
+  {
+   "comp": 15,
+   "testo": "Architettura del PC",
+   "classe_riga": "A",
+   "par_riferimento_sera": 957,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Utilizzo della Suite Google",
+   "classe_riga": "A",
+   "par_riferimento_sera": 958,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Applicativi di produttività Elaborazione testi, fogli di calcolo con formule e funzioni, creazione di grafici, sviluppo di presentazioni multimediali.",
+   "classe_riga": "A",
+   "par_riferimento_sera": 959,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "La rete: Hardware e software",
+   "classe_riga": "A",
+   "par_riferimento_sera": 961,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Social e comunicazione sulla rete",
+   "classe_riga": "A",
+   "par_riferimento_sera": 962,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Rischi in rete",
+   "classe_riga": "A",
+   "par_riferimento_sera": 963,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Windows",
+   "classe_riga": "A",
+   "par_riferimento_sera": 965,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Il Web",
+   "classe_riga": "A",
+   "par_riferimento_sera": 966,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Strumenti Google",
+   "classe_riga": "A",
+   "par_riferimento_sera": 968,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Configuratore PC",
+   "classe_riga": "A",
+   "par_riferimento_sera": 969,
+   "etichetta": false,
+   "occorrenza": 1,
+   "occorrenze_nel_blocco": 2
+  },
+  {
+   "comp": 15,
+   "testo": "Doc configurazione PC",
+   "classe_riga": "A",
+   "par_riferimento_sera": 971,
+   "etichetta": false,
+   "occorrenza": 1,
+   "occorrenze_nel_blocco": 2
+  },
+  {
+   "comp": 15,
+   "testo": "Accesso a Classroom",
+   "classe_riga": "A",
+   "par_riferimento_sera": 975,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Case, Ram, VGA",
+   "classe_riga": "A",
+   "par_riferimento_sera": 976,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Google chat - Piantina di classe",
+   "classe_riga": "A",
+   "par_riferimento_sera": 977,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Impostazioni lavori in Document, Classroom, creazione grafici in Fogli",
+   "classe_riga": "A",
+   "par_riferimento_sera": 979,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Document e Classroom",
+   "classe_riga": "A",
+   "par_riferimento_sera": 980,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Inserimento immagini - Grafico con Fogli",
+   "classe_riga": "A",
+   "par_riferimento_sera": 981,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Motherboard",
+   "classe_riga": "A",
+   "par_riferimento_sera": 982,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Motherboard - Compito Slot - Socket",
+   "classe_riga": "A",
+   "par_riferimento_sera": 983,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Assegnamento compito sugli Hard Disk e inizio lavori in classe",
+   "classe_riga": "A",
+   "par_riferimento_sera": 984,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Smontaggio e assemblaggio PC",
+   "classe_riga": "A",
+   "par_riferimento_sera": 985,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Assemblaggio PC",
+   "classe_riga": "A",
+   "par_riferimento_sera": 986,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Cookies",
+   "classe_riga": "A",
+   "par_riferimento_sera": 988,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "I cookies tecnici (sessione, generici, persistenti), stat,profil",
+   "classe_riga": "A",
+   "par_riferimento_sera": 989,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Video Cookies",
+   "classe_riga": "A",
+   "par_riferimento_sera": 990,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Configuratore PC",
+   "classe_riga": "A",
+   "par_riferimento_sera": 992,
+   "etichetta": false,
+   "occorrenza": 2,
+   "occorrenze_nel_blocco": 2
+  },
+  {
+   "comp": 15,
+   "testo": "Creazione presentazione CONFIGURATORE",
+   "classe_riga": "A",
+   "par_riferimento_sera": 993,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "Doc configurazione PC",
+   "classe_riga": "A",
+   "par_riferimento_sera": 994,
+   "etichetta": false,
+   "occorrenza": 2,
+   "occorrenze_nel_blocco": 2
+  },
+  {
+   "comp": 15,
+   "testo": "Realizzazione e prova configuratore",
+   "classe_riga": "A",
+   "par_riferimento_sera": 995,
+   "etichetta": false
+  },
+  {
+   "comp": 15,
+   "testo": "impostazione pagina e tabella",
+   "classe_riga": "A",
+   "par_riferimento_sera": 996,
+   "etichetta": false
+  },
+  {
+   "comp": 16,
+   "testo": "Regge",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1049,
+   "etichetta": true
+  },
+  {
+   "comp": 16,
+   "testo": "Componenti PC (memoria di massa e cable)",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1051,
+   "etichetta": false
+  },
+  {
+   "comp": 16,
+   "testo": "Glossario rete",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1052,
+   "etichetta": false
+  },
+  {
+   "comp": 16,
+   "testo": "Continuazione reti WLAN e pacchetti",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1053,
+   "etichetta": false
+  },
+  {
+   "comp": 16,
+   "testo": "Velocità 2.4 Ghz, 5 Ghz, cavo e Speed Test",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1054,
+   "etichetta": false
+  },
+  {
+   "comp": 16,
+   "testo": "Router switch, Hub Powerline, Data extender",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1055,
+   "etichetta": false
+  },
+  {
+   "comp": 16,
+   "testo": "La rete in casa",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1056,
+   "etichetta": false
+  },
+  {
+   "comp": 16,
+   "testo": "Stampanti laser e Jet",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1057,
+   "etichetta": false
+  },
+  {
+   "comp": 16,
+   "testo": "Lavoro in classe: doc stampante laser",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1058,
+   "etichetta": false
+  },
+  {
+   "comp": 16,
+   "testo": "Scheda di ritiro PC",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1059,
+   "etichetta": false
+  },
+  {
+   "comp": 16,
+   "testo": "Configurazione PC",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1060,
+   "etichetta": false
+  },
+  {
+   "comp": 16,
+   "testo": "Pacchetti di rete",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1061,
+   "etichetta": false,
+   "occorrenza": 1,
+   "occorrenze_nel_blocco": 2
+  },
+  {
+   "comp": 16,
+   "testo": "Pacchetti di rete",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1062,
+   "etichetta": false,
+   "occorrenza": 2,
+   "occorrenze_nel_blocco": 2
+  },
+  {
+   "comp": 16,
+   "testo": "Rete a pacchetti",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1063,
+   "etichetta": false
+  },
+  {
+   "comp": 16,
+   "testo": "Modem e  Voip",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1064,
+   "etichetta": false
+  },
+  {
+   "comp": 16,
+   "testo": "Le reti, GPS",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1065,
+   "etichetta": false
+  },
+  {
+   "comp": 16,
+   "testo": "Reti MAC address",
+   "classe_riga": "A",
+   "par_riferimento_sera": 1066,
+   "etichetta": false
+  }
+ ],
+ "ora_file": "file scaricato dal docente il 30/11/2026 sera (circa 17:50, detto dal docente)",
+ "avviso_per_lo_strumento": "Alcune righe hanno testo ripetuto nello stesso blocco (campo occorrenze_nel_blocco): togli_evidenziatura_allegato_a.py v1.0 le rifiuta come «ambigue». Serve una modifica dello strumento: accettare tutte le occorrenze quando il numero trovato è uguale a occorrenze_nel_blocco. Lo strumento v1.0 accetta inoltre una sola annualità per elenco: per questo i file sono uno per annualità."
+}
