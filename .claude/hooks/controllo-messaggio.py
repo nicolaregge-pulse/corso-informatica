@@ -45,6 +45,8 @@ Il controllo dei cognomi nel PUBBLICO NON sta qui (in chat gli allievi sono indi
 in limite-comandi.py + controllo_nomi.py, sui commit e sui push del repository pubblico (R1).
 Contro i cicli: se stop_hook_active è true non blocca di nuovo.
 Robusto: per qualunque errore interno esce 0 senza output.
+12. (nn) Più valori in UN riquadro (30/11/2026, errore #420, R4.4): 2+ righe di titoli («1INF 8-9: …») o 2+ righe brevi senza punto
+   in un riquadro, con «titol…»/«registro»/«Classroom» prima: BLOCCA con un esempio. Testi lunghi, scalette e script passano (R4 3ter).
 9. (kk) «PUBB n» / «dati per Classroom» del docente e la risposta senza il pacchetto nel formato rosso/blu con TITOLO e OGGETTO
    in riquadri (23/11/2026, errore #386). (ll) File xlsx/docx/csv/md mandato con SendUserFile senza che il docente abbia chiesto
    quel formato: il predefinito è il PDF (errore #388). (mm) «il cruscotto è pronto/aggiornato/live» per una classe che oggi ha
@@ -913,6 +915,61 @@ def avviso_codice_non_in_fondo(testo):
             "tutti prima, scritti per intero." % len(passi))
 
 
+# (nn) Più valori in UN riquadro (30/11/2026, errore #420; R4.4 «un valore per riquadro», GUIDA-MESSAGGI 02ter): i titoli (registro,
+# Classroom) vanno ciascuno in una casella a parte. Un TESTO lungo o uno script (scaletta, codice) resta in UN riquadro (R4 3ter).
+RE_TITOLO_CLASSE = re.compile(r"^\s*[1-4]\s*(?:INF|INFO|TI)\b[^\n]{0,40}?:", re.I)
+RE_CONTESTO_TITOLI = re.compile(r"titol|registro|classroom", re.I)
+RE_CONTESTO_TITOLO_SOLO = re.compile(r"\btitol[oi]\b", re.I)
+RE_ELENCO_NUMERATO = re.compile(r"^\s*\d+[.)]\s+\S")
+RE_CARATTERI_CODICE = re.compile(r"[{}<>;=$#\\|\[\]()`]|://|^\s*(?:def|import|git|python3?|bash|cd|ls|sudo|var|let|const|function)\b")
+RE_NON_LATINO = re.compile(r"[\u0590-\u08FF\u3000-\u9FFF\uAC00-\uD7AF]")
+
+
+def _valori_separati(righe):
+    """«classe» / «generico» se le righe di un riquadro sembrano 2+ valori brevi (titoli) da mettere in caselle diverse."""
+    pieni = [r.strip() for r in righe if r.strip()]
+    if len(pieni) < 2 or len(pieni) > 12 or any(len(r) > 120 for r in pieni):
+        return None
+    if len(righe) != len(pieni):
+        return None   # righe vuote = paragrafi = testo lungo
+    if sum(1 for r in pieni if RE_TITOLO_CLASSE.match(r)) >= 2:
+        return "classe"
+    return "generico" if _generico_titoli(pieni) else None
+
+
+def _generico_titoli(pieni):
+    if any(len(r) >= 80 for r in pieni) or sum(len(r) for r in pieni) / len(pieni) > 60:
+        return False
+    if any(RE_ELENCO_NUMERATO.match(r) or RE_CARATTERI_CODICE.search(r) or RE_NON_LATINO.search(r) for r in pieni):
+        return False
+    if any(re.search(r"[.!?:]\s*$", r) for r in pieni):
+        return False
+    return True
+
+
+def controllo_valori_in_un_riquadro(testo):
+    prima = []
+    for tipo, righe in segmenta(testo):
+        if tipo == "testo":
+            prima.append("\n".join(righe))
+            continue
+        contesto = "\n".join(prima)
+        gen = _valori_separati(righe)
+        if gen == "classe" and RE_CONTESTO_TITOLI.search(contesto):
+            pass
+        elif gen == "generico" and RE_CONTESTO_TITOLO_SOLO.search(contesto):
+            pass
+        else:
+            continue
+        n = len([r for r in righe if r.strip()])
+        return ("Più valori in UN riquadro (R4.4, errore #420, 30/11/2026, docente: «I titoli devono essere copiati separatamente quindi 5 "
+                "caselle di testo diverse»): il riquadro ha %d righe, ognuna è un valore da incollare in un campo diverso (titoli, nomi, "
+                "link). Un valore = UNA casella di codice, ciascuna col suo passo: per esempio «1INF 8-9» → una casella con solo il "
+                "titolo, poi «1INF 9-10» → un'altra casella con solo il suo titolo. Fanno eccezione un testo lungo o uno script (R4 3ter): "
+                "quelli restano in UN riquadro." % n)
+    return None
+
+
 # ---------------------------------------------------------------- controlli rimessi il 23/11/2026 (ordine del docente)
 # Libreria controlli_ripristinati.py (testo) + qui i controlli che servono lo stato (firme, trascrizione).
 def _ripristinati():
@@ -1121,7 +1178,7 @@ def main():
                       controllo_link, controllo_dato_vecchio, lambda t: controllo_ora_ordinale(t, data),
                       lambda t: controllo_formato(t, data),
                       lambda t: controllo_pacchetto_pubb(t, data), lambda t: controllo_file_predefinito(t, data),
-                      controllo_cruscotto_oggi):
+                      controllo_cruscotto_oggi, controllo_valori_in_un_riquadro):
         try:
             m = controllo(testo)
         except Exception:
