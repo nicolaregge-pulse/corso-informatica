@@ -1,6 +1,6 @@
 # 00 Mappa regole e controlli
 
-**Versione 1.44** — 30/11/2026 (sezione 17: #423, cornice del testo dopo il documento) · prima v1.43 (sezione 16: #422) · prima v1.42 (sezione 15: #421, annualità dei file PFP) · prima v1.41 (sezione 14: #420, più valori in UN riquadro) · prima v1.40 26/11/2026 (sezione 13) · prima v1.39 25/11/2026 (sezione 10: limite 4 righe in modalità assenza, filtro v1.2) · prima v1.38 24/11/2026 (sezione 12: i hook devono essere vivi, #392; prima v1.37, sezione 11: traccia degli errori, strumento `traccia_errori_v1.0.py`) · prima v1.36 (#391: da D a controllo attivo, settimo controllo del filtro di buon senso) · prima v1.35 (sezione 10: filtro di buon senso, errore #390; obiettivo principale in testa) · prima v1.34 (sezione 09: cancello di consegna) · prima v1.33 (sezione 08 nuova: controlli rimessi; le righe rimesse o risolte altrove sono corrette nella tabella) · prima v1.32 (23/11/2026, sezione 07: banco di prova degli errori) · prima v1.31 (23/11/2026, righe #386-#389: controlli costruiti, da D ad A) · prima v1.30 (20/11/2026, righe #384-#389) · prima v1.29, 19/11/2026 — documento interno del docente e di Claude
+**Versione 1.45** — 30/11/2026 (sezione 18: #424-#432 senza controllo) · prima v1.44 (sezione 17: #423, cornice del testo dopo il documento) · prima v1.43 (sezione 16: #422) · prima v1.42 (sezione 15: #421, annualità dei file PFP) · prima v1.41 (sezione 14: #420, più valori in UN riquadro) · prima v1.40 26/11/2026 (sezione 13) · prima v1.39 25/11/2026 (sezione 10: limite 4 righe in modalità assenza, filtro v1.2) · prima v1.38 24/11/2026 (sezione 12: i hook devono essere vivi, #392; prima v1.37, sezione 11: traccia degli errori, strumento `traccia_errori_v1.0.py`) · prima v1.36 (#391: da D a controllo attivo, settimo controllo del filtro di buon senso) · prima v1.35 (sezione 10: filtro di buon senso, errore #390; obiettivo principale in testa) · prima v1.34 (sezione 09: cancello di consegna) · prima v1.33 (sezione 08 nuova: controlli rimessi; le righe rimesse o risolte altrove sono corrette nella tabella) · prima v1.32 (23/11/2026, sezione 07: banco di prova degli errori) · prima v1.31 (23/11/2026, righe #386-#389: controlli costruiti, da D ad A) · prima v1.30 (20/11/2026, righe #384-#389) · prima v1.29, 19/11/2026 — documento interno del docente e di Claude
 
 
 > **OBIETTIVO PRINCIPALE DEL FILTRO (23/11/2026).** Il docente: «Io perdo il 50% del tempo con te o a gestire domande inutili o a gestire i tuoi errori.» (il 50% è una STIMA dichiarata dal docente, non una misura). Ogni controllo di questa mappa serve a questo: niente domande ovvie, messaggi brevi, controllare prima di scrivere. Il filtro di buon senso (sezione 10) è lo strumento fatto apposta.
@@ -469,6 +469,15 @@ Nicola, 28/10/2026: Claude conosce le regole ma non le applica nel momento dell'
 | #393 | «Tutto il lavoro è inutile, non funziona, ricomincia da capo» e errore ripetuto (terza volta della famiglia #285, #309, #392) (24/11) | 1 | D | D | `traccia_errori_v1.0.py` segna RICORRE le famiglie; il battito dei hook prova che i controlli girano; da costruire: all'avvio di ogni sessione prova viva del Stop (non provato) |
 | #420 | 5 titoli del registro in UN solo riquadro invece di 5 caselle (30/11) | 1 | A | A | hook controllo-messaggio.py (nn) `controllo_valori_in_un_riquadro` (R4.4); prova_messaggio 84/84; banco E0420; limite: link e nomi di file in righe separate non controllati |
 | #421 | file PFP della scuola giudicati «dell'anno scorso» dal nome «2025-2026» e dal codice corso (30/11) | 2 | A | A | `strumenti/annualita_pfp.py` + `controlla_controlli.py` controllo 11 (`controlla_annualita_nuovi`, per ogni docx in `programmi-ufficiali/2026-27/nuovi-*/`); regola in COME-SI-AGGIORNA-ALLEGATO-A.md v1.5 01.9; prova_controlla_controlli 51/51; limite: dice i fatti, non sceglie il file giusto |
+| #424 | file già dato dal docente chiesto di nuovo (30/11) | 1 | D | D | nessun controllo automatico: da costruire, vedi voce #424 del registro errori (v3.61) |
+| #425 | «dallo screenshot» come prova al posto del file salvato (30/11) | 1 | D | D | nessun controllo automatico: da costruire, vedi voce #425 del registro errori (v3.61) |
+| #426 | Titoli Classroom della 1INF dati solo in italiano, mancavano arabo e cinese (30/11) | 1 | D | D | nessun controllo automatico: da costruire, vedi voce #426 del registro errori (v3.61) |
+| #427 | Verifiche 1INF: tre verifiche chieste una per lingua, istruzioni di accesso scritte senza fonte (30/11) | 1 | D | D | nessun controllo automatico: da costruire, vedi voce #427 del registro errori (v3.61) |
+| #428 | Scaletta senza le voci della lavagna e colori riferiti a una foto che i ragazzi non hanno (30/11) | 1 | D | D | nessun controllo automatico: da costruire, vedi voce #428 del registro errori (v3.61) |
+| #429 | Lista dei voti non in ordine alfabetico per cognome, un'allieva presente e non consegnata mancava (30/11) | 1 | D | D | nessun controllo automatico: da costruire, vedi voce #429 del registro errori (v3.61) |
+| #430 | Richiesta al docente che mescolava l'Allegato A della 4TI con una domanda sulla 2INF (30/11) | 1 | D | D | nessun controllo automatico: da costruire, vedi voce #430 del registro errori (v3.61) |
+| #431 | Pacchetto voti DIDAweb: il programma ha rifiutato lo script e il docente non poteva incollare (30/11) | 1 | D | D | nessun controllo automatico: da costruire, vedi voce #431 del registro errori (v3.61) |
+| #432 | Righe blu e testo sotto il documento: errore già registrato al #423, ricomparso (30/11) | 1 | D | D | nessun controllo automatico: da costruire, vedi voce #432 del registro errori (v3.61) |
 | #390 | Domande inutili, decisioni a un docente in malattia, messaggi troppo lunghi; il docente perde il 50% del tempo (stima sua) (23/11) | 1 | D | A | filtro di buon senso in `controllo-messaggio.py` (`filtro_buon_senso.py`, 7 controlli dal #391) e `config/modalita-assenza.json` del riservato; prova 77/77; banco v1.2 |
 
 ## 05 Voci scoperte (D): perché e che cosa servirebbe
@@ -598,6 +607,10 @@ Richiesta del docente, 23/11/2026: «devi tracciare e decidere se un errore si r
 
 1. **#423 (A).** `controllo-messaggio.py` (ff) R-A2: dopo SendUserFile la prima riga è 🟦, il testo successivo sta in cornice 🟩 e non finisce con 🟦; kit rossi esclusi. Prove: `prove/prova_formato_kit.py` 62/62, `prove/prova_cornice_blu_reale.py` 19/19, banco E0423.
 
+## 18 Errori del 30/11 senza controllo (30/11/2026, v1.45)
+
+1. **#424-#432 (D).** Dal controllore di fine giornata: nessuno ha ancora un controllo automatico; priorità: #432 (ricorre #423), #426 (tre lingue 1INF), #429 (ordine alfabetico e 40 ai presenti non consegnati).
+
 ## Changelog
 
 1. v1.0 (28/10/2026): prima versione; 22 controlli dell'hook del messaggio (18 nuovi), 3 nuovi controlli prima dei comandi, audit notturno, passi notturni, annuncio «OGGI» in verifica_lezione.py.
@@ -644,3 +657,4 @@ Richiesta del docente, 23/11/2026: «devi tracciare e decidere se un errore si r
 42. v1.42 (30/11/2026): sezione 15, #421 (A), controllo 11 di `controlla_controlli.py` e `strumenti/annualita_pfp.py`.
 43. v1.43 (30/11/2026): sezione 16, #422 (A), regole dei messaggi, rilettura di fine giornata, cancello v1.1.
 44. v1.44 (30/11/2026): sezione 17, #423 (A), cornice verde dopo il documento.
+45. v1.45 (30/11/2026): sezione 18, #424-#432 (D), righe nella tabella.
