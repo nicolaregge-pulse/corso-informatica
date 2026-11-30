@@ -21,7 +21,8 @@ CART = {'3inf': 'docs/anteprima/3inf-mastermind-02-11', '2inf': 'docs/anteprima/
         '1inf-sicurezza-recupero-04-11': 'docs/anteprima/1inf-sicurezza-recupero-04-11',
         '2inf-pc-05-11': 'docs/anteprima/2inf-pc-05-11',
         '3inf-pc-05-11': 'docs/anteprima/3inf-pc-05-11',
-        '1inf-tipi-05-11': 'docs/anteprima/1inf-tipi-05-11'}
+        '1inf-tipi-05-11': 'docs/anteprima/1inf-tipi-05-11',
+        '4ti-packet-tracer-01-12': 'docs/anteprima/4ti-packet-tracer-01-12'}
 # 05/11/2026: «guasti» / «guasti-chiudi» aprono e chiudono la pagina guasti.html (chiave guasti_aperta, letta da flag.js)
 if len(sys.argv) != 3 or sys.argv[1] not in CART or sys.argv[2] not in ('0', '1', '2', '3', 'guasti', 'guasti-chiudi'):
     sys.exit(__doc__ + '\nPagina «Caccia al guasto»: python3 strumenti/sblocca_ora.py 2inf-pc-05-11 guasti   (chiude: guasti-chiudi)')
