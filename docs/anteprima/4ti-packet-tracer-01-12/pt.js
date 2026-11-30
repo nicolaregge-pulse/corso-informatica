@@ -257,12 +257,49 @@
     ctrl();
   }
 
+
+  // ---- quiz di ripasso sul sito: 4 chiuse corrette da sole, 6 aperte per il Professore; consegna col meccanismo esistente
+  function quiz() {
+    var K = 'pt1201-quiz', D = prendi(K, { n: 0 }), tutte = document.querySelectorAll('.dq');
+    function valori() {
+      var V = {};
+      Array.prototype.forEach.call(tutte, function (s) {
+        var q = s.getAttribute('data-q'), t = s.getAttribute('data-tipo');
+        if (t === 'aperta') V[q] = s.querySelector('textarea').value.trim();
+        else V[q] = Array.prototype.filter.call(s.querySelectorAll('input'), function (i) { return i.checked; }).map(function (i) { return i.value; }).sort().join(',');
+      });
+      return V;
+    }
+    $('q_manda').onclick = function () {
+      var V = valori(), e = [], giuste = 0, chiuse = 0;
+      if (nome().split(' ').length < 2) e.push('Scrivi nome e cognome in alto.');
+      Array.prototype.forEach.call(tutte, function (s) {
+        var q = s.getAttribute('data-q'), t = s.getAttribute('data-tipo'), n = s.querySelector('h3').textContent.split('.')[0];
+        if (t === 'aperta') { if (parole(V[q]) < 1) e.push('Rispondi alla domanda ' + n + '.'); return; }
+        if (!V[q]) e.push('Scegli una risposta alla domanda ' + n + '.');
+      });
+      errori('q_err', e); if (e.length) return;
+      Array.prototype.forEach.call(tutte, function (s) {
+        var t = s.getAttribute('data-tipo'); if (t === 'aperta') return;
+        var q = s.getAttribute('data-q'), ok = s.getAttribute('data-ok').split(',').sort().join(',') === V[q], r = s.querySelector('.ris');
+        chiuse++; if (ok) giuste++;
+        r.hidden = false; r.className = 'ris' + (ok ? '' : ' ko'); r.textContent = (ok ? 'Giusto. ' : 'Non è questa. ') + r.getAttribute('data-sp');
+      });
+      D.n = (D.n || 0) + 1; metti(K, D);
+      var dati = { tentativo: D.n, chiuse: { giuste: giuste, su: chiuse }, risposte: V };
+      invia(costruisciInvii('pt_quiz', dati, []), 'q_msg', 'q_manda', 'pt1201-consegnato-quiz').then(function (ok) {
+        $('q_manda').disabled = false; $('q_manda').textContent = 'Consegna di nuovo il quiz';
+        if (ok) msg('q_msg', true, 'Mandato. Chiuse giuste: ' + giuste + ' su ' + chiuse + '. Le risposte scritte le corregge il Professore. Puoi rifare il quiz.');
+      });
+    };
+  }
+
   pronto(function () {
     PAG = document.body.getAttribute('data-pagina') || '';
     fetch('config.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (c) { CONF = c || {}; riempi(); }).catch(function () { CONF = {}; });
     if ($('nome')) { $('nome').value = prendi(K_NOME, '') || ''; $('nome').addEventListener('input', function () { metti(K_NOME, $('nome').value.trim()); }); }
     avviaPassi();
-    if (PAG === 'o3') ora3(); else if (PAG === 'o4') ora4(); else if (PAG === 'o5') ora5();
+    if (PAG === 'o3') ora3(); else if (PAG === 'o4') ora4(); else if (PAG === 'o5') ora5(); else if (PAG === 'quiz') quiz();
     if (PAG === 'index') { var S = ST, n = Object.keys(S).length; if ($('tot')) $('tot').textContent = n ? ('Passi fatti finora, in tutte le ore: ' + n) : 'Non hai ancora fatto nessun passo.'; }
   });
   function riempi() {   // indirizzi di esempio e posto dei dispositivi: li può cambiare il Professore in config.json
@@ -270,6 +307,6 @@
     if (A) ['rete', 'maschera', 'gw', 'pc1', 'pc2'].forEach(function (k) { var els = document.querySelectorAll('[data-ind="' + k + '"]'); Array.prototype.forEach.call(els, function (e) { if (A[k]) e.textContent = A[k]; }); });
     var tag = CONF.indirizzi_tipo || 'esempio'; Array.prototype.forEach.call(document.querySelectorAll('[data-ind-tipo]'), function (e) { e.textContent = tag === 'esempio' ? 'esempio' : 'dati dal Professore'; });
     el = $('dove'); if (el && CONF.dove_dispositivi) el.textContent = CONF.dove_dispositivi;
-    el = $('quiz_pt'); if (el && CONF.quiz_pt) { el.href = CONF.quiz_pt; el.removeAttribute('aria-disabled'); el.classList.remove('spento'); var m = $('quiz_msg'); if (m) m.textContent = ''; }
+    el = $('quiz_pt'); if (el && CONF.quiz_pt) { el.href = CONF.quiz_pt; el.style.display = 'block'; }
   }
 })();
