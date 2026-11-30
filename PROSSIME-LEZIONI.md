@@ -1,6 +1,8 @@
 # Prossime lezioni
 
-**Versione 2.7** — 29/11/2026, sera (prima: 2.6, 27/11/2026, notte)
+**Versione 2.8** — 30/11/2026 (prima: 2.7, 29/11/2026, sera)
+
+Programma 2INF da dicembre (retrospettiva Agile del 30/11, voci confermate dal docente, ordine provvisorio in attesa dei desideri della classe): hardware (montare, smontare, configurare il PC), sistema operativo, rete con Packet Tracer, requisiti e sito, sicurezza informatica e intelligenza artificiale, GitHub di meno. Le tre proposte per la prossima lezione, non sviluppate: assemblaggio e smontaggio di un PC; installazione del sistema operativo; simulazione di una rete con Packet Tracer. Orario di giovedì 3 dicembre non provato. Nessuna voce aggiunta all'Allegato A; per i linguaggi leggeri la voce non c'è.
 
 ## Lunedì 30 novembre 2026 (visione dei quindici giorni e tre proposte per blocco, nulla sviluppato)
 
