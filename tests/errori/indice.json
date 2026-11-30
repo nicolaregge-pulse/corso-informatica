@@ -3751,5 +3751,14 @@
   "mappa_ora": "A",
   "ripete": true,
   "caso": "E0392.json"
+ },
+ {
+  "errore": "#420",
+  "titolo": "5 titoli del registro in UN solo riquadro invece di 5 caselle separate (30/11)",
+  "categoria": "H",
+  "schema": "1",
+  "mappa_ora": "A",
+  "ripete": true,
+  "caso": "E0420.json"
  }
 ]

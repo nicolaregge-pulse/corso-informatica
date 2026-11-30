@@ -1,0 +1,22 @@
+{
+ "errore": "#420",
+ "titolo": "5 titoli del registro in UN solo riquadro invece di 5 caselle separate (30/11)",
+ "categoria": "H",
+ "schema": "1",
+ "origine_input": "messaggio vero del 30/11/2026 (titoli del registro 1INF e 2INF), anonimo; il docente: «I titoli devono essere copiati separatamente quindi 5 caselle di testo diverse»",
+ "controllo_atteso": "hook controllo-messaggio.py (nn): più valori in UN riquadro (R4.4)",
+ "prove": [
+  {
+   "canale": "messaggio",
+   "atteso": "Più valori in UN riquadro",
+   "sbagliato": {
+    "finale": "🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩\nTitoli del registro, da copiare:\n```\n1INF 8-9: Ripasso\n1INF 9-10: Verifica: hardware, informazione, reti\n2INF 11-12: E-commerce: pagine web del negozio\n2INF 12-13: E-commerce: pagine web del negozio\n2INF 13-14: E-commerce: pagine web del negozio\n```\n🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩",
+    "docente": "Dammi i titoli del registro per le 5 ore di oggi."
+   },
+   "giusto": {
+    "finale": "🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩\nTitoli del registro, uno per casella:\n1. Copia il titolo di 1INF 8-9.\n```\n1INF 8-9: Ripasso\n```\n2. Copia il titolo di 1INF 9-10.\n```\n1INF 9-10: Verifica: hardware, informazione, reti\n```\n🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩",
+    "docente": "Dammi i titoli del registro per le 5 ore di oggi."
+   }
+  }
+ ]
+}

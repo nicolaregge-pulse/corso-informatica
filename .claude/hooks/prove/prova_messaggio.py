@@ -236,6 +236,33 @@ _r = subprocess.run([sys.executable, os.path.join(H, "controllo-messaggio.py")],
                     capture_output=True, text=True)
 caso("jj: main stampa systemMessage R4 3ter", "systemMessage" in _r.stdout and "3ter" in _r.stdout, True)
 
+# (nn) Più valori in UN riquadro (30/11/2026, errore #420)
+_T5 = ["1INF 8-9: Ripasso", "1INF 9-10: Verifica: hardware, informazione, reti", "2INF 11-12: E-commerce: pagine web del negozio",
+       "2INF 12-13: E-commerce: pagine web del negozio", "2INF 13-14: E-commerce: pagine web del negozio"]
+caso("nn: 5 titoli del registro in UN riquadro: blocca",
+     cm.controllo_valori_in_un_riquadro("Titoli del registro:\n```\n" + "\n".join(_T5) + "\n```") is not None, True)
+caso("nn: stessi 5 titoli, una casella ciascuno: passa",
+     cm.controllo_valori_in_un_riquadro("Titoli del registro:\n" + "\n".join("1. Passo.\n```\n%s\n```" % t for t in _T5)) is None, True)
+caso("nn: 2 titoli Classroom senza classe, righe brevi senza punto: blocca",
+     cm.controllo_valori_in_un_riquadro("Ecco i titoli per Classroom:\n```\nG Ora 1: Ripasso\nG Ora 2: Verifica\n```") is not None, True)
+caso("nn: due righe brevi ma il testo prima non parla di titoli: passa",
+     cm.controllo_valori_in_un_riquadro("Scrivi questo:\n```\nGrazie\nA domani\n```") is None, True)
+_SC = ("Qui sotto la scaletta del registro e di Classroom, titoli compresi, in un riquadro unico:\n```\nITALIANO\n1. Standard hardware (24/09): form factor, socket, PCIe, RAM DDR.\n"
+       "2. Bit, byte e binario (01/10): conversioni tra base 2 e base 10.\n3. Peso dei file e velocità di rete (20/10).\n\nالعربية\n1. معايير العتاد (24/09): شكل اللوحة.\n"
+       "2. البت والبايت والنظام الثنائي (01/10).\n\n中文\n1. 硬件标准（24/09）：主板尺寸规格。\n2. 比特、字节和二进制（01/10）。\n```")
+caso("nn: scaletta in 3 lingue in UN riquadro: passa", cm.controllo_valori_in_un_riquadro(_SC) is None, True)
+caso("nn: scaletta in sola lista numerata senza righe vuote: passa",
+     cm.controllo_valori_in_un_riquadro("La scaletta (titoli):\n```\n1. Standard hardware\n2. Bit e byte\n3. Rete\n```") is None, True)
+caso("nn: script in un riquadro con la parola Classroom: passa",
+     cm.controllo_valori_in_un_riquadro("Script per Classroom:\n```\nfunction go() {\n  var a = 1;\n  return a;\n}\n```") is None, True)
+caso("nn: comandi git in un riquadro con «registro»: passa",
+     cm.controllo_valori_in_un_riquadro("Aggiorna il registro:\n```\ngit pull --rebase\ngit push\n```") is None, True)
+caso("nn: una sola riga in un riquadro: passa", cm.controllo_valori_in_un_riquadro("Il titolo:\n```\nG Ora 1: Ripasso\n```") is None, True)
+caso("nn: testo lungo (frasi con il punto) con «Classroom»: passa",
+     cm.controllo_valori_in_un_riquadro("Testo del post su Classroom, titolo escluso:\n```\nCiao ragazzi, oggi facciamo il ripasso.\nApri la verifica e rispondi a tutte le domande.\n```") is None, True)
+caso("nn: main blocca 5 titoli in un riquadro", main_con({"last_assistant_message": _cornice + "\nTitoli del registro:\n```\n" + "\n".join(_T5) + "\n```\n" + _cornice}), True)
+caso("nn: main non blocca la scaletta in 3 lingue", main_con({"last_assistant_message": _cornice + "\n" + _SC + "\n" + _cornice}), False)  # con la cornice verde degli altri controlli
+
 giusti = sum(1 for _, o, a in casi if o == a)
 for n, o, a in casi:
     if o != a:
