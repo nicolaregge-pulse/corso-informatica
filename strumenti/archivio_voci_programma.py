@@ -62,7 +62,7 @@ def md5(p):
 
 def norm(s):
     s = unicodedata.normalize("NFKC", s).replace("’", "'").replace("–", "-").replace("—", "-")
-    s = re.sub(r"^[\s\-•]+", "", s)
+    s = re.sub(r"^[\s\-\u2022\u00b7]+", "", s)
     return re.sub(r"\s+", " ", s).strip().lower()
 
 
