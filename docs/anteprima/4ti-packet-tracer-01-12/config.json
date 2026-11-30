@@ -1,0 +1,20 @@
+{
+ "invio": "https://script.google.com/macros/s/AKfycbzJ-4JRlTsSRSL77wXNG6ysffGURuDwyFVLin681obuwaw51a5Iso9KHqlUVLcig4_m/exec",
+ "attivo": true,
+ "ore_sbloccate": 0,
+ "_nota": "4TI 01/12/2026, ore 10-13: ora 3 prima rete in Packet Tracer, ora 4 dispositivi Zyxel veri (solo osservare), ora 5 schema in Packet Tracer e confronto. Pagine CHIUSE finche il docente non sblocca; una ora per volta (ore.js).",
+ "_ore": "0 = tutto chiuso; il docente alza di UNA ora alla volta: python3 strumenti/sblocca_ora.py 4ti-packet-tracer-01-12 1 (poi 2, poi 3).",
+ "indirizzi": {
+  "rete": "192.168.100.0",
+  "maschera": "255.255.255.0",
+  "gw": "192.168.100.1",
+  "pc1": "192.168.100.10",
+  "pc2": "192.168.100.11"
+ },
+ "indirizzi_tipo": "esempio",
+ "_indirizzi": "ESEMPIO scelto da Claude, NON gli indirizzi reali della scuola. Il docente puo cambiarli e mettere indirizzi_tipo: dati.",
+ "dove_dispositivi": "",
+ "_dove": "Il posto dei dispositivi Zyxel (da confermare dal docente): scriverlo qui, in una frase, senza password.",
+ "quiz_pt": "",
+ "_quiz": "URL viewform del Modulo del quiz, quando il ponte lo ha creato."
+}
