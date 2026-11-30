@@ -1,6 +1,6 @@
 # 00 Mappa regole e controlli
 
-**Versione 1.43** — 30/11/2026 (sezione 16: #422, regole dei messaggi) · prima v1.42 (sezione 15: #421, annualità dei file PFP) · prima v1.41 (sezione 14: #420, più valori in UN riquadro) · prima v1.40 26/11/2026 (sezione 13) · prima v1.39 25/11/2026 (sezione 10: limite 4 righe in modalità assenza, filtro v1.2) · prima v1.38 24/11/2026 (sezione 12: i hook devono essere vivi, #392; prima v1.37, sezione 11: traccia degli errori, strumento `traccia_errori_v1.0.py`) · prima v1.36 (#391: da D a controllo attivo, settimo controllo del filtro di buon senso) · prima v1.35 (sezione 10: filtro di buon senso, errore #390; obiettivo principale in testa) · prima v1.34 (sezione 09: cancello di consegna) · prima v1.33 (sezione 08 nuova: controlli rimessi; le righe rimesse o risolte altrove sono corrette nella tabella) · prima v1.32 (23/11/2026, sezione 07: banco di prova degli errori) · prima v1.31 (23/11/2026, righe #386-#389: controlli costruiti, da D ad A) · prima v1.30 (20/11/2026, righe #384-#389) · prima v1.29, 19/11/2026 — documento interno del docente e di Claude
+**Versione 1.44** — 30/11/2026 (sezione 17: #423, cornice del testo dopo il documento) · prima v1.43 (sezione 16: #422) · prima v1.42 (sezione 15: #421, annualità dei file PFP) · prima v1.41 (sezione 14: #420, più valori in UN riquadro) · prima v1.40 26/11/2026 (sezione 13) · prima v1.39 25/11/2026 (sezione 10: limite 4 righe in modalità assenza, filtro v1.2) · prima v1.38 24/11/2026 (sezione 12: i hook devono essere vivi, #392; prima v1.37, sezione 11: traccia degli errori, strumento `traccia_errori_v1.0.py`) · prima v1.36 (#391: da D a controllo attivo, settimo controllo del filtro di buon senso) · prima v1.35 (sezione 10: filtro di buon senso, errore #390; obiettivo principale in testa) · prima v1.34 (sezione 09: cancello di consegna) · prima v1.33 (sezione 08 nuova: controlli rimessi; le righe rimesse o risolte altrove sono corrette nella tabella) · prima v1.32 (23/11/2026, sezione 07: banco di prova degli errori) · prima v1.31 (23/11/2026, righe #386-#389: controlli costruiti, da D ad A) · prima v1.30 (20/11/2026, righe #384-#389) · prima v1.29, 19/11/2026 — documento interno del docente e di Claude
 
 
 > **OBIETTIVO PRINCIPALE DEL FILTRO (23/11/2026).** Il docente: «Io perdo il 50% del tempo con te o a gestire domande inutili o a gestire i tuoi errori.» (il 50% è una STIMA dichiarata dal docente, non una misura). Ogni controllo di questa mappa serve a questo: niente domande ovvie, messaggi brevi, controllare prima di scrivere. Il filtro di buon senso (sezione 10) è lo strumento fatto apposta.
@@ -594,6 +594,10 @@ Richiesta del docente, 23/11/2026: «devi tracciare e decidere se un errore si r
 3. **Inizio lezione/verifica.** `cancello_consegna_v1.1.py` (riservato): passo «Regole lette» con file e riga, ROSSO se manca.
 4. **Protocollo fisso.** Riga a 6 punti in testa a `.claude/promemoria-errori.md`, controllata da `controlla_controlli.py`; testo per `CLAUDE.md` v2.12 solo proposto (`report/2026-11-30/PROPOSTA-CLAUDE-MD-v2.12-PROTOCOLLO.md`, non applicato).
 
+## 17 Testo dopo il documento (30/11/2026, v1.44)
+
+1. **#423 (A).** `controllo-messaggio.py` (ff) R-A2: dopo SendUserFile la prima riga è 🟦, il testo successivo sta in cornice 🟩 e non finisce con 🟦; kit rossi esclusi. Prove: `prove/prova_formato_kit.py` 62/62, `prove/prova_cornice_blu_reale.py` 19/19, banco E0423.
+
 ## Changelog
 
 1. v1.0 (28/10/2026): prima versione; 22 controlli dell'hook del messaggio (18 nuovi), 3 nuovi controlli prima dei comandi, audit notturno, passi notturni, annuncio «OGGI» in verifica_lezione.py.
@@ -639,3 +643,4 @@ Richiesta del docente, 23/11/2026: «devi tracciare e decidere se un errore si r
 41. v1.41 (30/11/2026): sezione 14, #420 (A), controllo (nn) dei valori in UN riquadro.
 42. v1.42 (30/11/2026): sezione 15, #421 (A), controllo 11 di `controlla_controlli.py` e `strumenti/annualita_pfp.py`.
 43. v1.43 (30/11/2026): sezione 16, #422 (A), regole dei messaggi, rilettura di fine giornata, cancello v1.1.
+44. v1.44 (30/11/2026): sezione 17, #423 (A), cornice verde dopo il documento.

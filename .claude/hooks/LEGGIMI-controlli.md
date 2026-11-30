@@ -1,6 +1,6 @@
 # 00 Controlli automatici contro gli errori ripetuti
 
-**Versione 1.23** — 30/11/2026 (capitolo 19: regole dei messaggi, errore #422; prima: 1.22) · 30/11/2026 (capitolo 18: controllo (nn) più valori in UN riquadro, errore #420; prima: 1.21) · 25/11/2026 (capitolo 15: limite 4 righe in modalità assenza; prima: 1.20) · 24/11/2026 (capitolo 17: hook vivi, errore #392; prima: 1.19, 1.18, 1.17, 1.16, 1.15, 1.14, 1.13, 1.12) — documento interno del docente e di Claude
+**Versione 1.24** — 30/11/2026 (capitolo 20: R-A2 testo dopo il documento, errore #423; prima: 1.23) · 30/11/2026 (capitolo 19: regole dei messaggi, errore #422; prima: 1.22) · 30/11/2026 (capitolo 18: controllo (nn) più valori in UN riquadro, errore #420; prima: 1.21) · 25/11/2026 (capitolo 15: limite 4 righe in modalità assenza; prima: 1.20) · 24/11/2026 (capitolo 17: hook vivi, errore #392; prima: 1.19, 1.18, 1.17, 1.16, 1.15, 1.14, 1.13, 1.12) — documento interno del docente e di Claude
 
 
 > **OBIETTIVO PRINCIPALE DEL FILTRO DI BUON SENSO (23/11/2026).** Il docente: «Io perdo il 50% del tempo con te o a gestire domande inutili o a gestire i tuoi errori.» (il 50% è una STIMA dichiarata dal docente, non una misura). Quindi: niente domande ovvie, messaggi brevi, controllare prima di scrivere. Capitolo 15.
@@ -276,6 +276,7 @@ Un turno senza testo nuovo (notifica) non viene rifiltrato. Prova: `python3 -I /
 3. **Prova.** `python3 -I /home/user/corso-informatica/.claude/hooks/prove/prova_messaggio.py` (84/84); banco errori caso E0420; 0 falsi allarmi sui messaggi veri delle bobine 02/11-30/11 (20/11 compreso).
 4. **Limite.** Link e nomi di file in righe separate dentro un riquadro non sono controllati.
 23. v1.23 (30/11/2026): capitolo 19, `regole_messaggio.py` (errore #422); prova_regole_messaggio.py 58 casi.
+24. v1.24 (30/11/2026): capitolo 20, R-A2, testo dopo il documento (errore #423).
 
 ## 19 Regole dei messaggi al docente (30/11/2026, errore #422)
 
@@ -284,3 +285,8 @@ Un turno senza testo nuovo (notifica) non viene rifiltrato. Prova: `python3 -I /
 3. **Inizio lezione.** `cancello_consegna_v1.1.py` (riservato), passo «Regole lette»: la sezione con file e riga del tema deve esserci (per gli Allegati A `ALLEGATO-A-REGOLE-SINTESI-v1.0.md`), le righe citate devono esistere; senza è ROSSO.
 4. **Protocollo fisso.** La riga a 6 punti in testa a `.claude/promemoria-errori.md` è controllata da `controlla_controlli.py` (`controlla_protocollo_promemoria`).
 5. **Prove.** `prove/prova_regole_messaggio.py` 58/58 (casi automatici, 14 messaggi veri del 30/11, falsi allarmi 20/11 e 30/11); `strumenti/prova_rileggi_messaggi_giornata.py` 8/8; `strumenti/prova_cancello_consegna_v1.1.py` 20/20; `prova_controlla_controlli.py` 57/57. Limite: non provato in una sessione vera (solo trascrizione finta). Il caso «ii» di `prova_messaggio.py` ora si aspetta il blocco, non l'avviso.
+
+## 20 Testo dopo il documento (30/11/2026, errore #423)
+
+1. **Controllo (ff) R-A2.** Dopo ogni SendUserFile di un documento la PRIMA riga del testo è 🟦 (chiude); il testo successivo, se c'è, sta tra due righe 🟩 e non finisce con 🟦. Esclusi i kit rossi (03sexies). Se il testo è anche l'apertura del documento dopo, si ignorano le ultime due righe (🟦 e 📄).
+2. **Prove.** `prove/prova_formato_kit.py` 62/62; `prove/prova_cornice_blu_reale.py` 19/19 (3 invii veri del 30/11, 12 turni con kit rossi del 20/11, 55 turni senza file del 30/11); banco caso E0423.
