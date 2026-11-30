@@ -1,6 +1,6 @@
 # 00 Guida ai messaggi per il docente
 
-**Versione 1.6** — 30/11/2026 (02ter: un valore per casella, errore #420; prima: 1.5 del 12/11/2026, 1.4, 1.3, 1.2, 1.1 del 06/11/2026) — documento interno del docente e di Claude (nessun nome di allievi)
+**Versione 1.7** — 30/11/2026 (03bis punto 5 e 03ter: ordine esatto dopo il documento, errore #423; prima: 1.6 del 30/11/2026, 1.5 del 12/11/2026, 1.4, 1.3, 1.2, 1.1 del 06/11/2026) — documento interno del docente e di Claude (nessun nome di allievi)
 
 Dettaglio della regola R4 di `CLAUDE.md` (messaggi al docente). La regola breve sta lì; qui c'è il testo completo da cui nasce.
 
@@ -117,6 +117,8 @@ Il docente ha detto «PERFETTO» a questo formato. Dettaglio di R4 (R4.2, 3bis, 
 2. **Rosso** (🟥): solo le pubblicazioni su Classroom (titolo, oggetto, testo da incollare, registro).
 3. **Blu** (🟦): solo i documenti (PDF e altri file mandati con SendUserFile: il file va subito sotto la riga della cornice).
 4. La prima riga di ogni messaggio resta la cosa bloccante, da sola; la cornice viene dopo.
+5. **Ordine esatto con un documento (30/11/2026, errore #423):** [testo normale in cornice verde, se serve] / riga 🟦 e riga «📄 NOME DEL DOCUMENTO ⬇️» / SendUserFile / riga 🟦 (chiude il documento: è la PRIMA riga del messaggio dopo il file) / poi, se serve un commento, una cornice VERDE 🟩 (riga 🟩, testo, riga 🟩). Il testo non sta MAI tra due righe 🟦 e un messaggio dopo il file non finisce MAI con una riga 🟦: il blu incornicia solo il file. Controllo: `controllo-messaggio.py` errore A2. Eccezione: kit Classroom (🟥), dopo il file 🟦 e poi le righe rosse (03sexies).
+   Esempio dopo il file: riga 🟦 / riga 🟩 / «La tabella dei voti è il PDF qui sopra.» / riga 🟩.
 
 ## 03ter Il PDF si manda SEMPRE come scheda da scaricare (decisione del docente, 12/11/2026)
 
@@ -187,7 +189,7 @@ Dopo i quattro pezzi, il controllo delle consegne.
 
 **TUTTI FANNO TUTTO (docente, 12/11/2026):** a ogni lezione, insieme ai kit, ricordo al docente CHI MANCA e COSA MANCA (compiti, documento, quiz), assenti compresi, che devono recuperare. Elenco per classe, COGNOME Nome, con la fonte e l'ora del dato, in cornice verde. Lo stato corrente sta in `report/RECUPERI-<CLASSE>-v1.0.md` nel riservato, aggiornato a ogni lezione.
 
-**OGNI DOCUMENTO HA I QUADRATINI BLU (docente, 12/11/2026):** qualsiasi PDF o file mandato al docente, anche fuori dai kit (dispensa frontale, report, esempi, aiuti), si manda così: riga di quadratini blu 🟦 con «📄 NOME DEL DOCUMENTO ⬇️», la scheda con SendUserFile, riga di quadratini blu 🟦. Mai una scheda PDF da sola.
+**OGNI DOCUMENTO HA I QUADRATINI BLU (docente, 12/11/2026):** qualsiasi PDF o file mandato al docente, anche fuori dai kit (dispensa frontale, report, esempi, aiuti), si manda così: riga di quadratini blu 🟦 con «📄 NOME DEL DOCUMENTO ⬇️», la scheda con SendUserFile, riga di quadratini blu 🟦. Mai una scheda PDF da sola. **Il testo di accompagnamento dopo la riga 🟦 di chiusura sta in una cornice VERDE 🟩, mai tra due righe blu (v1.7, #423; vedi 03bis punto 5).**
 
 **CONTROLLO PRIMA DI EMETTERE (docente, 12/11/2026: «devi controllarlo tu prima di emetterlo, se sbagliato lo riproponi»):** prima di mandare un kit si verifica questa lista, e se qualcosa non torna NON si manda e si rifà: 1) un solo kit e un solo PDF in questa risposta; 2) nessuno strumento (Read, Bash, ecc.) prima del kit nello stesso turno; 3) ordine: riga rossa, TITOLO, OGGETTO (tre lingue se 1INF), riga blu con il nome del documento, scheda PDF, riga blu, riga rossa; 4) nel kit Classroom niente altro testo dopo l'ultima riga rossa; 5) la versione del PDF è l'ultima (`ls`); 6) nessuna frase vietata nell'oggetto; 7) nessun cognome. Un kit confermato dal docente («questo giusto») diventa il modello.
 
@@ -214,3 +216,4 @@ Il titolo per il registro resta all'inizio dell'ora, a parte. Poi il controllo d
 17. v1.16 (12/11/2026): 03octies, ogni documento con i quadratini blu, anche fuori dai kit; errore #309.
 18. v1.17 (12/11/2026): 03octies, lista di controllo prima di emettere un kit; un solo kit per risposta; modello confermato il 12/11 (kit Classroom 6a ora 1INF).
 19. v1.18 (12/11/2026): 03octies, vietato «chiama il prof» nei testi per i ragazzi; errore #312.
+20. v1.7 (30/11/2026): 03bis punto 5 e 03ter, ordine esatto con un documento: dopo il file 🟦, poi il testo in cornice 🟩, mai tra due righe blu; errore #423.

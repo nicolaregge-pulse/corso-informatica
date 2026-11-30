@@ -3769,5 +3769,14 @@
   "mappa_ora": "A",
   "ripete": true,
   "caso": "E0422.json"
+ },
+ {
+  "errore": "#423",
+  "titolo": "Testo dopo il documento tra due righe blu invece che in cornice verde (30/11)",
+  "categoria": "F",
+  "schema": "1",
+  "mappa_ora": "A",
+  "ripete": true,
+  "caso": "E0423.json"
  }
 ]

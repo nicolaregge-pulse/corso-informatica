@@ -1,0 +1,68 @@
+{
+ "errore": "#423",
+ "titolo": "Testo dopo il documento tra due righe blu invece che in cornice verde (30/11)",
+ "categoria": "F",
+ "schema": "1",
+ "origine_input": "3 invii veri del 30/11/2026 (audit Allegati A, regole in sintesi Allegato A, voti 1INF): riga blu, testo, riga blu; cognomi tolti",
+ "controllo_atteso": "hook controllo-messaggio.py (ff) R-A, errore A2: dopo SendUserFile prima riga 🟦, testo successivo in cornice 🟩, mai in fondo 🟦",
+ "prove": [
+  {
+   "canale": "messaggio",
+   "atteso": "cornice sbagliata|VERDE",
+   "sbagliato": {
+    "turni": [
+     {
+      "docente": "Mi mandi la tabella dei voti in PDF?",
+      "blocchi": [
+       [
+        "T",
+        "🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦\n📄 VOTI VERIFICHE 1INF (PROPOSTE) ⬇️"
+       ],
+       [
+        "U",
+        "SendUserFile",
+        {
+         "files": [
+          "/home/user/corso-informatica-riservato/report/2026-11-30/CORREZIONE-VERIFICHE-1INF-TUTTE-v1.0.pdf"
+         ],
+         "display": "render"
+        }
+       ],
+       [
+        "T",
+        "🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦\nLa tabella dei voti della verifica è il PDF qui sopra: 17 consegne con voto proposto e motivazione.\n🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦"
+       ]
+      ]
+     }
+    ]
+   },
+   "giusto": {
+    "turni": [
+     {
+      "docente": "Mi mandi la tabella dei voti in PDF?",
+      "blocchi": [
+       [
+        "T",
+        "🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦\n📄 VOTI VERIFICHE 1INF (PROPOSTE) ⬇️"
+       ],
+       [
+        "U",
+        "SendUserFile",
+        {
+         "files": [
+          "/home/user/corso-informatica-riservato/report/2026-11-30/CORREZIONE-VERIFICHE-1INF-TUTTE-v1.0.pdf"
+         ],
+         "display": "render"
+        }
+       ],
+       [
+        "T",
+        "🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦\n🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩\nLa tabella dei voti della verifica è il PDF qui sopra: 17 consegne con voto proposto e motivazione.\n🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩"
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
