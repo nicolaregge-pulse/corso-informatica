@@ -2020,7 +2020,7 @@ Voci dalla bobina `bobine/corso/2026-11-19_bobina_b09df496.md` (messaggi del doc
 
 ## #379 (19/11/2026, ~10:37 e ~13:30) PC attribuiti dal testo incollato
 
-1. **Errore.** Le mail dei PC, incollate a pezzi, sono state attribuite al PC sbagliato: la mail di ABDELFATTAH era del PC 24 e non del 15, il dato «84 su 222» (Lazarus 4.2) era del PC 23 e non del 34 (corretto da Claude alle ~13:3x dopo aver letto le mail intere); PC 14 e 34 rimasti «da rimisurare» per questo.
+1. **Errore.** Le mail dei PC, incollate a pezzi, sono state attribuite al PC sbagliato: la mail di un allievo era del PC 24 e non del 15, il dato «84 su 222» (Lazarus 4.2) era del PC 23 e non del 34 (corretto da Claude alle ~13:3x dopo aver letto le mail intere); PC 14 e 34 rimasti «da rimisurare» per questo.
 2. **Causa.** Lettura del testo incollato senza oggetto e senza allegato (immagine del PC 23 non letta).
 3. **Strumento.** `INFO-PIU-USATE-v1.8.md` sezione 16 punto 2 (numero del PC dalla mail intera, altrimenti «da verificare»). Copertura dei PC: `report/2026-11-19/PC-AULA-11-COPERTURA-19-11-v1.1.md`. (D) Da costruire: lettura automatica delle mail dall'esportazione, non dal testo incollato.
 
