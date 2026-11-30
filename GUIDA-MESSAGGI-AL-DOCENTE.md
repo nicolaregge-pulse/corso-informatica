@@ -1,6 +1,6 @@
 # 00 Guida ai messaggi per il docente
 
-**Versione 1.5** — 12/11/2026 (prima: 1.4, 1.3, 1.2, 1.1 del 06/11/2026) — documento interno del docente e di Claude (nessun nome di allievi)
+**Versione 1.6** — 30/11/2026 (02ter: un valore per casella, errore #420; prima: 1.5 del 12/11/2026, 1.4, 1.3, 1.2, 1.1 del 06/11/2026) — documento interno del docente e di Claude (nessun nome di allievi)
 
 Dettaglio della regola R4 di `CLAUDE.md` (messaggi al docente). La regola breve sta lì; qui c'è il testo completo da cui nasce.
 
@@ -75,6 +75,10 @@ selezionare col mouse. Regole precise:
   clic copia esattamente quella e nient'altro.
 - Vale anche per **nomi di file**: es. il nome da dare a uno screenshot va nel suo
   riquadro, da solo.
+- **02ter, regola esplicita (30/11/2026, errore #420, docente: «I titoli devono essere copiati separatamente quindi 5 caselle di testo diverse»):**
+  titoli (registro, Classroom), nomi di file, link, indirizzi e ogni valore da incollare in un campo = UNA casella di codice per valore, mai più
+  valori nella stessa casella. I testi lunghi e gli script (per esempio la scaletta in 3 lingue) = una sola casella (R4 3ter).
+  Controllo automatico: (nn) di `controllo-messaggio.py`, per i titoli (blocca e dà un esempio).
 - Il testo dentro il riquadro dev'essere **esattamente** ciò che serve, pronto da
   incollare (nessuna barra `/` nei nomi file di Windows, ecc.).
 

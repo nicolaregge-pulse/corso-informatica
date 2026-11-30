@@ -1,6 +1,6 @@
 # 00 Controlli automatici contro gli errori ripetuti
 
-**Versione 1.21** — 25/11/2026 (capitolo 15: limite 4 righe in modalità assenza; prima: 1.20) · 24/11/2026 (capitolo 17: hook vivi, errore #392; prima: 1.19, 1.18, 1.17, 1.16, 1.15, 1.14, 1.13, 1.12) — documento interno del docente e di Claude
+**Versione 1.22** — 30/11/2026 (capitolo 18: controllo (nn) più valori in UN riquadro, errore #420; prima: 1.21) · 25/11/2026 (capitolo 15: limite 4 righe in modalità assenza; prima: 1.20) · 24/11/2026 (capitolo 17: hook vivi, errore #392; prima: 1.19, 1.18, 1.17, 1.16, 1.15, 1.14, 1.13, 1.12) — documento interno del docente e di Claude
 
 
 > **OBIETTIVO PRINCIPALE DEL FILTRO DI BUON SENSO (23/11/2026).** Il docente: «Io perdo il 50% del tempo con te o a gestire domande inutili o a gestire i tuoi errori.» (il 50% è una STIMA dichiarata dal docente, non una misura). Quindi: niente domande ovvie, messaggi brevi, controllare prima di scrivere. Capitolo 15.
@@ -267,3 +267,11 @@ Un turno senza testo nuovo (notifica) non viene rifiltrato. Prova: `python3 -I /
 3. Battito: ogni partenza di un hook scrive una riga in `/tmp/corso-hook-vivi.log` (ora, hook, cwd, CLAUDE_PROJECT_DIR). Per sapere se girano: `tail /tmp/corso-hook-vivi.log`. Nel transcript, `stop_hook_summary.hookCount` deve essere 3 e non 1.
 4. Limite: lo script di avvio dell'ambiente (non provato) renderebbe la cosa permanente; serve il docente.
 21. v1.21 (25/11/2026): capitolo 15, limite di 4 righe con la modalità assenza attiva nel controllo 3 di `filtro_buon_senso.py` v1.2 (audit «Utilizzo Claude»: il messaggio delle 16:54 del 24/11 aveva 12 righe e il limite era 12, passava); prova 112/112.
+22. v1.22 (30/11/2026): capitolo 18, controllo (nn) `controllo_valori_in_un_riquadro` (errore #420); prova_messaggio.py a 84 casi.
+
+## 18 Più valori in UN riquadro (30/11/2026, errore #420)
+
+1. **Regola.** Titoli (registro, Classroom), nomi di file, link, indirizzi, un valore da incollare in un campo = UNA casella di codice per valore. Testi lunghi e script (per esempio la scaletta in 3 lingue) = UNA sola casella (R4 3ter). Testo: `GUIDA-MESSAGGI-AL-DOCENTE.md` v1.6, 02ter.
+2. **Controllo (nn).** In `controllo-messaggio.py`: un riquadro con 2+ righe «1INF 8-9: …» (classe e orario) e, nel testo prima, «titol…», «registro» o «Classroom»; oppure 2-12 righe brevi (sotto 80 caratteri, media sotto 60), senza punto finale, senza numerazione, senza simboli da codice, senza righe vuote, in alfabeto latino, con «titolo/i» prima. BLOCCA e scrive il perché con un esempio.
+3. **Prova.** `python3 -I /home/user/corso-informatica/.claude/hooks/prove/prova_messaggio.py` (84/84); banco errori caso E0420; 0 falsi allarmi sui messaggi veri delle bobine 02/11-30/11 (20/11 compreso).
+4. **Limite.** Link e nomi di file in righe separate dentro un riquadro non sono controllati.

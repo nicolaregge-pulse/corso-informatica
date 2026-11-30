@@ -1,6 +1,6 @@
 # 00 Mappa regole e controlli
 
-**Versione 1.39** — 25/11/2026 (sezione 10: limite 4 righe in modalità assenza, filtro v1.2) · prima v1.38 24/11/2026 (sezione 12: i hook devono essere vivi, #392; prima v1.37, sezione 11: traccia degli errori, strumento `traccia_errori_v1.0.py`) · prima v1.36 (#391: da D a controllo attivo, settimo controllo del filtro di buon senso) · prima v1.35 (sezione 10: filtro di buon senso, errore #390; obiettivo principale in testa) · prima v1.34 (sezione 09: cancello di consegna) · prima v1.33 (sezione 08 nuova: controlli rimessi; le righe rimesse o risolte altrove sono corrette nella tabella) · prima v1.32 (23/11/2026, sezione 07: banco di prova degli errori) · prima v1.31 (23/11/2026, righe #386-#389: controlli costruiti, da D ad A) · prima v1.30 (20/11/2026, righe #384-#389) · prima v1.29, 19/11/2026 — documento interno del docente e di Claude
+**Versione 1.41** — 30/11/2026 (sezione 14: #420, più valori in UN riquadro) · prima v1.40 26/11/2026 (sezione 13) · prima v1.39 25/11/2026 (sezione 10: limite 4 righe in modalità assenza, filtro v1.2) · prima v1.38 24/11/2026 (sezione 12: i hook devono essere vivi, #392; prima v1.37, sezione 11: traccia degli errori, strumento `traccia_errori_v1.0.py`) · prima v1.36 (#391: da D a controllo attivo, settimo controllo del filtro di buon senso) · prima v1.35 (sezione 10: filtro di buon senso, errore #390; obiettivo principale in testa) · prima v1.34 (sezione 09: cancello di consegna) · prima v1.33 (sezione 08 nuova: controlli rimessi; le righe rimesse o risolte altrove sono corrette nella tabella) · prima v1.32 (23/11/2026, sezione 07: banco di prova degli errori) · prima v1.31 (23/11/2026, righe #386-#389: controlli costruiti, da D ad A) · prima v1.30 (20/11/2026, righe #384-#389) · prima v1.29, 19/11/2026 — documento interno del docente e di Claude
 
 
 > **OBIETTIVO PRINCIPALE DEL FILTRO (23/11/2026).** Il docente: «Io perdo il 50% del tempo con te o a gestire domande inutili o a gestire i tuoi errori.» (il 50% è una STIMA dichiarata dal docente, non una misura). Ogni controllo di questa mappa serve a questo: niente domande ovvie, messaggi brevi, controllare prima di scrivere. Il filtro di buon senso (sezione 10) è lo strumento fatto apposta.
@@ -467,6 +467,7 @@ Nicola, 28/10/2026: Claude conosce le regole ma non le applica nel momento dell'
 | #391 | Ordini del docente trattati come informazioni, richiesta di conferma su ciò che ha già detto di fare (23/11) | 7 | D | A | controllo 7 di `filtro_buon_senso.py` v1.1 (conferma chiesta su un ordine già dato; eccezioni PUBB, firma, scadenza oggi, azioni distruttive o esterne); prova 102/102; banco E0391 |
 | #392 | PDF mandato fuori dalle righe blu, hook non attivi da /home/user (24/11) | 1 | D | A | hook controllo-messaggio.py (ff) R-A con il modo di rimandare; `/home/user/.claude/settings.json` rimesso con `attiva-controlli-home.py`; battito in `/tmp/corso-hook-vivi.log`; controlla_controlli ROSSO se le impostazioni mancano; banco E0392. Limite: va rimesso a ogni contenitore nuovo |
 | #393 | «Tutto il lavoro è inutile, non funziona, ricomincia da capo» e errore ripetuto (terza volta della famiglia #285, #309, #392) (24/11) | 1 | D | D | `traccia_errori_v1.0.py` segna RICORRE le famiglie; il battito dei hook prova che i controlli girano; da costruire: all'avvio di ogni sessione prova viva del Stop (non provato) |
+| #420 | 5 titoli del registro in UN solo riquadro invece di 5 caselle (30/11) | 1 | A | A | hook controllo-messaggio.py (nn) `controllo_valori_in_un_riquadro` (R4.4); prova_messaggio 84/84; banco E0420; limite: link e nomi di file in righe separate non controllati |
 | #390 | Domande inutili, decisioni a un docente in malattia, messaggi troppo lunghi; il docente perde il 50% del tempo (stima sua) (23/11) | 1 | D | A | filtro di buon senso in `controllo-messaggio.py` (`filtro_buon_senso.py`, 7 controlli dal #391) e `config/modalita-assenza.json` del riservato; prova 77/77; banco v1.2 |
 
 ## 05 Voci scoperte (D): perché e che cosa servirebbe
@@ -577,6 +578,10 @@ Richiesta del docente, 23/11/2026: «devi tracciare e decidere se un errore si r
 
 #418 (A): in `controllo-messaggio.py` la negazione davanti a «pubblicat…» riconosce anche mai, nulla, niente, nessun…, senza; prova_messaggio 72/72. #419 (D): `automazione-corso.gs` v8.10 non committa i quiz se cambia solo `letto_il` (da incollare in Apps Script); nessun controllo sul numero di commit.
 
+## 14 Più valori in UN riquadro (30/11/2026, v1.41)
+
+#420 (A): in `controllo-messaggio.py` il controllo (nn) blocca un riquadro con 2+ valori brevi (titoli) quando il testo prima parla di titoli, registro o Classroom; scalette in più lingue, script e testi lunghi passano. Regola scritta in `GUIDA-MESSAGGI-AL-DOCENTE.md` v1.6 (02ter). Prova: prova_messaggio 84/84, banco E0420, 0 falsi allarmi sulle bobine.
+
 ## Changelog
 
 1. v1.0 (28/10/2026): prima versione; 22 controlli dell'hook del messaggio (18 nuovi), 3 nuovi controlli prima dei comandi, audit notturno, passi notturni, annuncio «OGGI» in verifica_lezione.py.
@@ -619,3 +624,4 @@ Richiesta del docente, 23/11/2026: «devi tracciare e decidere se un errore si r
 38. v1.38 (24/11/2026): sezione 12, hook vivi; #392 (A, con limite).
 39. v1.39 (25/11/2026): limite di 4 righe con la modalità assenza attiva nel controllo 3 di `filtro_buon_senso.py` v1.2 (audit «Utilizzo Claude»: il messaggio delle 16:54 del 24/11 aveva 12 righe e il limite era 12, passava); prova 112/112; #390 invariato (A).
 40. v1.40 (26/11/2026): sezione 13, #418 (A) e #419 (D).
+41. v1.41 (30/11/2026): sezione 14, #420 (A), controllo (nn) dei valori in UN riquadro.
