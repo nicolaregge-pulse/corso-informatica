@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Scheda lavagna: calcoli 1INF</title>
+<style>
+@page{size:A4;margin:12mm}body{margin:0;font-family:"Segoe UI",Arial,sans-serif;color:#1b2430;font-size:13px;line-height:1.35}
+.w{max-width:900px;margin:0 auto;padding:12px}h1{color:#12467a;font-size:21px;margin:4px 0}h2{color:#12467a;font-size:15px;margin:10px 0 4px}
+table{border-collapse:collapse;width:100%;margin:4px 0}td,th{border:1px solid #9cc0e4;padding:4px 6px;vertical-align:top}th{background:#12467a;color:#fff;text-align:left}
+.ar{direction:rtl;text-align:right;font-family:"Amiri","Traditional Arabic",serif}.zh{font-family:"WenQuanYi Zen Hei","Noto Sans CJK SC",sans-serif}
+.box{border:2px solid #1a7f37;background:#eafaf0;border-radius:10px;padding:6px 10px;margin:8px 0}.c td{text-align:center;font-weight:700;font-size:16px}
+</style></head><body><div class="w">
+<h1>Calcoli sui dati: la scheda della lavagna · 1INF · 1/12/2026</h1>
+<div class="ar" lang="ar" dir="rtl">حسابات البيانات: ورقة السبورة</div><div class="zh" lang="zh">数据计算:黑板卡片</div>
+<div class="box"><b>1 KB = 1000 byte · 1 MB = 1000 KB · 1 GB = 1000 MB</b> (standard SI). KiB, MiB, GiB = 1024: qui NON si usano.
+<div class="ar" lang="ar" dir="rtl">1 KB = 1000 بايت · 1 MB = 1000 KB · 1 GB = 1000 MB. وحدات KiB وMiB وGiB (1024) لا نستخدمها هنا.</div>
+<div class="zh" lang="zh">1 KB = 1000 字节 · 1 MB = 1000 KB · 1 GB = 1000 MB。KiB、MiB、GiB(1024)这里不用。</div></div>
+<h2>Il binario: la tabella a caselle · الجدول الثنائي · 二进制格子表</h2>
+<table class="c"><tr><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr><tr><td>2<sup>7</sup></td><td>2<sup>6</sup></td><td>2<sup>5</sup></td><td>2<sup>4</sup></td><td>2<sup>3</sup></td><td>2<sup>2</sup></td><td>2<sup>1</sup></td><td>2<sup>0</sup></td></tr></table>
+<div>1 = acceso: il valore si somma · 0 = spento: non si somma. · 1 = مضاء: تُجمع قيمته · 0 = مطفأ: لا تُجمع · 1 = 亮:加上数值 · 0 = 灭:不加。</div>
+<h2>Le formule · الصيغ · 公式</h2>
+<table><tr><th>Che cosa</th><th>Come · كيف · 怎么算</th></tr>
+<tr><td>Quanti colori · كم لونًا · 颜色数</td><td>2 × 2 × … × 2 (tante volte quanti sono i bit)</td></tr>
+<tr><td>Pixel · بكسل · 像素</td><td>larghezza × altezza</td></tr>
+<tr><td>Bit totali · البتات · 总位数</td><td>pixel × bit per pixel</td></tr>
+<tr><td>Byte · بايت · 字节</td><td>bit ÷ 8 (1 byte = 8 bit)</td></tr>
+<tr><td>KB, MB, GB</td><td>byte ÷ 1000 = KB · KB ÷ 1000 = MB · MB ÷ 1000 = GB</td></tr>
+<tr><td>Video · فيديو · 视频</td><td>MB di 1 immagine × fps = MB al secondo · × 60 = 1 minuto</td></tr>
+<tr><td>File in megabit · ميغابت · 兆位</td><td>MB × 8 = Mb</td></tr>
+<tr><td>Tempo di download · زمن التحميل · 下载时间</td><td>Mb ÷ Mbps = secondi · secondi ÷ 60 = minuti</td></tr>
+<tr><td>Streaming regge? · هل يتحمل البث؟ · 撑得住?</td><td>Mbps della linea ≥ Mbps del video → SI, altrimenti NO</td></tr>
+<tr><td>Dati verso il monitor · البيانات إلى الشاشة · 传到显示器</td><td>larghezza × altezza × 24 bit × fps ÷ 1.000.000 = Mbps (senza compressione)</td></tr></table>
+<h2>Un esempio già fatto (non è quello di nessuno) · مثال محلول · 一个做好的例子</h2>
+<table><tr><td>1920 × 1080 pixel, 24 bit</td><td>2.073.600 pixel · 49.766.400 bit · 6.220.800 byte · 6.220,8 KB · 6,2208 MB</td></tr>
+<tr><td>File 100 MB, linea 20 Mbps</td><td>100 × 8 = 800 Mb · 800 ÷ 20 = 40 secondi</td></tr></table>
+<div class="cap">Le velocità e le risoluzioni usate nella lezione sono ESEMPI, non dati reali. · السرعات والدقة المستخدمة أمثلة وليست بيانات حقيقية. · 课上用的速度和分辨率只是例子,不是真实数据。</div>
+</div></body></html>
