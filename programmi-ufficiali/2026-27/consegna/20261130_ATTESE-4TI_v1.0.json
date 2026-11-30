@@ -4,319 +4,319 @@
  "classe": "4TI",
  "anno": "IV",
  "file_scuola": "ALLEGATO A PFP 4°Tecnico Informatico 2026-2027 (Google Doc corso 63474)",
- "nota": "Elenco di INPUT di strumenti/togli_evidenziatura_allegato_a.py e di strumenti/confronto_allegato_a.py --attese: lo strumento usa SOLO le righe con classe_riga A; B e C restano evidenziate. Testo copiato dal Word del 02/11/2026; nessun nome di allievo. par_riferimento_02_11 e solo un riferimento: la ricerca avviene per competenza, annualita e testo.",
+ "nota": "Elenco di INPUT di strumenti/togli_evidenziatura_allegato_a.py e di strumenti/confronto_allegato_a.py --attese: lo strumento usa SOLO le righe con classe_riga A; B e C restano evidenziate. Testo copiato dalla copia scaricata dal docente il 30/11/2026 sera (~17:50); nessun nome di allievo. par_riferimento_sera_30_11 e solo un riferimento: la ricerca avviene per competenza, annualita e testo.",
  "righe": [
-  {
-   "comp": 7,
-   "testo": "Etica professionale: protezione dei dati, normativa, intelligenza artificiale nel lavoro",
-   "classe_riga": "C",
-   "par_riferimento_02_11": 346
-  },
-  {
-   "comp": 7,
-   "testo": "– Protezione dei dati e GDPR",
-   "classe_riga": "C",
-   "par_riferimento_02_11": 347
-  },
-  {
-   "comp": 7,
-   "testo": "– Normativa e codice etico",
-   "classe_riga": "C",
-   "par_riferimento_02_11": 348
-  },
-  {
-   "comp": 7,
-   "testo": "– Intelligenza artificiale: usi e limiti nel lavoro",
-   "classe_riga": "C",
-   "par_riferimento_02_11": 349
-  },
   {
    "comp": 13,
    "testo": "Progetto individuale: applicazione in Lazarus o architettura di rete, dall'analisi al rilascio, con controllo di versione",
    "classe_riga": "C",
-   "par_riferimento_02_11": 545
+   "par_riferimento_sera_30_11": 544
   },
   {
    "comp": 13,
    "testo": "– Sviluppo in Lazarus o progettazione della rete",
    "classe_riga": "C",
-   "par_riferimento_02_11": 547
+   "par_riferimento_sera_30_11": 546
   },
   {
    "comp": 13,
    "testo": "– Controllo di versione con Git",
    "classe_riga": "B",
-   "par_riferimento_02_11": 548
+   "par_riferimento_sera_30_11": 547
   },
   {
    "comp": 13,
    "testo": "– Collaudo e rilascio",
    "classe_riga": "C",
-   "par_riferimento_02_11": 549
+   "par_riferimento_sera_30_11": 548
   },
   {
    "comp": 13,
    "testo": "Documentazione tecnica: relazione, manuale utente, presentazione; Git e NotebookLM",
    "classe_riga": "C",
-   "par_riferimento_02_11": 550
+   "par_riferimento_sera_30_11": 549
   },
   {
    "comp": 13,
    "testo": "– Relazione tecnica",
    "classe_riga": "B",
-   "par_riferimento_02_11": 551
+   "par_riferimento_sera_30_11": 550
   },
   {
    "comp": 13,
    "testo": "– Manuale utente",
    "classe_riga": "C",
-   "par_riferimento_02_11": 552
+   "par_riferimento_sera_30_11": 551
   },
   {
    "comp": 13,
    "testo": "– Presentazione del progetto",
    "classe_riga": "A",
-   "par_riferimento_02_11": 553,
+   "par_riferimento_sera_30_11": 552,
    "fonte": "17/11/2026 h5 «Presentazione del progetto individuale» (registro v1.7, foglio «4TI Laboratorio professionale», col. AA; FIRMATA il 17/11 alle 11:19; ARGOMENTI riga 115)"
   },
   {
    "comp": 15,
    "testo": "Sicurezza dell'informazione: firewall, segmentazione, autenticazione, backup, phishing, intrusioni",
    "classe_riga": "C",
-   "par_riferimento_02_11": 624
+   "par_riferimento_sera_30_11": 623
   },
   {
    "comp": 15,
    "testo": "– Firewall e segmentazione della rete",
    "classe_riga": "C",
-   "par_riferimento_02_11": 625
+   "par_riferimento_sera_30_11": 624
   },
   {
    "comp": 15,
    "testo": "– Autenticazione, password e backup",
    "classe_riga": "C",
-   "par_riferimento_02_11": 626
+   "par_riferimento_sera_30_11": 625
   },
   {
    "comp": 15,
    "testo": "– Phishing e intrusioni: rilevamento e contromisure",
    "classe_riga": "C",
-   "par_riferimento_02_11": 627
+   "par_riferimento_sera_30_11": 626
+  },
+  {
+   "comp": 15,
+   "testo": "Etica professionale: protezione dei dati, normativa, intelligenza artificiale nel lavoro",
+   "classe_riga": "C",
+   "par_riferimento_sera_30_11": 628
+  },
+  {
+   "comp": 15,
+   "testo": "– Protezione dei dati e GDPR",
+   "classe_riga": "C",
+   "par_riferimento_sera_30_11": 629
+  },
+  {
+   "comp": 15,
+   "testo": "– Normativa e codice etico",
+   "classe_riga": "C",
+   "par_riferimento_sera_30_11": 630
+  },
+  {
+   "comp": 15,
+   "testo": "– Intelligenza artificiale: usi e limiti nel lavoro",
+   "classe_riga": "C",
+   "par_riferimento_sera_30_11": 631
   },
   {
    "comp": 16,
    "testo": "Modelli di riferimento ISO/OSI e TCP/IP: livelli, incapsulamento, viaggio di un pacchetto",
    "classe_riga": "C",
-   "par_riferimento_02_11": 654
+   "par_riferimento_sera_30_11": 658
   },
   {
    "comp": 16,
    "testo": "– I 7 livelli ISO/OSI",
    "classe_riga": "A",
-   "par_riferimento_02_11": 655,
+   "par_riferimento_sera_30_11": 659,
    "fonte": "06/10/2026 h5 «Modello ISO OSI: i sette livelli. QUIZ» (registro v1.7, foglio «4TI Laboratorio professionale», col. J), 20/10 h3 «Modello ISO OSI: ripasso dei 7 livelli» (col. N), 17/11 h3 «ISO OSI, IPv4 e subnetting: ripasso e quiz» (col. Y; FIRMATA il 17/11 alle 11:21); firma di ottobre non provata"
   },
   {
    "comp": 16,
    "testo": "– Il modello TCP/IP",
    "classe_riga": "B",
-   "par_riferimento_02_11": 656
+   "par_riferimento_sera_30_11": 660
   },
   {
    "comp": 16,
    "testo": "– Incapsulamento: il viaggio di un pacchetto, livello per livello",
    "classe_riga": "A",
-   "par_riferimento_02_11": 657,
+   "par_riferimento_sera_30_11": 661,
    "fonte": "20/10/2026 h4 «ISO OSI: verifica e incapsulamento» (registro v1.7, foglio «4TI Laboratorio professionale», col. O; firma non provata) e 17/11 h3 (col. Y; FIRMATA)"
   },
   {
    "comp": 16,
    "testo": "– Dispositivi di rete e livello di lavoro: hub, switch, access point, router, firewall",
    "classe_riga": "B",
-   "par_riferimento_02_11": 658
+   "par_riferimento_sera_30_11": 662
   },
   {
    "comp": 16,
    "testo": "– Indirizzo MAC e indirizzo IP",
    "classe_riga": "C",
-   "par_riferimento_02_11": 659
+   "par_riferimento_sera_30_11": 663
   },
   {
    "comp": 16,
    "testo": "– Trasporto: TCP e UDP, le porte dei servizi",
    "classe_riga": "C",
-   "par_riferimento_02_11": 660
+   "par_riferimento_sera_30_11": 664
   },
   {
    "comp": 16,
    "testo": "Mezzi di trasmissione: cavo in rame, fibra ottica, Wi-Fi",
    "classe_riga": "C",
-   "par_riferimento_02_11": 661
+   "par_riferimento_sera_30_11": 665
   },
   {
    "comp": 16,
    "testo": "– Cavi Cat 5e e Cat 6, connettore RJ45, fibra ottica",
    "classe_riga": "C",
-   "par_riferimento_02_11": 662
+   "par_riferimento_sera_30_11": 666
   },
   {
    "comp": 16,
    "testo": "– Standard Wi-Fi e bande 2,4 e 5 GHz",
    "classe_riga": "C",
-   "par_riferimento_02_11": 663
+   "par_riferimento_sera_30_11": 667
   },
   {
    "comp": 16,
    "testo": "– Velocità di trasmissione, banda e latenza",
    "classe_riga": "C",
-   "par_riferimento_02_11": 664
+   "par_riferimento_sera_30_11": 668
   },
   {
    "comp": 16,
    "testo": "Indirizzamento IPv4 e subnetting: maschera, gateway, DHCP, DNS",
    "classe_riga": "C",
-   "par_riferimento_02_11": 665
+   "par_riferimento_sera_30_11": 669
   },
   {
    "comp": 16,
    "testo": "– Indirizzo IPv4 e maschera di rete",
    "classe_riga": "A",
-   "par_riferimento_02_11": 666,
+   "par_riferimento_sera_30_11": 670,
    "fonte": "03/11/2026 h3 «Indirizzamento IPv4: rete e host» e h4 «IPv4 e subnetting: maschera e gateway» (registro v1.7, foglio «4TI Laboratorio professionale», col. T e U; FIRMATE il 03/11) e 10/11 h4 e h5 «Indirizzamento IPv4 e subnetting» (col. W, X; FIRMATE il 10/11 alle 10:25)"
   },
   {
    "comp": 16,
    "testo": "– Subnetting",
    "classe_riga": "A",
-   "par_riferimento_02_11": 667,
+   "par_riferimento_sera_30_11": 671,
    "fonte": "03/11/2026 h4 «IPv4 e subnetting: maschera e gateway» (col. U), 10/11 h4 e h5 «Indirizzamento IPv4 e subnetting» (col. W, X), 17/11 h3 «ISO OSI, IPv4 e subnetting: ripasso e quiz» (col. Y); FIRMATE"
   },
   {
    "comp": 16,
    "testo": "– Gateway, DHCP e DNS",
    "classe_riga": "B",
-   "par_riferimento_02_11": 668
+   "par_riferimento_sera_30_11": 672
   },
   {
    "comp": 16,
    "testo": "Diagnosi dei guasti di rete: il metodo del tecnico, dal livello fisico all'applicazione",
    "classe_riga": "C",
-   "par_riferimento_02_11": 669
+   "par_riferimento_sera_30_11": 673
   },
   {
    "comp": 16,
    "testo": "– Controlli per livello: cavo, collegamento, indirizzo IP, servizio",
    "classe_riga": "C",
-   "par_riferimento_02_11": 670
+   "par_riferimento_sera_30_11": 674
   },
   {
    "comp": 16,
    "testo": "– Strumenti di diagnosi: ipconfig, ping, verifica del DNS",
    "classe_riga": "C",
-   "par_riferimento_02_11": 671
+   "par_riferimento_sera_30_11": 675
   },
   {
    "comp": 16,
    "testo": "Progettazione di una rete in Cisco Packet Tracer: switch, router, VLAN, collaudo",
    "classe_riga": "C",
-   "par_riferimento_02_11": 672
+   "par_riferimento_sera_30_11": 676
   },
   {
    "comp": 16,
    "testo": "– Progetto logico della rete",
    "classe_riga": "C",
-   "par_riferimento_02_11": 673
+   "par_riferimento_sera_30_11": 677
   },
   {
    "comp": 16,
    "testo": "– Configurazione di switch, router e VLAN",
    "classe_riga": "C",
-   "par_riferimento_02_11": 674
+   "par_riferimento_sera_30_11": 678
   },
   {
    "comp": 16,
    "testo": "– Collaudo con il ping e documentazione",
    "classe_riga": "C",
-   "par_riferimento_02_11": 675
+   "par_riferimento_sera_30_11": 679
   },
   {
    "comp": 16,
    "testo": "Progetto individuale: applicazione in Lazarus o architettura di rete, dall'analisi al rilascio, con controllo di versione",
    "classe_riga": "C",
-   "par_riferimento_02_11": 676
+   "par_riferimento_sera_30_11": 680
   },
   {
    "comp": 16,
    "testo": "– Analisi dei requisiti e scelta del progetto",
    "classe_riga": "A",
-   "par_riferimento_02_11": 677,
+   "par_riferimento_sera_30_11": 681,
    "fonte": "20/10/2026 h5 «Progetto individuale: analisi requisiti» (registro v1.7, foglio «4TI Laboratorio professionale», col. P) e 06/10 h3 «Definizione del progetto individuale» (col. H); firma non provata (prima del 28/10)"
   },
   {
    "comp": 16,
    "testo": "– Sviluppo in Lazarus o progettazione della rete",
    "classe_riga": "C",
-   "par_riferimento_02_11": 678
+   "par_riferimento_sera_30_11": 682
   },
   {
    "comp": 16,
    "testo": "– Controllo di versione con Git",
    "classe_riga": "B",
-   "par_riferimento_02_11": 679
+   "par_riferimento_sera_30_11": 683
   },
   {
    "comp": 16,
    "testo": "– Collaudo e rilascio",
    "classe_riga": "C",
-   "par_riferimento_02_11": 680
+   "par_riferimento_sera_30_11": 684
   },
   {
    "comp": 14,
    "testo": "Progettazione di una rete in Cisco Packet Tracer: switch, router, VLAN, collaudo (si tiene se la classe ci arriva)",
    "classe_riga": "C",
-   "par_riferimento_02_11": 577
+   "par_riferimento_sera_30_11": 576
   },
   {
    "comp": 14,
    "testo": "– Progetto logico della rete",
    "classe_riga": "C",
-   "par_riferimento_02_11": 578
+   "par_riferimento_sera_30_11": 577
   },
   {
    "comp": 14,
    "testo": "– Configurazione di switch, router e VLAN",
    "classe_riga": "C",
-   "par_riferimento_02_11": 579
+   "par_riferimento_sera_30_11": 578
   },
   {
    "comp": 14,
    "testo": "– Collaudo con il ping e documentazione",
    "classe_riga": "C",
-   "par_riferimento_02_11": 580
+   "par_riferimento_sera_30_11": 579
   },
   {
    "comp": 14,
    "testo": "Progetto individuale: applicazione in Lazarus o architettura di rete, dall'analisi al rilascio, con controllo di versione",
    "classe_riga": "C",
-   "par_riferimento_02_11": 581
+   "par_riferimento_sera_30_11": 580
   },
   {
    "comp": 14,
    "testo": "– Sviluppo in Lazarus o progettazione della rete",
    "classe_riga": "C",
-   "par_riferimento_02_11": 583
+   "par_riferimento_sera_30_11": 582
   },
   {
    "comp": 14,
    "testo": "– Controllo di versione con Git",
    "classe_riga": "B",
-   "par_riferimento_02_11": 584
+   "par_riferimento_sera_30_11": 583
   },
   {
    "comp": 14,
    "testo": "– Collaudo e rilascio",
    "classe_riga": "C",
-   "par_riferimento_02_11": 585
+   "par_riferimento_sera_30_11": 584
   }
  ]
 }

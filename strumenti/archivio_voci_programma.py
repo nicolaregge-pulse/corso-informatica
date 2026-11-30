@@ -20,35 +20,44 @@ AQUI = Path(__file__).resolve().parent.parent
 PU = AQUI / "programmi-ufficiali"
 P27 = PU / "2026-27"
 ND = P27 / "nuovi-20261130"
+NS = P27 / "nuovi-20261130-sera"
 ETICHETTE = {"Regge", "Meles", "Panaccione", "Erba"}   # COME-SI-AGGIORNA-ALLEGATO-A.md 03.2
 
 # fonte -> (percorso, descrizione, pfp, mappa annualita -> (classe 2026-27, classe nell'anno dell'annualita))
 # Mappa classi: programma-svolto/_fonti-registro-2025-26/README.md (coorti) e tabella annualita di ogni file (A.F., corso).
 FONTI = [
-    dict(id="F1", path=P27 / "20261102_ALLEGATO_A__PFP_1_Operatore_Informatico_2026-2027.docx", etichetta="Word della scuola 02/11/2026, PFP 1", pfp=1,
+    dict(id="S1", ruolo="attuale", path=NS / "20261130_sera_ALLEGATO_A__PFP_1_Operatore_Informatico_2026-2027.docx", etichetta="STATO ATTUALE: file giusti scaricati dal Drive il 30/11/2026 sera (~17:50), PFP 1", pfp=1,
          classi={"I": ("1INF", "1INF")}),
-    dict(id="F2", path=P27 / "20261102_ALLEGATO_A__PFP_2_Operatore_Informatico_2026-2027.docx", etichetta="Word della scuola 02/11/2026, PFP 2", pfp=2,
+    dict(id="S2", ruolo="attuale", path=NS / "20261130_sera_ALLEGATO_A__PFP_2_Operatore_Informatico_2026-2027.docx", etichetta="STATO ATTUALE: Drive 30/11/2026 sera, PFP 2", pfp=2,
          classi={"I": ("2INF", "1INF"), "II": ("2INF", "2INF")}),
-    dict(id="F3", path=P27 / "20261102_ALLEGATO_A__PFP_3_Operatore_Informatico_2026-2027.docx", etichetta="Word della scuola 02/11/2026, PFP 3", pfp=3,
+    dict(id="S3", ruolo="attuale", path=NS / "20261130_sera_ALLEGATO_A__PFP_3_Operatore_Informatico_2026-2027.docx", etichetta="STATO ATTUALE: Drive 30/11/2026 sera, PFP 3", pfp=3,
          classi={"I": ("3INF", "1INF"), "II": ("3INF", "2INF"), "III": ("3INF", "3INF")}),
-    dict(id="F4", path=P27 / "20261102_ALLEGATO_A__PFP_4_Tecnico_Informatico_2026-2027.docx", etichetta="Word della scuola 02/11/2026, PFP 4", pfp=4,
+    dict(id="S4", ruolo="attuale", path=NS / "20261130_sera_ALLEGATO_A__PFP_4_Tecnico_Informatico_2026-2027.docx", etichetta="STATO ATTUALE: Drive 30/11/2026 sera, PFP 4", pfp=4,
          classi={"IV": ("4TI", "4TI")}),
-    dict(id="D1", path=ND / "20261130_ALLEGATO_A__PFP_1_Operatore_Informatico_2025-2026_DRIVE.docx", etichetta="File DRIVE 2025-26 (scaricato 30/11/2026), PFP 1", pfp=1,
-         classi={"I": ("2INF", "1INF"), "II": ("2INF", "2INF"), "III": ("2INF", "3INF")}),
-    dict(id="D2", path=ND / "20261130_ALLEGATO_A__PFP_2_Operatore_Informatico_2025-2026_DRIVE.docx", etichetta="File DRIVE 2025-26 (scaricato 30/11/2026), PFP 2", pfp=2,
+    dict(id="F1", ruolo="storico", path=P27 / "20261102_ALLEGATO_A__PFP_1_Operatore_Informatico_2026-2027.docx", etichetta="RIFERIMENTO STORICO: Word della scuola 02/11/2026, PFP 1", pfp=1,
+         classi={"I": ("1INF", "1INF")}),
+    dict(id="F2", ruolo="storico", path=P27 / "20261102_ALLEGATO_A__PFP_2_Operatore_Informatico_2026-2027.docx", etichetta="RIFERIMENTO STORICO: Word della scuola 02/11/2026, PFP 2", pfp=2,
+         classi={"I": ("2INF", "1INF"), "II": ("2INF", "2INF")}),
+    dict(id="F3", ruolo="storico", path=P27 / "20261102_ALLEGATO_A__PFP_3_Operatore_Informatico_2026-2027.docx", etichetta="RIFERIMENTO STORICO: Word della scuola 02/11/2026, PFP 3", pfp=3,
          classi={"I": ("3INF", "1INF"), "II": ("3INF", "2INF"), "III": ("3INF", "3INF")}),
-    dict(id="D3", path=ND / "20261130_ALLEGATO_A__PFP_3_Operatore_Informatico_2025-2026_DRIVE.docx", etichetta="File DRIVE 2025-26 (scaricato 30/11/2026), PFP 3", pfp=3,
+    dict(id="F4", ruolo="storico", path=P27 / "20261102_ALLEGATO_A__PFP_4_Tecnico_Informatico_2026-2027.docx", etichetta="RIFERIMENTO STORICO: Word della scuola 02/11/2026, PFP 4", pfp=4,
+         classi={"IV": ("4TI", "4TI")}),
+    dict(id="D1", ruolo="precedente", path=ND / "20261130_ALLEGATO_A__PFP_1_Operatore_Informatico_2025-2026_DRIVE.docx", etichetta="File DRIVE 2025-26 (scaricato 30/11/2026), PFP 1 (differisce dall'originale R1)", pfp=1,
+         classi={"I": ("2INF", "1INF"), "II": ("2INF", "2INF"), "III": ("2INF", "3INF")}),
+    dict(id="D2", ruolo="precedente", path=PU / "ALLEGATO-A_PFP2_Operatore_2025-26.docx", etichetta="ORIGINALE 2025-26 (programmi-ufficiali/), PFP 2", pfp=2,
+         classi={"I": ("3INF", "1INF"), "II": ("3INF", "2INF"), "III": ("3INF", "3INF")}),
+    dict(id="D3", ruolo="precedente", path=PU / "ALLEGATO-A_PFP3_Operatore_2025-26.docx", etichetta="ORIGINALE 2025-26 (programmi-ufficiali/), PFP 3", pfp=3,
          classi={"I": ("4TI", "1INF"), "II": ("4TI", "2INF"), "III": ("4TI", "3INF")}),
-    dict(id="D4", path=ND / "20261130_ALLEGATO_A__PFP_4_Tecnico_Informatico_2025-2026_DRIVE.docx", etichetta="File DRIVE 2025-26 (scaricato 30/11/2026), PFP 4 (coorte 4TI del 2025-26, gia uscita)", pfp=4,
+    dict(id="D4", ruolo="precedente", path=PU / "ALLEGATO-A_PFP4_Tecnico_2025-26.docx", etichetta="ORIGINALE 2025-26 (programmi-ufficiali/), PFP 4 (coorte 4TI del 2025-26, gia uscita)", pfp=4,
          classi={"IV": ("(coorte 2025-26 uscita)", "4TI")}),
-    dict(id="R1", path=PU / "ALLEGATO-A_PFP1_Operatore_2025-26.docx", etichetta="File 2025-26 in programmi-ufficiali/ (PFP 1, versione diversa dal DRIVE)", pfp=1,
+    dict(id="R1", ruolo="precedente", path=PU / "ALLEGATO-A_PFP1_Operatore_2025-26.docx", etichetta="ORIGINALE 2025-26 (programmi-ufficiali/), PFP 1 (versione diversa dal file DRIVE D1)", pfp=1,
          classi={"I": ("2INF", "1INF"), "II": ("2INF", "2INF"), "III": ("2INF", "3INF")}),
 ]
 # copie identiche (md5) di file gia archiviati: solo elencate
 COPIE = [
-    (PU / "ALLEGATO-A_PFP2_Operatore_2025-26.docx", "D2"),
-    (PU / "ALLEGATO-A_PFP3_Operatore_2025-26.docx", "D3"),
-    (PU / "ALLEGATO-A_PFP4_Tecnico_2025-26.docx", "D4"),
+    (ND / "20261130_ALLEGATO_A__PFP_2_Operatore_Informatico_2025-2026_DRIVE.docx", "D2"),
+    (ND / "20261130_ALLEGATO_A__PFP_3_Operatore_Informatico_2025-2026_DRIVE.docx", "D3"),
+    (ND / "20261130_ALLEGATO_A__PFP_4_Tecnico_Informatico_2025-2026_DRIVE.docx", "D4"),
 ]
 NON_LETTI = [  # elencati, non archiviati voce per voce
     (P27 / "originali-20261014", "Word della scuola del 14/10/2026 (prima del verde nostro): non riletti voce per voce, non provato che il testo sia identico al 02/11"),
@@ -154,7 +163,7 @@ def costruisci(out):
                 fonti=[], copie_identiche=[], non_letti=[], voci=[], etichette=[], celle=[])
     for f in FONTI:
         if not f["path"].exists():
-            arch["fonti"].append(dict(id=f["id"], percorso=str(f["path"].relative_to(AQUI)), errore="NON TROVATO"))
+            arch["fonti"].append(dict(id=f["id"], ruolo=f["ruolo"], percorso=str(f["path"].relative_to(AQUI)), errore="NON TROVATO"))
             continue
         af, v, e, c = leggi_docx(f)
         for x in v + e:
@@ -163,7 +172,7 @@ def costruisci(out):
         for x in c:
             cl = f["classi"].get(x["annualita"], ("?", "?"))
             x["classe_2026_27"], x["classe_nell_anno"] = cl
-        arch["fonti"].append(dict(id=f["id"], percorso=str(f["path"].relative_to(AQUI)), md5=md5(f["path"]), etichetta=f["etichetta"], pfp=f["pfp"],
+        arch["fonti"].append(dict(id=f["id"], ruolo=f["ruolo"], percorso=str(f["path"].relative_to(AQUI)), md5=md5(f["path"]), etichetta=f["etichetta"], pfp=f["pfp"],
                                   annualita={k: dict(a, classe_2026_27=f["classi"].get(k, ("?", "?"))[0], classe_nell_anno=f["classi"].get(k, ("?", "?"))[1]) for k, a in af.items()},
                                   n_voci=len(v), n_etichette=len(e), data_file="%s" % D.datetime.fromtimestamp(f["path"].stat().st_mtime).strftime("%Y-%m-%d")))
         arch["voci"] += v
@@ -174,8 +183,41 @@ def costruisci(out):
         arch["copie_identiche"].append(dict(percorso=str(p.relative_to(AQUI)), identica_a=fid, md5=md5(p) if p.exists() else None, md5_uguale=(p.exists() and ids.get(fid, {}).get("md5") == md5(p))))
     for p, nota in NON_LETTI:
         arch["non_letti"].append(dict(percorso=str(p.relative_to(AQUI)), nota=nota, esiste=p.exists()))
+    arch["differenze_stato"] = differenze_stato(arch)
     out.write_text(json.dumps(arch, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return arch
+
+
+def differenze_stato(arch):
+    """02/11 (F) contro stato attuale (S): per file, voci uguali, solo nell'uno o nell'altro, colore cambiato. Nessun nome di allievo."""
+    out = {}
+    for f, sx in (("F1", "S1"), ("F2", "S2"), ("F3", "S3"), ("F4", "S4")):
+        a = collections.defaultdict(list)
+        b = collections.defaultdict(list)
+        for v in arch["voci"] + arch["etichette"]:
+            k = (v["annualita"], v["competenza"], v["docente"])
+            if v["fonte"] == f:
+                a[k].append((norm(v["testo"]), v["evidenziazione"]))
+            elif v["fonte"] == sx:
+                b[k].append((norm(v["testo"]), v["evidenziazione"]))
+        r = dict(solo_0211=0, solo_sera=0, colore_cambiato=0, uguali=0, esempi=[])
+        for k in set(a) | set(b):
+            ta, tb = collections.Counter(t for t, c in a[k]), collections.Counter(t for t, c in b[k])
+            r["solo_0211"] += sum((ta - tb).values())
+            r["solo_sera"] += sum((tb - ta).values())
+            ca = {}
+            for t, c in a[k]:
+                ca.setdefault(t, c)
+            for t, c in b[k]:
+                if t in ca:
+                    if ca[t] != c:
+                        r["colore_cambiato"] += 1
+                        if len(r["esempi"]) < 12:
+                            r["esempi"].append(dict(annualita=k[0], competenza=k[1], docente=k[2], testo=t[:80], da=ca[t], a=c))
+                    else:
+                        r["uguali"] += 1
+        out["%s->%s" % (f, sx)] = r
+    return out
 
 
 def carica(p):

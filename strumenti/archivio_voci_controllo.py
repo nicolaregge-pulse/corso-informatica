@@ -20,7 +20,7 @@ import archivio_voci_programma as A   # noqa: E402
 
 RIS = Path(os.environ.get("ARGOMENTI_RISERVATO", "/home/user/corso-informatica-riservato"))
 ARCH = A.P27 / "ARCHIVIO-VOCI-PROGRAMMA-v1.0.json"
-CORRENTE = {"1INF": ("F1", "I"), "2INF": ("F2", "II"), "3INF": ("F3", "III"), "4TI": ("F4", "IV")}   # file e annualita 2026-27
+CORRENTE = {"1INF": ("S1", "I"), "2INF": ("S2", "II"), "3INF": ("S3", "III"), "4TI": ("S4", "IV")}   # stato attuale (Drive 30/11 sera)   # file e annualita 2026-27
 STOP = set("di a da in con su per tra fra il lo la i gli le un uno una e ed o ma che del dello della dei degli delle al allo alla ai agli alle dal dallo dalla dai dagli dalle nel nello nella nei negli nelle sul sullo sulla sui sugli sulle col non si come anche piu sono essere uso uti".split())
 
 

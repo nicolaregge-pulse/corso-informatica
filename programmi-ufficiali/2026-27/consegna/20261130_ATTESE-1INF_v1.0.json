@@ -4,397 +4,397 @@
  "classe": "1INF",
  "anno": "I",
  "file_scuola": "ALLEGATO A PFP 1°Operatore Informatico 2026-2027",
- "nota": "Elenco di INPUT di strumenti/togli_evidenziatura_allegato_a.py e di strumenti/confronto_allegato_a.py --attese: lo strumento usa SOLO le righe con classe_riga A; B e C restano evidenziate. Testo copiato dal Word del 02/11/2026; nessun nome di allievo. par_riferimento_02_11 e solo un riferimento: la ricerca avviene per competenza, annualita e testo.",
+ "nota": "Elenco di INPUT di strumenti/togli_evidenziatura_allegato_a.py e di strumenti/confronto_allegato_a.py --attese: lo strumento usa SOLO le righe con classe_riga A; B e C restano evidenziate. Testo copiato dalla copia scaricata dal docente il 30/11/2026 sera (~17:50); nessun nome di allievo. par_riferimento_sera_30_11 e solo un riferimento: la ricerca avviene per competenza, annualita e testo.",
  "righe": [
   {
    "comp": 8,
    "testo": "Rappresentazione dell'informazione: bit, byte, sistemi di numerazione binario, decimale ed esadecimale, codifica dei caratteri",
    "classe_riga": "C",
-   "par_riferimento_02_11": 330
+   "par_riferimento_sera_30_11": 348
   },
   {
    "comp": 8,
    "testo": "– Sistema esadecimale",
    "classe_riga": "C",
-   "par_riferimento_02_11": 333
+   "par_riferimento_sera_30_11": 351
   },
   {
    "comp": 8,
    "testo": "– Codifica dei caratteri: ASCII e Unicode",
    "classe_riga": "A",
-   "par_riferimento_02_11": 334,
+   "par_riferimento_sera_30_11": 352,
    "fonte": "30/10/2026 h1 «Unicode, codice ASCII, interi e stringhe» (registro v1.7, foglio «1INF Tecnologia professionale», col. P; FIRMATA il 30/10 alle 08:42, FIRME-REGISTRO §03)"
   },
   {
    "comp": 8,
    "testo": "Sicurezza informatica e privacy: regolamento degli strumenti digitali, intelligenza artificiale generativa, deepfake",
    "classe_riga": "C",
-   "par_riferimento_02_11": 335
+   "par_riferimento_sera_30_11": 353
   },
   {
    "comp": 8,
    "testo": "– Deepfake di voce e volto: riconoscimento e prevenzione",
    "classe_riga": "B",
-   "par_riferimento_02_11": 337
+   "par_riferimento_sera_30_11": 355
   },
   {
    "comp": 8,
    "testo": "– Trattamento delle immagini e privacy",
    "classe_riga": "B",
-   "par_riferimento_02_11": 338
+   "par_riferimento_sera_30_11": 356
   },
   {
    "comp": 12,
    "testo": "Algoritmi e logica: diagrammi di flusso, programmazione visuale a blocchi, algebra di Boole",
    "classe_riga": "C",
-   "par_riferimento_02_11": 531
+   "par_riferimento_sera_30_11": 549
   },
   {
    "comp": 12,
    "testo": "– Diagrammi di flusso",
    "classe_riga": "C",
-   "par_riferimento_02_11": 532
+   "par_riferimento_sera_30_11": 550
   },
   {
    "comp": 12,
    "testo": "– Programmazione visuale a blocchi",
    "classe_riga": "C",
-   "par_riferimento_02_11": 533
+   "par_riferimento_sera_30_11": 551
   },
   {
    "comp": 12,
    "testo": "– Porte logiche AND, OR, NOT",
    "classe_riga": "C",
-   "par_riferimento_02_11": 534
+   "par_riferimento_sera_30_11": 552
   },
   {
    "comp": 12,
    "testo": "Terminologia tecnica di settore: glossario multilingue",
    "classe_riga": "C",
-   "par_riferimento_02_11": 535
+   "par_riferimento_sera_30_11": 553
   },
   {
    "comp": 12,
    "testo": "– Glossario tecnico personale (almeno 50 termini)",
    "classe_riga": "C",
-   "par_riferimento_02_11": 536
+   "par_riferimento_sera_30_11": 554
   },
   {
    "comp": 12,
    "testo": "– Terminologia inglese dell'informatica",
    "classe_riga": "C",
-   "par_riferimento_02_11": 537
+   "par_riferimento_sera_30_11": 555
   },
   {
    "comp": 12,
    "testo": "Figure professionali e processi del settore ICT",
    "classe_riga": "C",
-   "par_riferimento_02_11": 538
+   "par_riferimento_sera_30_11": 556
   },
   {
    "comp": 12,
    "testo": "– Profili professionali dell'informatica",
    "classe_riga": "C",
-   "par_riferimento_02_11": 539
+   "par_riferimento_sera_30_11": 557
   },
   {
    "comp": 12,
    "testo": "– Competenze richieste all'operatore informatico",
    "classe_riga": "C",
-   "par_riferimento_02_11": 540
+   "par_riferimento_sera_30_11": 558
   },
   {
    "comp": 13,
    "testo": "Architettura del PC: componenti, configurazione a budget, assemblaggio e disassemblaggio",
    "classe_riga": "B",
-   "par_riferimento_02_11": 650
+   "par_riferimento_sera_30_11": 668
   },
   {
    "comp": 13,
    "testo": "– Modello di Von Neumann: CPU, RAM, memorie di massa, scheda madre",
    "classe_riga": "A",
-   "par_riferimento_02_11": 651,
+   "par_riferimento_sera_30_11": 669,
    "fonte": "12/11/2026 h6 «Von Neumann: CPU, RAM, memorie di massa» (registro v1.7, foglio «1INF Tecnologia professionale», col. S; FIRMATA il 12/11 alle 13:49; ARGOMENTI riga 100)"
   },
   {
    "comp": 13,
    "testo": "– Configurazione di un PC a budget e documentazione tecnica",
    "classe_riga": "A",
-   "par_riferimento_02_11": 653,
+   "par_riferimento_sera_30_11": 671,
    "fonte": "18/11/2026 h1 «Configurazione di un PC a budget» e h2 «PC a budget: prove e documentazione» (registro v1.7, foglio «1INF Impresa simulata (LAB)», col. B e C; FIRMATE il 18/11 alle 08:28)"
   },
   {
    "comp": 13,
    "testo": "– Assemblaggio e disassemblaggio di un PC",
    "classe_riga": "B",
-   "par_riferimento_02_11": 654
+   "par_riferimento_sera_30_11": 672
   },
   {
    "comp": 13,
    "testo": "Reti locali domestiche e manutenzione ordinaria del PC",
    "classe_riga": "A",
-   "par_riferimento_02_11": 655,
+   "par_riferimento_sera_30_11": 673,
    "fonte": "intestazione del modulo: le sue tre sotto-voci sono tutte A"
   },
   {
    "comp": 13,
    "testo": "– Dispositivi di rete: modem, router, access point Wi-Fi",
    "classe_riga": "A",
-   "par_riferimento_02_11": 656,
+   "par_riferimento_sera_30_11": 674,
    "fonte": "13/11/2026 h5 «Reti locali domestiche: modem e router» (registro v1.7, foglio «1INF Laboratorio professionale», col. AW; FIRMATA il 13/11 alle 12:19; ARGOMENTI riga 103)"
   },
   {
    "comp": 13,
    "testo": "– Manutenzione ordinaria e preventiva",
    "classe_riga": "A",
-   "par_riferimento_02_11": 657,
+   "par_riferimento_sera_30_11": 675,
    "fonte": "18/11/2026 h3 «Manutenzione ordinaria e preventiva» (registro v1.7, foglio «1INF Laboratorio professionale», col. AY; FIRMATA il 18/11 alle 08:29)"
   },
   {
    "comp": 13,
    "testo": "– Diagnosi dei guasti: metodo e fasi",
    "classe_riga": "A",
-   "par_riferimento_02_11": 658,
+   "par_riferimento_sera_30_11": 676,
    "fonte": "20/11/2026 h4 «Diagnosi dei guasti: metodo e fasi» (foglio «Ore 20-11 e 30-11», riga 5; FIRMA ✓ letta alle 10:45; ARGOMENTI riga 124)"
   },
   {
    "comp": 14,
    "testo": "Sicurezza sul lavoro: le 16 lezioni del corso ufficiale; sicurezza dei dati e degli account",
    "classe_riga": "C",
-   "par_riferimento_02_11": 684
+   "par_riferimento_sera_30_11": 702
   },
   {
    "comp": 14,
    "testo": "– 1ª ora: concetti di rischio e danno",
    "classe_riga": "A",
-   "par_riferimento_02_11": 685,
+   "par_riferimento_sera_30_11": 703,
    "fonte": "22/10/2026 h6 «Sicurezza: pericolo, danno e rischio» (registro v1.7, foglio «1INF Sicurezza professionale», col. G; titolo della direzione; firma non provata, prima del 28/10)"
   },
   {
    "comp": 14,
    "testo": "– 2ª ora: prevenzione e protezione",
    "classe_riga": "A",
-   "par_riferimento_02_11": 686,
+   "par_riferimento_sera_30_11": 704,
    "fonte": "29/10/2026 h6 «Sicurezza ora 2 e 3 : prevenzione e protezione e ORG» (registro v1.7, foglio «1INF Sicurezza professionale», col. H; FIRMATA il 29/10 alle 10:33)"
   },
   {
    "comp": 14,
    "testo": "– 3ª ora: organizzazione della prevenzione aziendale",
    "classe_riga": "A",
-   "par_riferimento_02_11": 687,
+   "par_riferimento_sera_30_11": 705,
    "fonte": "29/10/2026 h6 «Sicurezza ora 2 e 3 : prevenzione e protezione e ORG» (col. H; ARGOMENTI riga 70: fatte la 2ª e la 3ª ora)"
   },
   {
    "comp": 14,
    "testo": "– 4ª ora: organi di vigilanza, controllo e assistenza",
    "classe_riga": "B",
-   "par_riferimento_02_11": 688
+   "par_riferimento_sera_30_11": 706
   },
   {
    "comp": 14,
    "testo": "– 5ª ora: rischio infortuni",
    "classe_riga": "B",
-   "par_riferimento_02_11": 689
+   "par_riferimento_sera_30_11": 707
   },
   {
    "comp": 14,
    "testo": "– 6ª ora: rischi meccanici ed elettrici generali",
    "classe_riga": "B",
-   "par_riferimento_02_11": 690
+   "par_riferimento_sera_30_11": 708
   },
   {
    "comp": 14,
    "testo": "– 7ª ora: macchine e attrezzature",
    "classe_riga": "C",
-   "par_riferimento_02_11": 691
+   "par_riferimento_sera_30_11": 709
   },
   {
    "comp": 14,
    "testo": "– 8ª ora: cadute dall'alto, esplosione, rischi chimici, nebbie, oli, fumi, vapori, polveri",
    "classe_riga": "C",
-   "par_riferimento_02_11": 692
+   "par_riferimento_sera_30_11": 710
   },
   {
    "comp": 14,
    "testo": "– 9ª ora: rischi cancerogeni e biologici",
    "classe_riga": "C",
-   "par_riferimento_02_11": 693
+   "par_riferimento_sera_30_11": 711
   },
   {
    "comp": 14,
    "testo": "– 10ª ora: radiazioni e rischi fisici, rumore, vibrazioni",
    "classe_riga": "C",
-   "par_riferimento_02_11": 694
+   "par_riferimento_sera_30_11": 712
   },
   {
    "comp": 14,
    "testo": "– 11ª ora: microclima, illuminazione, videoterminali",
    "classe_riga": "C",
-   "par_riferimento_02_11": 695
+   "par_riferimento_sera_30_11": 713
   },
   {
    "comp": 14,
    "testo": "– 12ª ora: DPI, organizzazione e ambiente di lavoro, stress lavoro-correlato",
    "classe_riga": "C",
-   "par_riferimento_02_11": 696
+   "par_riferimento_sera_30_11": 714
   },
   {
    "comp": 14,
    "testo": "– 13ª ora: movimentazione manuale dei carichi e delle merci",
    "classe_riga": "C",
-   "par_riferimento_02_11": 697
+   "par_riferimento_sera_30_11": 715
   },
   {
    "comp": 14,
    "testo": "– 14ª ora: segnaletica ed emergenza",
    "classe_riga": "C",
-   "par_riferimento_02_11": 698
+   "par_riferimento_sera_30_11": 716
   },
   {
    "comp": 14,
    "testo": "– 15ª ora: rischio incendi, procedure di esodo, procedure di sicurezza",
    "classe_riga": "C",
-   "par_riferimento_02_11": 699
+   "par_riferimento_sera_30_11": 717
   },
   {
    "comp": 14,
    "testo": "– 16ª ora: primo soccorso, incendi e infortuni mancati",
    "classe_riga": "C",
-   "par_riferimento_02_11": 700
+   "par_riferimento_sera_30_11": 718
   },
   {
    "comp": 14,
    "testo": "– Sicurezza dei dati: password, account, lavoro salvato in modo sicuro",
    "classe_riga": "B",
-   "par_riferimento_02_11": 701
+   "par_riferimento_sera_30_11": 719
   },
   {
    "comp": 15,
    "testo": "Architettura del PC: componenti, configurazione a budget, assemblaggio e disassemblaggio",
    "classe_riga": "C",
-   "par_riferimento_02_11": 728
+   "par_riferimento_sera_30_11": 746
   },
   {
    "comp": 15,
    "testo": "– Modello di Von Neumann: CPU, RAM, memorie di massa, scheda madre",
    "classe_riga": "A",
-   "par_riferimento_02_11": 729,
+   "par_riferimento_sera_30_11": 747,
    "fonte": "12/11/2026 h6 «Von Neumann: CPU, RAM, memorie di massa» (col. S della Tecnologia; FIRMATA il 12/11 alle 13:49)"
   },
   {
    "comp": 15,
    "testo": "– Configurazione di un PC a budget e documentazione tecnica",
    "classe_riga": "A",
-   "par_riferimento_02_11": 731,
+   "par_riferimento_sera_30_11": 749,
    "fonte": "18/11/2026 h1 e h2 «Configurazione di un PC a budget», «PC a budget: prove e documentazione» (Impresa simulata B e C; FIRMATE il 18/11)"
   },
   {
    "comp": 15,
    "testo": "– Assemblaggio e disassemblaggio di un PC",
    "classe_riga": "B",
-   "par_riferimento_02_11": 732
+   "par_riferimento_sera_30_11": 750
   },
   {
    "comp": 15,
    "testo": "Programmazione a eventi con Lazarus (Free Pascal): form, componenti, proprietà, gestori di evento",
    "classe_riga": "C",
-   "par_riferimento_02_11": 737
+   "par_riferimento_sera_30_11": 755
   },
   {
    "comp": 15,
    "testo": "– IDE Lazarus: form e componenti",
    "classe_riga": "A",
-   "par_riferimento_02_11": 738,
+   "par_riferimento_sera_30_11": 756,
    "fonte": "28/10/2026 h1 «IDE Lazarus: form e componenti» (registro v1.7, foglio «1INF Laboratorio professionale», col. AG; FIRMATA il 28/10, FIRME-REGISTRO §01; ARGOMENTI riga 78)"
   },
   {
    "comp": 15,
    "testo": "– TButton, TEdit, TLabel e proprietà Caption",
    "classe_riga": "B",
-   "par_riferimento_02_11": 739
+   "par_riferimento_sera_30_11": 757
   },
   {
    "comp": 15,
    "testo": "– Gestore dell'evento OnClick",
    "classe_riga": "B",
-   "par_riferimento_02_11": 740
+   "par_riferimento_sera_30_11": 758
   },
   {
    "comp": 15,
    "testo": "File e file system: struttura ad albero delle cartelle, percorsi, estensioni, archiviazione locale, in rete e in cloud",
    "classe_riga": "C",
-   "par_riferimento_02_11": 741
+   "par_riferimento_sera_30_11": 759
   },
   {
    "comp": 15,
    "testo": "– Percorso assoluto e relativo",
    "classe_riga": "C",
-   "par_riferimento_02_11": 743
+   "par_riferimento_sera_30_11": 761
   },
   {
    "comp": 15,
    "testo": "– Estensioni e tipi di file",
    "classe_riga": "B",
-   "par_riferimento_02_11": 744
+   "par_riferimento_sera_30_11": 762
   },
   {
    "comp": 15,
    "testo": "– Copia, spostamento, ridenominazione ed eliminazione dei file",
    "classe_riga": "A",
-   "par_riferimento_02_11": 746,
+   "par_riferimento_sera_30_11": 764,
    "fonte": "13/11/2026 h4 «File e cartelle: copia, sposta, elimina» (registro v1.7, foglio «1INF Laboratorio professionale», col. AV; FIRMATA il 13/11 alle 12:19; ARGOMENTI riga 102)"
   },
   {
    "comp": 16,
    "testo": "Reti locali domestiche e manutenzione ordinaria del PC",
    "classe_riga": "A",
-   "par_riferimento_02_11": 772,
+   "par_riferimento_sera_30_11": 790,
    "fonte": "intestazione del modulo: le sue tre sotto-voci sono tutte A"
   },
   {
    "comp": 16,
    "testo": "– Dispositivi di rete: modem, router, access point Wi-Fi",
    "classe_riga": "A",
-   "par_riferimento_02_11": 773,
+   "par_riferimento_sera_30_11": 791,
    "fonte": "13/11/2026 h5 «Reti locali domestiche: modem e router» (col. AW; FIRMATA il 13/11 alle 12:19)"
   },
   {
    "comp": 16,
    "testo": "– Manutenzione ordinaria e preventiva",
    "classe_riga": "A",
-   "par_riferimento_02_11": 774,
+   "par_riferimento_sera_30_11": 792,
    "fonte": "18/11/2026 h3 «Manutenzione ordinaria e preventiva» (col. AY; FIRMATA il 18/11 alle 08:29)"
   },
   {
    "comp": 16,
    "testo": "– Diagnosi dei guasti: metodo e fasi",
    "classe_riga": "A",
-   "par_riferimento_02_11": 775,
+   "par_riferimento_sera_30_11": 793,
    "fonte": "20/11/2026 h4 «Diagnosi dei guasti: metodo e fasi» (foglio «Ore 20-11 e 30-11», riga 5; FIRMA ✓)"
   },
   {
    "comp": 17,
    "testo": "File e file system: struttura ad albero delle cartelle, percorsi, estensioni, archiviazione locale, in rete e in cloud",
    "classe_riga": "C",
-   "par_riferimento_02_11": 800
+   "par_riferimento_sera_30_11": 818
   },
   {
    "comp": 17,
    "testo": "– Percorso assoluto e relativo",
    "classe_riga": "C",
-   "par_riferimento_02_11": 802
+   "par_riferimento_sera_30_11": 820
   },
   {
    "comp": 17,
    "testo": "– Estensioni e tipi di file",
    "classe_riga": "B",
-   "par_riferimento_02_11": 803
+   "par_riferimento_sera_30_11": 821
   },
   {
    "comp": 17,
    "testo": "– Copia, spostamento, ridenominazione ed eliminazione dei file",
    "classe_riga": "A",
-   "par_riferimento_02_11": 805,
+   "par_riferimento_sera_30_11": 823,
    "fonte": "13/11/2026 h4 «File e cartelle: copia, sposta, elimina» (col. AV; FIRMATA il 13/11 alle 12:19)"
   }
  ]

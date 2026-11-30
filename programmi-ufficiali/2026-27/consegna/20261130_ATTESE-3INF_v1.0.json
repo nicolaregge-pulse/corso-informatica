@@ -4,255 +4,255 @@
  "classe": "3INF",
  "anno": "III",
  "file_scuola": "ALLEGATO A PFP 3°Operatore Informatico 2026-2027",
- "nota": "Elenco di INPUT di strumenti/togli_evidenziatura_allegato_a.py e di strumenti/confronto_allegato_a.py --attese: lo strumento usa SOLO le righe con classe_riga A; B e C restano evidenziate. Testo copiato dal Word del 02/11/2026; nessun nome di allievo. par_riferimento_02_11 e solo un riferimento: la ricerca avviene per competenza, annualita e testo.",
+ "nota": "Elenco di INPUT di strumenti/togli_evidenziatura_allegato_a.py e di strumenti/confronto_allegato_a.py --attese: lo strumento usa SOLO le righe con classe_riga A; B e C restano evidenziate. Testo copiato dalla copia scaricata dal docente il 30/11/2026 sera (~17:50); nessun nome di allievo. par_riferimento_sera_30_11 e solo un riferimento: la ricerca avviene per competenza, annualita e testo.",
  "righe": [
   {
    "comp": 8,
    "testo": "Sicurezza informatica e privacy: dati personali, diritto d'autore, licenze",
    "classe_riga": "C",
-   "par_riferimento_02_11": 628
+   "par_riferimento_sera_30_11": 643
   },
   {
    "comp": 8,
    "testo": "– Dati personali e GDPR",
    "classe_riga": "C",
-   "par_riferimento_02_11": 629
+   "par_riferimento_sera_30_11": 644
   },
   {
    "comp": 8,
    "testo": "– Diritto d'autore e licenze dei contenuti",
    "classe_riga": "C",
-   "par_riferimento_02_11": 630
+   "par_riferimento_sera_30_11": 645
   },
   {
    "comp": 8,
    "testo": "– Rispetto del lavoro altrui nel progetto condiviso",
    "classe_riga": "C",
-   "par_riferimento_02_11": 631
+   "par_riferimento_sera_30_11": 646
   },
   {
    "comp": 12,
    "testo": "Documentazione tecnica: manuale utente, relazione tecnica, note di rilascio, presentazione del progetto",
    "classe_riga": "C",
-   "par_riferimento_02_11": 939
+   "par_riferimento_sera_30_11": 954
   },
   {
    "comp": 12,
    "testo": "– Manuale utente",
    "classe_riga": "C",
-   "par_riferimento_02_11": 940
+   "par_riferimento_sera_30_11": 955
   },
   {
    "comp": 12,
    "testo": "– Relazione tecnica",
    "classe_riga": "C",
-   "par_riferimento_02_11": 941
+   "par_riferimento_sera_30_11": 956
   },
   {
    "comp": 12,
    "testo": "– Changelog e note di rilascio",
    "classe_riga": "C",
-   "par_riferimento_02_11": 942
+   "par_riferimento_sera_30_11": 957
   },
   {
    "comp": 12,
    "testo": "– Presentazione del progetto",
    "classe_riga": "C",
-   "par_riferimento_02_11": 943
+   "par_riferimento_sera_30_11": 958
   },
   {
    "comp": 12,
    "testo": "Esame di qualifica: prova tecnica e presentazione del proprio lavoro",
    "classe_riga": "C",
-   "par_riferimento_02_11": 944
+   "par_riferimento_sera_30_11": 959
   },
   {
    "comp": 12,
    "testo": "– Prova di qualifica",
    "classe_riga": "C",
-   "par_riferimento_02_11": 945
+   "par_riferimento_sera_30_11": 960
   },
   {
    "comp": 12,
    "testo": "– Presentazione tecnica del progetto",
    "classe_riga": "C",
-   "par_riferimento_02_11": 946
+   "par_riferimento_sera_30_11": 961
   },
   {
    "comp": 12,
    "testo": "– Colloquio tecnico con un'azienda",
    "classe_riga": "C",
-   "par_riferimento_02_11": 947
+   "par_riferimento_sera_30_11": 962
   },
   {
    "comp": 13,
    "testo": "Sviluppo di videogiochi con Godot Engine: GDScript, game loop, collisioni, dati in JSON",
    "classe_riga": "C",
-   "par_riferimento_02_11": 988
+   "par_riferimento_sera_30_11": 1031
   },
   {
    "comp": 13,
    "testo": "– Migrazione del progetto da HTML a Godot",
    "classe_riga": "B",
-   "par_riferimento_02_11": 989
+   "par_riferimento_sera_30_11": 1032
   },
   {
    "comp": 13,
    "testo": "– GDScript e game loop",
    "classe_riga": "B",
-   "par_riferimento_02_11": 990
+   "par_riferimento_sera_30_11": 1033
   },
   {
    "comp": 13,
    "testo": "– Collisioni, aree e punteggio",
    "classe_riga": "B",
-   "par_riferimento_02_11": 991
+   "par_riferimento_sera_30_11": 1034
   },
   {
    "comp": 13,
    "testo": "– Dati di configurazione in JSON",
    "classe_riga": "C",
-   "par_riferimento_02_11": 992
+   "par_riferimento_sera_30_11": 1035
   },
   {
    "comp": 14,
    "testo": "Sicurezza in laboratorio: postazione al videoterminale, protezione dei dati e degli account",
    "classe_riga": "C",
-   "par_riferimento_02_11": 1058
+   "par_riferimento_sera_30_11": 1101
   },
   {
    "comp": 14,
    "testo": "– Ergonomia della postazione al videoterminale",
    "classe_riga": "C",
-   "par_riferimento_02_11": 1059
+   "par_riferimento_sera_30_11": 1102
   },
   {
    "comp": 14,
    "testo": "– Protezione dei dati e degli account",
    "classe_riga": "C",
-   "par_riferimento_02_11": 1060
+   "par_riferimento_sera_30_11": 1103
   },
   {
    "comp": 15,
    "testo": "Sviluppo web: HTML5, CSS3, pubblicazione su GitHub Pages, portfolio delle competenze",
    "classe_riga": "A",
-   "par_riferimento_02_11": 1117,
+   "par_riferimento_sera_30_11": 1160,
    "fonte": "intestazione del modulo: le sue sotto-voci sono tutte già senza evidenziazione o A"
   },
   {
    "comp": 15,
    "testo": "– Portfolio delle competenze",
    "classe_riga": "A",
-   "par_riferimento_02_11": 1123,
+   "par_riferimento_sera_30_11": 1166,
    "fonte": "19/10/2026 h2 «Sviluppo web: portfolio delle competenze» (registro v1.7, foglio «3INF Laboratorio professionale», col. AA) e 16/11/2026 h3 «Sviluppo web: portfolio delle competenze» (col. BC; FIRMATA il 16/11 alle 09:41; ARGOMENTI riga 110)"
   },
   {
    "comp": 15,
    "testo": "Sviluppo di videogiochi con Godot Engine: GDScript, game loop, collisioni, dati in JSON",
    "classe_riga": "C",
-   "par_riferimento_02_11": 1124
+   "par_riferimento_sera_30_11": 1167
   },
   {
    "comp": 15,
    "testo": "– Migrazione del progetto da HTML a Godot",
    "classe_riga": "B",
-   "par_riferimento_02_11": 1125
+   "par_riferimento_sera_30_11": 1168
   },
   {
    "comp": 15,
    "testo": "– GDScript e game loop",
    "classe_riga": "B",
-   "par_riferimento_02_11": 1126
+   "par_riferimento_sera_30_11": 1169
   },
   {
    "comp": 15,
    "testo": "– Collisioni, aree e punteggio",
    "classe_riga": "B",
-   "par_riferimento_02_11": 1127
+   "par_riferimento_sera_30_11": 1170
   },
   {
    "comp": 15,
    "testo": "– Dati di configurazione in JSON",
    "classe_riga": "C",
-   "par_riferimento_02_11": 1128
+   "par_riferimento_sera_30_11": 1171
   },
   {
    "comp": 15,
    "testo": "Comunicazione digitale per il cliente: contenuti web e sito su GitHub Pages",
    "classe_riga": "C",
-   "par_riferimento_02_11": 1129
+   "par_riferimento_sera_30_11": 1172
   },
   {
    "comp": 15,
    "testo": "– Contenuti per il web",
    "classe_riga": "C",
-   "par_riferimento_02_11": 1130
+   "par_riferimento_sera_30_11": 1173
   },
   {
    "comp": 15,
    "testo": "– Sito per un cliente su GitHub Pages",
    "classe_riga": "B",
-   "par_riferimento_02_11": 1131
+   "par_riferimento_sera_30_11": 1174
   },
   {
    "comp": 16,
    "testo": "Reti locali: cablaggio RJ45, indirizzamento IP, simulazione con Cisco Packet Tracer",
    "classe_riga": "C",
-   "par_riferimento_02_11": 1183
+   "par_riferimento_sera_30_11": 1226
   },
   {
    "comp": 16,
    "testo": "– Cavo RJ45, standard T568B",
    "classe_riga": "C",
-   "par_riferimento_02_11": 1184
+   "par_riferimento_sera_30_11": 1227
   },
   {
    "comp": 16,
    "testo": "– Realizzazione e collaudo di una LAN con il ping",
    "classe_riga": "C",
-   "par_riferimento_02_11": 1185
+   "par_riferimento_sera_30_11": 1228
   },
   {
    "comp": 16,
    "testo": "– Indirizzamento IP",
    "classe_riga": "B",
-   "par_riferimento_02_11": 1186
+   "par_riferimento_sera_30_11": 1229
   },
   {
    "comp": 16,
    "testo": "– Simulazione con Packet Tracer",
    "classe_riga": "C",
-   "par_riferimento_02_11": 1187
+   "par_riferimento_sera_30_11": 1230
   },
   {
    "comp": 17,
    "testo": "Basi di dati: modello relazionale, tabelle, linguaggio SQL, analisi dei dati",
    "classe_riga": "C",
-   "par_riferimento_02_11": 1253
+   "par_riferimento_sera_30_11": 1296
   },
   {
    "comp": 17,
    "testo": "– Concetto di database",
    "classe_riga": "C",
-   "par_riferimento_02_11": 1254
+   "par_riferimento_sera_30_11": 1297
   },
   {
    "comp": 17,
    "testo": "– Tabelle, campi e chiavi",
    "classe_riga": "C",
-   "par_riferimento_02_11": 1255
+   "par_riferimento_sera_30_11": 1298
   },
   {
    "comp": 17,
    "testo": "– Interrogazioni SQL",
    "classe_riga": "C",
-   "par_riferimento_02_11": 1256
+   "par_riferimento_sera_30_11": 1299
   },
   {
    "comp": 17,
    "testo": "– Raccolta e analisi dei dati",
    "classe_riga": "C",
-   "par_riferimento_02_11": 1257
+   "par_riferimento_sera_30_11": 1300
   }
  ]
 }

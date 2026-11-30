@@ -44,7 +44,7 @@ Vale per i quattro file PFP della scuola (1INF, 2INF, 3INF, 4TI) e, con l'elenco
    2. Guarda in alto la data e l'ora dell'ultima modifica e chi l'ha fatta, e scrivile in chat.
    3. Scarica il file come Word (File, Scarica, Microsoft Word) e mandalo in chat subito.
 (b) **Claude, elabora e verifica.**
-   1. Confronta la copia fresca con il riferimento dei conti: `python3 strumenti/confronto_allegato_a.py --riferimento RIFERIMENTO.docx FRESCA.docx`. Se dice «NESSUNA modifica di altri» si va avanti. Se elenca differenze di altri, si guarda se toccano una riga A: se no, si va avanti (lo strumento cerca per testo); se sì, si rifà la classificazione di quella riga prima di elaborare.
+   1. Confronta la copia fresca con il riferimento dei conti (dal 30/11 sera: le copie di `programmi-ufficiali/2026-27/nuovi-20261130-sera/`): `python3 strumenti/confronto_allegato_a.py --riferimento RIFERIMENTO.docx FRESCA.docx`. Se dice «NESSUNA modifica di altri» si va avanti. Se elenca differenze di altri, si guarda se toccano una riga A: se no, si va avanti (lo strumento cerca per testo); se sì, si rifà la classificazione di quella riga prima di elaborare.
    2. Elabora: `python3 strumenti/togli_evidenziatura_allegato_a.py FRESCA.docx --attese ATTESE.json --out AAAAMMGG-HHMM_DOPO_<classe>.docx` (prima, a piacere, con `--dry-run` per vedere l'elenco).
    3. La verifica automatica è dentro lo strumento (`confronto_allegato_a.py --attese`): testo identico, cambiate solo le righe attese, nessun'altra riga ricolorata (nemmeno degli altri docenti), nessuna riga attesa rimasta evidenziata. Se non è «OK», il file non viene scritto.
    4. Rimanda il file con SendUserFile, con il rapporto in poche righe («tolte N righe, testo identico, nessun'altra riga cambiata») e l'ora dell'ultima modifica annotata dal docente.
@@ -77,7 +77,7 @@ Si concorda l'ora prima (messaggio al coordinatore), si avvisa quando si inizia 
 2. `python3 strumenti/confronto_allegato_a.py --attese ATTESE.json PRIMA.docx DOPO.docx` (v1.1): il controllo DOPO, anche sulla copia ricaricata. Le modalità `PRIMA DOPO` e `--riferimento` sono quelle della v1.6.
 3. `python3 strumenti/prova_togli_evidenziatura_allegato_a.py`: prova automatica su una copia generata con python-docx (non è un file della scuola): 9 prove su 9 superate il 30/11/2026 (righe tolte, verde dell'anno scorso e altro docente invariati, riga di altro docente o dell'anno scorso rifiutata, riga ricolorata, testo cambiato o riga rimasta evidenziata rilevati, file esistente non sovrascritto).
 4. `python3 strumenti/annualita_pfp.py FILE.docx`: righe, giallo e verde per annualità (01.9).
-5. Prova sul Word del 02/11/2026 (copie nella cartella di lavoro, non file della scuola): 1INF tolte 19 righe, 2INF 14, 3INF 2, 4TI 6; ogni volta «OK: TESTO IDENTICO, …, nessun'altra riga ricolorata»; nel 2INF le 90 righe verdi dell'anno scorso sono rimaste al loro posto. Riprovate le modalità della v1.6 sulle copie `_v2`: 2INF 94 righe, 3INF 84 righe, come prima.
+5. Prova sulle 4 copie scaricate dal docente il 30/11/2026 sera, ~17:50 (`nuovi-20261130-sera/`, copie nella cartella di lavoro, i file originali non sono toccati) e sul Word del 02/11/2026: 1INF tolte 19 righe, 2INF 14, 3INF 2, 4TI 6; ogni volta «OK: TESTO IDENTICO, …, nessun'altra riga ricolorata»; nel 2INF le 90 righe verdi dell'anno scorso sono rimaste al loro posto. Riprovate le modalità della v1.6 sulle copie `_v2`: 2INF 94 righe, 3INF 84 righe, come prima.
 
 ## 03 Che cosa controlla lo script da solo
 

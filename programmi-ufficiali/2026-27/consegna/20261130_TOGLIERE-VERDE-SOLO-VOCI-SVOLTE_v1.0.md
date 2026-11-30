@@ -11,18 +11,18 @@
    2. **B** = dubbia, la decide il docente (il motivo è scritto riga per riga): per ora resta evidenziata.
    3. **C** = nessun titolo del registro la ricalca: resta evidenziata.
 4. **Mai toccati:** le righe degli altri docenti (qualunque colore abbia ognuna), il verde delle annualità vecchie, le etichette «Regge», il testo di qualunque riga. Un modulo (riga intestazione) perde l'evidenziazione solo quando tutte le sue sotto-voci sono svolte.
-5. **Fonti lette (originali):** il Word della scuola del 02/11/2026 15:55 (solo come riferimento), `REGISTRO-COMPLESSIVO-DIDAWEB-2026-27-v1.7.xlsx` (intestazioni di data, ora e titolo di ogni lezione, foglio per foglio, compreso «Ore 20-11 e 30-11»), `ARGOMENTI-SVOLTI-2026-27.md` v1.24, `FIRME-REGISTRO-2026-27.md` v3.18. «Firmata» = FIRMA ✓ o data e ora di firma in `FIRME-REGISTRO-2026-27.md`; per le lezioni dal 15/09 al 27/10 non c'è nessuna prova di firma (audit del 30/11): la riga porta «firma non provata» ma il titolo è sul registro.
+5. **Fonti lette (originali):** le 4 copie scaricate dal docente dal Drive il 30/11/2026 sera, ~17:50 (`programmi-ufficiali/2026-27/nuovi-20261130-sera/`, file di lavoro: annualità 2026-27 verificata con `annualita_pfp.py`; il Word del 02/11/2026 è solo riferimento: le righe di Regge sono identiche, cambia solo la 4TI con «Etica professionale» spostata nella competenza 15), `REGISTRO-COMPLESSIVO-DIDAWEB-2026-27-v1.7.xlsx` (intestazioni di data, ora e titolo di ogni lezione, foglio per foglio, compreso «Ore 20-11 e 30-11»), `ARGOMENTI-SVOLTI-2026-27.md` v1.24, `FIRME-REGISTRO-2026-27.md` v3.18. «Firmata» = FIRMA ✓ o data e ora di firma in `FIRME-REGISTRO-2026-27.md`; per le lezioni dal 15/09 al 27/10 non c'è nessuna prova di firma (audit del 30/11): la riga porta «firma non provata» ma il titolo è sul registro.
 6. **Le righe senza etichetta che NON sono di Regge** (secondo `registro-allegati.json`) non sono contate né toccate: 1INF competenza 8, 15 righe («Esposizione delle regole aula informatica…», «Google Drive…», «Canva…» e simili); 3INF competenza 8, 12 righe («Esposizione regole di laboratorio…», «Creazione aggiornamento CV…» e simili).
 
 ## 02 Conti finali
 
-| File | Classe | Righe evidenziate di Regge nel 2026-27 (voci e moduli) | A: da togliere | B: da decidere | C: restano | Etichette «Regge» (restano) |
+| File della scuola | Classe | Righe evidenziate di Regge nel 2026-27 (voci e moduli) | A: da togliere | B: da decidere | C: restano | Etichette «Regge» (restano) |
 |---|---|---|---|---|---|---|
-| PFP 1 (PFP 1°Operatore Informatico) | 1INF | 62 | **19** | 13 | 30 | 7 |
-| PFP 2 (PFP 2°Operatore Informatico) | 2INF | 80 | **14** | 10 | 56 | 7 |
-| PFP 3 (PFP 3°Operatore Informatico) | 3INF | 41 | **2** | 8 | 31 | 7 |
-| PFP 4 (PFP 4°Tecnico Informatico) | 4TI | 51 | **6** | 7 | 38 | 4 |
-| **Totale** | | 234 | **41** | 38 | 155 | 25 |
+| ALLEGATO A PFP 1°Operatore Informatico 2026-2027 | 1INF | 62 | **19** | 13 | 30 | 7 |
+| ALLEGATO A PFP 2°Operatore Informatico 2026-2027 | 2INF | 80 | **14** | 10 | 56 | 7 |
+| ALLEGATO A PFP 3°Operatore Informatico 2026-2027 | 3INF | 41 | **2** | 8 | 31 | 7 |
+| ALLEGATO A PFP 4°Tecnico Informatico 2026-2027 (Google Doc corso 63474) | 4TI | 51 | **6** | 7 | 38 | 2 |
+| **Totale** | | 234 | **41** | 38 | 155 | 23 |
 
 Riga per riga: **A = 41, B = 38, C = 155** (totale 234 righe evidenziate di Regge nel 2026-27, etichette «Regge» escluse). Le B, se il docente le conferma, si aggiungono all'elenco di input e passano ad A.
 
@@ -31,11 +31,11 @@ Conto finale per file (quello che deve risultare dopo il lavoro):
 1. PFP 1 (1INF): tolte 19, restano evidenziate 43 (di cui 13 da decidere e 30 non nel registro) più 7 etichette «Regge».
 1. PFP 2 (2INF): tolte 14, restano evidenziate 66 (di cui 10 da decidere e 56 non nel registro) più 7 etichette «Regge».
 1. PFP 3 (3INF): tolte 2, restano evidenziate 39 (di cui 8 da decidere e 31 non nel registro) più 7 etichette «Regge».
-1. PFP 4 (4TI): tolte 6, restano evidenziate 45 (di cui 7 da decidere e 38 non nel registro) più 4 etichette «Regge».
+1. PFP 4 (4TI): tolte 6, restano evidenziate 45 (di cui 7 da decidere e 38 non nel registro) più 2 etichette «Regge».
 
 ## 03 Checklist per file e per blocco
 
-> **Nota:** con la procedura v1.7 (`COME-SI-AGGIORNA-ALLEGATO-A.md`) le righe A le toglie lo strumento sulla copia scaricata, non il docente a mano. I «gruppi» qui sotto sono comunque l'elenco da controllare e, se serve, il modo di farlo a mano con meno clic: dentro un gruppo ci sono solo righe A o righe già senza evidenziazione, mai una riga B o C o di un altro docente. Prima e ultima riga sono scritte con il testo del Word del 02/11/2026; l'inizio di ogni riga basta per ritrovarla.
+> **Nota:** con la procedura v1.7 (`COME-SI-AGGIORNA-ALLEGATO-A.md`) le righe A le toglie lo strumento sulla copia scaricata, non il docente a mano. I «gruppi» qui sotto sono comunque l'elenco da controllare e, se serve, il modo di farlo a mano con meno clic: dentro un gruppo ci sono solo righe A o righe già senza evidenziazione, mai una riga B o C o di un altro docente. Prima e ultima riga sono scritte con il testo delle copie del 30/11 sera; l'inizio di ogni riga basta per ritrovarla.
 
 > **Da chiedere:** i link ai 4 file della scuola (account PIAMARTA, cartella PFP) non sono in `LINK-UTILI.md`: servono una volta sola, poi si salvano lì (R4 3quater, R7.6).
 
@@ -248,13 +248,8 @@ Account PIAMARTA, Drive della scuola, cartella PFP, file «ALLEGATO A PFP 3°Ope
 
 ### 03.4 4TI — ALLEGATO A PFP 4°Tecnico Informatico 2026-2027 (Google Doc corso 63474) (annualità IV)
 
-Account PIAMARTA, Drive della scuola, cartella PFP, file «ALLEGATO A PFP 4°Tecnico Informatico 2026-2027 (Google Doc corso 63474)». Conto: **tolte 6, restano evidenziate 45 (di cui 7 da decidere e 38 non nel registro) più 4 etichette «Regge».**
+Account PIAMARTA, Drive della scuola, cartella PFP, file «ALLEGATO A PFP 4°Tecnico Informatico 2026-2027 (Google Doc corso 63474)». Conto: **tolte 6, restano evidenziate 45 (di cui 7 da decidere e 38 non nel registro) più 2 etichette «Regge».**
 
-
-**Competenza 7** (4 righe evidenziate: A 0, B 0, C 4)
-
-- Nessuna riga A: non si toglie niente in questo blocco.
-- **Restano evidenziate (C, non nel registro):** 4 righe; elenco nel riservato.
 
 **Competenza 13** (8 righe evidenziate: A 1, B 2, C 5)
 
@@ -265,10 +260,10 @@ Account PIAMARTA, Drive della scuola, cartella PFP, file «ALLEGATO A PFP 4°Tec
   - `– Relazione tecnica` — 17/11/2026 h4 «Documentazione tecnica del progetto» (registro v1.7, foglio «4TI Laboratorio professionale», col. Z; FIRMATA il 17/11 alle 11:18). Motivo: il titolo nomina la documentazione tecnica in generale: ARGOMENTI riga 114, voce esatta da confermare.
 - **Restano evidenziate (C, non nel registro):** 5 righe; elenco nel riservato.
 
-**Competenza 15** (4 righe evidenziate: A 0, B 0, C 4)
+**Competenza 15** (8 righe evidenziate: A 0, B 0, C 8)
 
 - Nessuna riga A: non si toglie niente in questo blocco.
-- **Restano evidenziate (C, non nel registro):** 4 righe; elenco nel riservato.
+- **Restano evidenziate (C, non nel registro):** 8 righe; elenco nel riservato.
 
 **Competenza 16** (27 righe evidenziate: A 5, B 4, C 18)
 
@@ -301,11 +296,11 @@ Account PIAMARTA, Drive della scuola, cartella PFP, file «ALLEGATO A PFP 4°Tec
 1. `strumenti/togli_evidenziatura_allegato_a.py` (v1.0): prende il Word scaricato e l'elenco `…ATTESE-<CLASSE>_v1.0.json`, toglie l'evidenziazione alle sole righe A (stessa competenza, stessa annualità, stesso testo, dentro il blocco «Regge»), scrive un file NUOVO e lo controlla da solo. Se una riga attesa manca o è ambigua, si ferma senza scrivere niente.
 2. `strumenti/confronto_allegato_a.py` (v1.1): nuova modalità `--attese`: testo identico, cambiate solo le righe attese, nessun'altra riga ricolorata, nessuna riga attesa rimasta evidenziata. Le modalità PRIMA/DOPO e `--riferimento` della v1.0 non sono cambiate (riprovate: 2INF 94 righe e 3INF 84 righe sulle copie `_v2`, come il 30/11).
 3. Prova su copia generata con python-docx (non è un file della scuola): `python3 strumenti/prova_togli_evidenziatura_allegato_a.py`: 9 prove su 9 superate (righe tolte, verde dell'anno scorso e altro docente invariati, riga di altro docente o dell'anno scorso rifiutata, riga ricolorata o testo cambiato o riga rimasta evidenziata rilevati, file esistente non sovrascritto).
-4. Prova sul Word del 02/11/2026 (copie nella cartella di lavoro, non i file della scuola): 1INF tolte 19, 2INF 14, 3INF 2, 4TI 6, ogni volta «OK: TESTO IDENTICO, … nessun'altra riga ricolorata»; 2INF dopo la prova: 90 righe verdi dell'anno scorso ancora al loro posto.
+4. Prova sulle 4 copie del 30/11 sera (copie nella cartella di lavoro, i file originali non sono toccati): 1INF tolte 19, 2INF 14, 3INF 2, 4TI 6, ogni volta «OK: TESTO IDENTICO, … nessun'altra riga ricolorata»; ripetuta anche sul Word del 02/11 con lo stesso esito; 2INF dopo la prova: 90 righe verdi dell'anno scorso ancora al loro posto.
 
 ## 05 Non provato
 
-1. Che i file della scuola di oggi abbiano ancora queste righe nel blocco di Regge: i conti sono sul Word del 02/11/2026; lo strumento controlla le righe una per una sulla copia fresca e si ferma se una manca. Il Google Doc della 4TI (corso 63474) è diverso dal Word del 02/11 (competenze 1, 7 e 15): per la 4TI la copia fresca serve per l'elaborazione.
+1. Che nel frattempo nessun altro docente abbia cambiato i file: i conti sono sulle copie delle ~17:50; lo strumento controlla le righe una per una sulla copia fresca e si ferma se una manca. Il rapporto `report/2026-11-30/ALLEGATI-A-AUDIT-FILE-NUOVI-SERA-v1.0.md` (altro agente) non c'era ancora al momento di scrivere: appena c'è, le liste vanno allineate.
 2. Che il colore Google Docs sia scritto come evidenziazione di Word (`w:highlight`) o come sfondo (`w:shd`): lo strumento gestisce tutti e due, ma non è provato su un file scaricato dal Drive della scuola.
 3. La firma delle lezioni dal 15/09 al 27/10 e del 02/11 (2INF): non provata (`FIRME-REGISTRO-2026-27.md`, audit); per quelle righe il titolo è sul registro.
 4. Il contenuto vero delle lezioni: «da confermare dal docente» in `ARGOMENTI-SVOLTI-2026-27.md` per quasi tutte; le righe A hanno il titolo del registro che nomina la voce.
