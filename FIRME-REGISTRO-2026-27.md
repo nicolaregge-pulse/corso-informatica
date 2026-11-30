@@ -1,6 +1,6 @@
 # 00 Firme del registro (situazione giorno per giorno)
 
-**Versione 3.11** — 26/11/2026 (v3.11: giovedì 26/11, nessuna firma letta, orario non verificato; prima v3.10: venerdì 20/11, 5 ore firmate; giovedì 19/11 firma non provata) · prima v3.9, 18/11/2026 — documento interno del docente e di Claude
+**Versione 3.12** — 30/11/2026 (v3.12: lunedì 30/11, 1INF ora 8-9 firmata, ora 9-10 non firmata, ore 11-14 2INF non provate; prima v3.11, 26/11: giovedì 26/11, nessuna firma letta, orario non verificato; prima v3.10: venerdì 20/11, 5 ore firmate; giovedì 19/11 firma non provata) · prima v3.9, 18/11/2026 — documento interno del docente e di Claude
 
 Nicola, 28/10/2026: «crea un file situazione firme odierne e prima di chiedere guarda lì». Prima di ricordare una firma, Claude legge questo file: se l'ora è segnata «firmata», non chiede niente. Fonte: lo screenshot del registro con l'elenco delle ore firmate (colonna «Firma» con data e ora) o la parola di Nicola.
 
@@ -152,6 +152,13 @@ Fonte: registro DIDAweb, screenshot del docente letti alle 08:36-08:37 del 18/11
 3. Tutte le 5 ore del 20/11 sono firmate: non si ricorda nessuna firma.
 4. Presenze: 2INF ora 1, 15 presenti su 20 e 5 assenti (08:27); 1INF: lo screenshot delle 10:45 vale per l'ora 3, le presenze delle ore 11-14 non sono lette (da aggiornare sul registro).
 
+## Lunedì 30/11/2026
+
+1. 1INF 8-9 (Tecnologia professionale, Pratica) «Ripasso»: FIRMA ✓ in verde = firmata, letto dallo screenshot del docente delle 08:19 del 30/11 (non riletto dal registro).
+2. 1INF 9-10 (Tecnologia professionale, Pratica): argomento vuoto, bottone FIRMA rosso = NON firmata alle 08:19. Da firmare entro le 14:05.
+3. Ore 11-14, 2INF: non provate (nessuno screenshot; le ore 10-14 dello screenshot sono di altri docenti, 1INF).
+4. Presenze 1INF alle 08:19: 14 presenti e 8 assenti su 22 righe in elenco (senza nomi; letto dall'immagine).
+
 ## Changelog
 
 1. v1.0 (28/10/2026): prima versione.
@@ -186,3 +193,4 @@ Fonte: registro DIDAweb, screenshot del docente letti alle 08:36-08:37 del 18/11
 29. v3.9 (18/11/2026): presenze 4TI del 17/11, ore 10-13: 9 presenti su 9, dichiarato dal docente il 18/11 (non letto dal registro DIDAweb); senza nomi.
 30. v3.10 (20/11/2026, controllore di fine giornata): sezioni di giovedì 19/11 (firma 2INF 10-11 non provata) e di venerdì 20/11 (5 ore firmate, dagli screenshot delle 08:27 e 10:45); senza nomi.
 31. v3.11 (26/11/2026, controllore di fine giornata 17:5x): giovedì 26/11 nessuna firma provata: nessuno screenshot del registro DIDAweb del 26/11, orario non verificato (ipotesi 2INF 8-11 e 1INF 13-14 da `PROSSIME-LEZIONI.md`, non provata); le ore del 26/11 NON risultano firmate in questo file. Venerdì 27/11: orario da verificare (ipotesi 2INF 8-9, 1INF 11-14).
+32. v3.12 (30/11/2026): sezione di lunedì 30/11: 1INF 8-9 firmata, 9-10 NON firmata (screenshot 08:19), 2INF ore 11-14 non provate; senza nomi.
