@@ -39,6 +39,10 @@ controlli ai controlli essenziali. Se ne trova uno, blocca la fine del turno con
    oggi; 3 oltre 12 righe o 900 caratteri fuori dai riquadri se non è un kit; 4 più di una domanda; 5 frasi già dette nel messaggio
    precedente (memoria in un file temporaneo); 6 elenco di conteggi senza fonte. Ogni blocco dice il perché e che cosa togliere.
    Prova: prove/prova_filtro_buon_senso.py. Controllo 7 (#391): conferma chiesta su un ordine già dato. Versione del file: v2.3 (23/11/2026).
+13. REGOLE DEI MESSAGGI (30/11/2026, ordine del docente via «Utilizzo Claude»): libreria regole_messaggio.py, BLOCCA: 1 oltre 5 righe di
+   testo fuori dai riquadri, dalle cornici e dalle etichette (soglia in config/soglie-messaggi.json del riservato; esclusi i pacchetti con
+   cornice rossa o blu); 2 nome o sigla dell'elenco config/glossario-messaggi.json non spiegata la prima volta; 3 🔴 senza un'azione del
+   docente di oggi (verbo imperativo); 4 «errore»/«discrepanza» senza «nomefile riga N» o «nomefile.md:N». Prova: prove/prova_regole_messaggio.py.
 Controlli tolti il 04/11/2026 (elenco completo in LEGGIMI-controlli.md, capitolo 05):
 c, f, g, h, i, j, k, l, n, p, q, r, s, t, u, v, w, x, y, z, aa, bb, cc, dd, ee, ff, hh, ii.
 Il controllo dei cognomi nel PUBBLICO NON sta qui (in chat gli allievi sono indicati solo con il COGNOME, R1.4 e R7.4): sta
@@ -1144,6 +1148,25 @@ def controllo_buon_senso(testo, data):
 
 
 
+def controllo_regole_messaggio(testo, data):
+    """30/11/2026 (ordine del docente via «Utilizzo Claude»): 4 regole sui messaggi (lunghezza oltre 5 righe, sigle non spiegate,
+    🔴 senza azione, «errore»/«discrepanza» senza file e riga). Libreria regole_messaggio.py; soglie e glossario nel riservato."""
+    if not (isinstance(data.get("last_assistant_message"), str) and data["last_assistant_message"].strip()):
+        return []   # turno senza testo nuovo: non si rifiltra
+    try:
+        spec = importlib.util.spec_from_file_location(
+            "regole_messaggio", os.path.join(os.path.dirname(os.path.abspath(__file__)), "regole_messaggio.py"))
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        try:
+            docente = testo_ultimo_docente(data.get("transcript_path") or "")
+        except Exception:
+            docente = None
+        return [motivo for _, motivo in m.valuta(testo, RIS, docente)]
+    except Exception:
+        return []
+
+
 def _vivo(nome):
     """Battito (24/11/2026, errore #392): una riga in /tmp/corso-hook-vivi.log a ogni partenza del hook (ora, hook, cwd,
     CLAUDE_PROJECT_DIR). Serve a PROVARE che i controlli girano davvero in questa chat. Mai un errore."""
@@ -1187,6 +1210,10 @@ def main():
             motivi.append(m)
     try:
         motivi.extend(controllo_buon_senso(testo, data))
+    except Exception:
+        pass
+    try:
+        motivi.extend(controllo_regole_messaggio(testo, data))
     except Exception:
         pass
     avviso = None
