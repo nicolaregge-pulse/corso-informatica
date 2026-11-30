@@ -177,7 +177,7 @@ def rosso_senza_azione(grezzo, ris=RIS, docente=None):
 # ------------------------------------------------------------------ 4 «discrepanza» / «errore» senza file e riga
 
 RE_PAROLA = re.compile(r"(?<![\w\-./#_])(?:discrepanz[ae]|errore|errori)(?![\w\-/_])", re.I)
-RE_ESCLUSA = re.compile(r"(?:banco|registro|registro\s+degli|controllo|controlli)\s+(?:degli\s+)?errori", re.I)
+RE_ESCLUSA = re.compile(r"(?:nessun|senza|zero|nessuno)\s+error[ei]\b|(?:banco|registro|registro\s+degli|controllo|controlli)\s+(?:degli\s+)?errori", re.I)
 RE_CITAZIONE = re.compile(r"[\w\-./]+\.\w{1,5}(?::\d+|\s+(?:riga|righe|r\.)\s*\d+)|[\w\-./]*[\w]\s+riga\s+\d+", re.I)
 
 
