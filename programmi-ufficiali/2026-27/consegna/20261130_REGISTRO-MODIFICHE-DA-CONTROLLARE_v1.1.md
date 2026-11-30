@@ -1,22 +1,31 @@
 # Registro delle modifiche: Allegati A «DA CONTROLLARE» del 30/11/2026
 
-**Versione 1.0** — 30/11/2026 — Area Docente (nessun nome di allievo). Regola R5.2: SOLO TOGLIERE, nessun testo aggiunto, nessuna voce di altri docenti toccata. Nessun file caricato su Drive.
+**Versione 1.1** — 30/11/2026 — Area Docente (nessun nome di allievo). Regola R5.2: SOLO TOGLIERE o ricolorare, nessun testo aggiunto, nessuna voce di altri docenti toccata. Nessun file caricato su Drive. La v1.0 diceva che i file Drive erano «dell'anno scorso»: era sbagliato (errore #421, `COME-SI-AGGIORNA-ALLEGATO-A.md` v1.5 punto 01.9); il primo file 4TI caricato (`cc75c668-...`) era sbagliato ed è stato tolto, il giusto è `b25635a2-...`.
 
-## 01 Che cosa è stato fatto
+## 01 Come sono fatti i 4 file Drive (letti con `strumenti/annualita_pfp.py`, tabelle «Annualità»)
 
-1. File di partenza: `consegna/20261123-0849_Allegato-A-2INF-2026-27_Regge.docx` e `...-3INF-...` (derivati dal Word del 02/11/2026).
-2. Prova di che cosa è «nostro»: i file caricati dal docente il 30/11 (`nuovi-20261130/`, tutti DRIVE) sono dell'anno **2025-2026** (codici corso 55328, 45316, 35402, 55415; non i 2026-27 63474/192872/...). Nel file PFP 1 (corso 55328 = la 2INF di oggi) e nel PFP 2 (corso 45316 = la 3INF di oggi) le voci di Regge degli anni scorsi sono **senza evidenziazione**; sono verdi solo nel Word del 02/11 e nei nostri file del 23/11 (verde messo dal nostro `aggiorna_allegati.py` il 14/10: nei file `originali-20261014/` sono senza colore). È il verde che il coordinatore vede come «voci evidenziate nel 1° anno».
-3. Modifica: tolta l'evidenziazione VERDE alle voci che nel file Drive 2025-26 erano senza colore (stessa competenza, stessa annualità, stesso testo, stessa posizione). Le etichette «Regge» verdi già nel file Drive restano. Controlli fatti: testo del documento identico; colori cambiati = righe del registro qui sotto (85 e 80).
-4. Non fatto, per mancanza del file giusto: i gialli messi dal coordinatore (punto 3 della mail), il file 2026-27 attuale della scuola, il 4TI (nessun verde da togliere: file 02/11 e 23/11 senza verde).
-5. Il primo file 4TI caricato (`cc75c668-PFP_4_...`) era SBAGLIATO (annualità IV 2025-26, elenco allievi): scartato e tolto dalla cartella; il secondo (`b25635a2-...`) è l'Allegato A 4INFO 2025-26, anch'esso dell'anno scorso (corso 55415, sezione 142714).
+1. Le annualità precedenti e il nome «2025-2026» sono normali: il file porta più annualità.
+2. `..._PFP_1_..._DRIVE.docx`: corso 55328 (la 2INF di oggi); I 2025-2026 (sezione 145031), **II 2026-2027 con codici vuoti** (il 2026-27), III 2027-2028. Casella «II Anno»: 0 righe.
+3. `..._PFP_2_..._DRIVE.docx`: corso 45316 (la 3INF di oggi); I 2024-2025, II 2025-2026, **III 2026-2027 con codici vuoti**. Casella «III Anno»: 0 righe.
+4. `..._PFP_3_..._DRIVE.docx`: corso 35402; I 2023-2024, II 2024-2025, III 2025-2026; nessuna riga 2026-27.
+5. `..._PFP_4_..._DRIVE.docx` (b25635a2, giusto per il docente): corso 55415, solo IV 2025-2026; nessuna riga 2026-27.
+6. Nelle colonne 2026-27 dei file Drive non c'è nessun contenuto: né la parte di Regge, né quella dei colleghi, né giallo. Il 02/11 la casella 2026-27 aveva, per esempio, 195 righe (151 gialle) nel PFP 2 della 2INF. Non provato se il file Drive è l'ultimo della scuola o una copia precedente (nessun autore né modifica tracciata nei docx).
 
-## 02 File prodotti
+## 02 Confronto dei colori (annualità precedenti), file Drive contro Word del 02/11
 
-1. `consegna/20261130_Allegato-A-2INF-2026-27_Regge_DA-CONTROLLARE.docx`: 85 righe tolte dal verde.
-2. `consegna/20261130_Allegato-A-3INF-2026-27_Regge_DA-CONTROLLARE.docx`: 80 righe tolte dal verde.
-3. 1INF e 4TI: nessun file nuovo (nessun verde da togliere).
+1. PFP 1 Drive contro PFP 2 del 02/11 (2INF): 85 voci di Regge senza colore nel Drive, verdi il 02/11 (comp. 8: 14, 13: 5, 14: 20, 15: 30, 16: 16). Comp. 10.a, I Anno: 17 righe gialle nel Drive, senza colore il 02/11 e nel Word del 12/10. Comp. 12, I Anno: 3 righe di Meles bianche nel Drive, gialle il 02/11.
+2. PFP 2 Drive contro PFP 3 del 02/11 (3INF): 80 voci di Regge senza colore nel Drive, verdi il 02/11 (comp. 8, II Anno: 13; comp. 12: 20 nel I e 9 nel II; 13: 8; 14: 22; 15: 5; 16: 3). Comp. 10.a: 19 righe gialle nel Drive, senza colore il 02/11.
+3. Nessuna altra differenza di colore o di testo nelle annualità precedenti (controllato con script, `cmp` per competenza e annualità).
+4. 4TI: il file Drive è un'altra coorte (corso 55415): non confrontabile riga per riga. Competenza 6: 6 righe (2 gialle, di un altro docente); competenza 10: vuota; «Etica professionale»: assente sia in comp. 7 sia in comp. 15; l'unico «Regge» (verde) è in comp. 7 con le voci dell'anno scorso.
 
-## 03 Righe cambiate, una per una (verde → senza colore)
+## 03 File prodotti
+
+1. `consegna/20261130_Allegato-A-2INF-2026-27_Regge_DA-CONTROLLARE.docx`: base `20261123-0849_...2INF...` (il file con la parte di Regge 2026-27), 85 righe tolte dal verde; nei file Drive questo verde non c'è (le stesse voci sono senza colore).
+2. `consegna/20261130_Allegato-A-3INF-2026-27_Regge_DA-CONTROLLARE.docx`: base `20261123-0849_...3INF...`, 80 righe tolte dal verde.
+3. Copie sui file Drive: **non fatte, perché non c'è niente da togliere o ricolorare** (verde assente, colonna 2026-27 vuota). Per rimettere la parte di Regge 2026-27 nel Drive servirebbe AGGIUNGERE voci dopo il 30/10 (R5.2): serve la decisione del docente.
+4. 1INF (corso 64486) e 4TI (corso 63474): non sono nei file Drive; nessun file nuovo.
+
+## 04 Righe cambiate, una per una (verde → senza colore)
 Numero = posizione del paragrafo nella casella «Argomenti» dell'annualità (1 = «I Anno»/«II Anno»).
 
 
@@ -227,6 +236,8 @@ Numero = posizione del paragrafo nella casella «Argomenti» dell'annualità (1 
 - r. 5: Reti Hardware e software
 - r. 6: Assemblare e riparare un PC
 
-## 04 Registro delle versioni
 
-1. v1.0 (30/11/2026): prima versione.
+## 05 Registro delle versioni
+
+1. v1.1 (30/11/2026): riscritto dopo la correzione del docente (annualità precedenti normali, errore #421); l'elenco delle righe del punto 04 è quello della v1.0.
+2. v1.0 (30/11/2026): sostituita, conteneva la conclusione sbagliata «file dell'anno scorso».

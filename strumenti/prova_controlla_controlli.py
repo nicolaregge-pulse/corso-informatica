@@ -255,5 +255,26 @@ prova("#389: prima dell'inizio della lezione = VERDE", cc.righe[-1][0] == "VERDE
 cc.righe.clear(); fr = cc.controlla_cruscotto_oggi(alle("11:30"), pub_cruscotto("2026-11-05T13:26:15+01:00", lezione=False))
 prova("#389: oggi senza lezione = VERDE", cc.righe[-1][0] == "VERDE" and fr == "")
 
+# 14. 30/11/2026 (#421): annualita' dei file PFP in nuovi-*/ (nome 2025-2026 e annualita' precedenti sono normali)
+import shutil
+pn = tempfile.mkdtemp()
+os.makedirs(pn + "/strumenti"); os.makedirs(pn + "/programmi-ufficiali/2026-27/nuovi-x")
+shutil.copy(os.path.join(QUI, "annualita_pfp.py"), pn + "/strumenti/annualita_pfp.py")
+cc.righe.clear(); cc.controlla_annualita_nuovi(pn)
+prova("#421: senza cartelle nuovi-* o senza docx non scrive niente", cc.righe == [])
+import docx as _dx
+def _pfp(path, righe):
+    d = _dx.Document(); t = d.add_table(rows=len(righe) + 1, cols=5)
+    for j, h in enumerate(["Annualit\u00e0", "A.F.", "I.D.Corso", "I.D. Sezione", "n. int."]): t.rows[0].cells[j].text = h
+    for i, r in enumerate(righe):
+        for j, v in enumerate(r): t.rows[i + 1].cells[j].text = v
+    d.save(path)
+_pfp(pn + "/programmi-ufficiali/2026-27/nuovi-x/a_2025-2026.docx", [["I", "2025-2026", "55328", "145031", "1"], ["II", "2026-2027", "55328", "190566", "2"], ["III", "2027-2028", "", "", ""]])
+cc.righe.clear(); cc.controlla_annualita_nuovi(pn)
+prova("#421: file «2025-2026» con riga II 2026-2027 = VERDE e dice che il 2026-27 e' la II", cc.righe[-1][0] == "VERDE" and "annualit\u00e0 II" in cc.righe[-1][1])
+_pfp(pn + "/programmi-ufficiali/2026-27/nuovi-x/a_2025-2026.docx", [["IV", "2025-2026", "55415", "142714", "4"]])
+cc.righe.clear(); cc.controlla_annualita_nuovi(pn)
+prova("#421: file senza riga 2026-27 = GIALLO (fatto), mai «file vecchio»", cc.righe[-1][0] == "GIALLO" and "vecchio" not in cc.righe[-1][1] and "normale" not in cc.righe[-1][1].replace("non \u00e8 un errore", ""))
+
 print("%d/%d" % (ok, tot))
 sys.exit(0 if ok == tot else 1)

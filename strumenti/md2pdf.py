@@ -4,7 +4,8 @@
 Uso: python3 strumenti/md2pdf.py FILE.md DATA_AAAAMMGG Nome-Del-Pdf
 Opzioni facoltative: MD2PDF_PRE_PAROLE=1 (codice a capo tra le parole); MD2PDF_ARIA=1 (font grande e spazi generosi, riquadro «> **FAI LO SCREENSHOT» verde); `<<PAGINA>>` = salto pagina."""
 import html, os, re, subprocess, sys
-CHROME = "/opt/pw-browsers/chromium-1194/chrome-linux/chrome"
+import glob as _glob
+CHROME = next(iter(sorted(_glob.glob("/opt/pw-browsers/chromium-*/chrome-linux*/chrome"), reverse=True)), "/opt/pw-browsers/chromium-1194/chrome-linux/chrome")  # 30/11/2026: cerca la versione installata
 src, data, nome = sys.argv[1], sys.argv[2], sys.argv[3]
 md = open(src, encoding="utf-8").read()
 vers = re.search(r"\*\*Versione (\d+\.\d+)\*\*", md).group(1)

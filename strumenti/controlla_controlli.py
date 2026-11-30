@@ -34,6 +34,8 @@ prove e nomi di file.
 Uso (una riga):
     python3 /home/user/corso-informatica/strumenti/controlla_controlli.py
     python3 /home/user/corso-informatica/strumenti/controlla_controlli.py --notte 2026-10-29
+  11. annualita' dei file PFP della scuola in programmi-ufficiali/2026-27/nuovi-*/ (30/11/2026, #421): per ogni docx dice le annualita' presenti e
+     quale e' il 2026-27 (strumenti/annualita_pfp.py); nome «2025-2026» e annualita' precedenti sono normali, mai «file vecchio» dal nome.
   9. budget 1INF (18/11/2026, #357): i budget dei preventivi 1INF del 18/11 (config/budget-1inf-1811.json) sono uguali in tutte le versioni
      correnti del materiale (strumenti/controlla_budget_1inf.py).
   8. fine giornata (29/10/2026 sera, #141 #144 #145 #146 #155 #156): per ogni classe del giorno precedente compito
@@ -599,6 +601,39 @@ def controlla_budget_1inf(pub=None, ris=None):
     return problemi
 
 
+def controlla_annualita_nuovi(pub=None):
+    """#421 (30/11/2026): se in programmi-ufficiali/2026-27/nuovi-*/ ci sono file PFP della scuola, dice per ognuno le annualita'
+    presenti e quale e' il 2026-27 (strumenti/annualita_pfp.py), PRIMA di qualunque giudizio sul file. Le annualita' precedenti e il
+    nome 2025-2026 sono normali (COME-SI-AGGIORNA-ALLEGATO-A.md 01.9): mai «file vecchio» dal nome o dal codice corso.
+    ROSSO solo se il file non si legge come PFP; GIALLO se il file non ha la riga 2026-27 o ha i codici vuoti (fatto, non errore).
+    Senza cartelle nuovi-* non scrive niente."""
+    pub = pub or PUB
+    import glob
+    files = sorted(glob.glob(os.path.join(pub, "programmi-ufficiali", "2026-27", "nuovi-*", "*.docx")))
+    if not files:
+        return
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("annualita_pfp", os.path.join(pub, "strumenti", "annualita_pfp.py"))
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+    except Exception as e:
+        giallo("annualita' PFP dei file nuovi-* non controllate (%s)" % type(e).__name__)
+        return
+    for f in files:
+        try:
+            r = m.leggi(f)
+        except Exception as e:
+            esito(False, "file PFP %s non si legge (%s)" % (os.path.basename(f), type(e).__name__))
+            continue
+        if r.get("errore"):
+            esito(False, "file PFP %s: %s" % (os.path.basename(f), r["errore"]))
+        elif r.get("riga_2026_27") is None or not (r["riga_2026_27"]["corso"] and r["riga_2026_27"]["sezione"]):
+            giallo("annualita' %s: %s" % (os.path.basename(f), r["verdetto"][:230]))
+        else:
+            esito(True, "annualita' %s: %s" % (os.path.basename(f), r["verdetto"][:230]))
+
+
 def controlla_ponte_quiz(ris=None, configs=None, giorno=None, scarto_min=6):
     """#149: i quiz del giorno si leggono TUTTI a ogni giro (dati della stessa ora, scarto massimo 6 minuti tra
     l'ultima lettura di un quiz e quella di un altro). Una colonna «moduli» del giorno (cartella con la data di oggi o
@@ -1148,6 +1183,7 @@ def main():
     controlla_formato_json()
     controlla_coppie_docente_ragazzi()
     controlla_budget_1inf()   # 18/11/2026 (#357): budget 1INF uguali ovunque
+    controlla_annualita_nuovi()   # 30/11/2026 (#421): annualita' dei file PFP in nuovi-*/
     da_sapere.append(controlla_cruscotto_oggi(adesso))   # 23/11/2026 (#389): cruscotto con i dati di oggi
     controlla_ponte_quiz(giorno=oggi)
     controlla_sicurezza_pronta(oggi)
