@@ -1,6 +1,6 @@
 # 00 Controlli automatici contro gli errori ripetuti
 
-**Versione 1.22** — 30/11/2026 (capitolo 18: controllo (nn) più valori in UN riquadro, errore #420; prima: 1.21) · 25/11/2026 (capitolo 15: limite 4 righe in modalità assenza; prima: 1.20) · 24/11/2026 (capitolo 17: hook vivi, errore #392; prima: 1.19, 1.18, 1.17, 1.16, 1.15, 1.14, 1.13, 1.12) — documento interno del docente e di Claude
+**Versione 1.23** — 30/11/2026 (capitolo 19: regole dei messaggi, errore #422; prima: 1.22) · 30/11/2026 (capitolo 18: controllo (nn) più valori in UN riquadro, errore #420; prima: 1.21) · 25/11/2026 (capitolo 15: limite 4 righe in modalità assenza; prima: 1.20) · 24/11/2026 (capitolo 17: hook vivi, errore #392; prima: 1.19, 1.18, 1.17, 1.16, 1.15, 1.14, 1.13, 1.12) — documento interno del docente e di Claude
 
 
 > **OBIETTIVO PRINCIPALE DEL FILTRO DI BUON SENSO (23/11/2026).** Il docente: «Io perdo il 50% del tempo con te o a gestire domande inutili o a gestire i tuoi errori.» (il 50% è una STIMA dichiarata dal docente, non una misura). Quindi: niente domande ovvie, messaggi brevi, controllare prima di scrivere. Capitolo 15.
@@ -275,3 +275,12 @@ Un turno senza testo nuovo (notifica) non viene rifiltrato. Prova: `python3 -I /
 2. **Controllo (nn).** In `controllo-messaggio.py`: un riquadro con 2+ righe «1INF 8-9: …» (classe e orario) e, nel testo prima, «titol…», «registro» o «Classroom»; oppure 2-12 righe brevi (sotto 80 caratteri, media sotto 60), senza punto finale, senza numerazione, senza simboli da codice, senza righe vuote, in alfabeto latino, con «titolo/i» prima. BLOCCA e scrive il perché con un esempio.
 3. **Prova.** `python3 -I /home/user/corso-informatica/.claude/hooks/prove/prova_messaggio.py` (84/84); banco errori caso E0420; 0 falsi allarmi sui messaggi veri delle bobine 02/11-30/11 (20/11 compreso).
 4. **Limite.** Link e nomi di file in righe separate dentro un riquadro non sono controllati.
+23. v1.23 (30/11/2026): capitolo 19, `regole_messaggio.py` (errore #422); prova_regole_messaggio.py 58 casi.
+
+## 19 Regole dei messaggi al docente (30/11/2026, errore #422)
+
+1. **Controlli.** Libreria `regole_messaggio.py` nell'hook Stop (`controllo-messaggio.py`): 1 oltre 5 righe di testo fuori dai riquadri, dalle cornici e dalle etichette dei riquadri (soglia in `config/soglie-messaggi.json`, esclusi i pacchetti con cornice rossa o blu); 2 sigla dell'elenco `config/glossario-messaggi.json` non spiegata la prima volta (3+ parole; una parola appena usata dal docente è esente); 3 🔴 senza verbo d'azione; 4 «errore»/«discrepanza» senza «nomefile riga N» o «nomefile.md:N». Ogni blocco dice il perché e che cosa togliere; se c'è un avviso, finisce nello stesso blocco.
+2. **Fine giornata.** `rileggi_messaggi_giornata_v1.0.py` (riservato) legge la bobina del giorno e scrive `report/<giorno>/MESSAGGI-DA-CORREGGERE.md`; richiamato da `controlla_controlli.py` (GIALLO se ci sono messaggi da correggere) e dai passi notturni 06.1b.
+3. **Inizio lezione.** `cancello_consegna_v1.1.py` (riservato), passo «Regole lette»: la sezione con file e riga del tema deve esserci (per gli Allegati A `ALLEGATO-A-REGOLE-SINTESI-v1.0.md`), le righe citate devono esistere; senza è ROSSO.
+4. **Protocollo fisso.** La riga a 6 punti in testa a `.claude/promemoria-errori.md` è controllata da `controlla_controlli.py` (`controlla_protocollo_promemoria`).
+5. **Prove.** `prove/prova_regole_messaggio.py` 58/58 (casi automatici, 14 messaggi veri del 30/11, falsi allarmi 20/11 e 30/11); `strumenti/prova_rileggi_messaggi_giornata.py` 8/8; `strumenti/prova_cancello_consegna_v1.1.py` 20/20; `prova_controlla_controlli.py` 57/57. Limite: non provato in una sessione vera (solo trascrizione finta). Il caso «ii» di `prova_messaggio.py` ora si aspetta il blocco, non l'avviso.

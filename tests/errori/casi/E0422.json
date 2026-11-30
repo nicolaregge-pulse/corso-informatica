@@ -1,0 +1,22 @@
+{
+ "errore": "#422",
+ "titolo": "Messaggi lunghi, sigle non spiegate, 🔴 senza azione, «errore» senza file e riga (30/11)",
+ "categoria": "H",
+ "schema": "1",
+ "origine_input": "messaggio vero del 30/11/2026 (08:40, 9 righe con «Fabbrica» e «Moduli» non spiegati), anonimo; il docente (via «Utilizzo Claude»): «perdo il 50% del tempo con domande inutili ed errori», «è troppo lungo»",
+ "controllo_atteso": "hook controllo-messaggio.py + regole_messaggio.py (lunghezza oltre 5 righe, sigle, rosso, citazione)",
+ "prove": [
+  {
+   "canale": "messaggio",
+   "atteso": "Regole messaggi \\(1, lunghezza\\)",
+   "sbagliato": {
+    "finale": "🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩\nLa verifica è scritta ma il quiz non è ancora creato.\nLo crea il programma al prossimo giro.\nPer la 9-10 non c'è ancora niente.\nDomande: 12 in tutto, 4 aperte.\nTutti i 7 argomenti sono coperti.\nTotale 16 punti.\nTi scrivo quando è pronta.\n🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩",
+    "docente": "Come va la verifica?"
+   },
+   "giusto": {
+    "finale": "🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩\nLa verifica è scritta, il quiz non è ancora creato.\nTi scrivo quando è pronta.\n🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩",
+    "docente": "Come va la verifica?"
+   }
+  }
+ ]
+}

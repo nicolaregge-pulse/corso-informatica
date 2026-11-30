@@ -276,5 +276,19 @@ _pfp(pn + "/programmi-ufficiali/2026-27/nuovi-x/a_2025-2026.docx", [["IV", "2025
 cc.righe.clear(); cc.controlla_annualita_nuovi(pn)
 prova("#421: file senza riga 2026-27 = GIALLO (fatto), mai «file vecchio»", cc.righe[-1][0] == "GIALLO" and "vecchio" not in cc.righe[-1][1] and "normale" not in cc.righe[-1][1].replace("non \u00e8 un errore", ""))
 
+# 30/11/2026: protocollo fisso a 6 punti in testa a promemoria-errori.md
+RIGA = open(os.path.join(os.path.dirname(QUI), ".claude", "promemoria-errori.md"), encoding="utf-8").read().splitlines()[0]
+def promemoria_finto(testo):
+    d = tempfile.mkdtemp(); os.makedirs(d + "/.claude")
+    open(d + "/.claude/promemoria-errori.md", "w", encoding="utf-8").write(testo)
+    cc.righe.clear(); cc.controlla_protocollo_promemoria(d)
+    return cc.righe[-1]
+prova("protocollo: il promemoria vero ha la riga a 6 punti = VERDE", (cc.righe.clear(), cc.controlla_protocollo_promemoria(), cc.righe[-1][0] == "VERDE")[2])
+prova("protocollo: riga completa in testa = VERDE", promemoria_finto(RIGA + "\naltro\n")[0] == "VERDE")
+prova("protocollo: promemoria senza la riga = ROSSO", promemoria_finto("Il docente perde il 50%\naltro\n")[0] == "ROSSO")
+prova("protocollo: riga senza il punto 6 = ROSSO e dice quale", (lambda r: r[0] == "ROSSO" and "6" in r[1])(promemoria_finto(RIGA.split("6)")[0] + "\n")))
+prova("protocollo: riga in fondo (non in testa) = ROSSO", promemoria_finto("a\nb\nc\nd\n" + RIGA)[0] == "ROSSO")
+prova("protocollo: file assente = ROSSO", (cc.righe.clear(), cc.controlla_protocollo_promemoria("/non-esiste"), cc.righe[-1][0] == "ROSSO")[2])
+
 print("%d/%d" % (ok, tot))
 sys.exit(0 if ok == tot else 1)

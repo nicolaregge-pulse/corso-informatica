@@ -409,6 +409,10 @@ def controlla_prove():
     extra = os.path.join(RIS, "strumenti", "prova_controlla_kit.py")   # 23/11/2026 (#386-#387)
     if os.path.isfile(extra):
         prove.append(extra)
+    for nome in ("prova_rileggi_messaggi_giornata.py", "prova_cancello_consegna_v1.1.py"):   # 30/11/2026
+        extra = os.path.join(RIS, "strumenti", nome)
+        if os.path.isfile(extra):
+            prove.append(extra)
     for extra in ("prova_controlla_controlli.py", "prova_situazione_quiz.py"):   # 29/10/2026 (#147-#152)
         if os.path.isfile(os.path.join(PUB, "strumenti", extra)):
             prove.append(os.path.join(PUB, "strumenti", extra))
@@ -424,6 +428,27 @@ def controlla_prove():
         m = re.match(r"^(\d+)/(\d+)$", ultima)
         ok = bool(m) and m.group(1) == m.group(2) and int(m.group(2)) > 0 and r is not None and r.returncode == 0
         esito(ok, "prove %s: %s" % (os.path.basename(p), ultima or "nessun risultato"))
+
+
+PROTOCOLLO_PUNTI = (r"1\)\s*leggi la regola alla fonte", r"2\)\s*verifica il dato", r"3\)\s*risolvi tu", r"4\)\s*nomi e sigle",
+                    r"5\)\s*al docente max 5 righe", r"6\)\s*ogni errore ripetuto")
+
+
+def controlla_protocollo_promemoria(pub=None):
+    """30/11/2026 (ordine del docente via «Utilizzo Claude»): il PROTOCOLLO FISSO a 6 punti sta nelle prime righe di
+    .claude/promemoria-errori.md (lo vede promemoria-errori.py a ogni messaggio del docente). ROSSO se manca o e' incompleto."""
+    f = os.path.join(pub or PUB, ".claude", "promemoria-errori.md")
+    try:
+        t = open(f, encoding="utf-8").read()
+    except Exception as e:
+        esito(False, "promemoria-errori.md non leggibile: %s" % e)
+        return
+    testa = " ".join(t.splitlines()[:3])
+    if "PROTOCOLLO FISSO" not in testa:
+        esito(False, "promemoria-errori.md: manca la riga «PROTOCOLLO FISSO» (6 punti) nelle prime 3 righe")
+        return
+    mancanti = [i + 1 for i, rx in enumerate(PROTOCOLLO_PUNTI) if not re.search(rx, testa, re.I)]
+    esito(not mancanti, "promemoria-errori.md: protocollo fisso a 6 punti in testa" + (" (mancano i punti %s)" % ", ".join(map(str, mancanti)) if mancanti else ""))
 
 
 def controlla_passi():
@@ -1201,6 +1226,7 @@ def main():
     if not args.senza_prove:
         controlla_prove()
     controlla_passi()
+    controlla_protocollo_promemoria()   # 30/11/2026: protocollo fisso a 6 punti nel promemoria
     oggi = args.notte or notte_attesa(adesso)
     da_sapere = [controlla_lavoro_del_giorno(oggi), controlla_notte(oggi)]
     controlla_formato_json()
