@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Confronto PRIMA/DOPO di un file Allegato A (PFP) della scuola, versione 1.0 (30/11/2026, ordine del docente).
+"""Confronto PRIMA/DOPO di un file Allegato A (PFP) della scuola, versione 1.1 (30/11/2026, ordine del docente).
+
+v1.1 (30/11/2026, 17:20): NUOVA modalità `--attese ATTESE.json` (procedura COME-SI-AGGIORNA-ALLEGATO-A.md v1.7): il DOPO deve avere il testo
+identico e le sole righe attese (elenco in input) passate da «evidenziata» (qualunque colore: giallo, verde, altro) a «senza evidenziazione»;
+nessun'altra riga ricolorata, nessuna riga di altri docenti toccata, nessuna riga attesa rimasta evidenziata. Il confronto dei colori guarda anche
+lo sfondo (w:shd) delle parti di testo. Le modalità PRIMA/DOPO e --riferimento restano com'erano (v1.0).
 
 Serve alla procedura di `COME-SI-AGGIORNA-ALLEGATO-A.md` v1.6 (passi 3 e 4): si scarica il file della scuola PRIMA di toccarlo
 (copia «PRIMA»), si modifica online solo il colore delle righe di Regge, si riscarica («DOPO») e si confronta paragrafo per paragrafo.
@@ -17,10 +22,11 @@ Modalità «riferimento vs fresca» (passo 1 della procedura, ordine del docente
 della scuola («fresca») e lo si confronta con la copia di riferimento usata per i conti. Qualunque differenza è di ALTRI (noi non abbiamo ancora
 toccato niente): lo strumento elenca ogni riga cambiata da altri, testo e colore, con il nome della modifica, e dice «NESSUNA modifica di altri».
 Uso: python3 strumenti/confronto_allegato_a.py PRIMA.docx DOPO.docx [--json] [--max N]
+     python3 strumenti/confronto_allegato_a.py --attese ATTESE.json PRIMA.docx DOPO.docx [--json] [--max N]
      python3 strumenti/confronto_allegato_a.py --riferimento RIFERIMENTO.docx FRESCA.docx [--json] [--max N]
-Uscite: 0 = testo identico e colori cambiati solo nelle righe nostre (anche zero); 1 = differenze; 2 = uso sbagliato.
+Uscite: 0 = testo identico e colori cambiati solo nelle righe nostre (anche zero) [con --attese: esattamente le righe attese]; 1 = differenze; 2 = uso sbagliato.
 """
-import json, sys, difflib, collections
+import json, re, sys, difflib, collections
 import docx
 from docx.enum.text import WD_COLOR_INDEX as W
 from docx.oxml.ns import qn
@@ -30,31 +36,63 @@ NOSTRA = "Regge"
 NOMI = {None: "nessuno", W.YELLOW: "giallo", W.BRIGHT_GREEN: "verde", W.GREEN: "verde"}
 
 
+RX_COMP = re.compile(r"^(\d+)\.\s")
+RX_ANNO = re.compile(r"^(I{1,3}|IV)\s*Anno", re.I)
+SHD_NOMI = {"FFFF00": "giallo", "00FF00": "verde"}
+
+
 def _colore(p):
-    cs = {r.font.highlight_color for r in p.runs if r.text.strip()}
+    """colore dell'evidenziazione delle parti di testo del paragrafo: nessuno, giallo, verde, altro, misto, vuoto.
+    Conta anche lo sfondo w:shd di una parte di testo (come lo scrive Google Docs): FFFF00 = giallo, 00FF00 = verde, altro = «altro»."""
+    cs = set()
+    for r in p.runs:
+        if not r.text.strip():
+            continue
+        c = r.font.highlight_color
+        if c is None:
+            shd = r._r.rPr.find(qn("w:shd")) if r._r.rPr is not None else None
+            fill = (shd.get(qn("w:fill")) or "").upper() if shd is not None else ""
+            if fill and fill not in ("AUTO", "FFFFFF"):
+                cs.add("shd:" + fill)
+                continue
+        cs.add(c)
     if not cs:
         return "vuoto"
     if len(cs) > 1:
         return "misto"
-    return NOMI.get(next(iter(cs)), "altro")
+    c = next(iter(cs))
+    if isinstance(c, str):
+        return SHD_NOMI.get(c[4:], "altro")
+    return NOMI.get(c, "altro")
 
 
 def leggi(path):
-    """lista di paragrafi in ordine di documento: dict(testo, colore, nostra, cella)"""
+    """lista di paragrafi in ordine di documento: dict(testo, colore, nostra, n, comp, anno).
+    comp = numero della competenza (dal titolo «8. …»), anno = annualità della casella (I, II, III, IV; None se la casella non ha etichetta)"""
     d = docx.Document(path)
     out, cella_prec, nostra = [], None, False
+    comp, anno = None, None
     for p_el in d.element.body.iter(qn("w:p")):
         tc = next((a for a in p_el.iterancestors() if a.tag == qn("w:tc")), None)
         p = docx.text.paragraph.Paragraph(p_el, None)
         testo = p.text.rstrip()
+        col = _colore(p)
         if tc is not cella_prec:
-            cella_prec, nostra = tc, False
+            cella_prec, nostra, anno = tc, False, None
         t = testo.strip()
+        if tc is not None and col in ("nessuno", "vuoto"):
+            m = RX_COMP.match(t)
+            if m:
+                comp = int(m.group(1))
+        if tc is not None and anno is None and t:
+            m = RX_ANNO.match(t)
+            if m:
+                anno = m.group(1).upper()
         if t == NOSTRA:
             nostra = True
         elif t in ETICHETTE_ALTRI:
             nostra = False
-        out.append({"testo": testo, "colore": _colore(p), "nostra": nostra and tc is not None, "n": len(out)})
+        out.append({"testo": testo, "colore": col, "nostra": nostra and tc is not None, "n": len(out), "comp": comp, "anno": anno})
     return out
 
 
@@ -82,6 +120,97 @@ def confronta(prima, dopo):
     ris["cambi_colore"] = dict(ris["cambi_colore"])
     ris["ok"] = ris["testo_identico"] and ris["cambi_fuori"] == 0
     return ris
+
+
+def evidenziata(colore):
+    """True se la riga ha un'evidenziazione di qualunque colore (decisione del docente 30/11/2026: giallo e verde sono equivalenti)"""
+    return colore in ("giallo", "verde", "altro", "misto")
+
+
+def carica_attese(path):
+    """ATTESE.json: {"classe": "2INF", "anno": "II", "righe": [{"comp": 14, "testo": "– 3ª ora: ...", "classe_riga": "A"}, ...]}
+    Si usano solo le righe con classe_riga «A» (le B e le C, se presenti nel file, si ignorano)."""
+    d = json.load(open(path, encoding="utf-8"))
+    righe = [r for r in d["righe"] if r.get("classe_riga", "A") == "A"]
+    return {"classe": d.get("classe"), "anno": d["anno"], "righe": righe}
+
+
+def trova_attese(rows, attese):
+    """per ogni riga attesa cerca UN paragrafo del blocco di Regge: stessa competenza, stessa annualità (quella dell'anno in corso),
+    stesso testo (spazi ai bordi ignorati). Restituisce lista di (riga attesa, indice del paragrafo oppure None, errore oppure None)."""
+    out = []
+    for r in attese["righe"]:
+        t = r["testo"].strip()
+        trovati = [x["n"] for x in rows if x["nostra"] and x["comp"] == r["comp"] and x["anno"] == attese["anno"] and x["testo"].strip() == t]
+        if len(trovati) == 1:
+            out.append((r, trovati[0], None))
+        elif not trovati:
+            out.append((r, None, "non trovata nel blocco di Regge, competenza %s, annualità %s" % (r["comp"], attese["anno"])))
+        else:
+            out.append((r, None, "trovata %d volte (ambigua)" % len(trovati)))
+    return out
+
+
+def confronta_attese(prima, dopo, attese):
+    """DOPO contro PRIMA con l'elenco delle righe attese: testo identico; ogni riga attesa che era evidenziata ora è senza evidenziazione;
+    nessun'altra riga ha cambiato colore (nemmeno nostra, nemmeno di altri docenti)."""
+    a, b = leggi(prima), leggi(dopo)
+    ris = confronta(prima, dopo)
+    trovate = trova_attese(a, attese)
+    attese_idx = {}
+    problemi = []
+    gia_senza, da_togliere = 0, 0
+    for r, i, err in trovate:
+        if err:
+            problemi.append("riga attesa %s: %s: «%s»" % ("%s/%s" % (r["comp"], attese["anno"]), err, r["testo"][:70]))
+            continue
+        attese_idx[i] = r
+        if evidenziata(a[i]["colore"]):
+            da_togliere += 1
+        else:
+            gia_senza += 1
+    ris["attese_totali"] = len(trovate)
+    ris["attese_da_togliere"] = da_togliere
+    ris["attese_gia_senza"] = gia_senza
+    ris["problemi_attese"] = problemi
+    ris["righe_non_attese_cambiate"] = []
+    ris["righe_attese_rimaste"] = []
+    ris["righe_attese_cambiate"] = 0
+    ris["altri_cambi"] = 0
+    if ris["testo_identico"]:
+        for i, x in enumerate(a):
+            y = b[i]
+            if i in attese_idx:
+                if evidenziata(x["colore"]):
+                    if evidenziata(y["colore"]):
+                        ris["righe_attese_rimaste"].append("%s/%s «%s» ancora %s" % (attese_idx[i]["comp"], attese["anno"], x["testo"].strip()[:60], y["colore"]))
+                    else:
+                        ris["righe_attese_cambiate"] += 1
+                elif y["colore"] != x["colore"]:
+                    ris["righe_non_attese_cambiate"].append("paragrafo %d «%s»: %s -> %s" % (i + 1, x["testo"].strip()[:60], x["colore"], y["colore"]))
+            elif x["colore"] != y["colore"]:
+                ris["altri_cambi"] += 1
+                ris["righe_non_attese_cambiate"].append("paragrafo %d «%s»: %s -> %s%s" % (i + 1, x["testo"].strip()[:60], x["colore"], y["colore"], "" if x["nostra"] else " (riga di un altro docente)"))
+    ris["ok"] = bool(ris["testo_identico"] and not problemi and not ris["righe_non_attese_cambiate"] and not ris["righe_attese_rimaste"])
+    return ris
+
+
+def verdetto_attese(r, massimo=30):
+    if not r["testo_identico"]:
+        return verdetto(r, massimo).replace("TESTO DIVERSO", "NON OK: TESTO DIVERSO", 1)
+    righe = []
+    if r["ok"]:
+        righe.append("OK: TESTO IDENTICO, tolta l'evidenziazione a %d righe attese su %d (%d erano già senza evidenziazione), nessun'altra riga ricolorata."
+                     % (r["righe_attese_cambiate"], r["attese_totali"], r["attese_gia_senza"]))
+        return "\n".join(righe)
+    righe.append("NON OK: testo identico, ma l'esito non è quello atteso (%d righe attese cambiate su %d)." % (r["righe_attese_cambiate"], r["attese_totali"]))
+    for t in r["problemi_attese"][:massimo]:
+        righe.append("  problema nell'elenco: " + t)
+    for t in r["righe_non_attese_cambiate"][:massimo]:
+        righe.append("  cambiata ma NON attesa: " + t)
+    for t in r["righe_attese_rimaste"][:massimo]:
+        righe.append("  attesa ma ancora evidenziata: " + t)
+    return "\n".join(righe)
 
 
 def verdetto(r, massimo=30):
@@ -131,10 +260,23 @@ def main(argv):
         i = argv.index("--max")
         massimo = int(argv[i + 1])
         del argv[i:i + 2]
+    attese_path = None
+    if "--attese" in argv:
+        i = argv.index("--attese")
+        attese_path = argv[i + 1]
+        del argv[i:i + 2]
     files = [x for x in argv if not x.startswith("--")]
     if len(files) != 2:
         print(__doc__)
         return 2
+    if attese_path:
+        r = confronta_attese(files[0], files[1], carica_attese(attese_path))
+        if js:
+            print(json.dumps(r, ensure_ascii=False, indent=1))
+        else:
+            print("PRIMA: %s\nDOPO:  %s\nATTESE: %s" % (files[0], files[1], attese_path))
+            print(verdetto_attese(r, massimo))
+        return 0 if r["ok"] else 1
     r = confronta(files[0], files[1])
     if altri:
         r["ok"] = r["testo_identico"] and not r["righe_cambiate"]
