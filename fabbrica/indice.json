@@ -240,6 +240,16 @@
    "id": "quiz-1inf-3011-ora2-verifica-ripasso",
    "file": "quiz-1inf-3011-ora2-verifica-ripasso.txt",
    "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-3011-ora2-verifica-ripasso-b",
+   "file": "quiz-1inf-3011-ora2-verifica-ripasso-b.txt",
+   "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-3011-ora2-verifica-ripasso-c",
+   "file": "quiz-1inf-3011-ora2-verifica-ripasso-c.txt",
+   "tipologia_lezione": "quiz"
   }
  ],
  "cruscotto": {
