@@ -98,6 +98,9 @@ if os.path.exists(tr):
 else:
     print("trascrizione vera non trovata: parte 2 saltata")
 
+if os.environ.get("CORSO_VERBOSO"):
+    for n, o, a in casi:
+        print("  ", "ok" if o == a else "NO", n)
 giusti = sum(1 for _, o, a in casi if o == a)
 for n, o, a in casi:
     if o != a:
