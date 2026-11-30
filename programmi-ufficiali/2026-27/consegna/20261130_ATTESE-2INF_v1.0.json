@@ -1,0 +1,504 @@
+{
+ "versione": "1.0",
+ "data": "30/11/2026",
+ "classe": "2INF",
+ "anno": "II",
+ "file_scuola": "ALLEGATO A PFP 2°Operatore Informatico 2026-2027",
+ "nota": "Elenco di INPUT di strumenti/togli_evidenziatura_allegato_a.py e di strumenti/confronto_allegato_a.py --attese: lo strumento usa SOLO le righe con classe_riga A; B e C restano evidenziate. Testo copiato dal Word del 02/11/2026; nessun nome di allievo. par_riferimento_02_11 e solo un riferimento: la ricerca avviene per competenza, annualita e testo.",
+ "righe": [
+  {
+   "comp": 8,
+   "testo": "Intelligenza artificiale generativa nello studio e nel lavoro: base documentale, prompt, limiti",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 486
+  },
+  {
+   "comp": 8,
+   "testo": "– Base documentale in Markdown per l'assistente AI",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 487
+  },
+  {
+   "comp": 8,
+   "testo": "– Progettazione dei prompt",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 488
+  },
+  {
+   "comp": 8,
+   "testo": "– Limiti, errori e regole d'uso",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 489
+  },
+  {
+   "comp": 8,
+   "testo": "Produzione multimediale: fotoritocco, montaggio video, presentazione tecnica di un progetto",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 490
+  },
+  {
+   "comp": 8,
+   "testo": "– Fotoritocco e scontorno",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 491
+  },
+  {
+   "comp": 8,
+   "testo": "– Montaggio video",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 492
+  },
+  {
+   "comp": 8,
+   "testo": "– Presentazione tecnica di un progetto",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 493
+  },
+  {
+   "comp": 8,
+   "testo": "Sicurezza informatica: phishing, deepfake, profilazione sui social, privacy",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 494
+  },
+  {
+   "comp": 8,
+   "testo": "– Deepfake",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 496
+  },
+  {
+   "comp": 8,
+   "testo": "– Algoritmi di profilazione dei social",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 497
+  },
+  {
+   "comp": 8,
+   "testo": "– Privacy",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 498
+  },
+  {
+   "comp": 12,
+   "testo": "Lavoro in un team di sviluppo e profili professionali ICT",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 792
+  },
+  {
+   "comp": 12,
+   "testo": "– Ruoli in un team di sviluppo",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 793
+  },
+  {
+   "comp": 12,
+   "testo": "– Profili professionali ICT",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 794
+  },
+  {
+   "comp": 13,
+   "testo": "Assemblaggio, riparazione e manutenzione del PC: diagnosi dei guasti, sostituzione dei componenti, scheda di intervento",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 843
+  },
+  {
+   "comp": 13,
+   "testo": "– Assemblaggio e smontaggio di un PC",
+   "classe_riga": "A",
+   "par_riferimento_02_11": 844,
+   "fonte": "05/11/2026 h1 «Smontaggio PC: sicurezza e componenti» e h2 «Assemblaggio PC, BIOS e avvio da USB» (registro v1.7, foglio «2INF Laboratorio professionale», col. AL e AM; FIRMATE il 05/11, ore 08:21 e 10:47)"
+  },
+  {
+   "comp": 13,
+   "testo": "– Diagnosi dei guasti hardware e software",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 845
+  },
+  {
+   "comp": 13,
+   "testo": "– Sostituzione e aggiornamento dei componenti",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 846
+  },
+  {
+   "comp": 13,
+   "testo": "– Scheda di intervento e preventivo per il cliente",
+   "classe_riga": "B",
+   "par_riferimento_02_11": 847
+  },
+  {
+   "comp": 13,
+   "testo": "– Individuazione e correzione degli errori nei programmi (debug)",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 848
+  },
+  {
+   "comp": 14,
+   "testo": "Sicurezza sul lavoro: le 16 lezioni del corso ufficiale",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 896
+  },
+  {
+   "comp": 14,
+   "testo": "– 3ª ora: organizzazione della prevenzione aziendale",
+   "classe_riga": "A",
+   "par_riferimento_02_11": 899,
+   "fonte": "16/10/2026 h1 «organizzazione della prevenzione aziendale» (registro v1.7, foglio «2INF Sicurezza professionale», col. E; ARGOMENTI riga 50; firma non provata, prima del 28/10)"
+  },
+  {
+   "comp": 14,
+   "testo": "– 4ª ora: organi di vigilanza, controllo e assistenza",
+   "classe_riga": "B",
+   "par_riferimento_02_11": 900
+  },
+  {
+   "comp": 14,
+   "testo": "– 5ª ora: rischio infortuni",
+   "classe_riga": "A",
+   "par_riferimento_02_11": 901,
+   "fonte": "30/10/2026 h2 «Sicurezza 5: quinta ora e quiz» (registro v1.7, foglio «2INF Sicurezza professionale», col. H; FIRMATA il 30/10 alle 08:44)"
+  },
+  {
+   "comp": 14,
+   "testo": "– 6ª ora: rischi meccanici ed elettrici generali",
+   "classe_riga": "A",
+   "par_riferimento_02_11": 902,
+   "fonte": "13/11/2026 h1 «Sicurezza rischi elettrici e meccanici» (registro v1.7, foglio «2INF Sicurezza professionale», col. J; FIRMATA il 13/11 alle 08:12; titolo della direzione; ARGOMENTI riga 101)"
+  },
+  {
+   "comp": 14,
+   "testo": "– 7ª ora: macchine e attrezzature",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 903
+  },
+  {
+   "comp": 14,
+   "testo": "– 8ª ora: cadute dall'alto, esplosione, rischi chimici, nebbie, oli, fumi, vapori, polveri",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 904
+  },
+  {
+   "comp": 14,
+   "testo": "– 9ª ora: rischi cancerogeni e biologici",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 905
+  },
+  {
+   "comp": 14,
+   "testo": "– 10ª ora: radiazioni e rischi fisici, rumore, vibrazioni",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 906
+  },
+  {
+   "comp": 14,
+   "testo": "– 11ª ora: microclima, illuminazione, videoterminali",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 907
+  },
+  {
+   "comp": 14,
+   "testo": "– 12ª ora: DPI, organizzazione e ambiente di lavoro, stress lavoro-correlato",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 908
+  },
+  {
+   "comp": 14,
+   "testo": "– 13ª ora: movimentazione manuale dei carichi e delle merci",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 909
+  },
+  {
+   "comp": 14,
+   "testo": "– 14ª ora: segnaletica ed emergenza",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 910
+  },
+  {
+   "comp": 14,
+   "testo": "– 15ª ora: rischio incendi, procedure di esodo, procedure di sicurezza",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 911
+  },
+  {
+   "comp": 14,
+   "testo": "– 16ª ora: primo soccorso, incendi e infortuni mancati",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 912
+  },
+  {
+   "comp": 15,
+   "testo": "Sviluppo di videogiochi con Godot Engine: scene, nodi, segnali, GDScript, game loop",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 986
+  },
+  {
+   "comp": 15,
+   "testo": "– Scene, nodi e segnali",
+   "classe_riga": "B",
+   "par_riferimento_02_11": 987
+  },
+  {
+   "comp": 15,
+   "testo": "– GDScript: variabili e funzioni",
+   "classe_riga": "B",
+   "par_riferimento_02_11": 988
+  },
+  {
+   "comp": 15,
+   "testo": "– Game loop: _process(delta)",
+   "classe_riga": "B",
+   "par_riferimento_02_11": 989
+  },
+  {
+   "comp": 15,
+   "testo": "– Ramo di sviluppo della classe e rilascio delle versioni",
+   "classe_riga": "B",
+   "par_riferimento_02_11": 990
+  },
+  {
+   "comp": 15,
+   "testo": "Programmazione in Lazarus: componenti avanzati, cicli, array e stringhe",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 991
+  },
+  {
+   "comp": 15,
+   "testo": "– RadioButton, ComboBox, PageControl",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 992
+  },
+  {
+   "comp": 15,
+   "testo": "– Cicli for e while",
+   "classe_riga": "A",
+   "par_riferimento_02_11": 993,
+   "fonte": "15/10/2026 h2 e h3 «Cicli for e while» (registro v1.7, foglio «2INF Laboratorio professionale», col. U, V), 19/10 h4-h6 (col. W, X, Y), 22/10 h1-h3 (col. Z, AA, AB); firma non provata (prima del 28/10)"
+  },
+  {
+   "comp": 15,
+   "testo": "– Array e stringhe",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 994
+  },
+  {
+   "comp": 15,
+   "testo": "– Progetto MasterMind",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 995
+  },
+  {
+   "comp": 15,
+   "testo": "Sistema operativo: installazione, configurazione, utenti e risorse condivise",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 996
+  },
+  {
+   "comp": 15,
+   "testo": "– Installazione del sistema operativo",
+   "classe_riga": "A",
+   "par_riferimento_02_11": 997,
+   "fonte": "05/11/2026 h3 «Installazione Windows 10, utenti e IP» (registro v1.7, foglio «2INF Laboratorio professionale», col. AN; FIRMATA il 05/11)"
+  },
+  {
+   "comp": 15,
+   "testo": "– Configurazione di utenti, servizi e risorse condivise",
+   "classe_riga": "B",
+   "par_riferimento_02_11": 998
+  },
+  {
+   "comp": 15,
+   "testo": "Applicazione di e-commerce: sito, archivio prodotti, gestione degli ordini",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 999
+  },
+  {
+   "comp": 15,
+   "testo": "– Pagine web del negozio",
+   "classe_riga": "A",
+   "par_riferimento_02_11": 1000,
+   "fonte": "17/11/2026 h1 «Pagine web: browser, server e HTML» e h2 «Pagine web: lo stile con il CSS» (registro v1.7, foglio «2INF Informatica», col. S e T; FIRMATE il 17/11, 08:15 e 09:18) e 20/11/2026 h1 «Pagine web del negozio: il carrello» (foglio «Ore 20-11 e 30-11», riga 8; FIRMA ✓ alle 08:27)"
+  },
+  {
+   "comp": 15,
+   "testo": "– Archivio dei prodotti",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 1001
+  },
+  {
+   "comp": 15,
+   "testo": "– Gestione degli ordini via e-mail",
+   "classe_riga": "A",
+   "par_riferimento_02_11": 1002,
+   "fonte": "20/11/2026 h2 «Ordini via e-mail: conferma simulata» (foglio «Ore 20-11 e 30-11», riga 9; FIRMA ✓ alle 08:27)"
+  },
+  {
+   "comp": 15,
+   "testo": "Foglio di calcolo: formule, formattazione condizionale, grafici, preventivi",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 1003
+  },
+  {
+   "comp": 15,
+   "testo": "– Formule e formattazione condizionale",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 1004
+  },
+  {
+   "comp": 15,
+   "testo": "– Grafici",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 1005
+  },
+  {
+   "comp": 15,
+   "testo": "– Preventivo",
+   "classe_riga": "B",
+   "par_riferimento_02_11": 1006
+  },
+  {
+   "comp": 16,
+   "testo": "Reti di calcolatori: indirizzamento IP, MAC, DHCP, DNS, gateway; simulazione con Cisco Packet Tracer",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 1051
+  },
+  {
+   "comp": 16,
+   "testo": "– Indirizzo IP, indirizzo MAC, gateway",
+   "classe_riga": "A",
+   "par_riferimento_02_11": 1052,
+   "fonte": "02/11/2026 h4 «Reti di calcolatori: IP, MAC e gateway» (registro v1.7, foglio «2INF Laboratorio professionale», col. AI; la firma del 02/11 non è provata: FIRME-REGISTRO, audit; ARGOMENTI riga 72)"
+  },
+  {
+   "comp": 16,
+   "testo": "– Servizi DHCP e DNS",
+   "classe_riga": "A",
+   "par_riferimento_02_11": 1053,
+   "fonte": "02/11/2026 h5 «Reti di calcolatori: servizi DHCP e DNS» (col. AJ; ARGOMENTI riga 73) e 03/11/2026 h1 «Servizi DHCP e DNS: verifica in 2 passaggi» (registro v1.7, foglio «2INF Informatica», col. O; FIRMATE il 03/11)"
+  },
+  {
+   "comp": 16,
+   "testo": "– Simulazione di una rete con Packet Tracer",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 1054
+  },
+  {
+   "comp": 16,
+   "testo": "Assemblaggio, riparazione e manutenzione del PC: diagnosi dei guasti, sostituzione dei componenti, scheda di intervento",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 1055
+  },
+  {
+   "comp": 16,
+   "testo": "– Assemblaggio e smontaggio di un PC",
+   "classe_riga": "A",
+   "par_riferimento_02_11": 1056,
+   "fonte": "05/11/2026 h1 e h2 «Smontaggio PC: sicurezza e componenti», «Assemblaggio PC, BIOS e avvio da USB» (col. AL, AM; FIRMATE il 05/11)"
+  },
+  {
+   "comp": 16,
+   "testo": "– Diagnosi dei guasti hardware e software",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 1057
+  },
+  {
+   "comp": 16,
+   "testo": "– Sostituzione e aggiornamento dei componenti",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 1058
+  },
+  {
+   "comp": 16,
+   "testo": "– Scheda di intervento e preventivo per il cliente",
+   "classe_riga": "B",
+   "par_riferimento_02_11": 1059
+  },
+  {
+   "comp": 16,
+   "testo": "– Individuazione e correzione degli errori nei programmi (debug)",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 1060
+  },
+  {
+   "comp": 17,
+   "testo": "Programmazione in Lazarus: componenti avanzati, cicli, array e stringhe",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 1100
+  },
+  {
+   "comp": 17,
+   "testo": "– RadioButton, ComboBox, PageControl",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 1101
+  },
+  {
+   "comp": 17,
+   "testo": "– Cicli for e while",
+   "classe_riga": "A",
+   "par_riferimento_02_11": 1102,
+   "fonte": "15/10/2026 h2 e h3 «Cicli for e while» (col. U, V), 19/10 h4-h6 e 22/10 h1-h3 (col. W-AB); firma non provata (prima del 28/10)"
+  },
+  {
+   "comp": 17,
+   "testo": "– Array e stringhe",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 1103
+  },
+  {
+   "comp": 17,
+   "testo": "– Progetto MasterMind",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 1104
+  },
+  {
+   "comp": 17,
+   "testo": "Applicazione di e-commerce: sito, archivio prodotti, gestione degli ordini",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 1105
+  },
+  {
+   "comp": 17,
+   "testo": "– Pagine web del negozio",
+   "classe_riga": "A",
+   "par_riferimento_02_11": 1106,
+   "fonte": "17/11/2026 h1 e h2 «Pagine web: …» (col. S, T della Informatica; FIRMATE) e 20/11/2026 h1 «Pagine web del negozio: il carrello» (riga 8; FIRMA ✓)"
+  },
+  {
+   "comp": 17,
+   "testo": "– Archivio dei prodotti",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 1107
+  },
+  {
+   "comp": 17,
+   "testo": "– Gestione degli ordini via e-mail",
+   "classe_riga": "A",
+   "par_riferimento_02_11": 1108,
+   "fonte": "20/11/2026 h2 «Ordini via e-mail: conferma simulata» (riga 9; FIRMA ✓ alle 08:27)"
+  },
+  {
+   "comp": 17,
+   "testo": "Foglio di calcolo: formule, formattazione condizionale, grafici, preventivi",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 1109
+  },
+  {
+   "comp": 17,
+   "testo": "– Formule e formattazione condizionale",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 1110
+  },
+  {
+   "comp": 17,
+   "testo": "– Grafici",
+   "classe_riga": "C",
+   "par_riferimento_02_11": 1111
+  },
+  {
+   "comp": 17,
+   "testo": "– Preventivo",
+   "classe_riga": "B",
+   "par_riferimento_02_11": 1112
+  }
+ ]
+}
