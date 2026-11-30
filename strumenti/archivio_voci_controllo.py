@@ -104,17 +104,19 @@ def prima_di_togliere(arch):
     for x in dsb:
         f = fonte_pfp[x["pfp"]]
         v = trova(arch, f, x["comp"], x["annualita"], x["testo"], solo_regge=(x["tipo"] == "regge"))
+        vs = trova(arch, "S%d" % x["pfp"], x["comp"], x["annualita"], x["testo"], solo_regge=(x["tipo"] == "regge"))
         res["righe"].append(dict(gruppo="A1 verde di Regge (annualita precedenti 2INF/3INF)" if x["tipo"] == "regge" else "A2 evidenziate di altri docenti (non si toccano, ma archiviate)",
                                  classe="2INF" if x["pfp"] == 2 else "3INF", comp=x["comp"], annualita=x["annualita"], testo=x["testo"], fonte_elenco="ALLEGATI-A-VOCI-DA-SBIANCARE-v1.0.md r.%d" % x["riga"],
                                  colore_elenco=x["colore"] or "green", in_archivio=bool(v), id_archivio=v["id"] if v else None,
-                                 colore_archivio=v["evidenziazione"] if v else None))
+                                 colore_archivio=v["evidenziazione"] if v else None, in_stato_attuale=bool(vs), id_stato_attuale=vs["id"] if vs else None,
+                                 colore_stato_attuale=vs["evidenziazione"] if vs else None))
     # A3) verso inverso: ogni voce verde di Regge nelle annualita precedenti dell'archivio deve stare nell'elenco di cio che si toglie
     elenco = {(("F2" if x["pfp"] == 2 else "F3"), x["comp"], x["annualita"], n(x["testo"])) for x in dsb if x["tipo"] == "regge"}
     mancanti_elenco = []
-    for f, cur in (("F2", "II"), ("F3", "III")):
+    for f, cur in (("F2", "II"), ("F3", "III"), ("S2", "II"), ("S3", "III")):
         for v in regge(arch, fonte=f):
             if v["annualita"] != cur and v["evidenziazione"] == "verde":
-                k = (f, v["competenza"], v["annualita"], n(v["testo"]))
+                k = ("F" + f[1], v["competenza"], v["annualita"], n(v["testo"]))
                 ok = k in elenco or any(len(e[3]) >= 60 and e[:3] == k[:3] and k[3].startswith(e[3]) for e in elenco)
                 if not ok:
                     mancanti_elenco.append(v["id"])
@@ -152,7 +154,7 @@ def prima_di_togliere(arch):
     import confronto_allegato_a as C
     comp_ = []
     for f in A.FONTI:
-        if f["id"] not in ("F1", "F2", "F3", "F4"):
+        if f["id"] not in ("F1", "F2", "F3", "F4", "S1", "S2", "S3", "S4"):
             continue
         testi = {n(v["testo"]) for v in arch["voci"] + arch["etichette"] if v["fonte"] == f["id"]}
         ev = [p for p in C.leggi(str(f["path"])) if p["colore"] in ("giallo", "verde", "altro", "misto") and p["testo"].strip()]
@@ -489,10 +491,10 @@ def diario(arch):
     anni = [("2023-2024", "2023/24"), ("2024-2025", "2024/25"), ("2025-2026", "2025/26"), ("2026-2027", "2026/27")]
     # coppie (classe 2026-27, af) -> fonte per le voci "evidenziate": 02/11 se c'e' quell'annualita, altrimenti DRIVE
     schema = {
-        "1INF": [("2026-2027", "F1")],
-        "2INF": [("2025-2026", "F2"), ("2026-2027", "F2")],
-        "3INF": [("2024-2025", "F3"), ("2025-2026", "F3"), ("2026-2027", "F3")],
-        "4TI": [("2023-2024", "D3"), ("2024-2025", "D3"), ("2025-2026", "D3"), ("2026-2027", "F4")],
+        "1INF": [("2026-2027", "S1")],
+        "2INF": [("2025-2026", "S2"), ("2026-2027", "S2")],
+        "3INF": [("2024-2025", "S3"), ("2025-2026", "S3"), ("2026-2027", "S3")],
+        "4TI": [("2023-2024", "D3"), ("2024-2025", "D3"), ("2025-2026", "D3"), ("2026-2027", "S4")],
     }
     tr = json.loads((RIS / "dati/allegato-a-traccia/stato-traccia.json").read_text(encoding="utf-8"))
     for cl, lst in schema.items():
