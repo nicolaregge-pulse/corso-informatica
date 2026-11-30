@@ -101,7 +101,7 @@ caso("giusto: messaggio in cornice verde", codici([T_(VERDE + "\n\n" + LUNGO + "
 caso("giusto: immagine .png senza cornice non conta", codici([T_("Ecco lo schermo."), SUF("/tmp/x/schermo.png"), T_(VERDE + "\n" + LUNGO + "\n" + VERDE)]), [])
 caso("giusto: strumenti prima di un messaggio che non è un kit", codici([BASH(), T_(VERDE + "\n" + LUNGO + "\n" + VERDE)]), [])
 caso("giusto: due documenti non rossi, ognuno con la sua cornice", codici([
-    T_("Primo.\n" + BLU + "\n📄 A ⬇️"), SUF("/x/a.pdf"), T_(BLU + "\nSecondo.\n" + BLU + "\n📄 B ⬇️"), SUF("/x/b.pdf"), T_(BLU)]), [])
+    T_("Primo.\n" + BLU + "\n📄 A ⬇️"), SUF("/x/a.pdf"), T_(BLU + "\n" + VERDE + "\nSecondo.\n" + VERDE + "\n" + BLU + "\n📄 B ⬇️"), SUF("/x/b.pdf"), T_(BLU)]), [])
 caso("giusto: risposta breve senza cornice", codici([T_("Annotato.")]), [])
 caso("giusto: risposta che comincia con 🔴", codici([T_("🔴 **Serve da te (2 cose):**\n1. Firma.\n2. Un PC rotto, il 7.")]), [])
 caso("giusto: risposta di una riga lunga", codici([T_("Fatto, il quiz è nel foglio Fabbrica alla riga 12 e il PDF delle risposte è già nel riservato.")]), [])
@@ -122,12 +122,12 @@ caso("R-A: strumento tra file e testo dopo", codici([T_("Ecco.\n" + BLU + "\n�
 
 # --- #392 (24/11/2026): i due casi veri della chat b09df496 (PDF ERRORI-RISOLTI-E-DA-ALZARE fuori dalle righe blu)
 caso("R-A #392 caso 1: turno aperto da una notifica, verde, file, poi 🟦 in testa e in fondo senza 📄", codici(
-    [T_(VERDE + "\nSì, ti faccio il riassunto.\n" + VERDE), ("N",), SUF(), T_(BLU + "\nTi ho mandato il riepilogo.\n" + BLU)]), ["A"])
+    [T_(VERDE + "\nSì, ti faccio il riassunto.\n" + VERDE), ("N",), SUF(), T_(BLU + "\nTi ho mandato il riepilogo.\n" + BLU)]), ["A2", "A"])
 caso("R-A #392 caso 2: solo 🟦 prima (niente 📄), file, didascalia e 🟦 dopo", codici(
     [T_(BLU), SUF(), T_("Ti ho rimandato il PDF.\n" + BLU)]), ["A"])
-caso("R-A #392 caso 2b: 🟦, file, 🟦 dopo ma nessuna riga 📄 prima", codici([T_(BLU), SUF(), T_(BLU + "\nTi ho rimandato il PDF.\n" + BLU)]), ["A"])
-caso("R-A #392: formato giusto con didascalia dentro le righe blu", codici(
-    [T_("Il riepilogo di 1 pagina.\n" + BLU + "\n📄 ERRORI RISOLTI E DA ALZARE ⬇️"), SUF(), T_(BLU + "\nHo mandato il PDF.\n" + BLU)]), [])
+caso("R-A #392 caso 2b: 🟦, file, 🟦 dopo ma nessuna riga 📄 prima", codici([T_(BLU), SUF(), T_(BLU + "\nTi ho rimandato il PDF.\n" + BLU)]), ["A2", "A"])
+caso("R-A #392: formato giusto con didascalia in cornice verde dopo la riga blu", codici(
+    [T_("Il riepilogo di 1 pagina.\n" + BLU + "\n📄 ERRORI RISOLTI E DA ALZARE ⬇️"), SUF(), T_(BLU + "\n" + VERDE + "\nHo mandato il PDF.\n" + VERDE)]), [])
 caso("R-A #392: il blocco dice COME rimandare con i 3 passi", ("COME RIMANDARE" in (cm.analizza_formato(
     [("text", "x", "a"), ("tool", "SendUserFile", {"files": [PDF]}, "t")], "") or [("A", "", "")])[0][2]), True)
 caso("R-A #392: processo vero, il caso 2 blocca e dice COME RIMANDARE", (lambda r: r.returncode == 0 and "COME RIMANDARE" in r.stdout)(

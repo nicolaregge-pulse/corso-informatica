@@ -579,6 +579,32 @@ def _h(testo):
     return hashlib.sha1(testo.encode("utf-8")).hexdigest()[:10]
 
 
+def _testo_dopo_file_sbagliato(ev, i):
+    """Messaggio d'errore se il testo dopo il SendUserFile ev[i] sta tra due righe 🟦 o fuori da una cornice 🟩
+    (GUIDA-MESSAGGI 03bis/03ter, #422); None se va bene. Il blu incornicia SOLO il documento, il testo è un comunicato."""
+    dopo = ev[i + 1] if i + 1 < len(ev) else None
+    if dopo is None or dopo[0] != "text" or "🟥🟥" in dopo[1]:
+        return None  # niente testo (lo dice l'errore A) oppure kit rosso: vale 03sexies (R-D)
+    r = _righe(dopo[1])
+    if not r or not _riga_di("🟦", r[0]):
+        return None  # lo dice l'errore A
+    resto = r[1:]
+    nxt = ev[i + 2] if i + 2 < len(ev) else None
+    if nxt and nxt[0] == "tool" and nxt[1] == "SendUserFile" and documenti_del_comando(nxt[2]):
+        # questo testo è anche l'apertura del documento dopo: finisce con la riga 🟦 e la riga 📄
+        if len(resto) >= 2 and _riga_di("🟦", resto[-2]) and re.match(r"^[\s*_>#\-]*📄", resto[-1]):
+            resto = resto[:-2]
+    if not resto:
+        return None
+    if len(resto) >= 3 and _riga_di("🟩", resto[0]) and _riga_di("🟩", resto[-1]):
+        return None
+    return ("Testo dopo il documento nella cornice sbagliata (#422, GUIDA-MESSAGGI 03bis e 03ter): il blu 🟦 incornicia SOLO "
+            "il file, il testo che segue è un comunicato e va in cornice VERDE 🟩, e non finisce mai con una riga 🟦. Dopo "
+            "SendUserFile la PRIMA riga è 🟦 (chiude il documento), poi la riga 🟩, il testo, la riga 🟩. Esempio: "
+            "«🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦» / «🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩» / «Il PDF qui sopra contiene i voti.» / "
+            "«🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩». Eccezione: nei kit Classroom (🟥) dopo il file va 🟦 e poi le righe rosse.")
+
+
 def analizza_formato(eventi, finale):
     """Lista di (codice, chiave, messaggio) per l'ultimo turno. Regole R-A..R-F (GUIDA-MESSAGGI 03octies)."""
     ev = _allinea_finale(eventi, finale)
@@ -608,14 +634,18 @@ def analizza_formato(eventi, finale):
             r = _righe(dopo[1])
             if not (r and _riga_di("🟦", r[0])):
                 mancano.append("il testo dopo il file non comincia con una riga di quadratini blu 🟦")
+        # A2 (30/11/2026): dopo il file la PRIMA riga è 🟦 (chiusura); il testo successivo sta in cornice 🟩 e non finisce con 🟦
+        dopo_a2 = _testo_dopo_file_sbagliato(ev, i)
+        if dopo_a2:
+            errori.append(("A2", e[3] + "/dopo", dopo_a2))
         if mancano:
             errori.append(("A", e[3], "Documento senza cornice blu (#309, #285): per «%s» %s. Formato: testo che FINISCE "
                            "con una riga 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦 e una riga «📄 NOME DEL DOCUMENTO ⬇️»; subito dopo "
                            "SendUserFile (stesso file, nessun altro strumento in mezzo); subito dopo un testo che COMINCIA con "
                            "una riga 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦. Rimanda il file così, mai una scheda da sola. COME RIMANDARE, in 3 passi di fila: "
                            "(1) scrivi una frase che dice a che serve, poi la riga 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦 e la riga «📄 NOME ⬇️»; "
-                           "(2) subito SendUserFile dello stesso file; (3) scrivi la riga 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦, una frase, "
-                           "e chiudi con 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦; nessun'altra riga o strumento tra (1), (2) e (3)."
+                           "(2) subito SendUserFile dello stesso file; (3) scrivi la riga 🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦🟦 (chiude il file) e, "
+                           "se serve un commento, una cornice VERDE 🟩 con il testo (mai tra due righe blu, #422); nessun'altra riga o strumento tra (1), (2) e (3)."
                            % (os.path.basename(docs[0]), "; ".join(mancano))))
 
     # R-B: un solo PDF per risposta quando ci sono i kit rossi (#311)
