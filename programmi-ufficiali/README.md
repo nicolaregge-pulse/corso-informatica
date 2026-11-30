@@ -1,6 +1,8 @@
 # Programmi ufficiali di informatica (Allegato A — riferimento)
 
-**Versione 0.6** — 18/08/2026
+**Versione 0.7** — 30/11/2026 (v0.6: 18/08/2026)
+
+> **Superato in parte da `2026-27/ALLEGATO-A-REGOLE-SINTESI-v1.0.md` (30/11/2026), righe D4 e D5 del capitolo 04:** dopo il 30/10/2026 sull'Allegato A si può solo TOGLIERE, mai aggiungere (punto 3 «si può e si deve modificare» e punto «voce non fatta si cancella» di questo file non valgono più così); i colori veri sono giallo previsto, bianco svolto, verde anni scorsi (`2026-27/COME-SI-AGGIORNA-ALLEGATO-A.md`). Il resto del testo (v0.6) non è stato cambiato; la tabella delle coorti è quella del 18/08 (il numero «PFP n» cambia con la fonte: vedi la sintesi, regola 3).
 *Nota di riferimento sugli allegati ufficiali (Allegato A) e sul flusso di fine
 anno per la Regione. Accompagna i quattro PDF ufficiali nella cartella
 `programmi-ufficiali/`.*

@@ -1,5 +1,7 @@
 # 00 Audit degli Allegati A 2026/27 e proposta con la parte di Regge
 
+> **Superato in parte da `ALLEGATO-A-REGOLE-SINTESI-v1.0.md` (30/11/2026), capitolo 04, righe D1 e D9:** i colori di questo file (rosa il 2026/27, verde Regge) non valgono più (oggi giallo previsto, bianco svolto, verde anni scorsi: `COME-SI-AGGIORNA-ALLEGATO-A.md` v1.5), e Regge non scrive nelle competenze 1, 2, 4, 6, 9 (vedi `PROGRAMMI-DI-MASSIMA-2026-27.md` v1.2, 01.2.7). Restano valide la tabella dei file ricevuti (capitolo 01) e le cose strane (capitolo 04). Il testo sotto non è stato cambiato. (v0.3, 30/11/2026: solo questa nota.)
+
 **Versione 0.2** — 14/10/2026 — Area Docente. Audit dei quattro file mandati da Nicola il 14/10 (già toccati da altri docenti) e proposta dei file modificati, con la parte di Regge evidenziata (dal 14/10 sera: rosa il 2026/27, verde gli anni scorsi).
 
 > **Da confermare:** i file modificati sono una proposta. Si consegnano solo dopo il sì di Nicola. Scadenza: 30 ottobre 2026.
@@ -130,3 +132,4 @@
 ## 07 Registro delle versioni
 2. **v0.2 (14/10/2026)**: superato dalla versione consolidata dei file (v1.0): le competenze ora sono solo Digitale e Tecnico-professionali, i colori rosa per il 2026/27 e verde per gli anni scorsi; le tabelle del capitolo 05 descrivono la prima proposta.
 1. **v0.1 (14/10/2026)**: primo audit dei quattro file ricevuti e proposta con la parte di Regge in verde.
+3. **v0.3 (30/11/2026)**: aggiunta in testa la nota «superato in parte da» `ALLEGATO-A-REGOLE-SINTESI-v1.0.md`; nessun altro cambio.
