@@ -1,6 +1,6 @@
 # Argomenti Svolti 2026-27 — Registro delle attività (per Allegato A)
 
-**Versione 1.18** — 30/11/2026 (v1.18: riga 1INF del 30/11 ora 8-9; prima v1.17, 20/11: righe del 20/11, 2INF ore 1-2 e 1INF ore 4-6, titoli del registro; prima v1.16)
+**Versione 1.19** — 30/11/2026 (v1.19: titoli esatti del registro per le ore 8-9 e 9-10 del 30/11, letti alle 08:40; prima v1.18: riga 1INF del 30/11 ora 8-9; prima v1.17, 20/11: righe del 20/11, 2INF ore 1-2 e 1INF ore 4-6, titoli del registro; prima v1.16)
 *Il registro di quello che facciamo DAVVERO in aula, anno per anno, agganciato
 alle competenze dell'Allegato A. Si aggiorna a ogni lezione: una riga per
 attività svolta, con la classe, il materiale usato e la competenza corrispondente.
@@ -34,7 +34,8 @@ rifiniscono man mano confrontando con l'Allegato A.*
 | 21/10/2026 | Laboratorio, 3 ore: sizing and transfer rate (quanto pesa un file, quante ne stanno, tempo di download, streaming e buffering), fino al ping escluso; percorso guidato «Quante ce ne stanno?», giochi dei byte, quiz su Moduli, domande orali. Da fare la prossima volta: ping, jitter, lag e FPS; monitor, schede video e cavi video | `docs/1inf-quante/`, `docs/1inf-byte-giochi/`, slide v1.3 | Reti e trasmissione dati |
 | 22/10/2026 | Sicurezza sul lavoro (Regione), 1ª ora: rischio e danno, pericolo, prevenzione e protezione; quiz su Moduli | `docs/verifica/?b=1inf-sicurezza-1ora` | Sicurezza sul lavoro |
 | 23/10/2026 | Tecnologia 1 ora + Laboratorio 3 ore: rete e gamer alla lavagna (ping, jitter, TCP e UDP, FPS e Hz, pannelli TN, VA e OLED, pixel e risoluzione); dispensa «Rete e gamer» in italiano, arabo e cinese; app «Le misure del mio PC» con le prove di ping, download e schermo e il Documento personale; quiz su Moduli | dispensa «Rete e gamer» v1.0, `docs/1inf-misure/`, quiz «rete e gamer» | Reti e trasmissione dati · Hardware |
-| 30/11/2026 | Tecnologia professionale (Pratica), ora 8-9: «Ripasso» (titolo del registro, firmato; presenti 14 su 22 in elenco, letto alle 08:19) | — | Tecnologia professionale · voce dell'Allegato A da confermare |
+| 30/11/2026 | Tecnologia professionale (Pratica), ora 8-9: «Ripasso: hardware, informazione, reti» (titolo del registro, firmato; presenti 14 su 22 in elenco, letto alle 08:40) | — | Tecnologia professionale · voce dell'Allegato A da confermare |
+| 30/11/2026 | Tecnologia professionale (Pratica), ora 9-10: «Verifica: hardware, informazione, reti» (titolo del registro, firmato; letto alle 08:40) | — | Tecnologia professionale · voce dell'Allegato A da confermare |
 
 > [GIALLO] Supporto trasversale usato in queste attività: il Glossario L2 multilingue (italiano · inglese · cinese · arabo), per agganciare i termini tecnici alla lingua degli allievi.
 
@@ -189,3 +190,4 @@ Nota: i dichiarati sono le voci dei programmi di massima; l'estratto `MIE-PARTI-
 27. **v1.16 (18/11/2026)**: audit del 18/11 (residuo 03.2): 4TI del 17/11, ora 11-12, ARGOMENTI e copertura (`copertura-allegato-a.json`) indicavano due voci diverse («Collaudo con il ping e documentazione», Comp. 16, e «Relazione tecnica», Comp. 13). Scelta la voce già presente nell'Allegato A più vicina al titolo del registro «Documentazione tecnica del progetto»: **«Relazione tecnica»** (Comp. 13, modulo «Documentazione tecnica: relazione, manuale utente, presentazione; Git e NotebookLM»), perché il lavoro dell'ora è il Documento del progetto (capitoli, versione 0.1, tabella delle versioni), non la progettazione di rete di Packet Tracer; la voce di Comp. 16 riguarda il collaudo con il ping. Allineata anche l'ora 12-13 («Presentazione del progetto», Comp. 13, come la copertura). Nessuna voce aggiunta (R5.2); la voce resta «da confermare» dal docente e NON diventa bianca.
 28. **v1.17 (20/11/2026, controllore di fine giornata)**: aggiunte le 5 righe del 20/11 (2INF 8-9 e 9-10, 1INF 11-12, 12-13, 13-14) con i titoli del registro letti dagli screenshot del docente (08:27 e 10:45); presenze 1INF non indicate (lo screenshot delle 10:45 vale per l'ora 3); nessuna voce dell'Allegato A aggiunta. Non c'è ancora la riga del 19/11 (2INF Sicurezza).
 29. **v1.18 (30/11/2026)**: riga 1INF del 30/11 ora 8-9 «Ripasso» (screenshot del docente, 08:19); voce dell'Allegato A da confermare, nessuna voce aggiunta.
+30. **v1.19 (30/11/2026)**: titoli esatti del registro per 1INF 8-9 «Ripasso: hardware, informazione, reti» e 9-10 «Verifica: hardware, informazione, reti» (screenshot del docente, 08:40, non riletto dal registro); voce dell'Allegato A da confermare, nessuna voce aggiunta.
