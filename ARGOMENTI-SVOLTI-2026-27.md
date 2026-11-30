@@ -1,6 +1,6 @@
 # Argomenti Svolti 2026-27 — Registro delle attività (per Allegato A)
 
-**Versione 1.20** — 30/11/2026 (v1.20: presenti 18 su 22 in elenco alle 08:55 per le ore 8-9 e 9-10 del 30/11; prima v1.19: titoli esatti del registro per le ore 8-9 e 9-10 del 30/11, letti alle 08:40; prima v1.18: riga 1INF del 30/11 ora 8-9; prima v1.17, 20/11: righe del 20/11, 2INF ore 1-2 e 1INF ore 4-6, titoli del registro; prima v1.16)
+**Versione 1.21** — 30/11/2026 (v1.21: righe 2INF ore 4-6 del 30/11, proposte non confermate; prima v1.20: presenti 18 su 22 in elenco alle 08:55 per le ore 8-9 e 9-10 del 30/11; prima v1.19: titoli esatti del registro per le ore 8-9 e 9-10 del 30/11, letti alle 08:40; prima v1.18: riga 1INF del 30/11 ora 8-9; prima v1.17, 20/11: righe del 20/11, 2INF ore 1-2 e 1INF ore 4-6, titoli del registro; prima v1.16)
 *Il registro di quello che facciamo DAVVERO in aula, anno per anno, agganciato
 alle competenze dell'Allegato A. Si aggiorna a ogni lezione: una riga per
 attività svolta, con la classe, il materiale usato e la competenza corrispondente.
@@ -36,6 +36,9 @@ rifiniscono man mano confrontando con l'Allegato A.*
 | 23/10/2026 | Tecnologia 1 ora + Laboratorio 3 ore: rete e gamer alla lavagna (ping, jitter, TCP e UDP, FPS e Hz, pannelli TN, VA e OLED, pixel e risoluzione); dispensa «Rete e gamer» in italiano, arabo e cinese; app «Le misure del mio PC» con le prove di ping, download e schermo e il Documento personale; quiz su Moduli | dispensa «Rete e gamer» v1.0, `docs/1inf-misure/`, quiz «rete e gamer» | Reti e trasmissione dati · Hardware |
 | 30/11/2026 | Tecnologia professionale (Pratica), ora 8-9: «Ripasso: hardware, informazione, reti» (titolo del registro, firmato; presenti 14 su 22 alle 08:40, 18 su 22 alle 08:55 dopo il rientro di 4 allievi) | — | Tecnologia professionale · voce dell'Allegato A da confermare |
 | 30/11/2026 | Tecnologia professionale (Pratica), ora 9-10: «Verifica: hardware, informazione, reti» (titolo del registro, firmato; letto alle 08:40; presenti 18 su 22 alle 08:55) | — | Tecnologia professionale · voce dell'Allegato A da confermare |
+| 30/11/2026 | Laboratorio professionale (2INF), ora 4 (11-12): «E-commerce: pagine web del negozio» (PROPOSTO, non confermato: firma e titolo del registro non provati) | — | Laboratorio professionale · voce dell'Allegato A da confermare |
+| 30/11/2026 | Laboratorio professionale (2INF), ora 5 (12-13): «titolo da confermare dal docente; lavoro «Repository e sito»» (PROPOSTO, non confermato: firma e titolo del registro non provati) | — | Laboratorio professionale · voce dell'Allegato A da confermare |
+| 30/11/2026 | Laboratorio professionale (2INF), ora 6 (13-14): «titolo da confermare dal docente; lavoro «Il cassiere nel repository»» (PROPOSTO, non confermato: firma e titolo del registro non provati) | — | Laboratorio professionale · voce dell'Allegato A da confermare |
 
 > [GIALLO] Supporto trasversale usato in queste attività: il Glossario L2 multilingue (italiano · inglese · cinese · arabo), per agganciare i termini tecnici alla lingua degli allievi.
 
