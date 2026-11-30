@@ -1,6 +1,6 @@
 # 00 Passi notturni obbligatori della Chat del giorno
 
-**Versione 1.6** — 27/11/2026 (05.5 cose pendenti in automatico) — prima 1.5, 24/11/2026 (passo 0: riattivare i controlli), 1.4, 29/10/2026 — documento interno di Claude
+**Versione 1.7** — 30/11/2026 (06.1b rilettura dei messaggi) — prima 1.6, 27/11/2026 (05.5 cose pendenti in automatico), 1.5, 24/11/2026 (passo 0: riattivare i controlli), 1.4, 29/10/2026 — documento interno di Claude
 
 La Chat del giorno (attività programmata, lunedì-venerdì) li esegue TUTTI, in quest'ordine, dopo aver riletto le regole e prima del messaggio del mattino al docente. Ogni passo nasce da voci del registro degli errori (numero tra parentesi); la mappa completa è `MAPPA-REGOLE-CONTROLLI.md`. Nel messaggio del mattino va solo ciò che resta ROSSO e blocca la lezione.
 
@@ -99,6 +99,12 @@ Alla fine del lavoro notturno, DOPO tutti i passi sopra e prima del messaggio de
 python3 /home/user/corso-informatica/strumenti/controlla_controlli.py
 ```
 
+1b. Fine giornata (30/11/2026, ordine del docente: «perdo il 50% del tempo con domande inutili ed errori»): `controlla_controlli.py` rilancia da solo la rilettura dei messaggi di Claude al docente del giorno (4 regole: oltre 5 righe, sigle non spiegate, 🔴 senza azione, «errore»/«discrepanza» senza file e riga) e scrive `report/<giorno>/MESSAGGI-DA-CORREGGERE.md` nel riservato con la riscrittura proposta; GIALLO se ci sono messaggi da correggere (la bobina non si tocca). A mano:
+
+```
+python3 /home/user/corso-informatica-riservato/strumenti/rileggi_messaggi_giornata_v1.0.py --giorno AAAA-MM-GG
+```
+
 2. Scrivi nel riservato `stato/notte-<giorno>.json` (giorno = AAAA-MM-GG del giorno di lezione preparato) con questi campi: `ora` (ora di Roma in cui finisce il lavoro notturno), `regole_rilette` (file riletti e ultimo numero del registro degli errori letto, per esempio «#138»), `controlla_controlli` (riga ESITO e righe ROSSO del punto 1), `classi_preparate` (classi del giorno con il file del piano e l'esito di `verifica_lezione.py`), `problemi` (elenco di ciò che resta ROSSO o da fare; elenco vuoto se non c'è niente). Esempio:
 
 ```
@@ -115,3 +121,4 @@ python3 /home/user/corso-informatica/strumenti/controlla_controlli.py
 4. v1.3 (29/10/2026): passo 04.1, la quarta (4TI, martedì 3ª-5ª ora) è tra le classi a cui si preparano le 3 proposte.
 5. v1.4 (29/10/2026): passo 04.1, Nicola sceglie con il bottone «Scelgo questa» del cruscotto; Claude prepara subito e pubblica per i ragazzi solo dopo «pubblica»; `aspetta_scelta.sh` nel riservato.
 6. v1.6 (27/11/2026): 05.5, cose pendenti da fare in automatico, su indicazione del docente del 23/11/2026 (non era scritta qui).
+7. v1.7 (30/11/2026): 06.1b, rilettura dei messaggi del giorno (rileggi_messaggi_giornata_v1.0.py) richiamata da controlla_controlli.py.

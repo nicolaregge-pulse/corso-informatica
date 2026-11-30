@@ -1004,6 +1004,28 @@ def traccia_errori_fine_giornata(giorno, ris):
         giallo("traccia errori %s non riuscita: %s" % (giorno, ex))
 
 
+def rileggi_messaggi_fine_giornata(giorno, ris):
+    """30/11/2026 (ordine del docente via «Utilizzo Claude»): ogni fine giornata rilancia `strumenti/rileggi_messaggi_giornata_v1.0.py`
+    del riservato: rilegge i messaggi di Claude al docente, applica le 4 regole e scrive report/<giorno>/MESSAGGI-DA-CORREGGERE.md.
+    Non blocca mai (GIALLO se ci sono messaggi da correggere o lo strumento non gira)."""
+    import subprocess
+    script = os.path.join(ris, "strumenti", "rileggi_messaggi_giornata_v1.0.py")
+    if not os.path.isfile(script):
+        giallo("rilettura messaggi: strumento non trovato (%s)" % script)
+        return
+    try:
+        r = subprocess.run([sys.executable, "-I", script, "--giorno", giorno], capture_output=True, text=True, timeout=120)
+        riga = (r.stdout.strip().splitlines() or [""])[-1]
+        if r.returncode == 0 and re.search(r"da correggere 0\b", riga):
+            esito(True, "rilettura messaggi %s: %s" % (giorno, riga))
+        elif r.returncode == 0:
+            giallo("rilettura messaggi %s: %s (vedi il report)" % (giorno, riga))
+        else:
+            giallo("rilettura messaggi %s non riuscita: %s" % (giorno, riga or (r.stderr.strip().splitlines() or ["?"])[-1]))
+    except Exception as ex:
+        giallo("rilettura messaggi %s non riuscita: %s" % (giorno, ex))
+
+
 def controlla_fine_giornata(giorno, pub=None, ris=None):
     """Controllore di fine giornata: per ogni classe in orario il giorno indicato, sul dato vero.
     1. compito su Classroom uscito entro la prima campanella (piano «pubblicata», #141) e piano senza bottoni dopo
@@ -1017,6 +1039,7 @@ def controlla_fine_giornata(giorno, pub=None, ris=None):
         return []
     if ris == RIS:   # solo sul riservato vero (le prove usano cartelle finte)
         traccia_errori_fine_giornata(giorno, ris)
+        rileggi_messaggi_fine_giornata(giorno, ris)   # 30/11/2026: messaggi del giorno riletti con le 4 regole (anche nei giorni senza lezione)
     # 23/11/2026: giorni dichiarati senza lezione (malattia del docente) nel riservato: config/giorni-senza-lezione.json
     # {"giorni": {"AAAA-MM-GG": "motivo e fonte"}}. Resta obbligatorio solo report/<giorno>/non-andato.md.
     try:
