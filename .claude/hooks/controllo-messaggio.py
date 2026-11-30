@@ -1254,7 +1254,8 @@ def main():
     if motivi:
         reason = ("CONTROLLO AUTOMATICO DEL MESSAGGIO (hook controllo-messaggio.py): "
                   "riscrivi la risposta al docente correggendo questi punti.\n"
-                  + "\n".join("%d. %s" % (i + 1, m) for i, m in enumerate(motivi)))
+                  + "\n".join("%d. %s" % (i + 1, m) for i, m in enumerate(motivi))
+                  + (("\nAvvisi (non bloccano, ma vanno sistemati nella stessa riscrittura): " + avviso.replace("\n", " | ")) if avviso else ""))
         sys.stdout.write(json.dumps({"decision": "block", "reason": reason}, ensure_ascii=False))
 
 
