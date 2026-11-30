@@ -1,6 +1,6 @@
 # 00 Firme del registro (situazione giorno per giorno)
 
-**Versione 3.16** — 30/11/2026 (v3.16: 2INF ore 11-14 FIRMATE con titoli del registro «Metodologia Agile», presenze 2INF 16 presenti e 4 assenti, screenshot del docente senza orologio, non riletto dal registro; prima v3.15: ore 11-14 della 2INF, titoli PROPOSTI non confermati, firme non provate; prima v3.14: 08:55, presenze 1INF 18 presenti e 4 assenti, 4 allievi rientrati («Altro» giallo = presente); prima v3.13: 08:40, 1INF ore 8-9 e 9-10 entrambe firmate; prima v3.12: lunedì 30/11, 1INF ora 8-9 firmata, ora 9-10 non firmata, ore 11-14 2INF non provate; prima v3.11, 26/11: giovedì 26/11, nessuna firma letta, orario non verificato; prima v3.10: venerdì 20/11, 5 ore firmate; giovedì 19/11 firma non provata) · prima v3.9, 18/11/2026 — documento interno del docente e di Claude
+**Versione 3.17** — 30/11/2026 (v3.17: sezione di audit sui giorni senza firma provata; prima v3.16: 2INF ore 11-14 FIRMATE con titoli del registro «Metodologia Agile», presenze 2INF 16 presenti e 4 assenti, screenshot del docente senza orologio, non riletto dal registro; prima v3.15: ore 11-14 della 2INF, titoli PROPOSTI non confermati, firme non provate; prima v3.14: 08:55, presenze 1INF 18 presenti e 4 assenti, 4 allievi rientrati («Altro» giallo = presente); prima v3.13: 08:40, 1INF ore 8-9 e 9-10 entrambe firmate; prima v3.12: lunedì 30/11, 1INF ora 8-9 firmata, ora 9-10 non firmata, ore 11-14 2INF non provate; prima v3.11, 26/11: giovedì 26/11, nessuna firma letta, orario non verificato; prima v3.10: venerdì 20/11, 5 ore firmate; giovedì 19/11 firma non provata) · prima v3.9, 18/11/2026 — documento interno del docente e di Claude
 
 Nicola, 28/10/2026: «crea un file situazione firme odierne e prima di chiedere guarda lì». Prima di ricordare una firma, Claude legge questo file: se l'ora è segnata «firmata», non chiede niente. Fonte: lo screenshot del registro con l'elenco delle ore firmate (colonna «Firma» con data e ora) o la parola di Nicola.
 
@@ -159,6 +159,16 @@ Fonte: registro DIDAweb, screenshot del docente letti alle 08:36-08:37 del 18/11
 3. Ore 11-14, 2INF (Laboratorio professionale, Pratica): FIRMA ✓ su tutte e tre, letto dallo screenshot del docente (ora non visibile, non riletto dal registro). Titoli del registro: 11-12 «Metodologia Agile: retrospettiva di classe», 12-13 «Metodologia Agile: priorità del programma», 13-14 «Metodologia Agile: piano del prossimo periodo». Per la 2INF non resta nessuna firma da ricordare.
 4. Presenze 1INF alle 08:19 e 08:40: 14 presenti e 8 assenti su 22 righe in elenco; alle 08:55 18 presenti e 4 assenti (4 allievi passati da «Assente» ad «Altro» giallo = presenti; ore 8-9 e 9-10 ancora firmate). Senza nomi; letto dall'immagine delle 08:55, non riletto dal registro.
 
+## Audit del 30/11/2026: giorni senza firma provata
+
+Fonte: confronto tra le date delle lezioni lette da DIDAweb il 19/11 (`ARGOMENTI-DIDAWEB-LETTI-19-11-v1.0.json`, riservato) e le sezioni di questo file; rapporto `report/2026-11-30/AUDIT-DATI-REGISTRO-NEI-FILE-v1.0.md` (riservato). Senza nomi.
+
+1. Dal 15/09 al 27/10 nessuna sezione di firma: lezioni senza sezione 1INF 23 giorni, 2INF 22, 3INF 15, 4TI 6 (4TI: 22/09 e 29/09, 06/10, 13/10, 20/10, 27/10). Orario e giorno di firma: non trovati. Indizio, non prova: ogni ora ha un argomento sul registro (letto il 19/11), e secondo la bobina di ottobre un'ora senza argomento salvato non è firmata.
+2. Lunedì 02/11: 2INF e 3INF hanno lezioni nel registro, ma qui non c'è la sezione del giorno: firma non trovata.
+3. Lunedì 23/11, martedì 24/11 e mercoledì 25/11: malattia del docente, nessuna lezione provata (`config/giorni-senza-lezione.json`, riservato): niente da firmare.
+4. Giovedì 26/11 e venerdì 27/11: orario non verificato su DIDAweb e nessuno screenshot del registro: firme e lezioni non provate (bobine 26 e 27/11: nessuna lettura del registro).
+5. Dopo il 19/11 per la 3INF (stage) e la 4TI non risulta nessuna lezione fino al 30/11 (calendario personale del 29/11, `dati/presenze-didaweb/orario-calendario-2026-11-29-2153.jpg`: solo 1INF, 2INF e 4TI dal 01/12).
+
 ## Changelog
 
 1. v1.0 (28/10/2026): prima versione.
@@ -198,3 +208,4 @@ Fonte: registro DIDAweb, screenshot del docente letti alle 08:36-08:37 del 18/11
 35. v3.15 (30/11/2026): 2INF ore 11-14 titoli proposti e non confermati, firme non provate; senza nomi.
 36. v3.16 (30/11/2026): 2INF ore 11-14 firmate, titoli del registro «Metodologia Agile»; presenze 2INF 16 presenti e 4 assenti su 20 (screenshot, ora non visibile); senza nomi.
 32. v3.12 (30/11/2026): sezione di lunedì 30/11: 1INF 8-9 firmata, 9-10 NON firmata (screenshot 08:19), 2INF ore 11-14 non provate; senza nomi.
+37. v3.17 (30/11/2026): sezione «Audit del 30/11/2026: giorni senza firma provata» (15/09-27/10, 02/11, 23-27/11); nessuna firma inventata; senza nomi.

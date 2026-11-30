@@ -1,6 +1,6 @@
 # Argomenti Svolti 2026-27 — Registro delle attività (per Allegato A)
 
-**Versione 1.22** — 30/11/2026 (v1.22: 2INF ore 4-6 del 30/11 con i titoli del registro, firmate, retrospettiva Agile; prima v1.21: righe 2INF ore 4-6 del 30/11, proposte non confermate; prima v1.20: presenti 18 su 22 in elenco alle 08:55 per le ore 8-9 e 9-10 del 30/11; prima v1.19: titoli esatti del registro per le ore 8-9 e 9-10 del 30/11, letti alle 08:40; prima v1.18: riga 1INF del 30/11 ora 8-9; prima v1.17, 20/11: righe del 20/11, 2INF ore 1-2 e 1INF ore 4-6, titoli del registro; prima v1.16)
+**Versione 1.23** — 30/11/2026 (v1.23: nuovo capitolo 4c, 106 titoli del registro DIDAweb letti il 19/11 per le date che non avevano riga, audit dei dati di registro; prima v1.22: 2INF ore 4-6 del 30/11 con i titoli del registro, firmate, retrospettiva Agile; prima v1.21: righe 2INF ore 4-6 del 30/11, proposte non confermate; prima v1.20: presenti 18 su 22 in elenco alle 08:55 per le ore 8-9 e 9-10 del 30/11; prima v1.19: titoli esatti del registro per le ore 8-9 e 9-10 del 30/11, letti alle 08:40; prima v1.18: riga 1INF del 30/11 ora 8-9; prima v1.17, 20/11: righe del 20/11, 2INF ore 1-2 e 1INF ore 4-6, titoli del registro; prima v1.16)
 *Il registro di quello che facciamo DAVVERO in aula, anno per anno, agganciato
 alle competenze dell'Allegato A. Si aggiorna a ogni lezione: una riga per
 attività svolta, con la classe, il materiale usato e la competenza corrispondente.
@@ -159,6 +159,119 @@ Nota: i dichiarati sono le voci dei programmi di massima; l'estratto `MIE-PARTI-
 
 ---
 
+## 4c. Titoli del registro DIDAweb per le date senza riga in questo file (audit 30/11/2026)
+
+Fonte: DIDAweb, scheda ARGOMENTI del Registro del docente, screenshot letti il 19/11/2026 alle 10:22-10:25 (trascrizione in `ARGOMENTI-DIDAWEB-LETTI-19-11-v1.0.json`, riservato). Sono i titoli scritti sul registro (per la Sicurezza: titoli della direzione, R5.2bis), non il contenuto realmente svolto: quello resta «da confermare dal docente». Nessuna voce dell'Allegato A aggiunta (R5.2). Righe: 106, per le date di settembre e ottobre (e alcune di novembre) che qui non avevano nessuna riga della classe.
+
+| Data | Classe | Ora | Disciplina | Titolo sul registro |
+|---|---|---|---|---|
+| 18/09/2026 | 1INF | 1 (8-9) | Laboratorio professionale | GitHub |
+| 18/09/2026 | 1INF | 2 (9-10) | Laboratorio professionale | GitHub e i repository |
+| 18/09/2026 | 1INF | 3 (10-11) | Laboratorio professionale | GitHub e i repository |
+| 21/09/2026 | 1INF | 1 (8-9) | Laboratorio professionale | Ripasso hardware PC |
+| 21/09/2026 | 1INF | 2 (9-10) | Laboratorio professionale | Regole e modalità |
+| 21/09/2026 | 1INF | 3 (10-11) | Laboratorio professionale | II VERSIONING |
+| 22/09/2026 | 1INF | 2 (9-10) | Tecnologia professionale | Controllo account |
+| 23/09/2026 | 1INF | 4 (11-12) | Laboratorio professionale | hardware |
+| 23/09/2026 | 1INF | 5 (12-13) | Laboratorio professionale | hardware |
+| 23/09/2026 | 1INF | 6 (13-14) | Laboratorio professionale | hardware |
+| 30/09/2026 | 1INF | 1 (8-9) | Laboratorio professionale | Continuazione lavori |
+| 30/09/2026 | 1INF | 2 (9-10) | Laboratorio professionale | continuazione |
+| 30/09/2026 | 1INF | 3 (10-11) | Laboratorio professionale | Continuazione lavori |
+| 02/10/2026 | 1INF | 4 (11-12) | Laboratorio professionale | Conversione da decimale a binario |
+| 02/10/2026 | 1INF | 5 (12-13) | Laboratorio professionale | Esercitazione: da decimale a binario |
+| 02/10/2026 | 1INF | 6 (13-14) | Sicurezza professionale | Divisione intera per 2 |
+| 06/10/2026 | 1INF | 1 (8-9) | Tecnologia professionale | Conversione da decimale a binario |
+| 06/10/2026 | 1INF | 2 (9-10) | Tecnologia professionale | Esercizi interattivi di conversione |
+| 08/10/2026 | 1INF | 6 (13-14) | Sicurezza professionale | Modificare un video gioco: il treno blindato |
+| 09/10/2026 | 1INF | 4 (11-12) | Laboratorio professionale | Versioni e grafo di Git del gioco |
+| 09/10/2026 | 1INF | 5 (12-13) | Laboratorio professionale | Pull Request e merge nel gioco |
+| 09/10/2026 | 1INF | 6 (13-14) | Laboratorio professionale | Il gioco su Godot: versione 2.0 |
+| 13/10/2026 | 1INF | 6 (13-14) | Tecnologia professionale | Esercitazione Pull Request |
+| 14/10/2026 | 1INF | 1 (8-9) | Laboratorio professionale | Lavorare in un ambiente condiviso per sviluppare un'unica applicazione |
+| 14/10/2026 | 1INF | 2 (9-10) | Laboratorio professionale | Lavorare in un ambiente condiviso per sviluppare un'unica applicazione |
+| 14/10/2026 | 1INF | 3 (10-11) | Sicurezza professionale | Lavorare in un ambiente condiviso per sviluppare un'unica applicazione |
+| 15/10/2026 | 1INF | 6 (13-14) | Tecnologia professionale | Versioni del software e changelog |
+| 16/10/2026 | 1INF | 4 (11-12) | Laboratorio professionale | Assemblaggio PC |
+| 16/10/2026 | 1INF | 5 (12-13) | Laboratorio professionale | Assemblaggio PC |
+| 16/10/2026 | 1INF | 6 (13-14) | Laboratorio professionale | Assemblaggio PC |
+| 27/10/2026 | 1INF | 6 (13-14) | Tecnologia professionale | Componenti PC: scheda video e cavi video |
+| 30/10/2026 | 1INF | 1 (8-9) | Tecnologia professionale | Unicode, codice ASCII, interi e stringhe |
+| 30/10/2026 | 1INF | 4 (11-12) | Laboratorio professionale | Lazarus: variabili String e Integer |
+| 30/10/2026 | 1INF | 5 (12-13) | Laboratorio professionale | Lazarus: Edit e stringhe |
+| 30/10/2026 | 1INF | 6 (13-14) | Laboratorio professionale | Lazarus: StrToInt e IntToStr |
+| 21/09/2026 | 2INF | 4 (11-12) | Laboratorio professionale | Benvenuti |
+| 21/09/2026 | 2INF | 5 (12-13) | Laboratorio professionale | GitHub |
+| 21/09/2026 | 2INF | 6 (13-14) | Laboratorio professionale | GitHub |
+| 24/09/2026 | 2INF | 4 (11-12) | Informatica | Anno scolastico |
+| 25/09/2026 | 2INF | 3 (10-11) | Informatica | Creazione account Git |
+| 25/09/2026 | 2INF | 5 (12-13) | Informatica | Creazione account Git |
+| 28/09/2026 | 2INF | 4 (11-12) | Laboratorio professionale | Tipi di file |
+| 28/09/2026 | 2INF | 5 (12-13) | Laboratorio professionale | Tipi di file |
+| 28/09/2026 | 2INF | 6 (13-14) | Laboratorio professionale | Tipi di file |
+| 29/09/2026 | 2INF | 1 (8-9) | Informatica | Programma di conversione mph kmh |
+| 29/09/2026 | 2INF | 2 (9-10) | Informatica | Programma di conversione mph kmh |
+| 05/10/2026 | 2INF | 4 (11-12) | Laboratorio professionale | Lazarus: if then else e if annidati |
+| 05/10/2026 | 2INF | 5 (12-13) | Laboratorio professionale | Regola dei rientri, esercizi R1-R4 |
+| 05/10/2026 | 2INF | 6 (13-14) | Laboratorio professionale | Gioco Indovina il numero in Lazarus |
+| 07/10/2026 | 2INF | 1 (8-9) | Informatica | Punto della situazione |
+| 07/10/2026 | 2INF | 2 (9-10) | Informatica | Voti sul registro e interrogazione di recupero |
+| 08/10/2026 | 2INF | 1 (8-9) | Laboratorio professionale | Progettiamo un video gioco |
+| 08/10/2026 | 2INF | 2 (9-10) | Laboratorio professionale | Il Treno Blindato |
+| 08/10/2026 | 2INF | 3 (10-11) | Laboratorio professionale | Il Treno Blindato |
+| 13/10/2026 | 2INF | 1 (8-9) | Informatica | Ripasso pre verifica |
+| 13/10/2026 | 2INF | 2 (9-10) | Informatica | Verifica |
+| 15/10/2026 | 2INF | 1 (8-9) | Laboratorio professionale | Verifica di fine modulo |
+| 15/10/2026 | 2INF | 2 (9-10) | Laboratorio professionale | Cicli for e while |
+| 15/10/2026 | 2INF | 3 (10-11) | Laboratorio professionale | Cicli for e while |
+| 27/10/2026 | 2INF | 1 (8-9) | Informatica | Repository GitHub: nomi delle cartelle. Cruscotto personale |
+| 27/10/2026 | 2INF | 2 (9-10) | Informatica | Repository GitHub: progetti completi |
+| 19/11/2026 | 2INF | 3 (10-11) | Sicurezza professionale | (vuoto sul registro) |
+| 23/09/2026 | 3INF | 1 (8-9) | Laboratorio professionale | Presentazione AS 26-27 |
+| 23/09/2026 | 3INF | 2 (9-10) | Laboratorio professionale | Presentazione AS 26-27 |
+| 25/09/2026 | 3INF | 1 (8-9) | Laboratorio professionale | Creazione utenze GIT |
+| 25/09/2026 | 3INF | 2 (9-10) | Laboratorio professionale | Creazione utenze GIT |
+| 28/09/2026 | 3INF | 1 (8-9) | Laboratorio professionale | Git vs GitHub |
+| 28/09/2026 | 3INF | 2 (9-10) | Laboratorio professionale | Formati file noti |
+| 28/09/2026 | 3INF | 3 (10-11) | Laboratorio professionale | Formati file noti |
+| 30/09/2026 | 3INF | 4 (11-12) | Laboratorio professionale | Ripasso |
+| 30/09/2026 | 3INF | 5 (12-13) | Laboratorio professionale | Nuova metodologia |
+| 30/09/2026 | 3INF | 6 (13-14) | Laboratorio professionale | Antiplagio |
+| 05/10/2026 | 3INF | 1 (8-9) | Laboratorio professionale | Pagina HTML |
+| 05/10/2026 | 3INF | 2 (9-10) | Laboratorio professionale | Pagina HTML |
+| 05/10/2026 | 3INF | 3 (10-11) | Laboratorio professionale | Pagina HTML |
+| 07/10/2026 | 3INF | 5 (12-13) | Laboratorio professionale | Situazione voti e libro dei lavori |
+| 07/10/2026 | 3INF | 6 (13-14) | Laboratorio professionale | Sito migliorato su GitHub, commit |
+| 08/10/2026 | 3INF | 4 (11-12) | Laboratorio professionale | Il Treno Blindato |
+| 08/10/2026 | 3INF | 5 (12-13) | Laboratorio professionale | Il Treno Blindato |
+| 14/10/2026 | 3INF | 5 (12-13) | Laboratorio professionale | Metodo agile |
+| 14/10/2026 | 3INF | 6 (13-14) | Laboratorio professionale | Metodo agile |
+| 15/10/2026 | 3INF | 4 (11-12) | Laboratorio professionale | Release e changelog |
+| 15/10/2026 | 3INF | 5 (12-13) | Laboratorio professionale | Backlog, sprint, review e retrospettiva |
+| 22/10/2026 | 3INF | 4 (11-12) | Laboratorio professionale | Sviluppo web: HTML5, CSS3, GitHub Pages |
+| 22/10/2026 | 3INF | 5 (12-13) | Laboratorio professionale | Lavoro in team: Pull Request e merge |
+| 26/10/2026 | 3INF | 1 (8-9) | Laboratorio professionale | Confronto tra Object Pascal e Java |
+| 26/10/2026 | 3INF | 2 (9-10) | Laboratorio professionale | Object Pascal e Java: Hello World |
+| 26/10/2026 | 3INF | 3 (10-11) | Laboratorio professionale | Object Pascal e Java: compilato e interpretato |
+| 22/09/2026 | 4TI | 3 (10-11) | Laboratorio professionale | Presentazione corso |
+| 22/09/2026 | 4TI | 4 (11-12) | Laboratorio professionale | stage |
+| 22/09/2026 | 4TI | 5 (12-13) | Laboratorio professionale | Stage |
+| 29/09/2026 | 4TI | 3 (10-11) | Laboratorio professionale | Organizzazione corso |
+| 29/09/2026 | 4TI | 4 (11-12) | Laboratorio professionale | Git e AI |
+| 29/09/2026 | 4TI | 5 (12-13) | Laboratorio professionale | Git e AI |
+| 06/10/2026 | 4TI | 3 (10-11) | Laboratorio professionale | Definizione del progetto individuale |
+| 06/10/2026 | 4TI | 4 (11-12) | Laboratorio professionale | Progetti individuali: revisione insieme |
+| 06/10/2026 | 4TI | 5 (12-13) | Laboratorio professionale | Modello ISO OSI: i sette livelli. QUIZ |
+| 13/10/2026 | 4TI | 3 (10-11) | Laboratorio professionale | Preparazione stage |
+| 13/10/2026 | 4TI | 4 (11-12) | Laboratorio professionale | Organizzazione progetto individuale |
+| 13/10/2026 | 4TI | 5 (12-13) | Laboratorio professionale | Organizzazione progetto individuale |
+| 20/10/2026 | 4TI | 3 (10-11) | Laboratorio professionale | Modello ISO OSI: ripasso dei 7 livelli |
+| 20/10/2026 | 4TI | 4 (11-12) | Laboratorio professionale | ISO OSI: verifica e incapsulamento |
+| 20/10/2026 | 4TI | 5 (12-13) | Laboratorio professionale | Progetto individuale: analisi requisiti |
+| 27/10/2026 | 4TI | 3 (10-11) | Laboratorio professionale | Protocolli di rete |
+| 27/10/2026 | 4TI | 4 (11-12) | Laboratorio professionale | Reti e architettura di rete |
+| 27/10/2026 | 4TI | 5 (12-13) | Laboratorio professionale | Ideazione del progetto, analisi difficoltà |
+
 ## 5. Collegamenti
 1. `ARGOMENTI-SVOLTI` — lo svolto dell'anno precedente (2025/26), riorganizzato per macro-argomento.
 2. `MIE-PARTI-ALLEGATO-A` — le parti di Regge nell'Allegato A (per agganciare i numeri di competenza).
@@ -197,3 +310,4 @@ Nota: i dichiarati sono le voci dei programmi di massima; l'estratto `MIE-PARTI-
 33. **v1.22 (30/11/2026)**: righe 2INF ore 4-6 del 30/11 con i titoli del registro (Metodologia Agile, firmate); la lezione di oggi è una retrospettiva di classe che ha ridefinito il programma; voce «Controllo di versione e metodologia Agile» (Comp. 12) da confermare; nessuna voce aggiunta all'Allegato A (R5.2).
 32. **v1.21 (30/11/2026)**: righe 2INF ore 4-6 del 30/11 come PROPOSTE non confermate (nessuno screenshot del registro); nessuna voce aggiunta.
 31. **v1.20 (30/11/2026)**: presenti 1INF 18 su 22 in elenco alle 08:55 (4 allievi rientrati, «Altro» = presente); senza nomi; nessuna voce aggiunta.
+34. **v1.23 (30/11/2026)**: capitolo 4c con i titoli del registro DIDAweb (letti il 19/11, 10:22-10:25) per le 106 ore di 1INF, 2INF, 3INF e 4TI che non avevano nessuna riga del giorno in questo file; nessuna voce dell'Allegato A aggiunta; audit `report/2026-11-30/AUDIT-DATI-REGISTRO-NEI-FILE-v1.0.md` (riservato).
