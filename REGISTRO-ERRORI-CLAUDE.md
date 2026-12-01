@@ -2220,3 +2220,10 @@ Voci dalla bobina `bobine/corso/2026-11-19_bobina_b09df496.md` (messaggi del doc
 2. **Causa.** Il controllo (ff) R-A2 del #423 non ha fermato questo messaggio (casi: avviso con più passi dopo l'invio dei file); la causa precisa: non provato.
 3. **Strumento.** Da fare: portare il caso nella prova `prove/prova_cornice_blu_reale.py` e segnare la famiglia #423 come RICORRE.
 4. **Controllo: D (30/11/2026).** Nessun controllo automatico. Aggiunto dal controllore di fine giornata.
+
+## #433 (01/12/2026, ora 9-10) Pagine 1INF: «Nome I.» usato come codice allievo, con omonimi la consegna è ambigua
+
+1. **Errore.** Le pagine 1INF di oggi (binario-caselle, calcoli-dati, rubinetto, pannello docente) e la 4TI chiedevano all'allievo «nome e l'iniziale del cognome» («Anna B.») e dicevano «Non scrivere il cognome intero». Due allievi con stesso nome e stessa iniziale avrebbero avuto gli stessi esercizi. Il docente: «USARE SEMPRE I COGNOMI, CI SONO CASI DI OMONIMIA». Regola violata: R1.4 e R7.4 (allievi solo con il COGNOME).
+2. **Causa.** Il formato «Nome I.» è stato copiato dalle pagine pubbliche (dove è l'etichetta di visualizzazione) e usato come chiave di identificazione dell'allievo, che è un'altra cosa.
+3. **Correzione.** Etichette, segnaposto, errori e spiegazioni in it/ar/zh chiedono il COGNOME come sul registro (con il nome se c'è un omonimo); validazione: qualsiasi testo non vuoto; algoritmo di generazione invariato. Dettaglio: `report/2026-12-01/CAMBIO-COGNOMI-1INF-v1.0.md` (riservato).
+4. **Controllo: D (01/12/2026).** Nessun controllo automatico che cerchi «Nome I.» come etichetta di inserimento in `docs/`; da fare in `controlli_pagine.py`.

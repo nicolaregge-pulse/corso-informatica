@@ -478,6 +478,7 @@ Nicola, 28/10/2026: Claude conosce le regole ma non le applica nel momento dell'
 | #430 | Richiesta al docente che mescolava l'Allegato A della 4TI con una domanda sulla 2INF (30/11) | 1 | D | D | nessun controllo automatico: da costruire, vedi voce #430 del registro errori (v3.61) |
 | #431 | Pacchetto voti DIDAweb: il programma ha rifiutato lo script e il docente non poteva incollare (30/11) | 1 | D | D | nessun controllo automatico: da costruire, vedi voce #431 del registro errori (v3.61) |
 | #432 | Righe blu e testo sotto il documento: errore già registrato al #423, ricomparso (30/11) | 1 | D | D | nessun controllo automatico: da costruire, vedi voce #432 del registro errori (v3.61) |
+| #433 | Pagine 1INF/4TI: «Nome I.» chiesto all'allievo come codice, omonimi ambigui (01/12) | 4 | D | D | R1.4/R7.4: etichetta COGNOME (e nome se omonimo); da fare un controllo in controlli_pagine.py su «iniziale del cognome» nei campi di inserimento |
 | #390 | Domande inutili, decisioni a un docente in malattia, messaggi troppo lunghi; il docente perde il 50% del tempo (stima sua) (23/11) | 1 | D | A | filtro di buon senso in `controllo-messaggio.py` (`filtro_buon_senso.py`, 7 controlli dal #391) e `config/modalita-assenza.json` del riservato; prova 77/77; banco v1.2 |
 
 ## 05 Voci scoperte (D): perché e che cosa servirebbe
