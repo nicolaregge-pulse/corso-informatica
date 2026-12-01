@@ -1,6 +1,6 @@
 # LEGGIMI: `strumenti/controllo_regole.py`
 
-**Versione 1.0** — 01/12/2026. Controllo meccanico delle regole di comunicazione e di pagina; legge le regole alla fonte e le cita (file:riga, testo verbatim). Solo libreria standard. Elenco regole→controllo→fonte e limiti onesti: `REGOLE-CONTROLLATE-DA-controllo_regole.md`.
+**Versione 1.2** — 01/12/2026. Controllo meccanico delle regole di comunicazione e di pagina; legge le regole alla fonte e le cita (file:riga, testo verbatim). Solo libreria standard. Elenco regole→controllo→fonte e limiti onesti: `REGOLE-CONTROLLATE-DA-controllo_regole.md`.
 
 ## Uso
 
@@ -25,6 +25,10 @@ python3 strumenti/controllo_regole.py --pacchetto /home/user/corso-informatica-r
 
 1. Il registro dei post già pubblicati legge `report/PUBBLICATI-CLASSROOM.md` del riservato: contano solo le righe di tabella con stato `PUBBLICATO...` nell'ultima cella (le righe «non provato» no). Un kit con quel titolo deve dire MODIFICA (autotest: 3 prove nuove).
 2. Il hook `.claude/hooks/controllo-messaggio.py` chiama `controllo_regole.py` sull'ultima risposta (solo messaggi al docente). BLOCCA: «Nome I.» o «iniziale del cognome» come codice di accesso o identificativo; cornice rossa o verde rotta. AVVISA (non blocca): sigle, link, max righe, prova, 🔴, un file, note interne, post esistente, cornice blu.
+
+## Titoli per il registro (v1.1)
+
+Tipo `TITOLO-REGISTRO`: i titoli per il registro DIDAweb (sezione «Titoli per il registro», etichetta «Registro, ora N», campo registro dei kit) hanno al massimo 65 caratteri, con l'essenziale all'inizio, perché il campo «Argomento» di DIDAweb tronca (1/12/2026: 78 caratteri tagliati a 68). I titoli di Classroom («G/M Ora N: …») non si controllano.
 
 ## Privacy
 

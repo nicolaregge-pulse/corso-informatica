@@ -1,0 +1,29 @@
+--- CLAUDE.md (v2.11)
++++ CLAUDE.md (v2.12 proposta)
+@@ -1,6 +1,6 @@
+ # CLAUDE.md — Corso di Informatica (tutte le classi)
+ 
+-**Versione 2.11** — 13/11/2026 (R1.4 e R7.4: in chat gli allievi solo con il COGNOME) — prima: 2.10 (R1: la presenza è un dato pubblico come «Nome I.»; lavori pubblicati dagli allievi con i nomi; cognomi dei cruscotti solo nel riservato), 2.9 (R7 punto 6: NON PRESUMERE, CHIEDI), 2.8 (3quater link), 2.7 (3ter riallineato), 2.6 (3quater), 2.5 (3ter), 2.4 (3bis), 2.3, 06/11/2026 — regole di lavoro di Claude, decise dal docente il 04/11/2026 su `REGOLE-DA-DECIDERE.md`
++**Versione 2.12** — 01/12/2026 (02bis: titoli del registro max 65 caratteri, codice allievo COGNOME, niente modifiche visibili a lezione in corso, messaggi a Nicola solo da «PER NICOLA n»; PROPOSTA da confermare) — prima: 2.11 — 13/11/2026 (R1.4 e R7.4: in chat gli allievi solo con il COGNOME) — prima: 2.10 (R1: la presenza è un dato pubblico come «Nome I.»; lavori pubblicati dagli allievi con i nomi; cognomi dei cruscotti solo nel riservato), 2.9 (R7 punto 6: NON PRESUMERE, CHIEDI), 2.8 (3quater link), 2.7 (3ter riallineato), 2.6 (3quater), 2.5 (3ter), 2.4 (3bis), 2.3, 06/11/2026 — regole di lavoro di Claude, decise dal docente il 04/11/2026 su `REGOLE-DA-DECIDERE.md`
+ (riservato, `report/2026-11-04/`). La versione di prima (56 regole) è intera in `archivio/CLAUDE-fino-al-2026-11-04.md`.
+ 
+ ## 00 Come si usa
+@@ -181,6 +181,13 @@
+    sistema subito e si dice al docente.
+ 5. Si lavora su `main` o su rami dal nome leggibile. Dettaglio: `GUIDA-STRUMENTI-E-FILE.md`, capitoli 01 e 04.
+ 
++## 02bis Regole generali (proposta v2.12, 01/12/2026, da confermare dal docente)
++
++1. **Titoli per il registro: al massimo 65 caratteri**, con l'essenziale all'inizio. Motivo (1/12/2026): il campo «Argomento» di DIDAweb tronca i titoli lunghi (un titolo di 78 caratteri è stato tagliato a 68 e «banda condivisa» è andato perso). Non vale per i titoli di Classroom («G/M Ora N: …», R2.4.2). Controllo automatico: tipo TITOLO-REGISTRO di `strumenti/controllo_regole.py`.
++2. **Nelle pagine per gli allievi il codice allievo è il COGNOME** (più il nome solo per gli omonimi), mai «Nome I.» (R1.4, R7.4; errore #433). Controllo automatico: tipo COGNOME di `strumenti/controllo_regole.py`.
++3. **Nessuna modifica visibile agli allievi a lezione in corso** (pagine e post Classroom): le modifiche si preparano e si pubblicano fuori dall'ora di lezione, o solo con il «sì» del docente.
++4. **I messaggi a Nicola passano solo da «PER NICOLA n»**, tramite l'altra chat.
++
+ ## 03 Controlli automatici (hook)
+ 
+ 1. `controllo-messaggio.py` (fine di ogni risposta): cosa bloccante in prima riga; ordine del copia e incolla; «pubblicato» solo
+@@ -223,3 +230,4 @@
+ 10. v2.9 (11/11/2026): R7 punto 6, NON PRESUMERE, CHIEDI, su decisione del docente (errore #269: soglia «7 su 10» presunta).
+ 11. v2.10 (13/11/2026): R1 punti 1-2: la presenza/assenza di una lezione è un dato pubblico come «Nome I.» (restano riservati nomi completi, voti dettagliati, note, motivi delle assenze); i lavori pubblicati dagli allievi (giochi, siti personali) possono stare nel pubblico con i nomi, percorsi da confermare e controlli invariati finché non li conferma il docente; cognomi dei cruscotti solo in HTML nel riservato; R8.2-R8.3 allineati (assenti in blocco dopo i presenti). Su decisione del docente, 13/11/2026 (errore: presunte riservate le presenze senza chiedere, R7.6).
+ 12. v2.11 (13/11/2026): R1 punto 4 e R7 punto 4: in chat gli allievi si indicano solo con il COGNOME (non più «COGNOME Nome»); se due allievi hanno lo stesso cognome si aggiunge il nome. Su decisione del docente, 13/11/2026; controllo: avviso non bloccante in `controllo-messaggio.py`.
++13. v2.12 (01/12/2026, PROPOSTA, da confermare): nuova sezione 02bis (titoli del registro max 65 caratteri con motivo e controllo TITOLO-REGISTRO; codice allievo COGNOME; nessuna modifica visibile agli allievi a lezione in corso; messaggi a Nicola solo da «PER NICOLA n»), su decisione del docente da confermare. Nessun'altra riga cambiata.

@@ -1,6 +1,6 @@
 # Regole controllate da `strumenti/controllo_regole.py`
 
-**Versione 1.0** — 01/12/2026 — documento interno (nessun nome di allievi). Ordine del docente, 1/12/2026: «stessi errori da mesi; serve un controllo meccanico, non di memoria».
+**Versione 1.2** — 01/12/2026 — documento interno (nessun nome di allievi). Ordine del docente, 1/12/2026: «stessi errori da mesi; serve un controllo meccanico, non di memoria».
 
 Lo strumento legge le regole ALLA FONTE a ogni esecuzione (il file e la riga si cercano per testo, non per numero fisso) e le cita verbatim in ogni violazione. Se una frase sorgente cambia, l'autotest dice «FONTE NON TROVATA» e va aggiornata la tabella `FONTI` in cima al programma.
 
@@ -20,6 +20,7 @@ Lo strumento legge le regole ALLA FONTE a ogni esecuzione (il file e la riga si 
 | 7 | Post Classroom già pubblicato: si MODIFICA, non si crea | `POST-ESISTENTE` (titoli «G/M Ora N: …» dal registro) | messaggi, kit, pacchetti | `CLAUDE.md` R2.4.1; `CHECKLIST-LEZIONE.md` riga 72 |
 | 8 | Ogni link in una casella di codice, uno per casella, con l'account (PIAMARTA/PERSONALE) scritto prima | `LINK` | messaggi, kit, pacchetti | `CLAUDE.md` R4 3bis e 3quater |
 | 9 | Sigle (PUBB, PFP, PPP, PRI, KPI, DIDAweb, Allegato A) spiegate nello stesso messaggio | `ACRONIMO` | messaggi, kit, pacchetti | `METODOLOGIA-CORSO.md` cap. 14; ordine 1/12 |
+| 10 | Titoli per il registro DIDAweb: al massimo 65 caratteri, essenziale all'inizio (il campo «Argomento» tronca: 78 caratteri tagliati a 68, «banda condivisa» perso). Non vale per Classroom «G/M Ora N: …» | `TITOLO-REGISTRO` (sezioni «Titoli per il registro», etichette «Registro, ora N», campo registro dei kit; riquadri e righe di tabella) | messaggi, kit, pacchetti | `CLAUDE.md` R5.2 («circa 40 caratteri»); `CLAUDE-v2.12-PROPOSTA.md` 02bis punto 1 (proposta, non ancora in vigore); ordine di Nicola 1/12 |
 
 Il registro dei post pubblicati si ricava da: righe «post Classroom … pubblicato» di `report/LINK-UTILI.md` (riservato), eventuali `report/*/PUBBLICATI*.md`, e `--post-esistenti FILE.txt`.
 
@@ -37,6 +38,9 @@ Il registro dei post pubblicati si ricava da: righe «post Classroom … pubblic
 10. **Tensione tra regole**: R1.2 ammette ancora «Nome I.» come visualizzazione nei cruscotti, mentre l'ordine 1/12 lo vieta come identificativo/codice; lo strumento segnala «Nome I.» nelle pagine solo se la riga parla di accesso/codice/scrivere. Da chiarire con il docente e scrivere in `CLAUDE.md`.
 11. **Limite delle 5 righe e regola sulle sigle**: oggi sono solo nell'ordine del docente e in `regole_messaggio.py`; non c'è una riga di `CLAUDE.md` da citare (la citazione è la riga più vicina più la nota «ordine 1/12»).
 
+12. **Titolo del registro: «essenziale all'inizio»**: si controlla solo la lunghezza (65), non il contenuto; un titolo fuori dai blocchi riconosciuti («Titoli per il registro», «Registro, ora N», campo registro dei kit) non viene visto.
+
 ## 3. Registro delle versioni
 
 1. v1.0 (01/12/2026): primo elenco, 9 controlli, autotest con 40 prove.
+2. v1.2 (01/12/2026): controllo 10 TITOLO-REGISTRO (max 65 caratteri), ordine di Nicola.

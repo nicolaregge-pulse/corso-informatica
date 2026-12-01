@@ -16,7 +16,7 @@ import re
 import subprocess
 import sys
 
-VERSIONE = "1.1"  # 1.1 (01/12/2026): il registro dei post legge solo le righe PUBBLICATO di report/PUBBLICATI-CLASSROOM.md
+VERSIONE = "1.2"  # 1.2 (01/12/2026): controllo TITOLO-REGISTRO (max 65 caratteri); 1.1 (01/12/2026): il registro dei post legge solo le righe PUBBLICATO di report/PUBBLICATI-CLASSROOM.md
 PUB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RIS = os.environ.get("CORSO_RISERVATO", "/home/user/corso-informatica-riservato")
 SCRATCH = os.environ.get("CORSO_SCRATCH", "/tmp/claude-0/-home-user/b09df496-825b-5f09-8a08-1a0a65c53666/scratchpad")
@@ -56,6 +56,10 @@ FONTI = {
                                  ("CHECKLIST-LEZIONE.md", "se il post esiste già si modifica, non si crea (#174")], "nota": None},
     "link": {"fonti": [("CLAUDE.md", "3quater. **Riferimenti sempre utilizzabili"),
                        ("CLAUDE.md", "3bis. **Regola fondamentale (10/11/2026, docente)")], "nota": None},
+    "titolo_registro": {"fonti": [("CLAUDE.md", "Testo per il registro: una frase di circa 40 caratteri"),
+                                  ("CLAUDE-v2.12-PROPOSTA.md", "Titoli per il registro: al massimo 65 caratteri")],
+                        "nota": "Ordine di Nicola 1/12/2026: max 65 caratteri, essenziale all'inizio; il campo «Argomento» di DIDAweb tronca "
+                                "(1/12/2026: 78 caratteri tagliati a 68, «banda condivisa» perso). Regola in proposta v2.12, non ancora in CLAUDE.md"},
     "acronimi": {"fonti": [("METODOLOGIA-CORSO.md", "## 14 Glossario delle sigle"),
                            ("CLAUDE.md", "Frasi da quinta elementare")],
                  "nota": "Ordine 1/12/2026: sigle (PUBB, PFP, PPP, Allegato A...) spiegate nello stesso messaggio"},
@@ -515,6 +519,48 @@ def check_acronimi(nome_file, testo):
     return out
 
 
+# ---------------------------------------------------------------- 10) titoli per il registro (max 65 caratteri)
+MAX_TITOLO_REGISTRO = 65
+RX_SEZ_REGISTRO = re.compile(r"^#+\s.*titol\w*\s+per\s+il\s+registro", re.I)
+RX_ETICHETTA_REGISTRO = re.compile(r"^\W*registro\b", re.I)
+
+
+def check_titolo_registro(nome_file, testo):
+    """Titoli per il registro DIDAweb: blocchi «Titoli per il registro», etichette «Registro, ora N», campo registro dei kit.
+    I titoli di Classroom («G/M Ora N: ...») non si toccano."""
+    out = []
+    ctx, sezione = None, False
+
+    def verifica(n, titolo):
+        t = titolo.strip().strip("`*").strip()
+        if len(t) > MAX_TITOLO_REGISTRO:
+            out.append(V("TITOLO-REGISTRO", nome_file, n, "%d caratteri (max %d): %s" % (len(t), MAX_TITOLO_REGISTRO, t), "titolo_registro"))
+
+    for it in segmenta(testo):
+        if it[0] == "t":
+            r, n = it[2], it[1]
+            if RX_SEZ_REGISTRO.match(r):
+                sezione, ctx = True, "registro"
+            elif re.match(r"^#+\s", r):
+                sezione, ctx = False, None
+            elif RX_ETICHETTA_REGISTRO.match(r) and len(r) < 120:
+                ctx = "registro"
+            elif re.search(r"classroom|oggetto|^\W*titolo\b", r, re.I) and not r.lstrip().startswith("|") and len(r) < 120:
+                ctx = "classroom"
+            elif ctx == "registro" and r.lstrip().startswith("|"):
+                celle = [c.strip() for c in r.strip().strip("|").split("|")]
+                if len(celle) >= 2 and re.match(r"\d", celle[0]):
+                    verifica(n, celle[1])
+        else:
+            if ctx == "registro":
+                for nn, r in it[2]:
+                    if r.strip():
+                        verifica(nn, r)
+                if not sezione:
+                    ctx = None
+    return out
+
+
 # ---------------------------------------------------------------- composizione per tipo di file
 def check_pagina(nome_file, testo):
     return check_cognome_pagina(nome_file, testo) + check_cognome_vero(nome_file, testo)
@@ -533,11 +579,13 @@ def check_messaggio(nome_file, testo, registro, modo="messaggio"):
     out += check_post_esistente(nome_file, testo, registro)
     out += check_link(nome_file, testo, 4)
     out += check_acronimi(nome_file, testo)
+    out += check_titolo_registro(nome_file, testo)
     return out
 
 
 def check_pacchetto(nome_file, testo, registro):
     out = []
+    out += check_titolo_registro(nome_file, testo)
     out += check_cognome_messaggio(nome_file, testo)
     out += check_prova(nome_file, testo, documento=True)
     out += check_post_esistente(nome_file, testo, registro)
@@ -725,6 +773,16 @@ def autotest():
     caso("sigla PUBB senza spiegazione = violazione", lambda: check_acronimi("m", "Serve PUBB 2."), {"ACRONIMO"})
     caso("sigla PUBB spiegata = ok", lambda: check_acronimi("m", "Serve PUBB (il comando che pubblica l'ora) 2."), None)
     caso("sigla Allegato A senza spiegazione = violazione", lambda: check_acronimi("m", "Vedi l'Allegato A."), {"ACRONIMO"})
+
+    t43 = "Packet Tracer: progetto logico della rete"
+    t65, t66 = "Packet Tracer: " + "a" * 50, "Packet Tracer: " + "a" * 51   # 65 e 66 caratteri
+    t66 = t66 if len(t66) == 66 else "x" * 66
+    caso("titolo registro «Packet Tracer: progetto logico della rete» (%d caratteri) = ok" % len(t43), lambda: check_titolo_registro("p", "## 03 Titoli per il registro\n\n```\n%s\n```" % t43), None)
+    caso("titolo registro di 65 caratteri = ok (limite incluso)", lambda: check_titolo_registro("p", "## 03 Titoli per il registro\n\n```\n%s\n```" % t65), None)
+    caso("titolo registro di 66 caratteri = violazione", lambda: check_titolo_registro("p", "## 03 Titoli per il registro\n\n```\n%s\n```" % t66), {"TITOLO-REGISTRO"})
+    caso("«Registro, ora 2» con 66 caratteri = violazione", lambda: check_titolo_registro("p", "Registro, ora 2 (9-10):\n\n```\n%s\n```" % t66), {"TITOLO-REGISTRO"})
+    caso("tabella dei titoli registro: riga di 66 caratteri = violazione", lambda: check_titolo_registro("p", "## 03 Titoli per il registro\n| 3 (10-11) | %s | voce |" % t66), {"TITOLO-REGISTRO"})
+    caso("titolo Classroom lungo (G/M Ora N) non e' toccato", lambda: check_titolo_registro("p", "## 01 Titoli per il registro e per Classroom\n\nClassroom, ora 1:\n\n```\n1/12 Ora 1: %s\n```" % t66), None)
 
     fallite = 0
     for nome, ok, det in risultati:
