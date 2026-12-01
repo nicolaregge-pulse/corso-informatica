@@ -18,6 +18,9 @@
     siNo: T('Rispondi SI oppure NO.', 'أجب بـ SI أو NO (نعم أو لا).', '请回答 SI(是)或 NO(否)。'),
     virgola: T('Per i decimali usa la virgola (per esempio 2,5). Il punto separa le migliaia.', 'للكسور العشرية استخدم الفاصلة (مثلًا 2,5). النقطة تفصل الآلاف.', '小数用逗号(例如 2,5)。点号用来分隔千位。'),
     arrot: T('Ci sei vicino: controlla gli arrotondamenti (scrivi almeno 2 decimali).', 'أنت قريب: راجع التقريب (اكتب رقمين عشريين على الأقل).', '很接近了:检查四舍五入(至少写两位小数)。'),
+    schema_px: T('Il disegno è solo uno schema: usa il numero della tua risoluzione, che trovi in «I tuoi dati».', 'الرسم مجرد مخطط: استخدم رقم الدقة الخاصة بك، وستجده في «بياناتك».', '图只是示意图:请用你自己的分辨率数字,你可以在「你的数据」里找到。'),
+    generico_w: T('Non ci siamo. Guarda il primo numero della risoluzione in «I tuoi dati»: è la larghezza.', 'هذه ليست الإجابة الصحيحة. انظر إلى الرقم الأول من الدقة في «بياناتك»: إنه العرض.', '不对。看「你的数据」里分辨率的第一个数:它是宽度。'),
+    generico_h: T('Non ci siamo. Guarda il secondo numero della risoluzione in «I tuoi dati»: è l\'altezza.', 'هذه ليست الإجابة الصحيحة. انظر إلى الرقم الثاني من الدقة في «بياناتك»: إنه الارتفاع.', '不对。看「你的数据」里分辨率的第二个数:它是高度。'),
     generico: T('Non ci siamo. Rifai il conto un passo per volta.', 'هذه ليست الإجابة الصحيحة. أعد الحساب خطوة بخطوة.', '不对。一步一步重新算。'),
     unita: T('Controlla le unità: tra byte, KB, MB e GB si moltiplica o si divide per 1000.', 'راجع الوحدات: بين البايت وKB وMB وGB نضرب أو نقسم على 1000.', '检查单位:字节、KB、MB、GB 之间要乘或除以 1000。'),
     div8: T('Hai dimenticato di dividere per 8: 1 byte = 8 bit.', 'نسيت القسمة على 8: 1 بايت = 8 بت.', '你忘了除以 8:1 字节 = 8 位。'),
@@ -275,6 +278,7 @@
     var E = d.E, tol = tolleranza(E, p.dec, d.esatto);
     if (Math.abs(p.n - E) <= tol + 1e-9) return { s: 'ok', k: [] };
     if (d.tipo === 'num' && d.bin && p.n > 255) return { s: 'ko', k: ['come_dec'] };
+    if ((d.id === 'A1w' || d.id === 'A1h') && p.n <= 30) return { s: 'ko', k: ['schema_px'] };
     var hs = d.hints || [];
     for (var i = 0; i < hs.length; i++) {
       var v = hs[i][0], tv = tolleranza(v, p.dec, Number.isInteger(v) && d.esatto);
@@ -284,6 +288,8 @@
     if (!d.esatto && E !== 0 && Math.abs(p.n / E - 1) < 0.2) return { s: 'ko', k: ['arrot'] };
     var r = p.n / E;
     if (Math.abs(r / 1000 - 1) < 0.02 || Math.abs(r * 1000 - 1) < 0.02 || Math.abs(r / 1e6 - 1) < 0.02 || Math.abs(r * 1e6 - 1) < 0.02) return { s: 'ko', k: ['unita'] };
+    if (d.id === 'A1w') return { s: 'ko', k: ['generico_w'] };
+    if (d.id === 'A1h') return { s: 'ko', k: ['generico_h'] };
     return { s: 'ko', k: ['generico'] };
   };
 
