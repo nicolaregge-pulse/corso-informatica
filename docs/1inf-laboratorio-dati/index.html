@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>Laboratorio dei dati</title>
+<style>
+:root{--blu:#1f6fa5;--verde:#1a7f37;--rosso:#c0392b;--gi:#ffcf4a;--fg:#1b2430;--mu:#5c6672;--bg:#f4f7fb;--card:#fff;--br:#cfd8e3}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.4 system-ui,"Segoe UI",Arial,sans-serif;overflow-x:hidden}
+.w{max-width:1500px;margin:0 auto;padding:12px 16px 40px}
+h1{margin:4px 0;font-size:28px;color:var(--blu)} h2{margin:0 0 8px;font-size:21px;color:var(--blu)}
+.sub{color:var(--mu);margin:0 0 8px}
+.l{display:block} .ar{direction:rtl;text-align:right} .zh{font-family:"Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px;align-items:center}
+button{font:inherit;border:2px solid var(--blu);background:#fff;color:var(--blu);border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600}
+button:hover{background:#e8f2fa} button.on{background:var(--blu);color:#fff}
+button.go{background:var(--verde);border-color:var(--verde);color:#fff} button.alt{border-color:var(--mu);color:var(--mu)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+@media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--br);border-radius:12px;padding:14px;min-width:0}
+.ctl{margin:10px 0}.ctl label{display:block;font-weight:600;margin-bottom:2px}
+.row{display:flex;gap:8px;align-items:center}
+input[type=range]{flex:1;min-width:0;width:100%} select,input[type=text]{font:inherit;padding:6px;border:2px solid var(--br);border-radius:8px;max-width:100%;min-width:0}
+select{width:100%} .num{min-width:64px;text-align:right;font-weight:700;color:var(--blu);white-space:nowrap}
+.out{margin-top:10px;border-top:2px dashed var(--br);padding-top:6px}
+.o{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid #eef2f6}
+.o b{color:var(--fg);text-align:right;overflow-wrap:anywhere} .o span{color:var(--mu)}
+.o.big b{color:var(--blu);font-size:20px}
+.hint{font-size:15px;color:var(--mu);margin-top:8px}
+canvas{display:block;width:100%;max-width:420px;image-rendering:pixelated;border:2px solid var(--fg);margin:8px 0;background:#ddd}
+.exp{margin-bottom:14px;border:2px solid var(--gi);background:#fffbea}
+.qbox{margin-top:10px;padding:10px;background:#fff;border:1px solid var(--br);border-radius:10px}
+.qbox input[type=text]{width:180px}
+.v{font-weight:800;margin-top:8px;padding:8px;border-radius:8px}.v.ok{background:#dff3e4;color:var(--verde)}.v.ko{background:#fbe3e0;color:var(--rosso)}
+.sbar{height:26px;border-radius:6px;background:#e6ecf2;margin:4px 0;position:relative;overflow:hidden}
+.sbar i{display:block;height:100%;min-width:2px}.sbar em{position:absolute;left:8px;top:2px;font-style:normal;font-size:14px;font-weight:700;color:#000;mix-blend-mode:normal;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.regge{font-weight:800;font-size:20px;padding:6px 8px;border-radius:8px;margin-top:6px;text-align:center}.regge.si{background:#dff3e4;color:var(--verde)}.regge.no{background:#fbe3e0;color:var(--rosso)}
+.lock{opacity:.6}
+</style></head>
+<body><div class="w">
+<h1><span data-k="title"></span></h1>
+<p class="sub"><span data-k="sub"></span></p>
+<div class="bar" id="langbar"></div>
+
+<div class="card exp"><h2><span data-k="expT"></span></h2>
+<p class="hint" style="margin:0 0 8px"><span data-k="expH"></span></p>
+<div class="bar" id="expBtns"></div>
+<div id="qbox" class="qbox" hidden></div></div>
+
+<div class="grid">
+<section class="card" id="p1"><h2><span data-k="p1"></span></h2>
+ <div class="ctl"><label for="preset"><span data-k="preset"></span></label><select id="preset"></select></div>
+ <div class="ctl"><label for="w"><span data-k="w"></span></label><div class="row"><input type="range" id="w" min="1" max="3840" step="1" value="1920"><span class="num" id="wv"></span></div></div>
+ <div class="ctl"><label for="h"><span data-k="h"></span></label><div class="row"><input type="range" id="h" min="1" max="2160" step="1" value="1080"><span class="num" id="hv"></span></div></div>
+ <div class="ctl"><label for="bpp"><span data-k="bpp"></span></label><div class="row"><input type="range" id="bpp" min="0" max="4" step="1" value="3"><span class="num" id="bppv"></span></div></div>
+ <canvas id="cv" width="32" height="18" aria-label="anteprima"></canvas>
+ <div class="hint" id="cap"></div>
+ <div class="out">
+  <div class="o"><span data-k="colors"></span><b id="o_col"></b></div>
+  <div class="o"><span data-k="pixels"></span><b id="o_px"></b></div>
+  <div class="o"><span data-k="bits"></span><b id="o_bits"></b></div>
+  <div class="o big"><span data-k="bytes"></span><b id="o_by"></b></div>
+  <div class="o"><span data-k="kb"></span><b id="o_kb"></b></div>
+  <div class="o"><span data-k="mb"></span><b id="o_mb"></b></div>
+ </div><div class="hint"><span data-k="h1"></span></div>
+</section>
+
+<section class="card" id="p2"><h2><span data-k="p2"></span></h2>
+ <div class="ctl"><label for="fps"><span data-k="fps"></span></label><div class="row"><input type="range" id="fps" min="0" max="4" step="1" value="1"><span class="num" id="fpsv"></span></div></div>
+ <div class="out">
+  <div class="o"><span data-k="frame"></span><b id="o_fr"></b></div>
+  <div class="o"><span data-k="mbs"></span><b id="o_mbs"></b></div>
+  <div class="o"><span data-k="gbmin"></span><b id="o_gb"></b></div>
+  <div class="o big"><span data-k="mbps"></span><b id="o_mbps"></b></div>
+ </div><div class="hint"><span data-k="h2"></span></div>
+</section>
+
+<section class="card" id="p3"><h2><span data-k="p3"></span></h2>
+ <div class="ctl"><label for="line"><span data-k="line"></span></label><select id="line"></select></div>
+ <div class="ctl" id="linemanBox" hidden><label for="lineman"><span data-k="lineman"></span></label><input type="text" id="lineman" inputmode="decimal" value="50"></div>
+ <div class="ctl"><label for="fsrc"><span data-k="fsrc"></span></label><select id="fsrc"></select></div>
+ <div class="ctl" id="fmanBox"><label for="fman"><span data-k="fman"></span></label><input type="text" id="fman" inputmode="decimal" value="100"></div>
+ <div class="out">
+  <div class="o"><span data-k="fmb"></span><b id="o_fmb"></b></div>
+  <div class="o big"><span data-k="dl"></span><b id="o_dl"></b></div>
+  <div class="o"><span data-k="vneed"></span><b id="o_vn"></b></div>
+  <div class="o"><span data-k="lgive"></span><b id="o_lg"></b></div>
+  <div class="sbar"><i id="b_v" style="background:#c0392b"></i><em data-k="bv"></em></div>
+  <div class="sbar"><i id="b_l" style="background:#1f6fa5"></i><em data-k="bl"></em></div>
+  <div class="regge" id="regge"></div>
+ </div><div class="hint"><span data-k="h3"></span> <b><span data-k="esempi"></span></b></div>
+</section>
+</div></div>
+<script>
+(function(){
+"use strict";
+function T(it,ar,zh){return {it:it,ar:ar,zh:zh};}
+var K={
+title:T("Laboratorio dei dati","مختبر البيانات","数据实验室"),
+sub:T("Muovi i cursori e guarda i numeri cambiare. Premi «Prova» per un esperimento.","حرّك المؤشرات وشاهد الأرقام تتغير. اضغط «جرّب» لتجربة موجّهة.","拖动滑块,看数字怎么变。按“试一试”做一个实验。"),
+expT:T("Prova: esperimenti guidati","جرّب: تجارب موجّهة","试一试:引导实验"),
+expH:T("1) Premi un bottone. 2) Scrivi la tua previsione. 3) Premi «Controlla la mia previsione». I risultati restano nascosti (?) finché non rispondi giusto.","1) اضغط زرًّا. 2) اكتب توقعك. 3) اضغط «تحقق من توقعي». تبقى النتائج مخفية (؟) حتى تجيب صحيحًا.","1)按一个按钮。2)写下你的预测。3)按“检查我的预测”。答对之前,结果会隐藏(?)。"),
+p1:T("1. Immagine","1. الصورة","1. 图片"),
+preset:T("Risoluzioni di esempio","أمثلة على الدقة","分辨率示例"),
+custom:T("Misura mia","قياس خاص بي","自定义"),
+w:T("Larghezza (pixel)","العرض (بكسل)","宽度(像素)"),
+h:T("Altezza (pixel)","الارتفاع (بكسل)","高度(像素)"),
+bpp:T("Bit per pixel","عدد البتات لكل بكسل","每个像素的位数"),
+colors:T("Colori possibili (2^n)","الألوان الممكنة (2^n)","可能的颜色数(2^n)"),
+pixels:T("Pixel in tutto","عدد البكسلات","像素总数"),
+bits:T("Bit in tutto","عدد البتات","总位数"),
+bytes:T("Byte (bit ÷ 8)","بايت (البتات ÷ 8)","字节(位 ÷ 8)"),
+kb:T("KB (1 KB = 1000 byte)","KB (1 KB = 1000 بايت)","KB(1 KB = 1000 字节)"),
+mb:T("MB (1 MB = 1000 KB)","MB (1 MB = 1000 KB)","MB(1 MB = 1000 KB)"),
+h1:T("Più pixel e più bit per pixel: l'immagine pesa di più. Bit ÷ 8 = byte.","بكسلات أكثر وبتات أكثر لكل بكسل: الصورة أثقل. البتات ÷ 8 = بايت.","像素越多、每像素位数越多,图片越大。位 ÷ 8 = 字节。"),
+capS:T("Disegno di prova: con pochi bit i colori fanno i gradini.","رسم تجريبي: مع بتات قليلة تصبح الألوان متدرجة بخطوات.","示意图:位数少,颜色就一格一格的。"),
+capR:T("Ogni quadretto qui = circa {n}×{n} pixel veri.","كل مربع هنا ≈ {n}×{n} بكسل حقيقي.","这里每个小方块 ≈ {n}×{n} 个真实像素。"),
+capE:T("Qui ogni quadretto è un pixel vero.","هنا كل مربع هو بكسل حقيقي.","这里每个小方块就是一个真实像素。"),
+p2:T("2. Video e monitor","2. الفيديو والشاشة","2. 视频和显示器"),
+fps:T("Fotogrammi al secondo (fps)","الإطارات في الثانية (fps)","每秒帧数(fps)"),
+frame:T("Un fotogramma pesa (byte)","وزن الإطار الواحد (بايت)","一帧的大小(字节)"),
+mbs:T("MB al secondo","MB في الثانية","每秒 MB"),
+gbmin:T("GB al minuto","GB في الدقيقة","每分钟 GB"),
+mbps:T("Mbps verso il monitor (senza compressione)","Mbps نحو الشاشة (بلا ضغط)","送到显示器的 Mbps(未压缩)"),
+h2:T("Ogni secondo il monitor riceve tante immagini quanti sono gli fps. Mbps = bit al secondo ÷ 1.000.000.","كل ثانية تستقبل الشاشة صورًا بعدد الـ fps. Mbps = البتات في الثانية ÷ 1.000.000.","显示器每秒收到的图片数等于 fps。Mbps = 每秒位数 ÷ 1.000.000。"),
+p3:T("3. Rete","3. الشبكة","3. 网络"),
+line:T("Linea di esempio","خط للمثال","示例线路"),
+lineman:T("Velocità a mano (Mbps)","السرعة يدويًا (Mbps)","手动输入速度(Mbps)"),
+fsrc:T("Quale file scarico?","أي ملف أنزّل؟","下载哪个文件?"),
+fman:T("File a mano (MB)","ملف يدوي (MB)","手动输入文件(MB)"),
+fmb:T("Il file pesa (MB)","حجم الملف (MB)","文件大小(MB)"),
+dl:T("Tempo di download","وقت التنزيل","下载时间"),
+vneed:T("Il video chiede (Mbps)","الفيديو يحتاج (Mbps)","视频需要(Mbps)"),
+lgive:T("La linea dà (Mbps)","الخط يعطي (Mbps)","线路提供(Mbps)"),
+bv:T("video","الفيديو","视频"),bl:T("linea","الخط","线路"),
+yes:T("REGGE: sì, lo streaming va liscio.","يكفي: نعم، البث سلس.","够用:是,流媒体很流畅。"),
+no:T("NON REGGE: la linea è troppo lenta per questo video.","لا يكفي: الخط بطيء جدًا لهذا الفيديو.","不够用:线路对这个视频太慢了。"),
+h3:T("Tempo (s) = MB × 8 ÷ Mbps, perché 8 bit = 1 byte.","الوقت (ث) = MB × 8 ÷ Mbps لأن 8 بت = 1 بايت.","时间(秒)= MB × 8 ÷ Mbps,因为 8 位 = 1 字节。"),
+esempi:T("Le velocità sono ESEMPI, non dati reali.","السرعات أمثلة وليست بيانات حقيقية.","这些速度只是示例,不是真实数据。"),
+fManual:T("a mano","يدويًا","手动"),
+fImg:T("la mia immagine (pannello 1)","صورتي (اللوحة 1)","我的图片(面板 1)"),
+fVid:T("1 minuto del mio video (pannello 2)","دقيقة من فيديوي (اللوحة 2)","我的视频 1 分钟(面板 2)"),
+prova:T("Prova","جرّب","试一试"),
+pred:T("La mia previsione:","توقعي:","我的预测:"),
+chk:T("Controlla la mia previsione","تحقق من توقعي","检查我的预测"),
+exit:T("Esci dall'esperimento","اخرج من التجربة","退出实验"),
+giveup:T("Mostra la risposta","أظهر الإجابة","显示答案"),
+ok:T("GIUSTO","صحيح","正确"),ko:T("SBAGLIATO","خطأ","错误"),
+nan:T("Scrivi un numero (decimali con la virgola).","اكتب رقمًا (الفاصلة للكسور).","请写一个数字(小数用逗号)。"),
+siNo:T("Rispondi SI oppure NO.","أجب بـ SI أو NO (نعم أو لا).","请回答 SI(是)或 NO(否)。"),
+prima:T("Prima","قبل","之前"),dopo:T("Dopo","بعد","之后"),
+uByte:T("byte","بايت","字节"),uMbps:T("Mbps","Mbps","Mbps"),uSec:T("secondi","ثانية","秒"),
+fibraCosi:T("Con la fibra (300 Mbps, esempio):","مع الألياف (300 Mbps، مثال):","用光纤(300 Mbps,示例):"),
+livefree:T("Esperimento finito: ora muovi i cursori come vuoi.","انتهت التجربة: حرّك المؤشرات كما تشاء.","实验结束:现在可以随意拖动滑块。")
+};
+var EXP=[
+{t:T("Raddoppia la larghezza: cosa succede ai byte?","ضاعف العرض: ماذا يحدث للبايتات؟","宽度加倍:字节会怎样?"),
+ base:{w:640,h:480,bpp:24},after:{w:1280},kind:"num",
+ q:T("Ho una foto 640 × 480 a 24 bit. Raddoppio la larghezza: 1280 × 480. I byte diventano quante volte più grandi? Scrivi un numero.","لدي صورة 640 × 480 بعمق 24 بت. أضاعف العرض إلى 1280 × 480. كم مرة يصبح عدد البايتات أكبر؟ اكتب رقمًا.","我有一张 640 × 480、24 位的图片。把宽度加倍:1280 × 480。字节数变成原来的多少倍?请写一个数字。"),
+ hint:T("Indizio: le righe restano le stesse, ma ogni riga ha il doppio dei pixel.","تلميح: الصفوف نفسها، لكن كل صف فيه ضعف البكسلات.","提示:行数不变,但每一行的像素多了一倍。"),
+ moral:T("Il doppio dei pixel pesa il doppio.","ضعف البكسلات يزن الضعف.","像素加倍,大小也加倍。"),
+ ans:function(b,a){return a.by/b.by;},show:function(c){return c.by;},unit:"uByte"},
+{t:T("Passa da 24 a 8 bit","انتقل من 24 إلى 8 بت","从 24 位改成 8 位"),
+ base:{w:1920,h:1080,bpp:24},after:{bpp:8},kind:"num",
+ q:T("Ho una foto 1920 × 1080 a 24 bit. La passo a 8 bit per pixel. I byte diventano quante volte più piccoli? Scrivi un numero.","لدي صورة 1920 × 1080 بعمق 24 بت. أحوّلها إلى 8 بت لكل بكسل. كم مرة يصغر عدد البايتات؟ اكتب رقمًا.","我有一张 1920 × 1080、24 位的图片。改成每像素 8 位。字节数缩小多少倍?请写一个数字。"),
+ hint:T("Indizio: confronta i bit per pixel, 24 e 8. Quante volte sta l'8 nel 24?","تلميح: قارن البتات لكل بكسل، 24 و8. كم مرة يدخل 8 في 24؟","提示:比较每像素的位数 24 和 8。24 里有几个 8?"),
+ moral:T("Con 8 bit al posto di 24 si usa un terzo dei byte (ma i colori sono solo 256).","مع 8 بت بدل 24 نستخدم ثلث البايتات (لكن الألوان 256 فقط).","用 8 位代替 24 位,只要三分之一的字节(但只有 256 种颜色)。"),
+ ans:function(b,a){return b.by/a.by;},show:function(c){return c.by;},unit:"uByte"},
+{t:T("Da 30 a 60 fps","من 30 إلى 60 إطارًا في الثانية","从 30 帧到 60 帧"),
+ base:{w:1280,h:720,bpp:24,fps:30},after:{fps:60},kind:"num",
+ q:T("Un video 1280 × 720 a 24 bit va a 30 fps. Lo porto a 60 fps. I Mbps verso il monitor diventano quante volte più grandi? Scrivi un numero.","فيديو 1280 × 720 بعمق 24 بت بسرعة 30 إطارًا في الثانية. أرفعه إلى 60. كم مرة يزداد عدد Mbps نحو الشاشة؟ اكتب رقمًا.","一个 1280 × 720、24 位的视频是 30 帧/秒。改成 60 帧/秒。送到显示器的 Mbps 变成原来的多少倍?请写一个数字。"),
+ hint:T("Indizio: ogni secondo arrivano più immagini, tutte della stessa misura.","تلميح: كل ثانية تصل صور أكثر، كلها بالحجم نفسه.","提示:每秒来的图片更多,每张大小相同。"),
+ moral:T("Il doppio di fotogrammi al secondo: il doppio dei Mbps.","ضعف الإطارات في الثانية: ضعف Mbps.","每秒帧数加倍,Mbps 也加倍。"),
+ ans:function(b,a){return a.mbps/b.mbps;},show:function(c){return c.mbps;},unit:"uMbps"},
+{t:T("Fibra o DSL per questo video?","ألياف أم DSL لهذا الفيديو؟","这个视频用光纤还是 DSL?"),
+ base:{src:"man",fman:600,line:0},after:{line:2},kind:"num",
+ q:T("Voglio scaricare un video da 600 MB con la DSL da 20 Mbps (esempio). Quanti secondi servono? Scrivi un numero.","أريد تنزيل فيديو حجمه 600 MB عبر DSL بسرعة 20 Mbps (مثال). كم ثانية يلزم؟ اكتب رقمًا.","我想用 20 Mbps 的 DSL(示例)下载一个 600 MB 的视频。需要多少秒?请写一个数字。"),
+ hint:T("Indizio: prima 600 × 8 per avere i megabit, poi dividi per 20.","تلميح: أولًا 600 × 8 لنحصل على الميغابت، ثم اقسم على 20.","提示:先算 600 × 8 得到兆位,再除以 20。"),
+ moral:T("Con la fibra lo stesso file scarica molto più in fretta.","مع الألياف يُنزَّل الملف نفسه أسرع بكثير.","用光纤,同一个文件下载快得多。"),
+ ans:function(b,a){return b.dl;},show:function(c){return c.dl;},unit:"uSec",extra:"fib"},
+{t:T("Lo streaming regge?","هل يكفي البث المباشر؟","流媒体够用吗?"),
+ base:{w:1280,h:720,bpp:24,fps:30,line:2},after:{},kind:"sino",
+ q:T("Il video 1280 × 720, 24 bit, 30 fps, senza compressione, passa su una fibra da 300 Mbps (esempio). Lo streaming regge? Scrivi SI oppure NO.","فيديو 1280 × 720 بعمق 24 بت و30 إطارًا في الثانية بلا ضغط، على ألياف 300 Mbps (مثال). هل يكفي البث؟ اكتب SI (نعم) أو NO (لا).","1280 × 720、24 位、30 帧/秒、未压缩的视频,走 300 Mbps 的光纤(示例)。流媒体够用吗?请写 SI(是)或 NO(否)。"),
+ hint:T("Indizio: calcola i Mbps del video e confrontali con 300.","تلميح: احسب Mbps للفيديو وقارنه بـ 300.","提示:算出视频的 Mbps,和 300 比一比。"),
+ moral:T("Il video non compresso chiede molto più della linea. I video veri si comprimono.","الفيديو غير المضغوط يطلب أكثر بكثير من الخط. الفيديوهات الحقيقية تُضغط.","未压缩的视频需要的远超线路速度。真正的视频会被压缩。"),
+ ans:function(b){return b.regge?"SI":"NO";},show:function(c){return c.mbps;},unit:"uMbps"}
+];
+var PRESET=[[640,480],[1280,720],[1920,1080],[2560,1440],[3840,2160]];
+var BPP=[1,8,16,24,32],FPS=[24,30,60,120,144];
+var LINES=[{n:T("DSL 20 Mbps (esempio)","DSL 20 Mbps (مثال)","DSL 20 Mbps(示例)"),v:20},
+ {n:T("4G 50 Mbps (esempio)","4G 50 Mbps (مثال)","4G 50 Mbps(示例)"),v:50},
+ {n:T("Fibra 300 Mbps (esempio)","ألياف 300 Mbps (مثال)","光纤 300 Mbps(示例)"),v:300},
+ {n:T("Wi-Fi scuola 100 Mbps (esempio)","Wi-Fi المدرسة 100 Mbps (مثال)","学校 Wi-Fi 100 Mbps(示例)"),v:100},
+ {n:T("Altra velocità, a mano","سرعة أخرى يدويًا","其他速度,手动输入"),v:0}];
+var S={w:1920,h:1080,bpp:24,fps:30,line:0,src:"man",fman:100,lineman:50};
+var mode="it",P=null;
+
+function $(i){return document.getElementById(i);}
+function pick(o){return mode==="all"?o.it:o[mode];}
+function L(o){ if(mode!=="all")return '<span class="l'+(mode==="ar"?" ar":mode==="zh"?" zh":"")+'" lang="'+mode+'"'+(mode==="ar"?' dir="rtl"':'')+'>'+o[mode]+'</span>';
+ return '<span class="l" lang="it">'+o.it+'</span><span class="l ar" lang="ar" dir="rtl">'+o.ar+'</span><span class="l zh" lang="zh">'+o.zh+'</span>';}
+function fmt(n,d){ if(!isFinite(n))return "—"; var s=Math.abs(n).toFixed(d===undefined?3:d),p=s.split("."),i=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,"."),f=(p[1]||"").replace(/0+$/,"");
+ return (n<0?"-":"")+i+(f?","+f:""); }
+function num(s){ s=String(s).replace(/\s/g,""); if(!s)return NaN; if(s.indexOf(",")>=0)s=s.replace(/\./g,"").replace(",",".");
+ else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,""); return /^-?\d+(\.\d+)?$/.test(s)?parseFloat(s):NaN; }
+function lineMbps(s){return LINES[s.line].v||Math.max(num(s.lineman)||0.001,0.001);}
+function calc(s){
+ var c={}; c.px=s.w*s.h; c.bits=c.px*s.bpp; c.by=c.bits/8; c.colors=Math.pow(2,s.bpp);
+ c.bps=c.by*s.fps; c.mbs=c.bps/1e6; c.gbmin=c.bps*60/1e9; c.mbps=c.bits*s.fps/1e6;
+ c.fileMB=s.src==="img"?c.by/1e6:s.src==="vid"?c.mbs*60:(num(s.fman)||0);
+ c.line=lineMbps(s); c.dl=c.fileMB*8/c.line; c.regge=c.line>=c.mbps; return c; }
+function dur(sec){ if(sec<60)return fmt(sec,2)+" s"; var r=Math.round(sec),h=Math.floor(r/3600),m=Math.floor(r%3600/60),x=r%60;
+ return fmt(sec,2)+" s (≈ "+(h?h+" h ":"")+(h||m?m+" min ":"")+x+" s)"; }
+
+/* ---------- anteprima ---------- */
+function q(c,lv){return Math.round(c/255*lv)/lv*255;}
+function draw(){
+ var cv=$("cv"),sc=Math.min(32/S.w,32/S.h,1),cols=Math.max(1,Math.round(S.w*sc)),rows=Math.max(1,Math.round(S.h*sc));
+ cv.width=cols;cv.height=rows;cv.style.aspectRatio=S.w+" / "+S.h;
+ var x=cv.getContext("2d"),im=x.createImageData(cols,rows),d=im.data,b=S.bpp;
+ for(var j=0;j<rows;j++)for(var i=0;i<cols;i++){
+  var u=(i+.5)/cols,v=(j+.5)/rows,r,g,bl;
+  if(v>0.66+0.07*Math.sin(u*7)){r=30+40*u;g=130-60*(v-.66);bl=50;}
+  else if(Math.pow(u-.7,2)+Math.pow((v-.42)*(rows/cols)*(S.w/S.h)*1,2)<0.012){r=255;g=240;bl=110;}
+  else{var t=v/0.66;r=40+215*t;g=110+60*t;bl=220-150*t;}
+  if(b===1){var lu=.3*r+.59*g+.11*bl;r=g=bl=lu>128?255:0;}
+  else if(b===8){r=q(r,7);g=q(g,7);bl=q(bl,3);}
+  else if(b===16){r=q(r,31);g=q(g,63);bl=q(bl,31);}
+  var k=(j*cols+i)*4;d[k]=r;d[k+1]=g;d[k+2]=bl;d[k+3]=255;}
+ x.putImageData(im,0,0);
+ var n=Math.round(1/sc);
+ $("cap").innerHTML=L(K.capS)+(sc<1?L({it:K.capR.it.replace(/\{n\}/g,n),ar:K.capR.ar.replace(/\{n\}/g,n),zh:K.capR.zh.replace(/\{n\}/g,n)}):L(K.capE));
+}
+
+/* ---------- risultati ---------- */
+function setV(id,txt){ $(id).textContent=(P&&!P.done)?"?":txt; }
+function render(){
+ var c=calc(S);
+ $("wv").textContent=fmt(S.w,0);$("hv").textContent=fmt(S.h,0);$("bppv").textContent=S.bpp;$("fpsv").textContent=S.fps;
+ $("w").value=S.w;$("h").value=S.h;$("bpp").value=BPP.indexOf(S.bpp);$("fps").value=FPS.indexOf(S.fps);
+ var pi=-1;for(var i=0;i<PRESET.length;i++)if(PRESET[i][0]===S.w&&PRESET[i][1]===S.h)pi=i;
+ $("preset").value=pi<0?"c":String(pi);
+ $("line").value=String(S.line);$("fsrc").value=S.src;$("linemanBox").hidden=LINES[S.line].v!==0;$("fmanBox").hidden=S.src!=="man";
+ if(document.activeElement!==$("fman"))$("fman").value=S.fman;
+ setV("o_col",fmt(c.colors,0));setV("o_px",fmt(c.px,0));setV("o_bits",fmt(c.bits,0));setV("o_by",fmt(c.by));
+ setV("o_kb",fmt(c.by/1e3));setV("o_mb",fmt(c.by/1e6,6));
+ setV("o_fr",fmt(c.by));setV("o_mbs",fmt(c.mbs));setV("o_gb",fmt(c.gbmin));setV("o_mbps",fmt(c.mbps));
+ setV("o_fmb",fmt(c.fileMB,6));setV("o_dl",dur(c.dl));setV("o_vn",fmt(c.mbps));setV("o_lg",fmt(c.line));
+ var mx=Math.max(c.mbps,c.line)||1,pend=P&&!P.done;
+ $("b_v").style.width=pend?"0":Math.max(1,c.mbps/mx*100)+"%";$("b_l").style.width=pend?"0":Math.max(1,c.line/mx*100)+"%";
+ var rg=$("regge");
+ if(pend){rg.className="regge";rg.innerHTML="?";}
+ else{rg.className="regge "+(c.regge?"si":"no");rg.innerHTML=L(c.regge?K.yes:K.no);}
+ draw();
+ var dis=!!pend;["w","h","bpp","fps","preset","line","fsrc","fman","lineman"].forEach(function(i){$(i).disabled=dis;});
+ ["p1","p2","p3"].forEach(function(i){$(i).className="card"+(dis?" lock":"");});
+}
+
+/* ---------- testi statici e menu ---------- */
+function statics(){
+ [].forEach.call(document.querySelectorAll("[data-k]"),function(e){e.innerHTML=L(K[e.getAttribute("data-k")]);});
+ var pr=$("preset");pr.innerHTML="";PRESET.forEach(function(p,i){var o=document.createElement("option");o.value=i;o.textContent=p[0]+" × "+p[1];pr.appendChild(o);});
+ var oc=document.createElement("option");oc.value="c";oc.textContent=pick(K.custom);pr.appendChild(oc);
+ var ln=$("line");ln.innerHTML="";LINES.forEach(function(l,i){var o=document.createElement("option");o.value=i;o.textContent=pick(l.n);ln.appendChild(o);});
+ var fs=$("fsrc");fs.innerHTML="";[["man",K.fManual],["img",K.fImg],["vid",K.fVid]].forEach(function(a){var o=document.createElement("option");o.value=a[0];o.textContent=pick(a[1]);fs.appendChild(o);});
+ var lb=$("langbar");lb.innerHTML="";[["it","Italiano"],["ar","العربية"],["zh","中文"],["all","IT + AR + 中文"]].forEach(function(a){
+  var b=document.createElement("button");b.textContent=a[1];b.className=mode===a[0]?"on":"";b.onclick=function(){mode=a[0];statics();render();expUI();};lb.appendChild(b);});
+ var eb=$("expBtns");eb.innerHTML="";EXP.forEach(function(e,i){var b=document.createElement("button");b.className="go";b.innerHTML=(i+1)+") "+pick(e.t);b.onclick=function(){startExp(i);};eb.appendChild(b);});
+ document.documentElement.lang=mode==="all"?"it":mode;
+}
+
+/* ---------- esperimenti ---------- */
+function startExp(i){
+ var e=EXP[i],base={w:640,h:480,bpp:24,fps:30,line:0,src:"man",fman:100,lineman:50};
+ for(var k in e.base)base[k]=e.base[k];
+ S=base;P={i:i,done:false,tent:0,msg:null,fin:null};render();expUI();
+ $("qbox").scrollIntoView&&$("qbox").scrollIntoView({block:"nearest"});
+}
+function endExp(){P=null;$("qbox").hidden=true;render();}
+function expUI(){
+ var qb=$("qbox");if(!P){qb.hidden=true;return;}qb.hidden=false;
+ var e=EXP[P.i],h="<div><b>"+(P.i+1)+") "+pick(e.t)+"</b></div><div style='margin:6px 0'>"+L(e.q)+"</div>";
+ if(!P.done){
+  h+="<div class='row' style='flex-wrap:wrap'><label for='pv'>"+L(K.pred)+"</label><input type='text' id='pv' autocomplete='off' inputmode='"+(e.kind==="num"?"decimal":"text")+"'> <button class='go' id='chk'>"+pick(K.chk)+"</button> <button class='alt' id='ex'>"+pick(K.exit)+"</button>";
+  if(P.tent>=2)h+=" <button class='alt' id='gv'>"+pick(K.giveup)+"</button>";
+  h+="</div>";
+  if(P.msg)h+="<div class='v ko'>"+P.msg+"</div>";
+ } else h+=P.fin;
+ qb.innerHTML=h;
+ if(!P.done){$("chk").onclick=check;$("ex").onclick=endExp;if($("gv"))$("gv").onclick=function(){finish(false);};
+  $("pv").onkeydown=function(ev){if(ev.key==="Enter")check();}; if(P.last!==undefined)$("pv").value=P.last;}
+ else $("ex2").onclick=endExp;
+}
+function check(){
+ var e=EXP[P.i],raw=$("pv").value.trim(),b=calcExp(e.base),a=calcExp(merge(e.base,e.after)),exp=e.ans(b,a);P.last=raw;
+ if(e.kind==="sino"){var r=raw.toUpperCase().replace("Ì","I");var v=(r==="SI"||r==="نعم"||r==="是")?"SI":(r==="NO"||r==="لا"||r==="否")?"NO":null;
+  if(!v){P.msg=L(K.siNo);expUI();return;} if(v===exp)finish(true);else wrong(e);}
+ else{var x=num(raw);if(isNaN(x)){P.msg=L(K.nan);expUI();return;}
+  if(Math.abs(x-exp)<=Math.max(Math.abs(exp)*0.01,0.005))finish(true);else wrong(e);}
+}
+function wrong(e){P.tent++;P.msg="<b>"+L(K.ko)+"</b>"+L(e.hint);expUI();}
+function merge(b,a){var o={};for(var k in b)o[k]=b[k];for(k in a)o[k]=a[k];return o;}
+function calcExp(st){var s=merge({w:640,h:480,bpp:24,fps:30,line:0,src:"man",fman:100,lineman:50},st);return calc(s);}
+function finish(ok){
+ var e=EXP[P.i],bs=merge(merge({w:640,h:480,bpp:24,fps:30,line:0,src:"man",fman:100,lineman:50},e.base),{}),as=merge(bs,e.after),cb=calc(bs),ca=calc(as);
+ S=as;P.done=true;
+ var f="<div class='v "+(ok?"ok":"ko")+"'>"+(ok?L(K.ok):L({it:"Ecco la risposta.",ar:"هذه هي الإجابة.",zh:"答案在这里。"}))+"</div>";
+ f+="<div class='hint' style='font-size:17px;color:var(--fg)'><b>"+pick(K.prima)+":</b> "+fmt(e.show(cb))+" "+pick(K[e.unit])+" &nbsp;→&nbsp; <b>"+pick(K.dopo)+":</b> "+fmt(e.show(ca))+" "+pick(K[e.unit])+"</div>";
+ if(e.extra==="fib")f+="<div class='hint' style='font-size:17px;color:var(--fg)'>"+L(K.fibraCosi)+" <b>"+fmt(ca.dl,2)+" s</b></div>";
+ f+="<div style='margin:6px 0'><b>"+L(e.moral)+"</b></div><button class='alt' id='ex2'>"+pick(K.livefree)+"</button>";
+ P.fin=f;render();expUI();
+}
+
+/* ---------- eventi ---------- */
+function onIn(){ if(P&&!P.done)return; 
+ S.w=+$("w").value;S.h=+$("h").value;S.bpp=BPP[+$("bpp").value];S.fps=FPS[+$("fps").value];render(); }
+["w","h","bpp","fps"].forEach(function(i){$(i).addEventListener("input",onIn);});
+$("preset").addEventListener("change",function(){var v=$("preset").value;if(v!=="c"){S.w=PRESET[+v][0];S.h=PRESET[+v][1];}render();});
+$("line").addEventListener("change",function(){S.line=+$("line").value;render();});
+$("fsrc").addEventListener("change",function(){S.src=$("fsrc").value;render();});
+$("fman").addEventListener("input",function(){S.fman=$("fman").value;render();});
+$("lineman").addEventListener("input",function(){S.lineman=$("lineman").value;render();});
+statics();render();
+window.LAB={calc:calc,state:function(){return S;},set:function(o){for(var k in o)S[k]=o[k];render();},startExp:startExp,fmt:fmt,num:num};
+})();
+</script></body></html>
