@@ -444,7 +444,12 @@ def carica_registro(extra_file=None):
     for f in glob.glob(os.path.join(RIS, "report", "*", "PUBBLICATI*.md")) + glob.glob(os.path.join(RIS, "report", "PUBBLICATI*.md")):
         fonti.append(os.path.relpath(f, RIS))
         for r in open(f, encoding="utf-8", errors="replace"):
-            for m in RX_TITOLO.finditer(r):
+            # solo le righe di tabella con stato «PUBBLICATO...» nell'ultima cella (le righe «non provato» non contano)
+            celle = [c.strip() for c in r.strip().strip("|").split("|")]
+            if len(celle) < 6 or not celle[-1].upper().startswith("PUBBLICATO"):
+                continue
+            m = RX_TITOLO.search(celle[3])
+            if m:
                 titoli.add(_norm_titolo(m.group(0)))
     if extra_file:
         fonti.append(extra_file)
@@ -602,6 +607,7 @@ def _kit_buono():
 
 
 def autotest():
+    global RIS
     risultati = []
     reg_vuoto = set()
 
@@ -688,7 +694,31 @@ def autotest():
     reg = {_norm_titolo("1/12 Ora 2: Prova inventata")}
     caso("post gia' pubblicato senza «MODIFICA» = violazione", lambda: check_post_esistente("k", _kit_buono(), reg), {"POST-ESISTENTE"})
     caso("post gia' pubblicato con «MODIFICA» = ok", lambda: check_post_esistente("k", "MODIFICA il post.\n" + _kit_buono(), reg), None)
-    caso("link fuori casella = violazione", lambda: check_link("m", "Apri https://esempio.it/a"), {"LINK"})
+    # registro reale (report/PUBBLICATI-CLASSROOM.md del riservato) e righe «non provato»
+    t_reale = "1/12 Ora 2: Quanto ci mette un file? MB e Mbps"
+    reg_reale = carica_registro()[0]
+    kit_reale = _kit_buono().replace("1/12 Ora 2: Prova inventata", t_reale)
+    if os.path.exists(os.path.join(RIS, "report", "PUBBLICATI-CLASSROOM.md")):
+        caso("kit con titolo gia' pubblicato (registro reale) senza «MODIFICA» = POST-ESISTENTE", lambda: check_post_esistente("k", kit_reale, reg_reale), {"POST-ESISTENTE"})
+        caso("kit con titolo gia' pubblicato (registro reale) con «MODIFICA» = ok", lambda: check_post_esistente("k", "MODIFICA il post.\n" + kit_reale, reg_reale), None)
+    else:
+        risultati.append(("kit con titolo gia' pubblicato (registro reale)", True, "SKIP: report/PUBBLICATI-CLASSROOM.md non disponibile"))
+    import tempfile
+    ris_vero = RIS
+    with tempfile.TemporaryDirectory() as tmp:
+        os.makedirs(os.path.join(tmp, "report"))
+        with open(os.path.join(tmp, "report", "PUBBLICATI-CLASSROOM.md"), "w", encoding="utf-8") as fh:
+            fh.write("| Data | Ora | Classe | Titolo | Fonte | Stato |\n|---|---|---|---|---|---|\n"
+                     "| 1/1 | 9:00 | 1INF | 1/1 Ora 1: Titolo certo | prova | PUBBLICATO (fonte: prova) |\n"
+                     "| 1/1 | 10:00 | 1INF | 1/1 Ora 2: Titolo dubbio | prova | non provato |\n")
+        RIS = tmp
+        try:
+            reg_t = carica_registro()[0]
+        finally:
+            RIS = ris_vero
+    risultati.append(("registro: conta solo lo stato PUBBLICATO, non le righe «non provato»",
+                      reg_t == {_norm_titolo("1/1 Ora 1: Titolo certo")}, "titoli letti: %d" % len(reg_t)))
+    caso("link fuori casella = violazione",lambda: check_link("m", "Apri https://esempio.it/a"), {"LINK"})
     caso("due link in una casella = violazione", lambda: check_link("m", "Account PIAMARTA\n```\nhttps://a.it/x\nhttps://b.it/y\n```"), {"LINK"})
     caso("link in casella senza account = violazione", lambda: check_link("m", "Apri la pagina.\n```\nhttps://a.it/x\n```"), {"LINK"})
     caso("link in casella con account prima = ok", lambda: check_link("m", "Account PIAMARTA, apri:\n```\nhttps://a.it/x\n```"), None)
