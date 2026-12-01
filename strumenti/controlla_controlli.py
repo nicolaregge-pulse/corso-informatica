@@ -231,6 +231,14 @@ def lezioni_di(giorno, pub=None):
     try:
         d = json.load(open(os.path.join(pub, "docs", "avanzamento", "orario-lezioni.json"), encoding="utf-8"))
         lez = d.get("lezioni") or {}
+        if giorno not in lez:   # 01/12/2026 (#437): json fermo al 18/11, il controllo diceva «nessuna lezione»: si rigenera dai file orario/
+            try:
+                import subprocess
+                subprocess.run([sys.executable, os.path.join(pub, "strumenti", "orario_json.py")], cwd=pub, timeout=60, capture_output=True)
+                d = json.load(open(os.path.join(pub, "docs", "avanzamento", "orario-lezioni.json"), encoding="utf-8"))
+                lez = d.get("lezioni") or {}
+            except Exception:
+                pass
         if giorno in lez:
             return [(v.get("classe", ""), v.get("disciplina", "")) for v in lez[giorno]], True
         coperto = any(k >= giorno for k in lez)

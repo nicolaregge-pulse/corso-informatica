@@ -4,7 +4,8 @@
   "orario/settimana-2026-10-19.md (13 ore)",
   "orario/settimana-2026-10-26.md (14 ore)",
   "orario/settimana-2026-11-02.md (13 ore)",
-  "orario/settimana-2026-11-16.md (11 ore)"
+  "orario/settimana-2026-11-16.md (11 ore)",
+  "orario/settimana-2026-11-30.md (10 ore)"
  ],
  "lezioni": {
   "2026-10-05": [
@@ -427,6 +428,76 @@
     "da": "11:00",
     "a": "14:00",
     "disciplina": "Laboratorio professionale"
+   }
+  ],
+  "2026-11-30": [
+   {
+    "classe": "1INF",
+    "da": "08:00",
+    "a": "10:00",
+    "disciplina": "Tecnologia professionale"
+   },
+   {
+    "classe": "2INF",
+    "da": "11:00",
+    "a": "14:00",
+    "disciplina": "Laboratorio professionale"
+   }
+  ],
+  "2026-12-01": [
+   {
+    "classe": "1INF",
+    "da": "08:00",
+    "a": "10:00",
+    "disciplina": "Laboratorio professionale"
+   },
+   {
+    "classe": "4TI",
+    "da": "10:00",
+    "a": "13:00",
+    "disciplina": "Laboratorio professionale"
+   }
+  ],
+  "2026-12-02": [
+   {
+    "classe": "1INF",
+    "da": "08:00",
+    "a": "10:00",
+    "disciplina": "Laboratorio professionale"
+   }
+  ],
+  "2026-12-03": [
+   {
+    "classe": "2INF",
+    "da": "08:00",
+    "a": "11:00",
+    "disciplina": "Laboratorio professionale"
+   },
+   {
+    "classe": "1INF",
+    "da": "12:00",
+    "a": "14:00",
+    "disciplina": "Tecnologia professionale"
+   }
+  ],
+  "2026-12-04": [
+   {
+    "classe": "2INF",
+    "da": "08:00",
+    "a": "10:00",
+    "disciplina": "Informatica"
+   },
+   {
+    "classe": "1INF",
+    "da": "11:00",
+    "a": "12:00",
+    "disciplina": "Laboratorio professionale"
+   },
+   {
+    "classe": "1INF",
+    "da": "12:00",
+    "a": "14:00",
+    "disciplina": "Impresa simulata (LAB)"
    }
   ]
  }
