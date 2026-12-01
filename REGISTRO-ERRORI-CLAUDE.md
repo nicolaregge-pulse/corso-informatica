@@ -2241,3 +2241,5 @@ Voci dalla bobina `bobine/corso/2026-11-19_bobina_b09df496.md` (messaggi del doc
 2. **Causa.** Ho usato una fonte indiretta (Classroom) al posto del registro, senza verificare che i due elenchi coincidessero (R7.6: non presumere).
 3. **Correzione.** Tabella del registro presa dallo screenshot DIDAweb.
 4. **Controllo: D (01/12/2026).** Da fare: lo strumento che abbina codici e allievi deve leggere l'elenco del registro e fermarsi se ci sono codici senza abbinamento certo.
+
+- #436 (01/12/2026): detto che un allievo doveva premere «consegna finale» invece della parziale; falso: consegnata = completo() = tutte giuste E conclusione di almeno 20 caratteri (docs/1inf-calcoli/ui.js:248). Causa: non letto il codice prima di spiegare. Correzione: leggere la funzione prima di spiegare un esito. Difetto pagina: ui.js:244 dice «Tutte le risposte sono giuste» senza dire che manca la conclusione (non modificato oggi).
