@@ -27,13 +27,13 @@ h2{font-size:19px;margin:18px 0 6px}
 .nota{font-size:14px;color:var(--muted);margin:4px 0 10px}
 .lista{list-style:none;margin:8px 0;padding:0}
 .s{background:var(--card);border:2px solid var(--line);border-left:8px solid var(--c);border-radius:8px;padding:10px 12px;margin:8px 0;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
-.s.pronto,.s.risposta-pronta{--c:var(--v)}.s.attesa,.s.in-attesa,.s.sospesa-non-richiesta,.s.sospesa,.s.in-coda{--c:var(--g)}.s.in-corso{--c:var(--b)}.s.progetto-pronto{--c:var(--v)}
+.s.pronto,.s.risposta-pronta{--c:var(--v)}.s.attesa,.s.in-attesa,.s.sospesa-non-richiesta,.s.sospesa,.s.in-coda{--c:var(--g)}.s.in-corso{--c:var(--b)}.s.progetto-pronto,.s.eseguito{--c:var(--v)}
 .corpo{flex:1 1 260px;min-width:0}
 .tit{font-weight:bold;font-size:17px;overflow-wrap:anywhere}
 .meta{font-size:14px;color:var(--muted);margin-top:2px}
 .tag{display:inline-block;font-size:13px;font-weight:bold;padding:2px 8px;border-radius:6px;background:var(--tint-b);margin:2px 6px 2px 0;color:var(--fg)}
 .st{display:inline-block;font-size:13px;font-weight:bold;padding:2px 8px;border-radius:6px;margin:2px 6px 2px 0;background:var(--tint-g);color:var(--fg)}
-.pronto .st,.risposta-pronta .st,.progetto-pronto .st{background:var(--tint-v)}.in-corso .st{background:var(--tint-b)}
+.pronto .st,.eseguito .st,.risposta-pronta .st,.progetto-pronto .st{background:var(--tint-v)}.in-corso .st{background:var(--tint-b)}
 .pr{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--b);color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center}
 .serve{border:2px solid var(--r);background:var(--tint-r);border-radius:6px;padding:4px 8px;margin-top:4px;font-weight:bold;font-size:15px}
 .apri{flex:0 0 auto;font-weight:bold;text-decoration:none;background:var(--b);color:#fff;padding:10px 16px;border-radius:8px}
@@ -64,12 +64,12 @@ details{flex:1 1 100%}summary{cursor:pointer;font-weight:bold;color:var(--b);pad
 <div class="conta" id="conta"></div>
 <ul class="lista" id="lista"></ul>
 </div>
-<div class="nota" id="ver">Versione v0.4 (1/12/2026): pacchetto voti DIDAweb 1INF con avviso sul rischio. v0.3: compito 4TI firewall sospesa, non richiesta (tolto dalle priorità, priorità rinumerate). v0.2: 6 consegne nuove con link al documento, link su compito 4TI e analisi 1INF. v0.1: login con password, dati cifrati, sezioni In corso / Priorità / Con risposta, elenco con filtri.</div>
+<div class="nota" id="ver">Versione v0.5 (1/12/2026): voti 1INF su DIDAweb eseguiti (v1.3), ID univoci #nnn su attività e consegne, Registro unico e Voti A su Classroom. v0.4: pacchetto voti DIDAweb 1INF con avviso sul rischio. v0.3: compito 4TI firewall sospesa, non richiesta (tolto dalle priorità, priorità rinumerate). v0.2: 6 consegne nuove con link al documento, link su compito 4TI e analisi 1INF. v0.1: login con password, dati cifrati, sezioni In corso / Priorità / Con risposta, elenco con filtri.</div>
 </div>
 <script>
 var CLASSI=['1INF','2INF','3INF','4TI'];
-var TIPI={voti:'Voti',valutazioni:'Valutazioni',dispense:'Dispense',compiti:'Compiti',kit:'Kit Classroom',mail:'Mail e analisi'};
-var STATI={'in-corso':'In corso','risposta-pronta':'Risposta pronta','sospesa':'Sospesa','aspetta-nicola':'Aspetta Nicola','in-coda':'In coda','progetto-pronto':'Progetto pronto',pronto:'Pronto','in-attesa':'In attesa','sospesa-non-richiesta':'Sospesa, non richiesta'};
+var TIPI={voti:'Voti',valutazioni:'Valutazioni',dispense:'Dispense',compiti:'Compiti',kit:'Kit Classroom',mail:'Mail e analisi',registri:'Registri'};
+var STATI={'in-corso':'In corso','risposta-pronta':'Risposta pronta','sospesa':'Sospesa','aspetta-nicola':'Aspetta Nicola','in-coda':'In coda','progetto-pronto':'Progetto pronto',pronto:'Pronto','in-attesa':'In attesa','eseguito':'Eseguito da Nicola 12:30','sospesa-non-richiesta':'Sospesa, non richiesta'};
 var D=null,fc='tutte',ft='tutti',PW=null,KEY={salt:null,key:null},ID=0;
 function $(i){return document.getElementById(i)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -99,13 +99,13 @@ function riga(c,opt){
  if(opt.n!=null)li.appendChild(el('div','pr',opt.n));
  var corpo=el('div','corpo');corpo.appendChild(el('div','tit',c.titolo));
  var m=el('div','meta');m.appendChild(el('span','st',STATI[c.stato]||c.stato));
- if(c.classe)m.appendChild(el('span','tag',c.classe));
+ if(c.num!=null)m.appendChild(el('span','tag','#'+String(c.num).padStart(3,'0')));if(c.classe)m.appendChild(el('span','tag',c.classe));
  if(c.tipo)m.appendChild(el('span','tag',TIPI[c.tipo]||c.tipo));
  if(c.punto)m.appendChild(el('span','tag',c.punto));
  if(c.chi)m.appendChild(el('span','tag',c.chi));
  if(c.ora)m.appendChild(document.createTextNode(ora(c.ora)));
  corpo.appendChild(m);
- if(c.serve)corpo.appendChild(el('div','serve','Serve da Nicola: '+c.serve));
+ if(c.serve)corpo.appendChild(el('div','serve','Serve da Nicola: '+c.serve));if(c.nota)corpo.appendChild(el('div','nota',c.nota));
  li.appendChild(corpo);
  if(drive(c.url)){var a=el('a','apri','Apri il documento');a.href=c.url;a.target='_blank';a.rel='noopener';li.appendChild(a)}
  if(c.md){var dt=el('details'),sm=el('summary',null,'Mostra il contenuto'),bx=el('div','md'),fatto=false;dt.appendChild(sm);dt.appendChild(bx);
@@ -122,7 +122,7 @@ function disegna(){
  riempi('l-prio',A.map(function(a){var x=Object.assign({},a);x.serve='';return x}),{n:1},'Nessuna priorità.');
  var P=$('l-prio').children;for(var i=0;i<P.length&&i<A.length;i++){var n=P[i].querySelector('.pr');if(n)n.textContent=A[i].priorita}
  riempi('l-risp',A.filter(function(a){return a.stato==='risposta-pronta'}),{},'Nessuna risposta pronta.');
- var r=(D.consegne||[]).filter(function(c){return (fc==='tutte'||c.classe===fc)&&(ft==='tutti'||c.tipo===ft)});
+ var r=(D.consegne||[]).filter(function(c){return (fc==='tutte'||c.classe===fc||c.classe==='tutte')&&(ft==='tutti'||c.tipo===ft)});
  r.sort(function(a,b){return new Date(b.ora)-new Date(a.ora)});
  $('conta').textContent=r.length+' di '+(D.consegne||[]).length+' consegne';
  riempi('lista',r,{},'Nessuna consegna con questi filtri.')}

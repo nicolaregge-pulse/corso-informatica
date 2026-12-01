@@ -14,8 +14,8 @@ from zoneinfo import ZoneInfo
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 JSON = "/home/user/corso-informatica-riservato/bacheca/bacheca-sorgente.json"  # sorgente in chiaro: SOLO nel riservato
-CLASSI = ("1INF", "2INF", "3INF", "4TI")
-TIPI = ("voti", "valutazioni", "dispense", "compiti", "kit", "mail")
+CLASSI = ("1INF", "2INF", "3INF", "4TI", "tutte")
+TIPI = ("voti", "valutazioni", "dispense", "compiti", "kit", "mail", "registri")
 STATI = ("pronto", "in-attesa")
 
 
@@ -46,16 +46,17 @@ def main(a):
     ora = datetime.now(ZoneInfo("Europe/Rome")).strftime("%Y-%m-%dT%H:%M:%S%z")
     ora = ora[:-2] + ":" + ora[-2:]
     d = json.load(open(JSON, encoding="utf-8"))
-    riga = dict(id=id_, classe=classe, tipo=tipo, titolo=titolo.strip(), stato=stato, ora=ora, url=url)
+    riga = dict(id=id_, num=None, classe=classe, tipo=tipo, titolo=titolo.strip(), stato=stato, ora=ora, url=url)
     if len(a) == 7: riga["md"] = open(a[6], encoding="utf-8").read()
     for i, r in enumerate(d["consegne"]):
         if r["id"] == id_:
-            d["consegne"][i] = riga; break
+            riga["num"] = r["num"]; d["consegne"][i] = riga; break
     else:
+        riga["num"] = d["prossimo_id"]; d["prossimo_id"] += 1  # ID #nnn mai riusato
         d["consegne"].append(riga)
     d["aggiornato"] = ora
     json.dump(d, open(JSON, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("OK", id_, ora); return 0
+    print("OK", id_, "#%03d" % riga["num"], ora); return 0
 
 
 if __name__ == "__main__":
