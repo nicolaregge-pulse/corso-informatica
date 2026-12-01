@@ -1,6 +1,6 @@
 # Argomenti Svolti 2026-27 — Registro delle attività (per Allegato A)
 
-**Versione 1.25** — 30/11/2026 (v1.25: nuovo capitolo 7, DIARIO delle voci evidenziate non svolte per classe e anno, con l'archivio delle voci dei programmi; prima v1.24: nuovo capitolo 4d, presenti e assenti di oggi in numeri e colonne di voti Sicurezza inserite sul registro; prima v1.23: nuovo capitolo 4c, 106 titoli del registro DIDAweb letti il 19/11 per le date che non avevano riga, audit dei dati di registro; prima v1.22: 2INF ore 4-6 del 30/11 con i titoli del registro, firmate, retrospettiva Agile; prima v1.21: righe 2INF ore 4-6 del 30/11, proposte non confermate; prima v1.20: presenti 18 su 22 in elenco alle 08:55 per le ore 8-9 e 9-10 del 30/11; prima v1.19: titoli esatti del registro per le ore 8-9 e 9-10 del 30/11, letti alle 08:40; prima v1.18: riga 1INF del 30/11 ora 8-9; prima v1.17, 20/11: righe del 20/11, 2INF ore 1-2 e 1INF ore 4-6, titoli del registro; prima v1.16)
+**Versione 1.26** — 01/12/2026 (v1.26: righe del 01/12 per 1INF ore 8-10 e 4TI ore 10-13 con i titoli firmati del registro, presenti e assenti in numeri (nuovo capitolo 4e), senza nomi; nessuna voce dell'Allegato A aggiunta; prima v1.25: v1.25: nuovo capitolo 7, DIARIO delle voci evidenziate non svolte per classe e anno, con l'archivio delle voci dei programmi; prima v1.24: nuovo capitolo 4d, presenti e assenti di oggi in numeri e colonne di voti Sicurezza inserite sul registro; prima v1.23: nuovo capitolo 4c, 106 titoli del registro DIDAweb letti il 19/11 per le date che non avevano riga, audit dei dati di registro; prima v1.22: 2INF ore 4-6 del 30/11 con i titoli del registro, firmate, retrospettiva Agile; prima v1.21: righe 2INF ore 4-6 del 30/11, proposte non confermate; prima v1.20: presenti 18 su 22 in elenco alle 08:55 per le ore 8-9 e 9-10 del 30/11; prima v1.19: titoli esatti del registro per le ore 8-9 e 9-10 del 30/11, letti alle 08:40; prima v1.18: riga 1INF del 30/11 ora 8-9; prima v1.17, 20/11: righe del 20/11, 2INF ore 1-2 e 1INF ore 4-6, titoli del registro; prima v1.16)
 *Il registro di quello che facciamo DAVVERO in aula, anno per anno, agganciato
 alle competenze dell'Allegato A. Si aggiorna a ogni lezione: una riga per
 attività svolta, con la classe, il materiale usato e la competenza corrispondente.
@@ -36,6 +36,8 @@ rifiniscono man mano confrontando con l'Allegato A.*
 | 23/10/2026 | Tecnologia 1 ora + Laboratorio 3 ore: rete e gamer alla lavagna (ping, jitter, TCP e UDP, FPS e Hz, pannelli TN, VA e OLED, pixel e risoluzione); dispensa «Rete e gamer» in italiano, arabo e cinese; app «Le misure del mio PC» con le prove di ping, download e schermo e il Documento personale; quiz su Moduli | dispensa «Rete e gamer» v1.0, `docs/1inf-misure/`, quiz «rete e gamer» | Reti e trasmissione dati · Hardware |
 | 30/11/2026 | Tecnologia professionale (Pratica), ora 8-9: «Ripasso: hardware, informazione, reti» (titolo del registro, firmato; presenti 14 su 22 alle 08:40, 18 su 22 alle 08:55 dopo il rientro di 4 allievi) | — | Tecnologia professionale · voce dell'Allegato A da confermare |
 | 30/11/2026 | Tecnologia professionale (Pratica), ora 9-10: «Verifica: hardware, informazione, reti» (titolo del registro, firmato; letto alle 08:40; presenti 18 su 22 alle 08:55) | — | Tecnologia professionale · voce dell'Allegato A da confermare |
+| 01/12/2026 | Laboratorio professionale (1INF), ora 8-9: «Dai pixel ai byte» (titolo del registro, firmato secondo il docente, firma non letta da me; presenti 16 su 22, 6 assenti, dichiarazione del docente riferita dall'altra chat) | — | Laboratorio professionale · voce dell'Allegato A da confermare, nessuna voce aggiunta (R5.2) |
+| 01/12/2026 | Laboratorio professionale (1INF), ora 9-10: «Dalla rete al tempo: MB e Mbps» (titolo del registro, firmato secondo il docente, firma non letta da me; presenti 16 su 22, 6 assenti; 16 voti inseriti dal docente, colonna non pubblicata) | — | Laboratorio professionale · voce dell'Allegato A da confermare, nessuna voce aggiunta (R5.2) |
 
 > [GIALLO] Supporto trasversale usato in queste attività: il Glossario L2 multilingue (italiano · inglese · cinese · arabo), per agganciare i termini tecnici alla lingua degli allievi.
 
@@ -124,6 +126,9 @@ rifiniscono man mano confrontando con l'Allegato A.*
 | 20/11/2026 | 1INF 11-12, Laboratorio professionale: diagnosi dei guasti, il metodo del tecnico. Sul registro (FIRMA ✓ letta alle 10:45 dallo screenshot del docente): «Diagnosi dei guasti: metodo e fasi»; contenuto realmente svolto da confermare dal docente | | voce esatta da confermare, nessuna voce aggiunta (R5.2) |
 | 20/11/2026 | 1INF 12-13, Laboratorio professionale: diagnosi dei guasti, indovina il guasto. Sul registro (FIRMA ✓ letta alle 10:45): «Diagnosi dei guasti: casi e cause probabili»; contenuto realmente svolto da confermare dal docente | | voce esatta da confermare, nessuna voce aggiunta (R5.2) |
 | 20/11/2026 | 1INF 13-14, Laboratorio professionale: diagnosi dei guasti, discussione dei casi. Sul registro (FIRMA ✓ letta alle 10:45): «Diagnosi dei guasti: discussione dei casi»; contenuto realmente svolto da confermare dal docente | | voce esatta da confermare, nessuna voce aggiunta (R5.2) |
+| 01/12/2026 | 4TI 10-11, Laboratorio professionale. Sul registro (firmato secondo il docente, firma non letta da me; presenti 7 su 9, 2 assenti, screenshot del docente delle 11:20 riferito dall'altra chat): «Firewall, DMZ, porte e protocolli HTTP e HTTPS»; contenuto realmente svolto da confermare dal docente | | voce esatta da confermare, nessuna voce aggiunta (R5.2) |
+| 01/12/2026 | 4TI 11-12, Laboratorio professionale. Sul registro (firmato secondo il docente, firma non letta da me; presenti 7 su 9, 2 assenti, screenshot del docente delle 11:20 riferito dall'altra chat): «Dispositivi di rete: switch e firewall»; contenuto realmente svolto da confermare dal docente | | voce esatta da confermare, nessuna voce aggiunta (R5.2) |
+| 01/12/2026 | 4TI 12-13, Laboratorio professionale. Sul registro (firmato secondo il docente, firma non letta da me; presenti 7 su 9, 2 assenti, screenshot del docente delle 11:20 riferito dall'altra chat): «Packet Tracer: collaudo con il ping»; contenuto realmente svolto da confermare dal docente | | voce esatta da confermare, nessuna voce aggiunta (R5.2) |
 
 ## 4b. Sicurezza: doppia modalità (Dichiarato e Registro)
 
@@ -290,6 +295,22 @@ Sicurezza professionale: colonne di voti di lezioni passate inserite sul registr
 
 ---
 
+## 4e. Presenti, assenti e voti del 01/12/2026 (numeri, senza nomi)
+
+Fonti: dichiarazione del docente riferita dall'altra chat (1INF: assenti dati e 16 voti inseriti, screenshot DIDAweb 12:31; 4TI: screenshot delle 11:20). Non letti da me sul registro (non provato). Le voci dell'Allegato A non cambiano: nessuna voce aggiunta.
+
+| Classe | Ore | Argomento sul registro | Presenti | Assenti | Voti sul registro |
+|---|---|---|---|---|---|
+| 1INF | 8-9 | «Dai pixel ai byte» | 16 su 22 | 6 | nessuno in questa ora |
+| 1INF | 9-10 | «Dalla rete al tempo: MB e Mbps» | 16 su 22 | 6 | 16 voti (colonna 01/12 ora 2, non pubblicata, inseriti dal docente alle 12:31) |
+| 4TI | 10-11 | «Firewall, DMZ, porte e protocolli HTTP e HTTPS» | 7 su 9 | 2 | nessuno |
+| 4TI | 11-12 | «Dispositivi di rete: switch e firewall» | 7 su 9 (una sola lettura per le ore 3-5) | 2 | nessuno |
+| 4TI | 12-13 | «Packet Tracer: collaudo con il ping» | 7 su 9 (una sola lettura per le ore 3-5) | 2 | nessuno |
+
+2INF e 3INF: nessuna lezione il 01/12 nei dati che ho (non provato). Per la 1INF la lista degli assenti è la stessa per le due ore: il dato non distingue le ore (non provato).
+
+---
+
 ## 5. Collegamenti
 1. `ARGOMENTI-SVOLTI` — lo svolto dell'anno precedente (2025/26), riorganizzato per macro-argomento.
 2. `MIE-PARTI-ALLEGATO-A` — le parti di Regge nell'Allegato A (per agganciare i numeri di competenza).
@@ -331,6 +352,7 @@ Sicurezza professionale: colonne di voti di lezioni passate inserite sul registr
 34. **v1.23 (30/11/2026)**: capitolo 4c con i titoli del registro DIDAweb (letti il 19/11, 10:22-10:25) per le 106 ore di 1INF, 2INF, 3INF e 4TI che non avevano nessuna riga del giorno in questo file; nessuna voce dell'Allegato A aggiunta; audit `report/2026-11-30/AUDIT-DATI-REGISTRO-NEI-FILE-v1.0.md` (riservato).
 35. **v1.24 (30/11/2026)**: capitolo 4d, presenti e assenti del 30/11 in numeri (1INF 18 su 22, 2INF 16 su 20) e colonne di voti Sicurezza inserite sul registro (1INF 29/10 e 11/11, 2INF 01/10 e 21/10); senza nomi; nessuna voce dell'Allegato A aggiunta.
 36. **v1.25 (30/11/2026)**: capitolo 7, DIARIO per classe e anno (voci evidenziate che non risultano svolte nel registro; «stato non verificabile» dove il registro non c'è); archivio `programmi-ufficiali/2026-27/ARCHIVIO-VOCI-PROGRAMMA-v1.0`; senza nomi; nessuna voce dell'Allegato A aggiunta (R5.2).
+37. **v1.26 (01/12/2026)**: righe del 01/12: 1INF ore 8-10 («Dai pixel ai byte», «Dalla rete al tempo: MB e Mbps») e 4TI ore 10-13 (tre titoli del registro, tutti sotto i 65 caratteri, R02bis); nuovo capitolo 4e con presenti e assenti in numeri; senza nomi; nessuna voce dell'Allegato A aggiunta; firme e presenze dichiarate dal docente, non provate da me.
 
 ## 7. Diario: voci evidenziate non svolte, per classe e anno (30/11/2026)
 

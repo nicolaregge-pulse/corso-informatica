@@ -1,9 +1,9 @@
 {
  "versione": "1.0",
  "classe": "1INF",
- "giorno": "2026-11-30",
- "ora_dato": "08:55",
- "dato": "2026-11-30T08:55:00+01:00",
+ "giorno": "2026-12-01",
+ "ora_dato": "12:31",
+ "dato": "2026-12-01T12:31:00+01:00",
  "fonte": "registro DIDAweb, letto dal docente (presenza = dato pubblico come Nome I.)",
  "n_iscritti": 22,
  "ordine": [
@@ -31,8 +31,6 @@
   "Enea Z."
  ],
  "presenti": [
-  "Moaaz A.",
-  "Christian A.",
   "Matteo A.",
   "Giexther A.",
   "Anthony A.",
@@ -41,19 +39,21 @@
   "Nehara F.",
   "Sara F.",
   "Muhid H.",
-  "Yinlin L.",
   "Moaaz M.",
   "Md M.",
   "Abdel N.",
   "Muhammad N.",
+  "Thomas R.",
   "Giovanni S.",
   "Shanzay S.",
   "Enea Z."
  ],
  "assenti": [
+  "Moaaz A.",
+  "Christian A.",
   "Cristian C.",
   "Wesley J.",
-  "Alaa M.",
-  "Thomas R."
+  "Yinlin L.",
+  "Alaa M."
  ]
 }

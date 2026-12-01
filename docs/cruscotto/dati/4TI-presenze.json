@@ -1,0 +1,33 @@
+{
+ "versione": "1.0",
+ "classe": "4TI",
+ "giorno": "2026-12-01",
+ "ora_dato": "11:20",
+ "dato": "2026-12-01T11:20:00+01:00",
+ "fonte": "registro DIDAweb, letto dal docente (presenza = dato pubblico come Nome I.)",
+ "n_iscritti": 9,
+ "ordine": [
+  "Giulian A.",
+  "Cristian B.",
+  "Giuseppe C.",
+  "Chase D.",
+  "Federico G.",
+  "Saad G.",
+  "Daniel R.",
+  "Sergio S.",
+  "Karim Y."
+ ],
+ "presenti": [
+  "Giulian A.",
+  "Cristian B.",
+  "Giuseppe C.",
+  "Chase D.",
+  "Federico G.",
+  "Saad G.",
+  "Sergio S."
+ ],
+ "assenti": [
+  "Daniel R.",
+  "Karim Y."
+ ]
+}
