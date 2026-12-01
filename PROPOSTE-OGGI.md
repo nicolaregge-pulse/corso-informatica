@@ -1,5 +1,15 @@
 # Proposte di lezione di oggi
 
+**Versione 1.16** — 02/12/2026 (notte, prima: 1.15, 29/11/2026). Mercoledì 2 dicembre 2026. Orario dal registro (`orario/settimana-2026-11-30.md`): solo la prima informatica, ore 8-10, Laboratorio professionale, aula non letta. Nulla è sviluppato e nulla è pubblicato su Classroom; la scelta del docente non è registrata.
+
+Prima informatica, ore 8-10, Laboratorio professionale. Primo passo fisso: dieci minuti di recuperi. Proposta 1, «Il tecnico smonta e rimonta il PC»: ora 1 smontaggio, ora 2 montaggio; serve hardware in aula, non provato, domanda al docente. Proposta 2, «Testo o numero: StrToInt, IntToStr e l'if» in Lazarus. Proposta 3, «Lazarus: Button, Edit, Label e Caption», con più componenti e tre bottoni. La preferita non è indicata nel programma proposto: la sceglie il docente.
+
+Piano nel cruscotto: `docs/cruscotto/piano/1inf-2026-12-02.json`, scelta vuota.
+
+---
+
+Versione precedente (29/11/2026), conservata sotto.
+
 **Versione 1.15** — 29/11/2026 (sera, orario corretto alle 21:5x; prima: 1.14, 27/11/2026). Lunedì 30 novembre 2026. Orario CONFERMATO dal registro DIDAweb (screenshot del prof, 29/11 ore 21:53, `orario/settimana-2026-11-30.md`): prima informatica 8-10 Tecnologia professionale (aula 11); seconda informatica 11-14 Laboratorio professionale (aula 10). Il prof rientra dopo una settimana di malattia: dal 23 al 27 novembre nessuna lezione provata. Nulla è sviluppato e nulla è pubblicato su Classroom: il prof sceglie, poi serve il PUBB n, un'ora per volta. Senza nomi; il bilancio per allievo sta nel riservato.
 
 Prima informatica, ore 1-2 (8-10), Tecnologia professionale, teoria a schede e quiz. Primo passo fisso: dieci minuti di recuperi (dieci assenti il 20 novembre su 23, dato delle 10:45, non riletto). Proposta 1 (preferita), «Il metodo del tecnico»: le fasi della diagnosi dei guasti a schede e un quiz su Moduli, per chi ha perso il 20 novembre; voce più vicina: manutenzione ordinaria del PC, da confermare. Proposta 2, «Il programma che decide»: l'«if» a schede, senza Lazarus (non è mai stato svolto). Proposta 3, Computer Essentials: file, cartelle e sistema operativo. Pagine in italiano, arabo e cinese.

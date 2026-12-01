@@ -1,0 +1,31 @@
+{
+ "classe": "1INF",
+ "giorno": "2026-12-02",
+ "modalita": [
+  "guidato",
+  "teoria-quiz"
+ ],
+ "proposte": [
+  {
+   "n": 1,
+   "titolo": "Il tecnico smonta e rimonta il PC (ore 8-10, Laboratorio professionale)",
+   "descrizione": "Ora 1: smontaggio e nomi dei pezzi. Ora 2: montaggio e prova. Voce Allegato A: Assemblaggio e disassemblaggio di un PC. Serve hardware in aula: non provato, domanda al docente. Registro: Assemblaggio di un PC: smontaggio / montaggio.",
+   "preferita": false
+  },
+  {
+   "n": 2,
+   "titolo": "Testo o numero: StrToInt, IntToStr e l'if in Lazarus (ore 8-10)",
+   "descrizione": "Ora 1: un programma che legge, converte e mostra. Ora 2: il programma decide con l'if. Voce piu vicina: Gestore dell'evento OnClick. Registro: Lazarus: stringhe, interi e conversioni / Gestore OnClick: il programma decide.",
+   "preferita": false
+  },
+  {
+   "n": 3,
+   "titolo": "Lazarus: Button, Edit, Label e Caption (ore 8-10)",
+   "descrizione": "Ora 1: una form con piu componenti e le proprieta Caption e Text. Ora 2: un programma con tre bottoni. Voce: TButton, TEdit, TLabel e proprieta Caption. Registro: Lazarus: Button, Edit, Label e Caption / Lazarus: piu bottoni, un programma.",
+   "preferita": false
+  }
+ ],
+ "scelta": null,
+ "link": [],
+ "mancanze": "Proposte copiate dal programma proposto del 30/11 (riservato). La scelta del docente non e registrata (nessun messaggio di scelta nei dati). Nessuna proposta e sviluppata ne pubblicata. Orari dal registro: 8-9 ora 1, 9-10 ora 2. Mancanze per allievo nel riservato."
+}
