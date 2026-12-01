@@ -21,6 +21,11 @@ python3 strumenti/controllo_regole.py --pacchetto /home/user/corso-informatica-r
 6. `--tutto`: `docs/1inf-*`, `docs/anteprima/4ti-*`, `report/2026-12-01/PACCHETTO-*.md`, messaggi preparati (`MESSAGGIO*`, `*BOZZA*`, `DOMANDE-DA-FARE*` in `report/2026-12-01/`; `messaggi/*.txt` e `*.msg.txt` nello scratchpad), ultimi 100 commit e i file dello strumento (cognomi veri).
 7. Uscita: codice 1 con l'elenco delle violazioni, 0 se pulito (`--autotest`: 1 se qualche prova fallisce). Ogni violazione: tipo, `file:riga`, estratto, regola verbatim con fonte `file:riga`.
 
+## Versione 1.1 (01/12/2026)
+
+1. Il registro dei post già pubblicati legge `report/PUBBLICATI-CLASSROOM.md` del riservato: contano solo le righe di tabella con stato `PUBBLICATO...` nell'ultima cella (le righe «non provato» no). Un kit con quel titolo deve dire MODIFICA (autotest: 3 prove nuove).
+2. Il hook `.claude/hooks/controllo-messaggio.py` chiama `controllo_regole.py` sull'ultima risposta (solo messaggi al docente). BLOCCA: «Nome I.» o «iniziale del cognome» come codice di accesso o identificativo; cornice rossa o verde rotta. AVVISA (non blocca): sigle, link, max righe, prova, 🔴, un file, note interne, post esistente, cornice blu.
+
 ## Privacy
 
 I cognomi veri si leggono da `config/nomi-controllo.json` e dagli elenchi dei presenti del riservato (`CORSO_RISERVATO` per cambiare cartella). Non vengono mai stampati: l'estratto è mascherato con `***` e il controllo scrive solo «cognome vero presente in file:riga». Nei test dello strumento non ci sono nomi veri.
