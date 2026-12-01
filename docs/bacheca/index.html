@@ -56,6 +56,7 @@ details.cl{background:var(--card);border:2px solid var(--b);border-radius:10px;m
 .blk textarea{font:inherit;font-size:14px;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}.blk input[type=number]{font:inherit;padding:6px;width:90px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
 .tw{overflow-x:auto;border:2px solid var(--line);border-radius:8px;background:var(--card);margin:8px 0}.tw table{border-collapse:collapse;font-size:14px;min-width:760px;width:100%}.tw th,.tw td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}.tw th{background:var(--tint-b);position:sticky;top:0}
 .tw tr.fermo td{background:var(--tint-r)}.tw tr.ass td{color:var(--muted)}.kp{flex:1 1 100px;border:2px solid var(--line);border-radius:8px;background:var(--card);padding:8px;text-align:center;font-weight:bold}.kp b{display:block;font-size:22px}
+.srch{font:inherit;width:100%;padding:10px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);margin:6px 0}.gg{font-weight:bold;margin:12px 0 4px;font-size:16px;border-bottom:2px solid var(--line)}
 </style>
 </head>
 <body><div class="w">
@@ -95,13 +96,19 @@ details.cl{background:var(--card);border:2px solid var(--b);border-radius:10px;m
 <button class="btn" id="ccp" type="button" hidden>Copia richiesta</button> <span id="cok"></span>
 </div>
 <h3 style="margin:14px 0 4px">Storico delle richieste (solo in questa scheda del browser)</h3><ul class="lista" id="l-sto"></ul>
+<h2>Cronologia delle pagine</h2>
+<div class="nota" id="cinfo"></div>
+<div class="barra" id="cfc"></div><div class="barra" id="cft"></div><div class="barra" id="cfm"></div>
+<input id="crq" type="search" class="srch" placeholder="Cerca nel titolo" aria-label="Cerca nella cronologia">
+<div class="barra"><button type="button" id="cprev">Giorno precedente</button><button type="button" id="cday">Tutti i giorni</button><button type="button" id="cnext">Giorno successivo</button></div>
+<div id="clist"></div>
 <h2>Tutte le consegne</h2>
 <div class="et">Classe</div><div class="barra" id="fc"></div>
 <div class="et">Tipo</div><div class="barra" id="ft"></div>
 <div class="conta" id="conta"></div>
 <ul class="lista" id="lista"></ul>
 </div>
-<div class="nota" id="ver">Versione v0.12 (1/12/2026): sezione Cruscotto lezione (#028) per classe e ora, vuota «in attesa dei dati» per 1INF mer 2/12, feed cifrato riletto ogni minuto, avviso DATI VECCHI, segnaposto per il cruscotto live. v0.11: sezione Domani (per classe e ora, 3 proposte, bottoni di comando); #026 Domani, #027 Cronologia, #028 Cruscotto lezione in coda; priorità riordinate. v0.10: Cose da fare di domani v1.2, link Drive di fine giornata, audit #010 e scheda #025. v0.9: sezioni Fine giornata e Cose da fare di domani, #025 report orari (non ricostruibili), nota sui controlli da costruire in #010. v0.8: nuova sezione Comandi (tappa 0: solo composizione del testo da copiare, con storico nella scheda); #023 e #024. Decisioni dell'altra chat NON ancora confermate da Nicola: stessi ID, comandi on in lezione, modifica ammessa prima delle 8:00 del 2/12. v0.7: #006 risposta al coordinatore v1.4 (la v1.3 è stata tolta). v0.6: sezione Registri (#013, 7 documenti), Registro unico v1.1 al posto della v1.0, #016 assegnato alla riga già presente della mail (il #018 resta inutilizzato). v0.5: voti 1INF su DIDAweb eseguiti (v1.3), ID univoci #nnn su attività e consegne, Registro unico e Voti A su Classroom. v0.4: pacchetto voti DIDAweb 1INF con avviso sul rischio. v0.3: compito 4TI firewall sospesa, non richiesta (tolto dalle priorità, priorità rinumerate). v0.2: 6 consegne nuove con link al documento, link su compito 4TI e analisi 1INF. v0.1: login con password, dati cifrati, sezioni In corso / Priorità / Con risposta, elenco con filtri.</div>
+<div class="nota" id="ver">Versione v0.13 (1/12/2026): sezione Cronologia (#027) di tutte le pagine create, con filtri, ricerca e navigazione per giorno; link alle istruzioni del cruscotto live (#028). v0.12: sezione Cruscotto lezione (#028) per classe e ora, vuota «in attesa dei dati» per 1INF mer 2/12, feed cifrato riletto ogni minuto, avviso DATI VECCHI, segnaposto per il cruscotto live. v0.11: sezione Domani (per classe e ora, 3 proposte, bottoni di comando); #026 Domani, #027 Cronologia, #028 Cruscotto lezione in coda; priorità riordinate. v0.10: Cose da fare di domani v1.2, link Drive di fine giornata, audit #010 e scheda #025. v0.9: sezioni Fine giornata e Cose da fare di domani, #025 report orari (non ricostruibili), nota sui controlli da costruire in #010. v0.8: nuova sezione Comandi (tappa 0: solo composizione del testo da copiare, con storico nella scheda); #023 e #024. Decisioni dell'altra chat NON ancora confermate da Nicola: stessi ID, comandi on in lezione, modifica ammessa prima delle 8:00 del 2/12. v0.7: #006 risposta al coordinatore v1.4 (la v1.3 è stata tolta). v0.6: sezione Registri (#013, 7 documenti), Registro unico v1.1 al posto della v1.0, #016 assegnato alla riga già presente della mail (il #018 resta inutilizzato). v0.5: voti 1INF su DIDAweb eseguiti (v1.3), ID univoci #nnn su attività e consegne, Registro unico e Voti A su Classroom. v0.4: pacchetto voti DIDAweb 1INF con avviso sul rischio. v0.3: compito 4TI firewall sospesa, non richiesta (tolto dalle priorità, priorità rinumerate). v0.2: 6 consegne nuove con link al documento, link su compito 4TI e analisi 1INF. v0.1: login con password, dati cifrati, sezioni In corso / Priorità / Con risposta, elenco con filtri.</div>
 </div>
 <script>
 var CLASSI=['1INF','2INF','3INF','4TI'];
@@ -148,6 +155,7 @@ function riga(c,opt){
  if(c.serve)corpo.appendChild(el('div','serve','Serve da Nicola: '+c.serve));if(c.nota)corpo.appendChild(el('div','nota',c.nota));
  li.appendChild(corpo);
  if(drive(c.url)){var a=el('a','apri','Apri il documento');a.href=c.url;a.target='_blank';a.rel='noopener';li.appendChild(a)}
+ (c.altri||[]).forEach(function(x){if(drive(x.url)){var a2=el('a','apri',x.titolo);a2.href=x.url;a2.target='_blank';a2.rel='noopener';li.appendChild(a2)}});
  if(c.md){var dt=el('details'),sm=el('summary',null,'Mostra il contenuto'),bx=el('div','md'),fatto=false;dt.appendChild(sm);dt.appendChild(bx);
   dt.addEventListener('toggle',function(){if(dt.open&&!fatto){fatto=true;md(bx,c.md)}});li.appendChild(dt)}
  return li}
@@ -253,6 +261,36 @@ function cruscottoDisegna(){if(!D||!D.cruscotto)return;var C=D.cruscotto;if(!KC)
  T.appendChild(tb);
  [['Presenti',pres],['Assenti',ass],['Consegnati',cons],['Fermi >10 min',fer]].forEach(function(k){var p=el('div','kp');p.appendChild(el('b',null,ok?k[1]:'-'));p.appendChild(document.createTextNode(k[0]));K.appendChild(p)});
  var L=$('klive');L.innerHTML='';if(/^https:\/\/script\.google\.com\//.test(C.url_live||'')){var a=el('a','apri','Apri cruscotto live');a.href=C.url_live;a.target='_blank';a.rel='noopener';L.appendChild(a)}else L.textContent=C.nota_live||'Cruscotto live non collegato.'}
+
+/* Cronologia delle pagine */
+var CF={c:'tutte',t:'tutti',m:'tutti',q:'',g:null},CTIPI=['cruscotto','pagina allievi','esercizio','scheda','gioco','anteprima'];
+function cfiltra(){var P=((D.cronologia||{}).pagine)||[],q=CF.q.trim().toLowerCase();
+ return P.filter(function(r){return (CF.c==='tutte'||r.classe===CF.c)&&(CF.t==='tutti'||r.tipo===CF.t)&&(CF.m==='tutti'||r.creata.slice(0,7)===CF.m)&&(!q||(r.titolo+' '+r.id).toLowerCase().indexOf(q)>=0)})}
+function cronDisegna(){if(!D||!D.cronologia)return;var X=D.cronologia,P=X.pagine||[];
+ var ge=['tutte'].concat(CLASSI),mesi=[];P.forEach(function(r){var m=r.creata.slice(0,7);if(mesi.indexOf(m)<0)mesi.push(m)});mesi.sort().reverse();
+ function bar(id,v,cur,set){var b=$(id);b.innerHTML='';v.forEach(function(x){var e=el('button',x[0]===cur?'on':'',x[1]);e.type='button';e.onclick=function(){set(x[0]);CF.g=null;cronDisegna()};b.appendChild(e)})}
+ bar('cfc',ge.map(function(c){return [c,c==='tutte'?'Tutte le classi':c]}),CF.c,function(v){CF.c=v});
+ bar('cft',[['tutti','Tutti i tipi']].concat(CTIPI.map(function(t){return [t,t]})),CF.t,function(v){CF.t=v});
+ bar('cfm',[['tutti','Tutti i mesi']].concat(mesi.map(function(m){return [m,m.slice(5)+'/'+m.slice(0,4)]})),CF.m,function(v){CF.m=v});
+ var F=cfiltra(),giorni=[];F.forEach(function(r){var g=r.creata.slice(0,10);if(giorni.indexOf(g)<0)giorni.push(g)});giorni.sort().reverse();
+ if(CF.g&&giorni.indexOf(CF.g)<0)CF.g=null;
+ var n=function(s){return P.filter(function(r){return r.stato===s}).length};
+ $('cinfo').textContent=P.length+' pagine nella cronologia: '+n('online')+' online, '+n('ritirata')+' ritirate, '+n('anteprima')+' anteprima, '+n('riservata')+' riservate (solo titolo generico). Fonte: git log del repository pubblico ('+X.commit+' commit, aggiornato '+ora(X.generata)+')'+(X.shallow?'; ATTENZIONE: clone parziale, date prima del primo commit visibile non ricostruibili':'')+'. Tipo e classe dedotti dal nome: non provato. Data = primo commit che tocca la pagina.';
+ $('cday').textContent=CF.g?('Giorno '+CF.g.split('-').reverse().join('/')+' · tutti i giorni'):'Tutti i giorni';
+ $('cday').onclick=function(){CF.g=null;cronDisegna()};
+ function vai(d){if(!giorni.length)return;var i=CF.g?giorni.indexOf(CF.g):-1;i=i+d*(-1);if(CF.g==null)i=d>0?giorni.length-1:0;i=Math.max(0,Math.min(giorni.length-1,i));CF.g=giorni[i];cronDisegna()}
+ $('cprev').onclick=function(){if(!giorni.length)return;if(CF.g==null)CF.g=giorni[giorni.length-1];else{var i=giorni.indexOf(CF.g);CF.g=giorni[Math.min(giorni.length-1,i+1)]}cronDisegna()};
+ $('cnext').onclick=function(){if(!giorni.length)return;if(CF.g==null)CF.g=giorni[0];else{var i=giorni.indexOf(CF.g);CF.g=giorni[Math.max(0,i-1)]}cronDisegna()};
+ var L=$('clist');L.innerHTML='';var vis=F.filter(function(r){return !CF.g||r.creata.slice(0,10)===CF.g});
+ if(!vis.length){L.appendChild(el('div','vuoto','Nessuna pagina con questi filtri.'));return}
+ var cur='';vis.sort(function(a,b){return a.creata<b.creata?1:-1}).forEach(function(r){var g=r.creata.slice(0,10);
+  if(g!==cur){cur=g;var cnt=vis.filter(function(x){return x.creata.slice(0,10)===g}).length;L.appendChild(el('div','gg',g.split('-').reverse().join('/')+' · '+cnt+' pagine'))}
+  var li=el('div','s '+(r.stato==='ritirata'?'in-attesa':r.stato==='online'||r.stato==='anteprima'?'pronto':'sospesa')),c=el('div','corpo'),tt=el('div','tit');
+  if(r.id_bacheca!=null)tt.appendChild(el('span','tag','#'+String(r.id_bacheca).padStart(3,'0')));tt.appendChild(document.createTextNode(r.titolo));c.appendChild(tt);
+  var m=el('div','meta');m.appendChild(el('span','st',r.stato));m.appendChild(el('span','tag',r.classe));m.appendChild(el('span','tag',r.tipo));
+  m.appendChild(document.createTextNode('creata '+ora(r.creata)+' · '+r.versioni+' versioni'));c.appendChild(m);li.appendChild(c);
+  if(/^https:\/\/nicolaregge-pulse\.github\.io\//.test(r.url||'')){var a=el('a','apri','Apri la pagina');a.href=r.url;a.target='_blank';a.rel='noopener';li.appendChild(a)}L.appendChild(li)})}
+$('crq').addEventListener('input',function(){CF.q=this.value;CF.g=null;cronDisegna()});
 async function carica(pw,manuale){
  var mio=++ID;
  try{var X=await (await fetch('bacheca.enc.json?t='+Date.now(),{cache:'no-store'})).json();
@@ -260,7 +298,7 @@ async function carica(pw,manuale){
   try{sessionStorage.setItem('bacheca-pw',pw)}catch(e){}
   $('chiusa').hidden=true;$('aperta').hidden=false;var a=$('agg');a.className='agg';a.textContent='Ultimo aggiornamento: '+ora(d.aggiornato);
   if(drive(d.cartella)){$('cart').href=d.cartella;$('cart').hidden=false}
-  cmdInit();domaniInit();disegna();if(!KC)KC='1INF';feedCarica(KC).then(cruscottoDisegna)}
+  cmdInit();domaniInit();disegna();cronDisegna();if(!KC)KC='1INF';feedCarica(KC).then(cruscottoDisegna)}
  catch(e){if(manuale||!D){$('err').textContent=(e&&e.name==='OperationError')?'Password sbagliata.':'Dati non letti: riprova.';PW=null;try{sessionStorage.removeItem('bacheca-pw')}catch(x){}}
   else{var a2=$('agg');a2.className='agg vecchio';a2.textContent='DATI NON AGGIORNATI: riprovo tra un minuto'}}}
 $('ok').onclick=function(){$('err').textContent='';carica($('pw').value,true)};
