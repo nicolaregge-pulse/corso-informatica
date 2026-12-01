@@ -1,6 +1,6 @@
 # Regole controllate da `strumenti/controllo_regole.py`
 
-**Versione 1.2** — 01/12/2026 — documento interno (nessun nome di allievi). Ordine del docente, 1/12/2026: «stessi errori da mesi; serve un controllo meccanico, non di memoria».
+**Versione 1.3** — 01/12/2026 — documento interno (nessun nome di allievi). Ordine del docente, 1/12/2026: «stessi errori da mesi; serve un controllo meccanico, non di memoria».
 
 Lo strumento legge le regole ALLA FONTE a ogni esecuzione (il file e la riga si cercano per testo, non per numero fisso) e le cita verbatim in ogni violazione. Se una frase sorgente cambia, l'autotest dice «FONTE NON TROVATA» e va aggiornata la tabella `FONTI` in cima al programma.
 
@@ -16,11 +16,11 @@ Lo strumento legge le regole ALLA FONTE a ogni esecuzione (il file e la riga si 
 | 4 | 🔴 solo in prima riga e con un verbo d'azione imperativo | `ROSSO` (elenco finito di verbi in `VERBI`) | messaggi | `CLAUDE.md` R4.1 e R4.3; l'ordine 1/12 |
 | 5 | «fatto», «verificato», «pubblicato» solo con prova (fonte e ora) nello stesso messaggio | `PROVA` | messaggi, kit; pacchetti solo «verificato» e «pubblicato» | `CLAUDE.md` R7.1 |
 | 6a | Un solo file (SendUserFile) per messaggio | `UN-FILE` (conta i segnaposto `[file…]` e «SendUserFile») | messaggi, kit | `GUIDA-MESSAGGI-AL-DOCENTE.md` 03octies («un solo kit e un solo PDF») |
-| 6b | Nessuna nota interna per altre chat nel testo per Nicola («NOTA PER TE», «non per Nicola», «BOZZA», «PER NICOLA», «OK n») | `NOTA-INTERNA` | messaggi, kit | ordine 1/12; `CLAUDE.md` R4.1-R4.2 |
+| 6b | Nessuna nota interna per altre chat nel testo per Nicola («NOTA PER TE», «non per Nicola», «BOZZA», «OK n»; l'etichetta «PER NICOLA n:» è ammessa, v1.3) | `NOTA-INTERNA` | messaggi, kit | ordine 1/12; `CLAUDE.md` R4.1-R4.2 |
 | 7 | Post Classroom già pubblicato: si MODIFICA, non si crea | `POST-ESISTENTE` (titoli «G/M Ora N: …» dal registro) | messaggi, kit, pacchetti | `CLAUDE.md` R2.4.1; `CHECKLIST-LEZIONE.md` riga 72 |
 | 8 | Ogni link in una casella di codice, uno per casella, con l'account (PIAMARTA/PERSONALE) scritto prima | `LINK` | messaggi, kit, pacchetti | `CLAUDE.md` R4 3bis e 3quater |
 | 9 | Sigle (PUBB, PFP, PPP, PRI, KPI, DIDAweb, Allegato A) spiegate nello stesso messaggio | `ACRONIMO` | messaggi, kit, pacchetti | `METODOLOGIA-CORSO.md` cap. 14; ordine 1/12 |
-| 10 | Titoli per il registro DIDAweb: al massimo 65 caratteri, essenziale all'inizio (il campo «Argomento» tronca: 78 caratteri tagliati a 68, «banda condivisa» perso). Non vale per Classroom «G/M Ora N: …» | `TITOLO-REGISTRO` (sezioni «Titoli per il registro», etichette «Registro, ora N», campo registro dei kit; riquadri e righe di tabella) | messaggi, kit, pacchetti | `CLAUDE.md` R5.2 («circa 40 caratteri»); `CLAUDE-v2.12-PROPOSTA.md` 02bis punto 1 (proposta, non ancora in vigore); ordine di Nicola 1/12 |
+| 10 | Titoli per il registro DIDAweb: al massimo 65 caratteri, essenziale all'inizio (il campo «Argomento» tronca: 78 caratteri tagliati a 68, «banda condivisa» perso). Non vale per Classroom «G/M Ora N: …» | `TITOLO-REGISTRO` (sezioni «Titoli per il registro», etichette «Registro, ora N», campo registro dei kit; riquadri e righe di tabella) | messaggi, kit, pacchetti | `CLAUDE.md` R5.2 («circa 40 caratteri»); `CLAUDE.md` v2.12, 02bis punto 1; ordine di Nicola 1/12 |
 
 Il registro dei post pubblicati si ricava da: righe «post Classroom … pubblicato» di `report/LINK-UTILI.md` (riservato), eventuali `report/*/PUBBLICATI*.md`, e `--post-esistenti FILE.txt`.
 
@@ -44,3 +44,4 @@ Il registro dei post pubblicati si ricava da: righe «post Classroom … pubblic
 
 1. v1.0 (01/12/2026): primo elenco, 9 controlli, autotest con 40 prove.
 2. v1.2 (01/12/2026): controllo 10 TITOLO-REGISTRO (max 65 caratteri), ordine di Nicola.
+3. v1.3 (01/12/2026): NOTA-INTERNA esclude l'etichetta «PER NICOLA n:» (ordine di Nicola).

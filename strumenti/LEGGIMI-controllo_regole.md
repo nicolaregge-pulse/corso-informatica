@@ -1,6 +1,6 @@
 # LEGGIMI: `strumenti/controllo_regole.py`
 
-**Versione 1.2** — 01/12/2026. Controllo meccanico delle regole di comunicazione e di pagina; legge le regole alla fonte e le cita (file:riga, testo verbatim). Solo libreria standard. Elenco regole→controllo→fonte e limiti onesti: `REGOLE-CONTROLLATE-DA-controllo_regole.md`.
+**Versione 1.3** — 01/12/2026. Controllo meccanico delle regole di comunicazione e di pagina; legge le regole alla fonte e le cita (file:riga, testo verbatim). Solo libreria standard. Elenco regole→controllo→fonte e limiti onesti: `REGOLE-CONTROLLATE-DA-controllo_regole.md`.
 
 ## Uso
 
@@ -29,6 +29,10 @@ python3 strumenti/controllo_regole.py --pacchetto /home/user/corso-informatica-r
 ## Titoli per il registro (v1.1)
 
 Tipo `TITOLO-REGISTRO`: i titoli per il registro DIDAweb (sezione «Titoli per il registro», etichetta «Registro, ora N», campo registro dei kit) hanno al massimo 65 caratteri, con l'essenziale all'inizio, perché il campo «Argomento» di DIDAweb tronca (1/12/2026: 78 caratteri tagliati a 68). I titoli di Classroom («G/M Ora N: …») non si controllano.
+
+## Nota (v1.3)
+
+Il controllo `NOTA-INTERNA` non segnala l'etichetta «PER NICOLA n:» (regola 02bis.4 di `CLAUDE.md` v2.12); segnala ancora «NOTA PER TE», «non per Nicola», «BOZZA», «OK n».
 
 ## Privacy
 

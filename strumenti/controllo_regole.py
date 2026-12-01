@@ -16,7 +16,7 @@ import re
 import subprocess
 import sys
 
-VERSIONE = "1.2"  # 1.2 (01/12/2026): controllo TITOLO-REGISTRO (max 65 caratteri); 1.1 (01/12/2026): il registro dei post legge solo le righe PUBBLICATO di report/PUBBLICATI-CLASSROOM.md
+VERSIONE = "1.3"  # 1.3 (01/12/2026): NOTA-INTERNA esclude l'etichetta «PER NICOLA n:»; 1.2 (01/12/2026): controllo TITOLO-REGISTRO (max 65 caratteri); 1.1 (01/12/2026): il registro dei post legge solo le righe PUBBLICATO di report/PUBBLICATI-CLASSROOM.md
 PUB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RIS = os.environ.get("CORSO_RISERVATO", "/home/user/corso-informatica-riservato")
 SCRATCH = os.environ.get("CORSO_SCRATCH", "/tmp/claude-0/-home-user/b09df496-825b-5f09-8a08-1a0a65c53666/scratchpad")
@@ -57,9 +57,9 @@ FONTI = {
     "link": {"fonti": [("CLAUDE.md", "3quater. **Riferimenti sempre utilizzabili"),
                        ("CLAUDE.md", "3bis. **Regola fondamentale (10/11/2026, docente)")], "nota": None},
     "titolo_registro": {"fonti": [("CLAUDE.md", "Testo per il registro: una frase di circa 40 caratteri"),
-                                  ("CLAUDE-v2.12-PROPOSTA.md", "Titoli per il registro: al massimo 65 caratteri")],
+                                  ("CLAUDE.md", "Titoli per il registro: al massimo 65 caratteri")],
                         "nota": "Ordine di Nicola 1/12/2026: max 65 caratteri, essenziale all'inizio; il campo «Argomento» di DIDAweb tronca "
-                                "(1/12/2026: 78 caratteri tagliati a 68, «banda condivisa» perso). Regola in proposta v2.12, non ancora in CLAUDE.md"},
+                                "(1/12/2026: 78 caratteri tagliati a 68, «banda condivisa» perso). Regola in CLAUDE.md v2.12 (02bis)"},
     "acronimi": {"fonti": [("METODOLOGIA-CORSO.md", "## 14 Glossario delle sigle"),
                            ("CLAUDE.md", "Frasi da quinta elementare")],
                  "nota": "Ordine 1/12/2026: sigle (PUBB, PFP, PPP, Allegato A...) spiegate nello stesso messaggio"},
@@ -407,7 +407,7 @@ def check_prova(nome_file, testo, documento=False):
 
 
 # ---------------------------------------------------------------- 6) un file, note interne
-RX_NOTE = re.compile(r"NOTA\s+PER\s+(?:TE|NICOLA|L['’]ALTR\w+)|non\s+per\s+Nicola|\bBOZZA\b|\bPER\s+NICOLA\b|\bOK\s*(?:n\b|\d+\b)|nota\s+interna|altra\s+chat|altro\s+Claude", re.I)
+RX_NOTE = re.compile(r"NOTA\s+PER\s+(?:TE|NICOLA|L['’]ALTR\w+)|non\s+per\s+Nicola|\bBOZZA\b|\bOK\s*(?:n\b|\d+\b)|nota\s+interna|altra\s+chat|altro\s+Claude", re.I)
 
 
 def check_un_file(nome_file, testo):
@@ -738,6 +738,7 @@ def autotest():
     caso("due invii di file = violazione", lambda: check_un_file("m", "[file: a.pdf]\ntesto\n[file: b.pdf]"), {"UN-FILE"})
     caso("un invio di file = ok", lambda: check_un_file("m", "[file: a.pdf]"), None)
     caso("nota «NOTA PER TE» = violazione", lambda: check_note_interne("m", "NOTA PER TE: non per Nicola"), {"NOTA-INTERNA"})
+    caso("etichetta «PER NICOLA 3:» = esclusa (ok)", lambda: check_note_interne("m", "PER NICOLA 3:\nTesto del messaggio"), None)
     caso("nota «BOZZA»/«OK 3» = violazione", lambda: check_note_interne("m", "BOZZA\nrispondi OK 3"), {"NOTA-INTERNA"})
     reg = {_norm_titolo("1/12 Ora 2: Prova inventata")}
     caso("post gia' pubblicato senza «MODIFICA» = violazione", lambda: check_post_esistente("k", _kit_buono(), reg), {"POST-ESISTENTE"})
