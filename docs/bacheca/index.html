@@ -63,7 +63,7 @@ details{flex:1 1 100%}summary{cursor:pointer;font-weight:bold;color:var(--b);pad
 <h2>5. Comandi</h2>
 <div class="nota">Prototipo (tappa 0): compone solo il testo della richiesta da incollare nella chat. Non invia niente. Pubblicare su Classroom, voti, sblocco ore e DIDAweb non hanno bottone.</div>
 <div class="barra" id="cmdb"></div>
-<form class="box cmd" id="cmdf" hidden onsubmit="return false">
+<div class="box cmd" id="cmdf" hidden>
 <b id="cmdt"></b>
 <label>Classe<select id="cc"></select></label>
 <label>Ora<select id="co"></select></label>
@@ -74,7 +74,7 @@ details{flex:1 1 100%}summary{cursor:pointer;font-weight:bold;color:var(--b);pad
 <button class="btn" id="cmk" type="button">Prepara la richiesta</button>
 <textarea id="cout" readonly rows="6" hidden></textarea>
 <button class="btn" id="ccp" type="button" hidden>Copia richiesta</button> <span id="cok"></span>
-</form>
+</div>
 <h3 style="margin:14px 0 4px">Storico delle richieste (solo in questa scheda del browser)</h3><ul class="lista" id="l-sto"></ul>
 <h2>Tutte le consegne</h2>
 <div class="et">Classe</div><div class="barra" id="fc"></div>
