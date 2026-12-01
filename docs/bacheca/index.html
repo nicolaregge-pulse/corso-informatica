@@ -97,9 +97,9 @@ function md(box,txt){var L=txt.split('\n'),i=0,ul=null;
 function riga(c,opt){
  var cl=c.stato,li=el('li','s '+cl);
  if(opt.n!=null)li.appendChild(el('div','pr',opt.n));
- var corpo=el('div','corpo');corpo.appendChild(el('div','tit',c.titolo));
+ var corpo=el('div','corpo');var tt=el('div','tit');if(c.num!=null)tt.appendChild(el('span','tag','#'+String(c.num).padStart(3,'0')));tt.appendChild(document.createTextNode(c.titolo));corpo.appendChild(tt);
  var m=el('div','meta');m.appendChild(el('span','st',STATI[c.stato]||c.stato));
- if(c.num!=null)m.appendChild(el('span','tag','#'+String(c.num).padStart(3,'0')));if(c.classe)m.appendChild(el('span','tag',c.classe));
+ if(c.classe)m.appendChild(el('span','tag',c.classe));
  if(c.tipo)m.appendChild(el('span','tag',TIPI[c.tipo]||c.tipo));
  if(c.punto)m.appendChild(el('span','tag',c.punto));
  if(c.chi)m.appendChild(el('span','tag',c.chi));
