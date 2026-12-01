@@ -1,5 +1,5 @@
 /* motore.js v1.0 (30/11/2026) - 1INF, lezione del 1/12/2026: dal binario al download.
-   Esercizi personalizzati da un codice (per esempio «Nome I.» o il numero del PC), controllo GIUSTO/SBAGLIATO
+   Esercizi personalizzati da un codice (per esempio il COGNOME dell'allievo), controllo GIUSTO/SBAGLIATO
    con suggerimenti sugli errori tipici. Non mostra mai la soluzione.
    CONVENZIONE (decisione del docente, 30/11/2026): standard SI, 1 KB = 1000 byte, 1 MB = 1000 KB, 1 GB = 1000 MB.
    TOLLERANZA: i risultati interi si accettano solo esatti; gli altri entro lo 0,5% o entro l'arrotondamento scritto

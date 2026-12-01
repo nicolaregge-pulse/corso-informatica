@@ -76,7 +76,7 @@
     return { fatti: fatti, tot: els.length };
   }
   function segnala(id) {
-    var n = nome(); if (!CONF.attivo || !CONF.invio || n.split(' ').length < 2) return;
+    var n = nome(); if (!CONF.attivo || !CONF.invio || n.length < 1) return;
     var r = disegnaPassi();
     posta({ id: ID, modo: 'avanzamento', classe: '4TI', nome: n, pagina: PAG, passo: id, fatti: r.fatti, totale: r.tot, quando: new Date().toISOString() }).catch(function () {});
   }
@@ -138,7 +138,7 @@
     function ctrl() {
       C.forEach(function (k) { D[k] = $(k).value; }); metti('pt1201-o3', D);
       var e = coppiaErrori(D.n3_ip1, D.n3_ip2, D.n3_mask).concat(pingErrori(D.n3_esito, D.n3_sent, D.n3_rec, D.n3_lost));
-      if (nome().split(' ').length < 2) e.unshift('Scrivi nome e cognome in alto.');
+      if (nome().length < 1) e.unshift('Scrivi il tuo COGNOME in alto (come sul registro); se c\'è un compagno con lo stesso cognome, scrivi anche il nome.');
       errori('n3_err', e); $('n3_manda').disabled = e.length > 0; return e.length === 0;
     }
     $('n3_manda').onclick = function () {
@@ -207,7 +207,7 @@
       var mancano = DEV.filter(function (v) { return schedaErrori(D.schede[v[0]]).length; }).map(function (v) { return v[1]; }), e = [];
       if (mancano.length) e.push('Schede da finire: ' + mancano.join(', ') + '.');
       if (!p.length) e.push('Scrivi almeno un collegamento.');
-      if (nome().split(' ').length < 2) e.push('Scrivi nome e cognome in alto.');
+      if (nome().length < 1) e.push('Scrivi il tuo COGNOME in alto (come sul registro); se c\'è un compagno con lo stesso cognome, scrivi anche il nome.');
       errori('n4_err', e); $('n4_manda').disabled = e.length > 0; return e.length === 0;
     }
     var bm = document.querySelector('.passo[data-p="o4-map"] button.fai'); bm.setAttribute('data-auto', '1');
@@ -239,7 +239,7 @@
       if (parole(D.n5_uguale) < 3) e.push('Scrivi che cosa è uguale tra schema vero e Packet Tracer (almeno tre parole).');
       if (parole(D.n5_diverso) < 3) e.push('Scrivi che cosa è diverso (almeno tre parole).');
       if (parole(D.n5_manca) < 3) e.push('Scrivi che cosa non si vede in Packet Tracer (almeno tre parole).');
-      if (nome().split(' ').length < 2) e.push('Scrivi nome e cognome in alto.');
+      if (nome().length < 1) e.push('Scrivi il tuo COGNOME in alto (come sul registro); se c\'è un compagno con lo stesso cognome, scrivi anche il nome.');
       errori('n5_err', e); $('n5_manda').disabled = e.length > 0; return e.length === 0;
     }
     $('n5_manda').onclick = function () {
@@ -272,7 +272,7 @@
     }
     $('q_manda').onclick = function () {
       var V = valori(), e = [], giuste = 0, chiuse = 0;
-      if (nome().split(' ').length < 2) e.push('Scrivi nome e cognome in alto.');
+      if (nome().length < 1) e.push('Scrivi il tuo COGNOME in alto (come sul registro); se c\'è un compagno con lo stesso cognome, scrivi anche il nome.');
       Array.prototype.forEach.call(tutte, function (s) {
         var q = s.getAttribute('data-q'), t = s.getAttribute('data-tipo'), n = s.querySelector('h3').textContent.split('.')[0];
         if (t === 'aperta') { if (parole(V[q]) < 1) e.push('Rispondi alla domanda ' + n + '.'); return; }

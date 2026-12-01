@@ -259,7 +259,7 @@ pre.doc{white-space:pre-wrap;background:#f6f8fa;border:1px solid #d5dbe3;border-
   /* ---------- documento finale ---------- */
   function documento() {
     var P = S.P, L = [];
-    L.push('IL MIO RUBINETTO - codice: ' + P.cod, '');
+    L.push('IL MIO RUBINETTO - cognome: ' + P.cod, '');
     L.push('I MIEI DATI', 'File: ' + P.KB + ' KB (e ' + P.M + ' MB). Byte: ' + P.bin8 + '. Lettera ASCII: ' + P.lt + '. Reti: ' + P.T.n + ' ' + P.T.v + ' Mbps, ' + P.V.n + ' 1000 Mbps, ' + P.X.n + ' ' + P.X.v + ' Mbps.');
     L.push('Video: ' + P.W + ' x ' + P.H + ', ' + P.B + ' bit per colore, ' + P.F + ' fps. Utenti insieme: ' + P.N + '.', '');
     L.push('I MIEI 4 RISULTATI (scritti da me)');
@@ -326,7 +326,7 @@ pre.doc{white-space:pre-wrap;background:#f6f8fa;border:1px solid #d5dbe3;border-
     h += '<div class="prog" id="prog"></div>';
     h += '<div class="card"><h2>I tuoi dati (esempi, non dati reali)</h2>' + t3(T('Questi numeri sono solo tuoi: un compagno ha numeri diversi. Calcola tu, la pagina dice solo giusto o sbagliato.', 'هذه الأرقام لك وحدك: زميلك لديه أرقام مختلفة. احسب بنفسك، الصفحة تقول فقط صحيح أو خطأ.', '这些数字只属于你:同学的数字不一样。你自己算,页面只告诉你对或不对。')) +
       '<table class="dati"><tr><td>File</td><td><b>' + P.KB + ' KB</b></td></tr><tr><td>' + P.T.n + '</td><td><b>' + P.T.v + ' Mbps</b></td></tr><tr><td>' + P.V.n + '</td><td><b>1 Gbps (1000 Mbps)</b></td></tr><tr><td>' + P.X.n + '</td><td><b>' + P.X.v + ' Mbps</b></td></tr><tr><td>Video</td><td><b>' + P.W + ' × ' + P.H + ', ' + P.B + ' bit, ' + P.F + ' fps</b></td></tr><tr><td>Utenti insieme · مستخدمون · 用户</td><td><b>' + P.N + '</b></td></tr></table>' +
-      '<div class="mu">Codice · الرمز · 代号: <b>' + esc(P.cod) + '</b> <button data-act="cambia" class="o" style="padding:4px 10px;font-size:14px">Cambia · تغيير · 更换</button></div></div>';
+      '<div class="mu">Cognome · اللقب · 姓: <b>' + esc(P.cod) + '</b> <button data-act="cambia" class="o" style="padding:4px 10px;font-size:14px">Cambia · تغيير · 更换</button></div></div>';
     h += passo(1, T('Passo 1 · Bit, byte e binario (parti da qui: ~10 minuti)', 'الخطوة 1 · البت والبايت والثنائي (ابدأ من هنا: ~10 دقائق)', '第 1 步 · 位、字节和二进制(从这里开始:约 10 分钟)'),
       T('BIT = binary digit: è 0 oppure 1 (due valori). La CIFRA DECIMALE è 0, 1, 2 … 9 (dieci valori). 8 bit insieme sono 1 BYTE. Ogni casella vale il doppio della vicina: 1, 2, 4, 8, 16, 32, 64, 128; acceso = si somma. Con n bit si fanno 2 alla n valori. ASCII: ogni lettera è un numero scritto in un byte.', 'البت (BIT) = رقم ثنائي: إما 0 أو 1 (قيمتان). الرقم العشري هو 0 و1 و2 … 9 (عشر قيم). 8 بتات معًا = بايت واحد. كل خانة ضعف جارتها: 1, 2, 4, 8, 16, 32, 64, 128؛ مضاءة = تُجمع. مع n بت نصنع 2 أس n قيمة. ASCII: كل حرف هو رقم مكتوب في بايت.', '位(BIT)= 二进制数字:是 0 或 1(两个值)。十进制数字是 0、1、2 … 9(十个值)。8 位合起来是 1 个字节(BYTE)。每一格是旁边那格的两倍:1、2、4、8、16、32、64、128;亮着就加上。n 位能表示 2 的 n 次方个值。ASCII:每个字母是写在一个字节里的数字。'), svgBit(P)) + passo(2, T('Passo 2 · Le unità', 'الخطوة 2 · الوحدات', '第 2 步 · 单位'),
       T('La memoria si conta in byte: BYTE, KB, MB, GB, TB, PB. Ogni passo vale ×1000. La rete si conta in bit al secondo: bps, Kbps, Mbps, Gbps. Anche qui ogni passo vale ×1000. Ricorda: 1 byte = 8 bit, quindi MB × 8 = Mb (megabit).', 'الذاكرة تُعدّ بالبايت: BYTE, KB, MB, GB, TB, PB. كل درجة ×1000. والشبكة تُعدّ بالبت في الثانية: bps, Kbps, Mbps, Gbps. وهنا أيضًا كل درجة ×1000. تذكّر: 1 بايت = 8 بت.', '内存用字节计算:BYTE、KB、MB、GB、TB、PB。每一级 ×1000。网络用位每秒计算:bps、Kbps、Mbps、Gbps。每一级也是 ×1000。记住:1 字节 = 8 位。'), svgUnita());
@@ -378,12 +378,12 @@ pre.doc{white-space:pre-wrap;background:#f6f8fa;border:1px solid #d5dbe3;border-
   function conCodice(c) { S.cod = c; lw('rub1inf-codice', c); S.P = genera(c); S.ris = {}; S.sp = ['', '', '', '', '', '']; S.mio = ''; carica(); pagina(); }
   function inizio() {
     var c = ls('rub1inf-codice'); if (c) { conCodice(c); return; }
-    $('app').innerHTML = '<h1>Il mio rubinetto</h1><div class="ar" lang="ar" dir="rtl">صنبوري</div><div class="zh" lang="zh">我的水龙头</div><div class="card giallo"><h2>Il tuo codice</h2>' +
-      t3(T('Scrivi il tuo nome e l’iniziale del cognome, per esempio «Sara M.». Poi premi il bottone verde.', 'اكتب اسمك والحرف الأول من اسم العائلة، مثلًا «Sara M.». ثم اضغط الزر الأخضر.', '写下你的名字和姓的首字母,例如「Sara M.」。然后按绿色按钮。')) +
-      '<div class="riga"><input id="cod" autocomplete="off" placeholder="Nome I."> <button class="v" data-act="entra" id="bentra">Entra · ادخل · 进入</button></div></div>';
+    $('app').innerHTML = '<h1>Il mio rubinetto</h1><div class="ar" lang="ar" dir="rtl">صنبوري</div><div class="zh" lang="zh">我的水龙头</div><div class="card giallo"><h2>Il tuo COGNOME · لقبك · 你的姓</h2>' +
+      t3(T('Scrivi il tuo COGNOME, come sul registro (per esempio «Rossi»). Se in classe c’è un compagno con lo stesso cognome, scrivi anche il nome: «Rossi Anna». Poi premi il bottone verde.', 'اكتب لقبك (اسم العائلة) كما هو في السجل (مثلًا «Rossi»). إذا كان في الصف زميل له اللقب نفسه، اكتب الاسم أيضًا: «Rossi Anna». ثم اضغط الزر الأخضر.', '写下你的姓,和点名册上的一样(例如「Rossi」)。如果班里有同姓的同学,也要写名字:「Rossi Anna」。然后按绿色按钮。')) +
+      '<div class="riga"><input id="cod" autocomplete="off" placeholder="Rossi"> <button class="v" data-act="entra" id="bentra">Entra · ادخل · 进入</button></div></div>';
   }
   function avvia() {
-    var app = $('app'); app.addEventListener('click', function (e) { if (e.target.id === 'bentra') { var v = $('cod').value.trim(); if (norm(v).length >= 2) conCodice(v); return; } evento(e); }); app.addEventListener('change', evento);
+    var app = $('app'); app.addEventListener('click', function (e) { if (e.target.id === 'bentra') { var v = $('cod').value.trim(); if (norm(v).length >= 1) conCodice(v); return; } evento(e); }); app.addEventListener('change', evento);
     app.addEventListener('keydown', function (e) { if (e.key !== 'Enter') return; if (e.target.id === 'cod') $('bentra').click(); else if (e.target.id === 'i-mio') document.querySelector('button[data-act=mio]').click(); else if (e.target.id && e.target.id.indexOf('i-') === 0) { var b = e.target.parentNode.querySelector('button[data-act=chk]'); if (b) b.click(); } });
     inizio();
     if (MODO === 'A') { try { fetch('../verifica/config.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (c) { CONF = c || {}; }).catch(function () { }); } catch (e) { } }

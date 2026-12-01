@@ -133,7 +133,7 @@
 
   function documento() {
     var P = S.P, L = [], D = doms();
-    L.push('RELAZIONE 1INF · 1/12/2026 · codice: ' + S.codice);
+    L.push('RELAZIONE 1INF · 1/12/2026 · cognome: ' + S.codice);
     if (O.parte !== 'ora2') {
       L.push(''); L.push('PARTE 0 - BINARIO E DECIMALE');
       P.bin.targets.forEach(function (t, i) { L.push('Caselle accese per fare ' + t + ': ' + (valoreDi('T' + (i + 1)) || '________') + ' (' + stato('T' + (i + 1)) + ')'); });
@@ -314,7 +314,7 @@
     etichette();
     var h = intestazione();
     h += '<div class="prog" id="prog"></div>';
-    h += '<div class="card"><b>Codice · الرمز · 代码:</b> ' + esc(S.codice) + ' <button data-act="cambia" class="r" style="padding:4px 10px;font-size:14px">Cambia · تغيير · 更换</button></div>';
+    h += '<div class="card"><b>Cognome · اللقب · 姓:</b> ' + esc(S.codice) + ' <button data-act="cambia" class="r" style="padding:4px 10px;font-size:14px">Cambia · تغيير · 更换</button></div>';
     if (O.parte !== 'ora1') {
       h += '<div class="card conv"><h2>1 KB = 1000 byte</h2>' + t3(CONV) + '</div>' + schedaDati();
     }
@@ -329,9 +329,9 @@
   }
   function inizio() {
     var cod = ls('c1inf-codice') || '';
-    $('app').innerHTML = intestazione() + '<div class="card"><h2>' + tl('1. Scrivi il tuo codice', 'اكتب رمزك', '1. 写下你的代码').replace(/<div/g, '<span style="display:block"').replace(/<\/div>/g, '</span>') + '</h2>' +
-      tl('Il codice è il tuo nome e l\'iniziale del cognome (per esempio «Anna B.») oppure il numero del tuo PC. Con lo stesso codice trovi sempre gli stessi esercizi. Non scrivere il cognome intero.', 'الرمز هو اسمك وأول حرف من اللقب (مثلًا «Anna B.») أو رقم جهازك. مع الرمز نفسه تجد التمارين نفسها دائمًا. لا تكتب اللقب كاملًا.', '代码是你的名字加姓氏首字母(例如「Anna B.」)或你电脑的编号。同一个代码总是得到同样的练习。不要写完整的姓。') +
-      '<div class="riga"><input id="cod" autocomplete="off" maxlength="24" value="' + esc(cod) + '" placeholder="Anna B."><button data-act="parti" class="v">Comincia · ابدأ · 开始</button></div><div id="cerr" class="ko"></div></div>';
+    $('app').innerHTML = intestazione() + '<div class="card"><h2>' + tl('1. Scrivi il tuo COGNOME', '1. اكتب لقبك', '1. 写下你的姓').replace(/<div/g, '<span style="display:block"').replace(/<\/div>/g, '</span>') + '</h2>' +
+      tl('Scrivi il tuo COGNOME, come sul registro (per esempio «Rossi»). Se in classe c\'è un compagno con lo stesso cognome, scrivi anche il nome: «Cognome Nome» (per esempio «Rossi Anna»). Con lo stesso cognome trovi sempre gli stessi esercizi.', 'اكتب لقبك (اسم العائلة) كما هو في السجل (مثلًا «Rossi»). إذا كان في الصف زميل له اللقب نفسه، اكتب الاسم أيضًا: «اللقب الاسم» (مثلًا «Rossi Anna»). مع اللقب نفسه تجد التمارين نفسها دائمًا.', '写下你的姓,和点名册上的一样(例如「Rossi」)。如果班里有同姓的同学,也要写名字:「姓 名」(例如「Rossi Anna」)。同一个姓总是得到同样的练习。') +
+      '<div class="riga"><input id="cod" autocomplete="off" maxlength="40" value="' + esc(cod) + '" placeholder="Rossi"><button data-act="parti" class="v">Comincia · ابدأ · 开始</button></div><div id="cerr" class="ko"></div></div>';
   }
 
   function controlla(id, valore) {
@@ -362,7 +362,7 @@
     var id = t.getAttribute('data-id');
     if (a === 'parti') {
       var c = $('cod').value.trim();
-      if (M.norm(c).length < 1) { $('cerr').textContent = 'Scrivi il codice. · اكتب الرمز · 请写代码'; return; }
+      if (M.norm(c).length < 1) { $('cerr').textContent = 'Scrivi il tuo cognome. · اكتب لقبك · 请写你的姓'; return; }
       avviaCodice(c);
     } else if (a === 'cambia') { inizio(); }
     else if (a === 'chk') { var el = $('i-' + id); controlla(id, el ? el.value : ''); }

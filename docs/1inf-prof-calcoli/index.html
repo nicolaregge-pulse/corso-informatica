@@ -18,8 +18,8 @@ table{border-collapse:collapse;font-size:13px;width:100%}td,th{border:1px solid 
 <div class="card"><h2>2. Il link per i ragazzi</h2><div class="mu">Account PIAMARTA o PERSONALE non servono: è un indirizzo pubblico. Copia il link qui sotto e usalo nel post (solo dopo «PUBBLICATO» e PUBB n).</div>
 <pre id="link"></pre><button id="cp">Copia il link</button> <span id="cpm" class="mu"></span></div>
 <div class="card"><h2>3. Controllo dei codici: parametri assegnati e risultati giusti</h2>
-<div class="mu">Scrivi un codice per riga (per esempio «Anna B.» o il numero del PC). Vedi i dati assegnati e i risultati attesi di ognuno. Usa gli stessi valori del link del punto 2.</div>
-<textarea id="cod" placeholder="Anna B.&#10;Luca R.&#10;14"></textarea><button id="go">Mostra</button><div class="sc" id="tab"></div></div>
+<div class="mu">Scrivi un COGNOME per riga, come lo scrivono gli allievi (per esempio «Rossi»; «Rossi Anna» se c'è un omonimo). Vedi i dati assegnati e i risultati attesi di ognuno. Usa gli stessi valori del link del punto 2.</div>
+<textarea id="cod" placeholder="Rossi&#10;Bianchi&#10;Verdi Anna"></textarea><button id="go">Mostra</button><div class="sc" id="tab"></div></div>
 <script src="../1inf-calcoli/motore.js"></script>
 <script>
 (function(){
@@ -33,7 +33,7 @@ function qs(){var r=sel('res'),b=sel('bit'),f=sel('fps'),q=[];if(r.length&&r.len
 function cfg(){return M.cfgDaUrl(qs())}
 function agg(){$('link').textContent=base()+qs();tab()}
 function tab(){var righe=$('cod').value.split('\n').map(function(s){return s.trim()}).filter(Boolean);if(!righe.length){$('tab').innerHTML='';return}
-var h='<table><tr><th>Codice</th><th>Risoluzione</th><th>Bit</th><th>fps</th><th>Linea 1</th><th>Linea 2</th><th>File MB</th><th>Video Mbps</th><th>Giochi (esempio)</th><th>Risultati attesi (A=immagine, B=download, C=giochi)</th></tr>';
+var h='<table><tr><th>Cognome (e nome se omonimo)</th><th>Risoluzione</th><th>Bit</th><th>fps</th><th>Linea 1</th><th>Linea 2</th><th>File MB</th><th>Video Mbps</th><th>Giochi (esempio)</th><th>Risultati attesi (A=immagine, B=download, C=giochi)</th></tr>';
 righe.forEach(function(c){var P=M.genera(c,cfg()),a=M.attesi(P),t=[];Object.keys(a).filter(function(k){return !/^[TL]\d|^F$/.test(k)}).forEach(function(k){var v=a[k];t.push(k+'='+(typeof v==='number'?(Math.round(v*1e4)/1e4):v))});
 h+='<tr><td>'+c.replace(/[<&]/g,'')+'</td><td>'+P.W+'×'+P.H+'</td><td>'+P.B+'</td><td>'+P.F+'</td><td>'+P.l1.n.it+' '+P.l1.v+'</td><td>'+P.l2.n.it+' '+P.l2.v+'</td><td>'+P.S+'</td><td>'+P.R+'</td><td>'+P.giochi.map(function(g){return g.nome+' '+g.W+'×'+g.H+'@'+g.F}).join('; ')+'</td><td>'+t.join(' · ')+'</td></tr>'});
 $('tab').innerHTML=h+'</table>'}
