@@ -1197,6 +1197,46 @@ def controllo_regole_messaggio(testo, data):
         return []
 
 
+def controllo_regole_py(testo, data):
+    """01/12/2026 (ordine del docente): chiama strumenti/controllo_regole.py sul testo dell'ultima risposta, SOLO per i messaggi
+    diretti al docente (stessa logica di controllo_regole_messaggio: niente agent_id, che main() già scarta, e un messaggio nuovo
+    in last_assistant_message). Ritorna ([motivi che bloccano], [avvisi]).
+    BLOCCA solo: (1) «Nome I.» / «iniziale del cognome» usati come codice di accesso o identificativo dell'allievo (R1.4, ordine
+    1/12/2026); (2) cornice rossa o verde rotta (cornice blu: solo avviso, perché il testo prima e dopo un SendUserFile ha una sola
+    riga blu per messaggio). Tutto il resto (ACRONIMO, LINK, MAX-RIGHE, PROVA, ROSSO, UN-FILE, NOTA-INTERNA, POST-ESISTENTE,
+    COGNOME COGNOME-Nome) è un AVVISO, mai un blocco. Le cornici si controllano solo se il messaggio ne ha almeno una (i messaggi
+    senza cornice li tratta già R-F). Cognomi veri mascherati dallo strumento. Qualunque errore interno: ([], [])."""
+    if not (isinstance(data.get("last_assistant_message"), str) and data["last_assistant_message"].strip()):
+        return [], []
+    try:
+        spec = importlib.util.spec_from_file_location(
+            "controllo_regole", os.path.join(PUB, "strumenti", "controllo_regole.py"))
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        registro = m.carica_registro()[0]
+        viol = m.check_messaggio("messaggio", testo, registro, "messaggio")
+    except Exception:
+        return [], []
+    righe = testo.splitlines()
+    ha_cornice = re.search(r"[🟩🟦🟥]{3}", testo) is not None
+    blocchi, avvisi = [], []
+    for v in viol:
+        n = v["riga"] if isinstance(v["riga"], int) else 0
+        riga = righe[n - 1] if 0 < n <= len(righe) else ""
+        etichetta = "controllo_regole.py [%s] riga %s: %s" % (v["tipo"], v["riga"], v["estratto"])
+        if v["tipo"] == "COGNOME" and v["regola"] == "cognome":
+            codice = any(rx.search(riga) for rx in m.RX_ID[:3]) or (
+                (m.RX_NOME_I.search(riga) or m.RX_ESEMPIO_NI.search(riga))
+                and re.search(r"codice|accesso|identific|placeholder|input|scrivi|inserisci|digita|entra", riga, re.I))
+            (blocchi if codice else avvisi).append(
+                etichetta + " (R1.4: l'identificativo dell'allievo è il COGNOME, mai «Nome I.»)")
+        elif v["tipo"] == "CORNICE" and ha_cornice and v["regola"] in ("rosso", "verde"):
+            blocchi.append(etichetta + " (cornice rotta: GUIDA-MESSAGGI-AL-DOCENTE.md)")
+        else:
+            avvisi.append(etichetta)
+    return blocchi, avvisi
+
+
 def _vivo(nome):
     """Battito (24/11/2026, errore #392): una riga in /tmp/corso-hook-vivi.log a ogni partenza del hook (ora, hook, cwd,
     CLAUDE_PROJECT_DIR). Serve a PROVARE che i controlli girano davvero in questa chat. Mai un errore."""
@@ -1252,6 +1292,14 @@ def main():
         motivi.extend(blocchi_r)
         if avvisi_r:
             avviso = "\n".join(avvisi_r)
+    except Exception:
+        pass
+    try:
+        bl_c, av_c = controllo_regole_py(testo, data)
+        motivi.extend(bl_c)
+        if av_c:
+            ac = "Avviso (non blocca, controllo_regole.py): " + " | ".join(av_c[:6])
+            avviso = (avviso + "\n" + ac) if avviso else ac
     except Exception:
         pass
     try:

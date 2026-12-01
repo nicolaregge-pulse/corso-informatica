@@ -16,7 +16,7 @@ import re
 import subprocess
 import sys
 
-VERSIONE = "1.0"
+VERSIONE = "1.1"  # 1.1 (01/12/2026): il registro dei post legge solo le righe PUBBLICATO di report/PUBBLICATI-CLASSROOM.md
 PUB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RIS = os.environ.get("CORSO_RISERVATO", "/home/user/corso-informatica-riservato")
 SCRATCH = os.environ.get("CORSO_SCRATCH", "/tmp/claude-0/-home-user/b09df496-825b-5f09-8a08-1a0a65c53666/scratchpad")
