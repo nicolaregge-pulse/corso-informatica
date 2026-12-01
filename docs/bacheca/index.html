@@ -54,6 +54,8 @@ details.cl{background:var(--card);border:2px solid var(--b);border-radius:10px;m
 .badge{display:inline-block;font-size:12px;font-weight:bold;padding:1px 6px;border-radius:5px;background:var(--tint-g);margin-left:4px}.badge.ok{background:var(--tint-v)}.badge.no{background:var(--tint-r)}
 .cmdr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.cmdr .btn{padding:8px 10px;font-size:14px}.how{font-size:15px;margin:6px 0}
 .blk textarea{font:inherit;font-size:14px;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}.blk input[type=number]{font:inherit;padding:6px;width:90px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+.tw{overflow-x:auto;border:2px solid var(--line);border-radius:8px;background:var(--card);margin:8px 0}.tw table{border-collapse:collapse;font-size:14px;min-width:760px;width:100%}.tw th,.tw td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}.tw th{background:var(--tint-b);position:sticky;top:0}
+.tw tr.fermo td{background:var(--tint-r)}.tw tr.ass td{color:var(--muted)}.kp{flex:1 1 100px;border:2px solid var(--line);border-radius:8px;background:var(--card);padding:8px;text-align:center;font-weight:bold}.kp b{display:block;font-size:22px}
 </style>
 </head>
 <body><div class="w">
@@ -65,6 +67,11 @@ details.cl{background:var(--card);border:2px solid var(--b);border-radius:10px;m
 <div class="nota">I contenuti sono cifrati nel browser. I file di Drive si aprono solo con l'account del docente. Si aggiorna da solo ogni minuto.</div>
 <a class="cart" id="cart" href="#" target="_blank" rel="noopener" hidden>Apri la cartella su Drive</a>
 <h2>1. In corso</h2><ul class="lista" id="l-corso"></ul>
+<h2>Cruscotto lezione</h2>
+<div class="barra" id="kc"></div><div class="barra" id="kb"></div>
+<div id="kinfo" class="nota"></div><div id="kold" class="agg vecchio" hidden>DATI VECCHI: oltre 6 minuti dall'ultimo aggiornamento</div>
+<div id="kkpi" class="barra"></div><div class="tw" id="ktab"></div>
+<div id="klive" class="nota"></div>
 <h2>Domani: argomenti per classe e ora</h2>
 <div class="nota">Prototipo: le richieste si compongono e si copiano, non si inviano. Niente pubblicazione agli allievi.</div><div id="dom"></div>
 <h2>2. Priorità</h2><ul class="lista" id="l-prio"></ul>
@@ -94,7 +101,7 @@ details.cl{background:var(--card);border:2px solid var(--b);border-radius:10px;m
 <div class="conta" id="conta"></div>
 <ul class="lista" id="lista"></ul>
 </div>
-<div class="nota" id="ver">Versione v0.11 (1/12/2026): sezione Domani (per classe e ora, 3 proposte, bottoni di comando); #026 Domani, #027 Cronologia, #028 Cruscotto lezione in coda; priorità riordinate. v0.10: Cose da fare di domani v1.2, link Drive di fine giornata, audit #010 e scheda #025. v0.9: sezioni Fine giornata e Cose da fare di domani, #025 report orari (non ricostruibili), nota sui controlli da costruire in #010. v0.8: nuova sezione Comandi (tappa 0: solo composizione del testo da copiare, con storico nella scheda); #023 e #024. Decisioni dell'altra chat NON ancora confermate da Nicola: stessi ID, comandi on in lezione, modifica ammessa prima delle 8:00 del 2/12. v0.7: #006 risposta al coordinatore v1.4 (la v1.3 è stata tolta). v0.6: sezione Registri (#013, 7 documenti), Registro unico v1.1 al posto della v1.0, #016 assegnato alla riga già presente della mail (il #018 resta inutilizzato). v0.5: voti 1INF su DIDAweb eseguiti (v1.3), ID univoci #nnn su attività e consegne, Registro unico e Voti A su Classroom. v0.4: pacchetto voti DIDAweb 1INF con avviso sul rischio. v0.3: compito 4TI firewall sospesa, non richiesta (tolto dalle priorità, priorità rinumerate). v0.2: 6 consegne nuove con link al documento, link su compito 4TI e analisi 1INF. v0.1: login con password, dati cifrati, sezioni In corso / Priorità / Con risposta, elenco con filtri.</div>
+<div class="nota" id="ver">Versione v0.12 (1/12/2026): sezione Cruscotto lezione (#028) per classe e ora, vuota «in attesa dei dati» per 1INF mer 2/12, feed cifrato riletto ogni minuto, avviso DATI VECCHI, segnaposto per il cruscotto live. v0.11: sezione Domani (per classe e ora, 3 proposte, bottoni di comando); #026 Domani, #027 Cronologia, #028 Cruscotto lezione in coda; priorità riordinate. v0.10: Cose da fare di domani v1.2, link Drive di fine giornata, audit #010 e scheda #025. v0.9: sezioni Fine giornata e Cose da fare di domani, #025 report orari (non ricostruibili), nota sui controlli da costruire in #010. v0.8: nuova sezione Comandi (tappa 0: solo composizione del testo da copiare, con storico nella scheda); #023 e #024. Decisioni dell'altra chat NON ancora confermate da Nicola: stessi ID, comandi on in lezione, modifica ammessa prima delle 8:00 del 2/12. v0.7: #006 risposta al coordinatore v1.4 (la v1.3 è stata tolta). v0.6: sezione Registri (#013, 7 documenti), Registro unico v1.1 al posto della v1.0, #016 assegnato alla riga già presente della mail (il #018 resta inutilizzato). v0.5: voti 1INF su DIDAweb eseguiti (v1.3), ID univoci #nnn su attività e consegne, Registro unico e Voti A su Classroom. v0.4: pacchetto voti DIDAweb 1INF con avviso sul rischio. v0.3: compito 4TI firewall sospesa, non richiesta (tolto dalle priorità, priorità rinumerate). v0.2: 6 consegne nuove con link al documento, link su compito 4TI e analisi 1INF. v0.1: login con password, dati cifrati, sezioni In corso / Priorità / Con risposta, elenco con filtri.</div>
 </div>
 <script>
 var CLASSI=['1INF','2INF','3INF','4TI'];
@@ -106,10 +113,13 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 function ora(iso){var d=new Date(iso);if(isNaN(d))return '';return d.toLocaleString('it-IT',{timeZone:'Europe/Rome',day:'numeric',month:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'}).replace(',',' ore')}
 function drive(u){return /^https:\/\/drive\.google\.com\//.test(u||'')}
 function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+var KEYS={};
 async function decifra(X,pw){
- if(KEY.salt!==X.salt+X.iter||KEY.pw!==pw){var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
-  KEY={salt:X.salt+X.iter,pw:pw,key:await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(X.salt),iterations:X.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt'])}}
- var t=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(X.iv)},KEY.key,b64(X.ct));return JSON.parse(new TextDecoder().decode(t))}
+ var ck=pw+'|'+X.salt+'|'+X.iter,key=KEYS[ck];
+ if(!key){var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(X.salt),iterations:X.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  var ks=Object.keys(KEYS);if(ks.length>6)delete KEYS[ks[0]];KEYS[ck]=key}
+ var t=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(X.iv)},key,b64(X.ct));return JSON.parse(new TextDecoder().decode(t))}
 /* mini markdown: titoli, elenchi, tabelle, grassetto; tutto con textContent */
 function inl(p,t){t.split(/(\*\*[^*]+\*\*|`[^`]+`)/).forEach(function(s){if(!s)return;if(s.slice(0,2)==='**'&&s.length>4)p.appendChild(el('b',null,s.slice(2,-2)));else if(s[0]==='`'&&s.length>2)p.appendChild(el('code',null,s.slice(1,-1)));else p.appendChild(document.createTextNode(s))})}
 function md(box,txt){var L=txt.split('\n'),i=0,ul=null;
@@ -217,6 +227,32 @@ function blocco(b){var bx=el('div','blk'),sc=scelte(),st=el('span','st'),h=el('h
   out.value=tx;out.hidden=false;cp.hidden=false;cp.onclick=function(){copia(tx,cp)};
   a.push({id:id,azione:AZ2[k][0],classe:b.classe,giorno:b.giorno,ora:o,argomento:r.reg,testo:tx,quando:new Date().toLocaleTimeString('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit'})});stoSalva(a);stoDisegna();copia(tx,cp)}
  bx.appendChild(pv);bx.appendChild(dom);bx.appendChild(cm);bx.appendChild(ms);bx.appendChild(out);bx.appendChild(cp);disegnaB();return bx}
+
+/* Cruscotto lezione (feed cifrato cruscotto-<classe>.enc.json, riletto ogni 60 s) */
+var KC=null,KB=0,FEED={};
+function kblocchi(cl){var c=(D.domani_classi||[]).filter(function(x){return x.classe===cl})[0];return c?c.blocchi:[]}
+async function feedCarica(cl){try{var r=await fetch('cruscotto-'+cl.toLowerCase()+'.enc.json?t='+Date.now(),{cache:'no-store'});if(!r.ok){FEED[cl]=null;return}FEED[cl]=await decifra(await r.json(),PW)}catch(e){FEED[cl]=null}}
+function cruscottoDisegna(){if(!D||!D.cruscotto)return;var C=D.cruscotto;if(!KC)KC='1INF';
+ var kc=$('kc');kc.innerHTML='';CLASSI.forEach(function(c){var b=el('button',c===KC?'on':'',c);b.type='button';b.onclick=function(){KC=c;KB=0;feedCarica(c).then(cruscottoDisegna)};kc.appendChild(b)});
+ var bl=kblocchi(KC),kb=$('kb');kb.innerHTML='';if(KB>=bl.length)KB=0;
+ bl.forEach(function(b,i){var x=el('button',i===KB?'on':'',b.etichetta+' · '+b.fascia);x.type='button';x.onclick=function(){KB=i;cruscottoDisegna()};kb.appendChild(x)});
+ var T=$('ktab'),I=$('kinfo'),K=$('kkpi'),O=$('kold');T.innerHTML='';K.innerHTML='';O.hidden=true;
+ if(!bl.length){I.textContent='Nessuna ora in orario per '+KC+'.';return}
+ var blk=bl[KB],cd=(C.classi||{})[KC],F=FEED[KC];
+ if(!cd){I.textContent=KC+' '+blk.etichetta+' ore '+blk.fascia+': elenco della classe non ancora caricato. In attesa dei dati.';return}
+ var ok=F&&F.giorno===blk.giorno,byN={};if(ok)F.righe.forEach(function(r){byN[r.n]=r});
+ if(ok){var ag=new Date(F.aggiornato);I.textContent='Ultimo aggiornamento '+ag.toLocaleTimeString('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit'})+' · '+KC+' '+blk.etichetta+' ore '+blk.fascia;
+  if(isNaN(ag)||Date.now()-ag.getTime()>6*60000)O.hidden=false}
+ else I.textContent=KC+' '+blk.etichetta+' ore '+blk.fascia+': in attesa dei dati (nessun aggiornamento ricevuto).';
+ var pres=0,ass=0,cons=0,fer=0;
+ var h='<table><tr><th>COGNOME</th><th>Presenza</th><th>Ultima attività</th><th>Schede</th><th>Conclusione</th><th>Consegna</th><th>Voto proposto</th><th>Fermo &gt;10 min</th><th>Ora dato</th></tr>';
+ var tb=document.createElement('table'),hr=el('tr');['COGNOME','Presenza','Ultima attività','Schede fatte/totale','Conclusione','Consegna','Voto proposto','Fermo >10 min','Ora ultimo dato'].forEach(function(x){hr.appendChild(el('th',null,x))});tb.appendChild(hr);
+ cd.roster.forEach(function(r){var d=byN[r.n]||{},tr=el('tr');var pz=d.presente||'da aggiornare';if(d.presente==='presente')pres++;if(d.presente==='assente')ass++;if(d.consegna==='consegnato')cons++;if(d.fermo_min>0&&d.presente!=='assente')fer++;
+  if(d.fermo_min>0&&d.presente!=='assente')tr.className='fermo';if(d.presente==='assente')tr.className='ass';
+  [r.cognome,pz,d.ultima||'-',d.fatti!=null?d.fatti+'/'+d.tot:'-',d.conclusione||'-',d.consegna||'-',d.voto!=null?String(d.voto).replace('.',','):'-',d.fermo_min>0?d.fermo_min+' min':'-',d.ora_dato||'-'].forEach(function(x){tr.appendChild(el('td',null,x))});tb.appendChild(tr)});
+ T.appendChild(tb);
+ [['Presenti',pres],['Assenti',ass],['Consegnati',cons],['Fermi >10 min',fer]].forEach(function(k){var p=el('div','kp');p.appendChild(el('b',null,ok?k[1]:'-'));p.appendChild(document.createTextNode(k[0]));K.appendChild(p)});
+ var L=$('klive');L.innerHTML='';if(/^https:\/\/script\.google\.com\//.test(C.url_live||'')){var a=el('a','apri','Apri cruscotto live');a.href=C.url_live;a.target='_blank';a.rel='noopener';L.appendChild(a)}else L.textContent=C.nota_live||'Cruscotto live non collegato.'}
 async function carica(pw,manuale){
  var mio=++ID;
  try{var X=await (await fetch('bacheca.enc.json?t='+Date.now(),{cache:'no-store'})).json();
@@ -224,7 +260,7 @@ async function carica(pw,manuale){
   try{sessionStorage.setItem('bacheca-pw',pw)}catch(e){}
   $('chiusa').hidden=true;$('aperta').hidden=false;var a=$('agg');a.className='agg';a.textContent='Ultimo aggiornamento: '+ora(d.aggiornato);
   if(drive(d.cartella)){$('cart').href=d.cartella;$('cart').hidden=false}
-  cmdInit();domaniInit();disegna()}
+  cmdInit();domaniInit();disegna();if(!KC)KC='1INF';feedCarica(KC).then(cruscottoDisegna)}
  catch(e){if(manuale||!D){$('err').textContent=(e&&e.name==='OperationError')?'Password sbagliata.':'Dati non letti: riprova.';PW=null;try{sessionStorage.removeItem('bacheca-pw')}catch(x){}}
   else{var a2=$('agg');a2.className='agg vecchio';a2.textContent='DATI NON AGGIORNATI: riprovo tra un minuto'}}}
 $('ok').onclick=function(){$('err').textContent='';carica($('pw').value,true)};

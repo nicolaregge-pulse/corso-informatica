@@ -16,16 +16,21 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "ba
 ITER = 600000
 
 
+def cifra_dati(dati, pw):
+    """Restituisce il blob {cifrato, salt, iter, iv, ct} (usato anche da bacheca_cruscotto_feed.py)."""
+    salt, iv = os.urandom(16), os.urandom(12)
+    k = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=ITER).derive(pw.encode("utf-8"))
+    ct = AESGCM(k).encrypt(iv, json.dumps(dati, ensure_ascii=False).encode("utf-8"), None)
+    b = lambda x: base64.b64encode(x).decode()
+    return {"cifrato": 1, "salt": b(salt), "iter": ITER, "iv": b(iv), "ct": b(ct)}
+
+
 def main():
     pw = os.environ.get("BACHECA_PWD", "")
     if len(pw) < 8:
         print("Manca BACHECA_PWD (almeno 8 caratteri)."); return 2
     dati = json.load(open(sys.argv[1] if len(sys.argv) > 1 else SORG, encoding="utf-8"))
-    salt, iv = os.urandom(16), os.urandom(12)
-    k = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=ITER).derive(pw.encode("utf-8"))
-    ct = AESGCM(k).encrypt(iv, json.dumps(dati, ensure_ascii=False).encode("utf-8"), None)
-    b = lambda x: base64.b64encode(x).decode()
-    json.dump({"cifrato": 1, "salt": b(salt), "iter": ITER, "iv": b(iv), "ct": b(ct)}, open(OUT, "w"))
+    json.dump(cifra_dati(dati, pw), open(OUT, "w"))
     print("OK scritto", os.path.normpath(OUT)); return 0
 
 
