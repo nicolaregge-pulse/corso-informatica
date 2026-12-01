@@ -27,7 +27,7 @@ h2{font-size:19px;margin:18px 0 6px}
 .nota{font-size:14px;color:var(--muted);margin:4px 0 10px}
 .lista{list-style:none;margin:8px 0;padding:0}
 .s{background:var(--card);border:2px solid var(--line);border-left:8px solid var(--c);border-radius:8px;padding:10px 12px;margin:8px 0;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
-.s.pronto,.s.risposta-pronta{--c:var(--v)}.s.attesa,.s.in-attesa,.s.sospesa,.s.in-coda{--c:var(--g)}.s.in-corso{--c:var(--b)}.s.progetto-pronto{--c:var(--v)}
+.s.pronto,.s.risposta-pronta{--c:var(--v)}.s.attesa,.s.in-attesa,.s.sospesa-non-richiesta,.s.sospesa,.s.in-coda{--c:var(--g)}.s.in-corso{--c:var(--b)}.s.progetto-pronto{--c:var(--v)}
 .corpo{flex:1 1 260px;min-width:0}
 .tit{font-weight:bold;font-size:17px;overflow-wrap:anywhere}
 .meta{font-size:14px;color:var(--muted);margin-top:2px}
@@ -64,12 +64,12 @@ details{flex:1 1 100%}summary{cursor:pointer;font-weight:bold;color:var(--b);pad
 <div class="conta" id="conta"></div>
 <ul class="lista" id="lista"></ul>
 </div>
-<div class="nota" id="ver">Versione v0.2 (1/12/2026): 6 consegne nuove con link al documento, link su compito 4TI e analisi 1INF. v0.1: login con password, dati cifrati, sezioni In corso / Priorità / Con risposta, elenco con filtri.</div>
+<div class="nota" id="ver">Versione v0.3 (1/12/2026): compito 4TI firewall sospesa, non richiesta (tolto dalle priorità, priorità rinumerate). v0.2: 6 consegne nuove con link al documento, link su compito 4TI e analisi 1INF. v0.1: login con password, dati cifrati, sezioni In corso / Priorità / Con risposta, elenco con filtri.</div>
 </div>
 <script>
 var CLASSI=['1INF','2INF','3INF','4TI'];
 var TIPI={voti:'Voti',valutazioni:'Valutazioni',dispense:'Dispense',compiti:'Compiti',kit:'Kit Classroom',mail:'Mail e analisi'};
-var STATI={'in-corso':'In corso','risposta-pronta':'Risposta pronta','sospesa':'Sospesa','aspetta-nicola':'Aspetta Nicola','in-coda':'In coda','progetto-pronto':'Progetto pronto',pronto:'Pronto','in-attesa':'In attesa'};
+var STATI={'in-corso':'In corso','risposta-pronta':'Risposta pronta','sospesa':'Sospesa','aspetta-nicola':'Aspetta Nicola','in-coda':'In coda','progetto-pronto':'Progetto pronto',pronto:'Pronto','in-attesa':'In attesa','sospesa-non-richiesta':'Sospesa, non richiesta'};
 var D=null,fc='tutte',ft='tutti',PW=null,KEY={salt:null,key:null},ID=0;
 function $(i){return document.getElementById(i)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -117,8 +117,8 @@ function disegna(){
  barra('fc',[['tutte','Tutte']].concat(CLASSI.map(function(c){return [c,c]})),fc,function(v){fc=v});
  barra('ft',[['tutti','Tutti']].concat(Object.keys(TIPI).map(function(k){return [k,TIPI[k]]})),ft,function(v){ft=v});
  if(!D)return;
- var A=(D.attivita||[]).slice().sort(function(a,b){return a.priorita-b.priorita});
- riempi('l-corso',A.filter(function(a){return a.stato==='in-corso'}),{},'Niente in corso.');
+ var A=(D.attivita||[]).filter(function(a){return a.priorita!=null}).slice().sort(function(a,b){return a.priorita-b.priorita});
+ riempi('l-corso',(D.attivita||[]).filter(function(a){return a.stato==='in-corso'}),{},'Niente in corso.');
  riempi('l-prio',A.map(function(a){var x=Object.assign({},a);x.serve='';return x}),{n:1},'Nessuna priorità.');
  var P=$('l-prio').children;for(var i=0;i<P.length&&i<A.length;i++){var n=P[i].querySelector('.pr');if(n)n.textContent=A[i].priorita}
  riempi('l-risp',A.filter(function(a){return a.stato==='risposta-pronta'}),{},'Nessuna risposta pronta.');
