@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 AQUI = os.path.dirname(os.path.abspath(__file__))
 JSON = "/home/user/corso-informatica-riservato/bacheca/bacheca-sorgente.json"  # sorgente in chiaro: SOLO nel riservato
 CLASSI = ("1INF", "2INF", "3INF", "4TI", "tutte")
-TIPI = ("voti", "valutazioni", "dispense", "compiti", "kit", "mail", "registri")
+TIPI = ("voti", "valutazioni", "dispense", "compiti", "kit", "mail", "registri", "progetti")
 STATI = ("pronto", "in-attesa")
 
 

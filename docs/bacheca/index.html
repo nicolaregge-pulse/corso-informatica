@@ -45,6 +45,7 @@ details{flex:1 1 100%}summary{cursor:pointer;font-weight:bold;color:var(--b);pad
 .md .t{overflow-x:auto}.md table{border-collapse:collapse;font-size:13px}.md td,.md th{border:1px solid var(--line);padding:3px 6px;text-align:left;vertical-align:top}.md th{background:var(--tint-b)}
 @media (max-width:480px){.apri{width:100%;text-align:center}}
 [hidden]{display:none!important}
+.cmd{max-width:none}.cmd label{display:block;margin:8px 0;font-weight:bold;font-size:14px}.cmd select,.cmd input,.cmd textarea{font:inherit;width:100%;padding:9px;margin-top:3px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}.cmd textarea{font-size:14px}.cmd .btn{margin:8px 0}#cerr{color:var(--r);font-weight:bold}#cok{font-weight:bold;color:var(--v)}
 </style>
 </head>
 <body><div class="w">
@@ -59,17 +60,33 @@ details{flex:1 1 100%}summary{cursor:pointer;font-weight:bold;color:var(--b);pad
 <h2>2. Priorità</h2><ul class="lista" id="l-prio"></ul>
 <h2>3. Con risposta</h2><ul class="lista" id="l-risp"></ul>
 <h2>4. Registri</h2><ul class="lista" id="l-reg"></ul>
+<h2>5. Comandi</h2>
+<div class="nota">Prototipo (tappa 0): compone solo il testo della richiesta da incollare nella chat. Non invia niente. Pubblicare su Classroom, voti, sblocco ore e DIDAweb non hanno bottone.</div>
+<div class="barra" id="cmdb"></div>
+<form class="box cmd" id="cmdf" hidden onsubmit="return false">
+<b id="cmdt"></b>
+<label>Classe<select id="cc"></select></label>
+<label>Ora<select id="co"></select></label>
+<label>Giorno<input id="cg" type="date"></label>
+<label>Argomento (senza nomi di allievi, massimo 120 caratteri)<input id="ca" type="text" maxlength="120"></label>
+<label id="cqw" hidden>Numero di domande (obbligatorio)<input id="cq" type="number" min="1" max="40" inputmode="numeric"></label>
+<div id="cerr" role="alert"></div>
+<button class="btn" id="cmk" type="button">Prepara la richiesta</button>
+<textarea id="cout" readonly rows="6" hidden></textarea>
+<button class="btn" id="ccp" type="button" hidden>Copia richiesta</button> <span id="cok"></span>
+</form>
+<h3 style="margin:14px 0 4px">Storico delle richieste (solo in questa scheda del browser)</h3><ul class="lista" id="l-sto"></ul>
 <h2>Tutte le consegne</h2>
 <div class="et">Classe</div><div class="barra" id="fc"></div>
 <div class="et">Tipo</div><div class="barra" id="ft"></div>
 <div class="conta" id="conta"></div>
 <ul class="lista" id="lista"></ul>
 </div>
-<div class="nota" id="ver">Versione v0.7 (1/12/2026): #006 risposta al coordinatore v1.4 (la v1.3 è stata tolta). v0.6: sezione Registri (#013, 7 documenti), Registro unico v1.1 al posto della v1.0, #016 assegnato alla riga già presente della mail (il #018 resta inutilizzato). v0.5: voti 1INF su DIDAweb eseguiti (v1.3), ID univoci #nnn su attività e consegne, Registro unico e Voti A su Classroom. v0.4: pacchetto voti DIDAweb 1INF con avviso sul rischio. v0.3: compito 4TI firewall sospesa, non richiesta (tolto dalle priorità, priorità rinumerate). v0.2: 6 consegne nuove con link al documento, link su compito 4TI e analisi 1INF. v0.1: login con password, dati cifrati, sezioni In corso / Priorità / Con risposta, elenco con filtri.</div>
+<div class="nota" id="ver">Versione v0.8 (1/12/2026): nuova sezione Comandi (tappa 0: solo composizione del testo da copiare, con storico nella scheda); #023 e #024. Decisioni dell'altra chat NON ancora confermate da Nicola: stessi ID, comandi on in lezione, modifica ammessa prima delle 8:00 del 2/12. v0.7: #006 risposta al coordinatore v1.4 (la v1.3 è stata tolta). v0.6: sezione Registri (#013, 7 documenti), Registro unico v1.1 al posto della v1.0, #016 assegnato alla riga già presente della mail (il #018 resta inutilizzato). v0.5: voti 1INF su DIDAweb eseguiti (v1.3), ID univoci #nnn su attività e consegne, Registro unico e Voti A su Classroom. v0.4: pacchetto voti DIDAweb 1INF con avviso sul rischio. v0.3: compito 4TI firewall sospesa, non richiesta (tolto dalle priorità, priorità rinumerate). v0.2: 6 consegne nuove con link al documento, link su compito 4TI e analisi 1INF. v0.1: login con password, dati cifrati, sezioni In corso / Priorità / Con risposta, elenco con filtri.</div>
 </div>
 <script>
 var CLASSI=['1INF','2INF','3INF','4TI'];
-var TIPI={voti:'Voti',valutazioni:'Valutazioni',dispense:'Dispense',compiti:'Compiti',kit:'Kit Classroom',mail:'Mail e analisi',registri:'Registri'};
+var TIPI={voti:'Voti',valutazioni:'Valutazioni',dispense:'Dispense',compiti:'Compiti',kit:'Kit Classroom',mail:'Mail e analisi',registri:'Registri',progetti:'Progetti'};
 var STATI={'in-corso':'In corso','risposta-pronta':'Risposta pronta','sospesa':'Sospesa','aspetta-nicola':'Aspetta Nicola','in-coda':'In coda','progetto-pronto':'Progetto pronto',pronto:'Pronto','in-attesa':'In attesa','eseguito':'Eseguito da Nicola 12:30','sospesa-non-richiesta':'Sospesa, non richiesta'};
 var D=null,fc='tutte',ft='tutti',PW=null,KEY={salt:null,key:null},ID=0;
 function $(i){return document.getElementById(i)}
@@ -130,6 +147,31 @@ function disegna(){
  r.sort(function(a,b){return new Date(b.ora)-new Date(a.ora)});
  $('conta').textContent=r.length+' di '+(D.consegne||[]).length+' consegne';
  riempi('lista',r,{},'Nessuna consegna con questi filtri.')}
+
+/* Comandi, tappa 0: solo composizione del testo */
+var AZ={L:['LAVAGNA_ISTRUZIONI','Istruzioni per la prima parte alla lavagna'],D:['DISPENSA','Crea la dispensa'],Q:['TEST_QUIZ','Crea i test (quiz)']},CUR=null,ORE=['8-9','9-10','10-11','11-12','12-13','13-14'];
+function sto(){try{return JSON.parse(sessionStorage.getItem('bacheca-storico')||'[]')}catch(e){return []}}
+function stoSalva(a){try{sessionStorage.setItem('bacheca-storico',JSON.stringify(a))}catch(e){}}
+function stoDisegna(){var L=$('l-sto');L.innerHTML='';var a=sto();if(!a.length){L.appendChild(el('li','vuoto','Nessuna richiesta in questa scheda.'));return}
+ a.slice().reverse().forEach(function(r){var li=el('li','s pronto'),c=el('div','corpo');c.appendChild(el('div','tit','#'+String(r.id).padStart(3,'0')+' '+r.azione));c.appendChild(el('div','meta',r.classe+' · ora '+r.ora+' · '+r.giorno+' · '+r.argomento+' · '+r.quando));li.appendChild(c);
+  var b=el('button','btn','Copia di nuovo');b.type='button';b.onclick=function(){copia(r.testo,b)};li.appendChild(b);L.appendChild(li)})}
+function copia(t,b){var ok=function(){var o=$('cok');o.textContent='Copiato.';setTimeout(function(){o.textContent=''},2500)};
+ function fb(){var x=$('cout');x.hidden=false;x.value=t;x.focus();x.select();try{document.execCommand('copy')?ok():($('cok').textContent='Seleziona il testo e copia a mano.')}catch(e){$('cok').textContent='Seleziona il testo e copia a mano.'}}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else fb()}
+function cmdInit(){var cb=$('cmdb');if(cb.children.length)return;
+ ['L','D','Q'].forEach(function(k){var b=el('button','',AZ[k][1]);b.type='button';b.onclick=function(){CUR=k;$('cmdt').textContent=AZ[k][1];$('cmdf').hidden=false;$('cqw').hidden=k!=='Q';$('cout').hidden=true;$('ccp').hidden=true;$('cerr').textContent='';
+  Array.prototype.forEach.call(cb.children,function(x){x.className=x===b?'on':''})};cb.appendChild(b)});
+ CLASSI.forEach(function(c){$('cc').appendChild(new Option(c,c))});ORE.forEach(function(o,i){$('co').appendChild(new Option('Ora '+(i+1)+' ('+o+')',i+1))});
+ $('cg').value=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Rome'});
+ $('cmk').onclick=function(){var e=$('cerr');e.textContent='';var arg=$('ca').value.trim();
+  if(!arg){e.textContent='Scrivi l\'argomento.';return}
+  if(arg.length>120){e.textContent='Argomento troppo lungo (massimo 120).';return}
+  var q=$('cq').value;if(CUR==='Q'&&!(parseInt(q,10)>0)){e.textContent='Per il quiz scrivi il numero di domande: non c\'è un valore predefinito.';return}
+  var a=sto(),base=(D&&D.prossimo_id)||0,id=base+a.length,ora=$('co').value,cl=$('cc').value,g=$('cg').value;
+  var tx='RICHIESTA #'+String(id).padStart(3,'0')+' (ID proposto, da registrare alla ricezione)\nAzione: '+AZ[CUR][0]+' ('+AZ[CUR][1]+')\nClasse: '+cl+'\nGiorno: '+g+'\nOra: '+ora+' ('+ORE[ora-1]+')\nArgomento: '+arg+(CUR==='Q'?'\nDomande: '+parseInt(q,10):'')+'\nSolo preparare: niente pubblicazione agli allievi senza il mio sì.';
+  var o=$('cout');o.value=tx;o.hidden=false;$('ccp').hidden=false;$('ccp').onclick=function(){copia(tx,$('ccp'));
+   var s=sto();if(!s.some(function(r){return r.testo===tx})){s.push({id:id,azione:AZ[CUR][0],classe:cl,giorno:g,ora:ora,argomento:arg,testo:tx,quando:new Date().toLocaleTimeString('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit'})});stoSalva(s);stoDisegna()}}};
+ stoDisegna()}
 async function carica(pw,manuale){
  var mio=++ID;
  try{var X=await (await fetch('bacheca.enc.json?t='+Date.now(),{cache:'no-store'})).json();
@@ -137,7 +179,7 @@ async function carica(pw,manuale){
   try{sessionStorage.setItem('bacheca-pw',pw)}catch(e){}
   $('chiusa').hidden=true;$('aperta').hidden=false;var a=$('agg');a.className='agg';a.textContent='Ultimo aggiornamento: '+ora(d.aggiornato);
   if(drive(d.cartella)){$('cart').href=d.cartella;$('cart').hidden=false}
-  disegna()}
+  cmdInit();disegna()}
  catch(e){if(manuale||!D){$('err').textContent=(e&&e.name==='OperationError')?'Password sbagliata.':'Dati non letti: riprova.';PW=null;try{sessionStorage.removeItem('bacheca-pw')}catch(x){}}
   else{var a2=$('agg');a2.className='agg vecchio';a2.textContent='DATI NON AGGIORNATI: riprovo tra un minuto'}}}
 $('ok').onclick=function(){$('err').textContent='';carica($('pw').value,true)};
