@@ -634,6 +634,21 @@ def controlla_budget_1inf(pub=None, ris=None):
     return problemi
 
 
+def controlla_bacheca_domani(pub=None):
+    """#444 (02/12/2026): nessun blocco «Domani» della bacheca gia' passato resta senza «svolta» se la lezione e' fatta
+    (strumenti/controllo_bacheca_domani.py: sorgente bacheca nel riservato contro ARGOMENTI-SVOLTI e FIRME-REGISTRO)."""
+    pub = pub or PUB
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("controllo_bacheca_domani", os.path.join(pub, "strumenti", "controllo_bacheca_domani.py"))
+        m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        rossi, n, oggi_b = m.controlla(pub=pub)
+    except Exception as e:
+        giallo("bacheca «Domani» non controllata (%s)" % type(e).__name__)
+        return
+    esito(not rossi, "bacheca «Domani» coerente con le lezioni fatte (#444)" if not rossi
+          else "bacheca «Domani» con lezione gia' fatta e senza «svolta»: " + "; ".join(rossi[:2])[:300])
+
 def controlla_annualita_nuovi(pub=None):
     """#421 (30/11/2026): se in programmi-ufficiali/2026-27/nuovi-*/ ci sono file PFP della scuola, dice per ognuno le annualita'
     presenti e quale e' il 2026-27 (strumenti/annualita_pfp.py), PRIMA di qualunque giudizio sul file. Le annualita' precedenti e il
@@ -1241,6 +1256,7 @@ def main():
     controlla_coppie_docente_ragazzi()
     controlla_budget_1inf()   # 18/11/2026 (#357): budget 1INF uguali ovunque
     controlla_annualita_nuovi()   # 30/11/2026 (#421): annualita' dei file PFP in nuovi-*/
+    controlla_bacheca_domani()   # 02/12/2026 (#444): bacheca «Domani» con lezione gia' fatta
     da_sapere.append(controlla_cruscotto_oggi(adesso))   # 23/11/2026 (#389): cruscotto con i dati di oggi
     controlla_ponte_quiz(giorno=oggi)
     controlla_sicurezza_pronta(oggi)
