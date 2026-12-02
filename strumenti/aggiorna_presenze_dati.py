@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Presenze del giorno per il cruscotto (docs/cruscotto/dati/<CLASSE>-presenze.json). Versione 1.0 (13/11/2026).
+"""Presenze del giorno per il cruscotto (docs/cruscotto/dati/<CLASSE>-presenze.json). Versione 1.1 (02/12/2026: campo opzionale entrati_ora2).
 
 Decisione del docente (13/11/2026): la presenza o l'assenza di una lezione e' un dato PUBBLICO, come «Nome I.».
 Restano nel riservato: nomi completi, voti dettagliati, note e MOTIVI delle assenze.
@@ -64,6 +64,10 @@ def scrivi_classe(classe, percorso, pn):
         "presenti": [nb[x] for x in sorted(pres, key=chiave)],
         "assenti": [nb[x] for x in sorted(ass, key=chiave)],
     }
+    # v1.1 (02/12/2026): campo opzionale, presenti entrati dopo la prima ora (non hanno fatto la frontale dell'ora 1)
+    tardi = [x for x in (d.get("entrati_ora2") or []) if x in nb]
+    if tardi:
+        out["entrati_ora2"] = [nb[x] for x in sorted(tardi, key=chiave)]
     testo = json.dumps(out, ensure_ascii=False, indent=1)
     guai = []
     if "@" in testo:
