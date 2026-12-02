@@ -1,6 +1,6 @@
 # 00 Guida ai messaggi per il docente
 
-**Versione 1.8** — 02/12/2026 (nuova sezione 03nonies, schema fisso dei messaggi con file, Nicola 1/12 ~11:35, task #007; la v1.7 è intera in `archivio/GUIDA-MESSAGGI-AL-DOCENTE-v1.7.md`; prima: 1.7 del 30/11/2026: 03bis punto 5 e 03ter: ordine esatto dopo il documento, errore #423; prima: 1.6 del 30/11/2026, 1.5 del 12/11/2026, 1.4, 1.3, 1.2, 1.1 del 06/11/2026) — documento interno del docente e di Claude (nessun nome di allievi)
+**Versione 1.9** — 02/12/2026 (nuova sezione 03decies: i kit colorati 🟥/🟦 sono SOSPESI dal 2/12/2026 e sostituiti dalla bacheca, resta solo la cornice verde; decisione scritta di Nicola; la v1.8 è intera in `archivio/GUIDA-MESSAGGI-AL-DOCENTE-v1.8.md`; prima: 1.8 del 02/12/2026, nuova sezione 03nonies, schema fisso dei messaggi con file, Nicola 1/12 ~11:35, task #007; la v1.7 è intera in `archivio/GUIDA-MESSAGGI-AL-DOCENTE-v1.7.md`; prima: 1.7 del 30/11/2026: 03bis punto 5 e 03ter: ordine esatto dopo il documento, errore #423; prima: 1.6 del 30/11/2026, 1.5 del 12/11/2026, 1.4, 1.3, 1.2, 1.1 del 06/11/2026) — documento interno del docente e di Claude (nessun nome di allievi)
 
 Dettaglio della regola R4 di `CLAUDE.md` (messaggi al docente). La regola breve sta lì; qui c'è il testo completo da cui nasce.
 
@@ -207,6 +207,16 @@ Fonte: Nicola 1/12 ~11:35, riportata dal Gestore (altra chat), ordine del 02/12/
 
 Questo sostituisce 03bis punto 5, 03ter punti 3-4 e 03sexies dove in conflitto. Le righe vecchie non sono cancellate: sono marcate «sostituito da 1/12». I controlli automatici (`controllo-messaggio.py` A2, `controllo_regole.py` CORNICE) non sono ancora allineati a questo schema: stato in `REGISTRO-ERRORI-CLAUDE.md`.
 
+## 03decies SOSPENSIONE DEI KIT COLORATI: ORA C'È LA BACHECA (Nicola, 2/12/2026)
+
+Decisione scritta di Nicola, 2/12/2026, testo suo: «togliamo il problema delle cornici colorate: teniamo solo la verde per quando ci sono le comunicazioni e tutto il resto andrà su una pagina HTML dedicata, navigabile, protetta da password su GitHub pubblico».
+
+1. **Dal 2/12/2026 i kit colorati sono SOSPESI.** Niente più kit con cornici rosse 🟥 e blu 🟦 in chat. Le sezioni 03, 03bis (rosso e blu), 03ter, 03quinquies, 03sexies, 03septies, 03octies e 03nonies (schema del kit Classroom e del messaggio con file) NON sono cancellate: restano come storico, ma per i kit e i documenti sono sostituite da questa sezione.
+2. **In chat resta una sola cornice: la VERDE 🟩**, per i messaggi (comunicazioni). La prima riga resta la cosa bloccante (R4), poche righe, cornice verde aperta e chiusa, mai dispari.
+3. **Tutto il resto va sulla bacheca** (pagina HTML dedicata, navigabile, protetta da password, nel repository pubblico: `docs/bacheca/`): i kit Classroom (titolo, oggetto, link), i PDF, i testi da copiare. In chat un messaggio verde breve con il riferimento alla bacheca. La password non si scrive mai in chat (R1.5).
+4. **Controlli allentati (solo questi), 2/12/2026:** in `.claude/hooks/controllo-messaggio.py` (interruttore `KIT_COLORATI_SOSPESI`) non bloccano più R-A e A2 (cornice blu intorno al file), R-B (un solo PDF con i kit rossi), R-C (kit in turno pulito), R-D (D1, D2, D3: kit Classroom con riga rossa in testa, TITOLO e OGGETTO in riquadri, riga rossa in fondo); in `strumenti/controllo_regole.py` (stesso interruttore) CORNICE non segnala più le regole «rosso» e «blu» e UN-FILE non segnala più due file nello stesso messaggio. **Restano attivi:** cornice verde obbligatoria e verde rotta, cognomi, sigle spiegate, PUBB, prima riga bloccante, massimo 5 righe, «verificato: fonte», link con account, titolo del registro, frase vietata nell'oggetto (R-E).
+5. **Reversibile:** con `KIT_COLORATI_SOSPESI = False` nei due file tornano i controlli di prima (provato dai casi «vecchio modo» in `.claude/hooks/prove/prova_formato_kit.py` e `prova_cornice_blu_reale.py`).
+
 ## 04 Registro delle versioni
 
 3. v1.2 (11/11/2026): nuova sezione 03, formato dei messaggi in classe (riquadro rosso, riquadro blu, pacchetto Classroom), decisione del docente.
@@ -230,3 +240,4 @@ Questo sostituisce 03bis punto 5, 03ter punti 3-4 e 03sexies dove in conflitto. 
 19. v1.18 (12/11/2026): 03octies, vietato «chiama il prof» nei testi per i ragazzi; errore #312.
 20. v1.7 (30/11/2026): 03bis punto 5 e 03ter, ordine esatto con un documento: dopo il file 🟦, poi il testo in cornice 🟩, mai tra due righe blu; errore #423.
 21. v1.8 (02/12/2026): nuova sezione 03nonies, schema fisso dei messaggi con file e regola blu (Nicola 1/12 ~11:35 e ~11:45, riportate dal Gestore, task #007); marcate «sostituito da 1/12» le righe di 03bis punto 5, 03ter punti 3-4, 03sexies. Nessuna riga cancellata; v1.7 in archivio.
+22. v1.9 (02/12/2026): nuova sezione 03decies: kit colorati 🟥/🟦 sospesi e sostituiti dalla bacheca (`docs/bacheca/`), in chat solo la cornice verde; controlli R-A, A2, R-B, R-C, R-D, CORNICE rosso/blu e UN-FILE allentati con interruttore `KIT_COLORATI_SOSPESI`; decisione scritta di Nicola, 2/12/2026. Nessuna riga cancellata; v1.8 in archivio.
