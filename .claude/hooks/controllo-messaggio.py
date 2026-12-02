@@ -949,6 +949,21 @@ def avviso_codice_non_in_fondo(testo):
             "tutti prima, scritti per intero." % len(passi))
 
 
+# (oo) «Non posso creare il Moduli» (errore #375, ricorrenze 19/11 e 02/12/2026): avviso NON bloccante.
+# Il Moduli si crea con la Fabbrica (strumenti/crea_quiz_fabbrica.py + SPEC): passo in INFO-PIU-USATE sezione 9 (riservato).
+RE_NON_POSSO_MODULI = re.compile(r"non\s+posso\s+creare\s+(?:il|un)\s+modul[oi]|nessuno\s+strumento\s+moduli", re.I)
+
+
+def avviso_non_posso_moduli(testo):
+    t = senza_citazioni(senza_riquadri(testo))
+    m = RE_NON_POSSO_MODULI.search(t)
+    if not m:
+        return None
+    return ("Avviso (non blocca, #375, 19/11 e 02/12/2026): hai scritto «%s». Il Moduli lo crei tu con la Fabbrica: "
+            "leggi INFO-PIU-USATE-v1.2.md sezione 9 (riservato) e lancia strumenti/crea_quiz_fabbrica.py con la SPEC; "
+            "non chiedere al docente di lanciare uno script." % m.group(0))
+
+
 # (nn) Più valori in UN riquadro (30/11/2026, errore #420; R4.4 «un valore per riquadro», GUIDA-MESSAGGI 02ter): i titoli (registro,
 # Classroom) vanno ciascuno in una casella a parte. Un TESTO lungo o uno script (scaletta, codice) resta in UN riquadro (R4 3ter).
 RE_TITOLO_CLASSE = re.compile(r"^\s*[1-4]\s*(?:INF|INFO|TI)\b[^\n]{0,40}?:", re.I)
@@ -1353,6 +1368,12 @@ def main():
         lungo = avviso_lunghezza(testo)
         if lungo:
             avviso = (avviso + "\n" + lungo) if avviso else lungo
+    except Exception:
+        pass
+    try:
+        npm = avviso_non_posso_moduli(testo)
+        if npm:
+            avviso = (avviso + "\n" + npm) if avviso else npm
     except Exception:
         pass
     try:
