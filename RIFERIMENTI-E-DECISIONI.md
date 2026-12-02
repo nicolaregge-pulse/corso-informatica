@@ -1,6 +1,6 @@
 # Riferimenti rapidi e decisioni (Nicola ↔ Claude)
 
-**Versione 2.37** — 15/10/2026
+**Versione 2.38** — 02/12/2026 (v2.38: sezione 2/12/2026, voto del presente che non consegna = 40); prima v2.37 — 15/10/2026
 
 *File durevole su Git: raccoglie contatti, convenzioni e decisioni stabili, così non
 si perdono quando la sessione viene compattata. Regola: qui NON entrano mai nomi di
@@ -447,3 +447,9 @@ bumpa la versione del doc.*
 3. Una prova vale se il lavoro del ragazzo è salvato dentro Classroom: un Modulo Google allegato al compito (quiz o verifica con «Invia»), oppure la consegna fatta nel compito. Le pagine del sito da sole non bastano.
 4. Ogni lezione lascia almeno una traccia su Classroom, anche piccola (un Modulo di fine lezione).
 5. Conteggio per classe e per quadrimestre in `PROVE-CLASSROOM-2026-27.md`, aggiornato da Claude a ogni lezione; sotto 3 nel quadrimestre, Claude lo segnala a Nicola e propone la prova.
+
+---
+## Decisione 2/12/2026 sera: voto del presente che non consegna
+
+1. Decisione di Nicola, 2/12/2026 sera (riferita dal Gestore): per chi è presente ma non consegna il voto è **40** (prima 30). Vale in `REGOLE-NOSTRE-CLAUDE-NICOLA.md` v2.12, punto 4 del capitolo sui voti; coerente con R8.3 (proposta da 40 a 80).
+2. Il registro DIDAweb su Drive/Fogli lo aggiorna il Gestore; qui solo la regola scritta. Non verificato sui voti già inseriti prima del 2/12.

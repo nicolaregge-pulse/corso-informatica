@@ -1,6 +1,6 @@
 # Regole nostre — Nicola & Claude (convenzioni di lavoro)
 
-**Versione 2.11** — 15/11/2026
+**Versione 2.12** — 02/12/2026 (v2.12: punto 4 voti: presente che non consegna = 40, non più 30; Decisione di Nicola, 2/12/2026 sera (riferita dal Gestore)); prima v2.11 — 15/11/2026
 *Convenzioni operative INTERNE tra Nicola e Claude. NON sono le regole per i
 ragazzi (quelle stanno nei materiali di classe, es. `classe-1/regole-classe/`).*
 *Dal 04/11/2026 le regole di lavoro sono le 11 di `CLAUDE.md` (v2.2, R1-R11): se questo file
@@ -208,7 +208,7 @@ consegna** · **consegna** (Sì/Assente/Non consegnato, lista completa della cla
    che mando in automatico.
 2. Gli altri formati (Excel, PDF non sensibile, HTML) li tengo in scratchpad e li
    do **solo su richiesta**.
-4. Voti in **centesimi (/100)**; presente che non consegna = **30**, assente = nessun voto.
+4. Voti in **centesimi (/100)**; presente che non consegna = **40** (Decisione di Nicola, 2/12/2026 sera (riferita dal Gestore); prima era 30), assente = nessun voto.
 
 ### 2.20 Schede valutazione: documento unico versionato (RISERVATO)
 1. Tutte le schede di valutazione (voti + certificazioni) in **UN unico documento
