@@ -6,7 +6,8 @@ Punti per ogni task APERTO (stato diverso da eseguito, non-ricostruibili, sospes
   +45  `richiesta_nicola` e uguale alla data di riferimento (richiesta esplicita di Nicola quel giorno)
   +30  `scadenza` (AAAA-MM-GG) e uguale o precedente alla data di riferimento (scadenza di oggi o gia passata)
   +10  stato in-corso
-Ordine: punti decrescenti; a parita `priorita` crescente (vecchio numero, None in fondo), poi `num`.
+  +(1000-n)  campo `fissa` = n: posizione scelta da Nicola (1 = primo)
+Ordine: `fissa` crescente (vince su tutto), poi punti decrescenti; a parita `priorita` crescente (vecchio numero, None in fondo), poi `num`.
 Importanza dei task aperti = 1, 2, 3...; dei task chiusi = 91, 92... (stesso ordine per priorita e num).
 Si salvano nel sorgente `importanza_punti` e `importanza_data`, e la chiave `criterio_importanza` (questo testo).
 Nessun dato viene inventato: `richiesta_nicola` e `scadenza` si scrivono a mano solo dove il documento lo dice.
@@ -28,6 +29,7 @@ CRITERIO = ("Task aperti: +50 se serve una decisione o azione di Nicola ('serve'
 def punti(t, rif):
     p = 0
     if (t.get("serve") or "").strip(): p += 50
+    if t.get("fissa"): p += 1000 - int(t["fissa"])  # posizione decisa da Nicola: passa avanti a tutto
     if t.get("richiesta_nicola") == rif: p += 45
     if t.get("scadenza") and str(t["scadenza"])[:10] <= rif: p += 30
     if t.get("stato") == "in-corso": p += 10
@@ -41,7 +43,10 @@ def calcola(d, rif):
     def num(t):
         try: return int(t.get("num"))
         except (TypeError, ValueError): return 999
-    aperti = sorted([t for t in d["attivita"] if t.get("stato") not in CHIUSI], key=lambda t: (-punti(t, rif), pri(t), num(t)))
+    def fissa(t):
+        try: return int(t.get("fissa")) if t.get("fissa") else 9999
+        except (TypeError, ValueError): return 9999
+    aperti = sorted([t for t in d["attivita"] if t.get("stato") not in CHIUSI], key=lambda t: (fissa(t), -punti(t, rif), pri(t), num(t)))
     chiusi = sorted([t for t in d["attivita"] if t.get("stato") in CHIUSI], key=lambda t: (pri(t), num(t)))
     ris = {}
     for i, t in enumerate(aperti): ris[t["id"]] = (i + 1, punti(t, rif))

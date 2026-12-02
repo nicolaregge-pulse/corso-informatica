@@ -142,7 +142,7 @@ def main(a):
         if r["id"] == id_:
             riga["num"] = r["num"]
             if imp is None and "importanza" in r: riga["importanza"] = r["importanza"]  # un aggiornamento non azzera l'importanza
-            for k in ("domande", "altri"):
+            for k in ("domande", "altri", "fissa", "serve", "richiesta_nicola", "scadenza", "punto", "importanza_punti", "importanza_data"):
                 if k not in riga and k in r: riga[k] = r[k]  # un aggiornamento non perde domande e bottoni
             lista[i] = riga; break
     else:
