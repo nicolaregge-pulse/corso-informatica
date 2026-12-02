@@ -2,9 +2,9 @@
 
 **Versione 0.1 BOZZA** — 02/12/2026 — Area Docente, documento interno (non per i ragazzi). Nessun nome di allievo.
 
-Richiesta di Nicola (02/12/2026): «un unico file in cui è spiegato tutto quello da fare, che tu devi rileggere e applicare prima di fare le cose». Questo è il primo framework di questo tipo. È una BOZZA: la scaletta l'ha data Nicola il 02/12/2026 in più messaggi; i passi 1, 2 e 3 sono descritti con le sue parole, i passi dal 4 sono ancora **da dettagliare con lui** e qui non si inventa niente (R7.6). Ciò che non l'ha detto Nicola è marcato **DA CONFERMARE** o **proposto da Claude, da confermare**.
+Richiesta di Nicola (02/12/2026): «un unico file in cui è spiegato tutto quello da fare, che tu devi rileggere e applicare prima di fare le cose». Questo è il primo framework di questo tipo. È una BOZZA: la scaletta l'ha data Nicola il 02/12/2026 in più messaggi; i passi 1-6 sono descritti con le sue parole, resta **da dettagliare con lui** il file integrativo e qui non si inventa niente (R7.6). Ciò che non l'ha detto Nicola è marcato **DA CONFERMARE** o **proposto da Claude, da confermare**.
 
-Come si colloca: non sostituisce `FRAMEWORK-LEZIONE.md` (scheletro della giornata), `FRAMEWORK-QUIZ.md` (pagina con quiz) né `CHECKLIST-LEZIONE.md`. Raccoglie in un posto solo l'ORDINE dei passi della lezione e, per ogni passo, chi fa che cosa. Se questo file dice una cosa diversa da R1-R11 di `CLAUDE.md`, valgono R1-R11. I conflitti con gli altri framework sono nel capitolo 08 e NON sono risolti qui.
+Come si colloca: non sostituisce `FRAMEWORK-LEZIONE.md` (scheletro della giornata), `FRAMEWORK-QUIZ.md` (pagina con quiz) né `CHECKLIST-LEZIONE.md`. Raccoglie in un posto solo l'ORDINE dei passi della lezione e, per ogni passo, chi fa che cosa. Se questo file dice una cosa diversa da R1-R11 di `CLAUDE.md`, valgono R1-R11. I conflitti con gli altri framework sono nel capitolo 11 e NON sono risolti qui.
 
 ## 00 Da rileggere prima di ogni lezione (10 righe)
 
@@ -15,7 +15,7 @@ Come si colloca: non sostituisce `FRAMEWORK-LEZIONE.md` (scheletro della giornat
 5. Foto della lavagna: verificare che siano davvero della lavagna, metterle in serie, ricalcolare i numeri (conteggi, unità: 1 KB = 1000 byte).
 6. Dispensa: da terza media, un solo PDF con foto e schemi, esercizi SENZA soluzioni; soluzioni in un file separato SOLO DOCENTE (REGOLE-NOSTRE 2.3).
 7. Lingue per classe (R6): 1INF italiano, arabo e cinese; 2INF solo italiano; 3INF italiano più bangla solo per il PC 14; 4TI solo italiano. Nelle pagine per gli allievi il codice allievo è il COGNOME.
-8. Quiz: sempre su Moduli Google, creato con `strumenti/crea_quiz_fabbrica.py` (mai «non posso creare il Moduli», #375). Regole di Nicola nel passo 4.
+8. Quiz: sempre su Moduli Google, creato con `strumenti/crea_quiz_fabbrica.py` (mai «non posso creare il Moduli», #375). Regole di Nicola nel passo 5.
 9. Messaggi a Nicola: prima riga la cosa bloccante; cornici e SendUserFile come in `GUIDA-MESSAGGI-AL-DOCENTE.md` 03nonies; turno pulito per i kit; ogni link con l'account scritto prima (R4 3quater).
 10. Ogni «fatto», «pubblicato», conteggio con la prova (fonte e ora, R7); firme entro le 14:05 (R5.1); a ogni evento (scelta, foto, file, presenze) si aggiorna la bacheca (#444).
 
@@ -31,9 +31,9 @@ Come si colloca: non sostituisce `FRAMEWORK-LEZIONE.md` (scheletro della giornat
 | 6 | Correzione e voti: Claude controlla i quiz e i risultati, dà il voto, salva i quiz, genera lo script per i voti su Classroom | descritto (testo di Nicola) |
 | (file integrativo) | eventuale file integrativo (esercizi): nella scaletta del 02/12, non nei messaggi successivi | **DA DETTAGLIARE con Nicola** |
 
-**Due numerazioni, riportate entrambe, nessuna scelta mia.** Scaletta a 6 passi (Nicola, 02/12): 1 tematiche/proposte, 2 lezione frontale con PDF lavagna, 3 foto della lavagna, 4 dispensa, 5 file integrativo, 6 Moduli. Numerazione di Nicola nei messaggi successivi: «punto 1» = PDF lavagna e frontale, «punto 2» = foto e dispensa, «punto 3» = kit di Classroom («quello che si chiama il kit di Classroom»; «questa è la fase, finisce così»). Qui i passi sono numerati 1-6 come nella tabella sopra (il «punto 3» di Nicola è il mio passo 4). Il quiz e la correzione li ha descritti Nicola DOPO il «punto 3»: quindi «finisce così» riguarda la consegna, non la giornata. Vedi C13 nel capitolo 08.
+**Due numerazioni, riportate entrambe, nessuna scelta mia.** Scaletta a 6 passi (Nicola, 02/12): 1 tematiche/proposte, 2 lezione frontale con PDF lavagna, 3 foto della lavagna, 4 dispensa, 5 file integrativo, 6 Moduli. Numerazione di Nicola nei messaggi successivi: «punto 1» = PDF lavagna e frontale, «punto 2» = foto e dispensa, «punto 3» = kit di Classroom («quello che si chiama il kit di Classroom»; «questa è la fase, finisce così»). Qui i passi sono numerati 1-6 come nella tabella sopra (il «punto 3» di Nicola è il mio passo 4). Il quiz e la correzione li ha descritti Nicola DOPO il «punto 3»: quindi «finisce così» riguarda la consegna, non la giornata. Vedi C13 nel capitolo 11.
 
-**Riordino rispetto alla scaletta data prima** (1 tematiche/proposte, 2 lezione frontale con PDF per la lavagna, 3 foto della lavagna, 4 dispensa, 5 file integrativo, 6 Moduli): nei messaggi più recenti la frontale e il PDF lavagna sono un solo passo (1), le foto arrivano DURANTE la frontale (non dopo) e la dispensa comincia già mentre Nicola spiega (passo 2), per consegnarla alla fine (passo 3). La scelta delle tematiche sta ora dentro il passo 1 («argomento deciso»). Non decido io quale ordine vale: vedi capitolo 08, punto C7.
+**Riordino rispetto alla scaletta data prima** (1 tematiche/proposte, 2 lezione frontale con PDF per la lavagna, 3 foto della lavagna, 4 dispensa, 5 file integrativo, 6 Moduli): nei messaggi più recenti la frontale e il PDF lavagna sono un solo passo (1), le foto arrivano DURANTE la frontale (non dopo) e la dispensa comincia già mentre Nicola spiega (passo 2), per consegnarla alla fine (passo 3). La scelta delle tematiche sta ora dentro il passo 1 («argomento deciso»). Non decido io quale ordine vale: vedi capitolo 11, punto C7.
 
 ## 02 Passo 1: argomento, punti guida, PDF lavagna, lezione frontale
 
@@ -97,17 +97,49 @@ Parole di Nicola (02/12/2026): «Quando avrò finito di spiegare, ti chiederò l
 7. **Prova da scrivere:** «dispensa consegnata alle HH:MM, versione, N pagine, controlli passati: leggibilità, PDF ragazzi»; «non provato: download».
 8. **NON fare:** consegnare prima della richiesta; frasi lunghe; esercizio «scrivi» senza esempio (#328); soluzioni nel file degli allievi; riferimenti a colori o foto senza la voce scritta (#428).
 
-## 05 Passi dal 4: DA DETTAGLIARE con Nicola
+## 05 Passo 4: il kit Classroom
 
-Nicola ha nominato, dopo la dispensa: un eventuale file integrativo (esercizi) e, alla fine, un Google Moduli (quiz). Il kit Classroom compare già nei messaggi di Nicola. Il COME di questi passi non l'ha ancora descritto: qui NON si inventa. Sotto, solo i fatti già dati da Nicola o già scritti nei documenti, per non perderli.
+Parole di Nicola (02/12/2026): «Punto 3, quello che si chiama il kit di Classroom. Mi devi dare un kit Classroom composto dal titolo da mettere su Classroom, tutto il testo nelle lingue richieste (1INF 3 lingue, 2INF solo italiano, 3INF anche il Bangla come secondo titolo, 4TI solo italiano), titolo, descrizione di cosa viene fatto, eventuali link con informazioni aggiuntive, e io caricherò anche il PDF della dispensa che mi hai dato. E questa è la fase, finisce così.»
 
-1. **File integrativo (esercizi):** esercizi per gli allievi SENZA soluzioni; soluzioni in file SOLO DOCENTE (REGOLE-NOSTRE 2.3). Il resto: da dettagliare.
-2. **Quiz su Moduli.** Regole date da Nicola il 02/12/2026: tutte le crocette con almeno 2 risposte valide; almeno il 25% di domande aperte; punteggio di oggi 30% calcoli + 40% spiegazione del procedimento + 30% crocette (se valga sempre: DA CONFERMARE nel passo 4); niente vero/falso salvo eccezione dichiarata. Strumento: dal repository pubblico `python3 strumenti/crea_quiz_fabbrica.py SPEC.json --commit --push` (`--dry-run` per provare); il motore crea il Moduli in 1-5 minuti; il link si legge dopo 2 minuti con `leggi_fabbrica.sh` (`INFO-PIU-USATE-v1.16.md` nel riservato, `report/`, sezioni 9 e 12). Mai «non posso creare il Moduli» (#375). Prima di dire «quiz pronto» con domande aperte: `python3 strumenti/controlla_quiz_dispensa.py fabbrica/<quiz>.txt <dispensa>.md` (CHECKLIST 06.16). Esempio di oggi: quiz `quiz-1inf-0212-dimensione-velocita` (commit nel repository pubblico; contenuto non riletto per questa bozza).
-3. **Kit Classroom** (solo con «PUBB n» di Nicola): formato `GUIDA-MESSAGGI-AL-DOCENTE.md` 03sexies-03octies e 03nonies (cornice rossa, TITOLO e OGGETTO in riquadri, un solo PDF per risposta, turno pulito). Prima: `bash strumenti/prima_di_pubblicare.sh "<titolo>"`; titolo «G/M Ora N: argomento breve», senza scadenza; poi `python3 /home/user/corso-informatica-riservato/generatori/verifica_lezione.py <CLASSE>`; «pubblicato» solo con VERDE di meno di 15 minuti (R2, R7.2). Se non risulta PUBLISHED: prima riga «PUBB n NON riuscito: pubblica a mano» e il pacchetto.
-4. **Firma del registro** entro le 14:05, solo per le ore che `FIRME-REGISTRO-2026-27.md` non dà come firmate; «Altro» = presente (R5.1). Presenza e assenza sono dati pubblici come «Nome I.»; motivi e note solo nel riservato (R1.1).
-5. **Dopo la lezione:** `ARGOMENTI-SVOLTI-2026-27.md`, bacheca aggiornata (#444), dati dell'ora nel riservato (`INFO-PIU-USATE-v1.16.md` sezione 11), come da `CHECKLIST-LEZIONE.md` capitolo 04.
+1. **Contenuto del kit:** 1) TITOLO in un riquadro; 2) DESCRIZIONE di che cosa si fa, in un riquadro, nelle lingue della classe; 3) eventuali LINK con informazioni aggiuntive, un link per riquadro, con l'account scritto prima (PIAMARTA o PERSONALE, R4 3quater); 4) il PDF della dispensa, che Nicola carica lui: nel kit sta solo la scheda del file («DISPENSA ALLIEVI ORA N»).
+2. **Lingue per classe:** 1INF tre lingue (italiano, arabo, cinese); 2INF solo italiano (`strumenti/solo_italiano.py`); 4TI solo italiano; 3INF: vedi il conflitto C14 e la domanda 6: Nicola dice «anche il bangla come secondo titolo», R6 dice «una riga in bangla sotto ogni frase solo per l'allievo del PC 14». Non decido io.
+3. **Titolo:** «G/M Ora N: argomento breve» (R2.4.2), N = ora della giornata (1 = 8-9 ... 6 = 13-14); compito senza scadenza; solo il lavoro di quell'ora. Il titolo coincide con quello firmato sul registro dove si richiama (#442). Prima: `bash strumenti/prima_di_pubblicare.sh "<titolo>"`: se il post esiste già si modifica, non si crea un doppione.
+4. **Formato di consegna** (`GUIDA-MESSAGGI-AL-DOCENTE.md` 03nonies, con 03octies per «un solo kit»): cornice ROSSA; TITOLO e OGGETTO/DESCRIZIONE in riquadri da copiare; riga blu, «DISPENSA ALLIEVI ORA N», scheda con SendUserFile, riga blu; un solo kit e un solo PDF per risposta; **turno pulito**: nessun Bash, agente o git nello stesso turno (si fanno prima); se il turno non può essere pulito il kit non si manda e non si usano le cornici colorate. Frasi vietate nei testi per gli allievi: «chiama il prof», «chiedi al prof», «alza la mano per farti controllare».
+5. **Controlli prima dell'invio** (03octies «controllo prima di emettere»): l'ultima versione del PDF (`ls`); tre lingue se 1INF; nessuna frase vietata; nessun cognome nel pubblico; riferimenti a foto o colori con la voce scritta (#428); ogni link provato o scritto «non provato».
+6. **Pubblicazione:** Claude pubblica su Classroom SOLO con «PUBB n» di Nicola scritto in chat (R2). Se Nicola carica a mano, il kit è il pacchetto per il post a mano (R2.3). Con PUBB n: `python3 /home/user/corso-informatica-riservato/generatori/verifica_lezione.py <CLASSE>`, «pubblicato» solo con VERDE di meno di 15 minuti (R7.2).
+7. **Il quiz NON fa parte del kit.** Il kit si consegna PRIMA; il quiz arriva DOPO (passo 5), come modifica del post o post separato: quale dei due, DA CONFERMARE (domanda 7).
+8. **Prova da scrivere:** «kit consegnato alle HH:MM», «pubblicato» solo con VERDE; link «non provato» se non aperto.
+9. **NON fare:** due kit o due PDF nella stessa risposta; kit con Bash nello stesso turno; mettere il quiz nel kit; tradurre senza controllare le lingue della classe (#426: titoli 1INF solo in italiano).
 
-## 06 Cosa NON fare, in sintesi (errori già fatti)
+## 06 Passo 5: il quiz con la Fabbrica
+
+Parole di Nicola (02/12/2026): «Poi, intanto che loro inizieranno a lavorare, tu genererai i quiz. I quiz devi trovare sul sistema, probabilmente passando da fabbrica. Quando hai l'URL, mi dai l'URL, io vado a modificare il post su Classroom e aggiungo il quiz.»
+
+1. **Quando:** dopo il kit, mentre gli allievi lavorano. Il kit è già consegnato; il quiz è una modifica successiva.
+2. **Come si crea (Claude, da solo):** 1) scrivere la SPEC JSON (schema in testa a `strumenti/crea_quiz_fabbrica.py`); 2) dal repository pubblico `python3 strumenti/crea_quiz_fabbrica.py SPEC.json --dry-run` e poi `--commit --push`; 3) il motore della Fabbrica crea il Moduli; 4) nel riservato `bash strumenti/leggi_fabbrica.sh --nuovo <id>` con l'export del foglio Fabbrica: connettore Drive `download_file_content`, `fileId` 1EUUhdhJl7QG6CCcN-a2h1Nd6xkQiv1r1mk3QeUUi2r4, `exportMimeType` `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` (senza, si ottiene solo la scheda Indice); ripetere finché in Esiti, colonna D, c'è l'URL (codice 2 = non ancora creato). Riferimenti: `INFO-PIU-USATE-v1.16.md` nel riservato, `report/`, sezioni 9 e 12 (il brief indicava v1.2: C12); errore #375, mai «non posso creare il Moduli». Il connettore Drive lo usa solo la sessione principale: i subagenti non lo usano.
+3. **Tempi:** oggi (02/12) richiesta alle 9:35 e Moduli creato alle 9:37:29. Non si promettono tempi.
+4. **Regole del quiz (Nicola):** tutte le crocette con almeno 2 risposte valide; almeno il 25% di domande aperte; niente vero/falso salvo eccezione dichiarata; punteggio di oggi 30% calcoli + 40% spiegazione del procedimento + 30% crocette (se è lo standard: DA CONFERMARE, domanda 8). Lingue: oggi il quiz era solo italiano e la Fabbrica ha dato l'avviso R6; se il quiz va tradotto nelle lingue della classe: DA CONFERMARE (domanda 9). Prima di dire «quiz pronto» con aperte: `python3 strumenti/controlla_quiz_dispensa.py fabbrica/<quiz>.txt <dispensa>.md` (CHECKLIST 06.16).
+5. **Consegna a Nicola:** SOLO l'URL, in PRIMA riga, in una casella copiabile con «Account PIAMARTA» scritto prima (R4 3quater); un link per casella. Poi Nicola modifica il post su Classroom e aggiunge il quiz (azione sua). Claude non scrive su Classroom senza «PUBB n».
+6. **Prova da scrivere:** «Moduli creato alle HH:MM, letto da Esiti alle HH:MM»; «non provato: apertura del link dal PC di un allievo» se non provato.
+7. **NON fare:** dire «non posso creare il Moduli» (#375); dare più cose insieme all'URL; dare l'URL prima che sia in Esiti; promettere tempi; mettere il quiz nel post iniziale senza il via di Nicola (FRAMEWORK-QUIZ 11.5).
+
+## 07 Passo 6: correzione, voti, salvataggio, script per Classroom
+
+Parole di Nicola (02/12/2026): «Poi tu devi controllare i quiz e verificare i risultati, dare un voto, salvare i quiz e alla fine generare la casella di testo con lo script per mettere i voti su Classroom.»
+
+1. **Leggere i risultati** del Moduli dalla Fabbrica (schede Esiti e Risposte). Strumenti esistenti nel riservato `generatori/`, non provati per questo uso: `esiti_quiz_1inf_ora6.py`, `correggi_quiz_3inf.py`, `situazione_quiz.py`. Quale usare ora: da cercare e provare prima; se nessuno va bene lo si dice.
+2. **Controllare sul dato vero** (R9.2): confronto con la fonte; le aperte le corregge Claude secondo le regole di Nicola (30% calcoli, 40% procedimento, 30% crocette, se confermato); i conteggi con fonte e ora (R7.1). Le aperte con punti si contano a parte (#315).
+3. **Voto:** scala 40-80 con il conto scritto (R8.3). Regola di oggi: voto = 40 + 40 x punti/100. Se vale per tutte le lezioni: DA CONFERMARE (domanda 8). Il voto lo decide il docente (FRAMEWORK-LEZIONE 04.4); prima di dare i voti: lista in ordine alfabetico per cognome con TUTTI i presenti (#429); gli assenti non hanno voto.
+4. **Salvare i quiz** (risposte e voti) nel RISERVATO con COGNOME, mai nel pubblico (R1). Dove, con quale nome: `CHECKLIST-LEZIONE.md` 04.5 (`strumenti/archivia_prova.py`, COMPLETO prima di dire «archiviato») e `report/AAAA-MM-GG/`.
+5. **Script per i voti su Classroom:** in UN solo riquadro di codice, in FONDO al messaggio, i passi tutti prima (R4 3ter); Apps Script, account PIAMARTA. Modelli nel riservato: `report/2026-12-01/VOTI-A-CLASSROOM-1INF-ora2.gs` (imposta solo `draftGrade` e `assignedGrade`; non consegna, non restituisce; `DRY_RUN` true = prova; richiede il servizio Classroom API) e `generatori/test_voti_a_classroom.js` (prova locale). Nel brief il modello era indicato come `VOTI-A-CLASSROOM-1INF-1-12-v1.0.gs`: quel file non esiste, esiste la `.md` con quel nome (C12). Lo lancia Nicola (azione sua).
+6. **Non provato:** lo script del 01/12 non fu eseguito; il nome del corso e il titolo del compito nel modello sono «non provato su Classroom». Il nuovo script va scritto «non provato» finché Nicola non lo esegue in prova (`DRY_RUN`).
+7. **NON fare:** scrivere su Classroom (solo script lanciato da Nicola); dare due scale di voto (#439); lasciare fuori un presente (#429); mettere cognomi nel pubblico; dire «voti inseriti» senza prova (R7).
+
+## 08 Passi ancora da dettagliare
+
+Solo il file integrativo (esercizi): esercizi per gli allievi SENZA soluzioni; soluzioni in file SOLO DOCENTE (REGOLE-NOSTRE 2.3). Dove si colloca nella sequenza: DA CONFERMARE (domanda 10). Firma del registro entro le 14:05 (R5.1); dopo la lezione `ARGOMENTI-SVOLTI-2026-27.md` e bacheca (#444).
+
+## 09 Cosa NON fare, in sintesi (errori già fatti)
 
 | Errore | Numero |
 |---|---|
@@ -123,7 +155,7 @@ Nicola ha nominato, dopo la dispensa: un eventuale file integrativo (esercizi) e
 | Voti: due scale invece del voto chiesto | #439 |
 | Dispensa con esercizi «scrivi» senza esempio | #328 |
 
-## 07 Spunta (vale per ogni lezione, da usare con `CHECKLIST-LEZIONE.md`)
+## 10 Spunta (vale per ogni lezione, da usare con `CHECKLIST-LEZIONE.md`)
 
 | N. | Cosa | Chi | Fatto |
 |---|---|---|---|
@@ -133,10 +165,11 @@ Nicola ha nominato, dopo la dispensa: un eventuale file integrativo (esercizi) e
 | 4 | Foto verificate, in serie, numeri ricalcolati | Claude | [ ] |
 | 5 | Dispensa in bozza, consegnata solo dopo la richiesta | Claude | [ ] |
 | 6 | Controlli leggibilità e PDF passati | Claude | [ ] |
-| 7 | Passi dal 4: dettagliati con Nicola | Nicola, Claude | [ ] |
-| 8 | Bacheca aggiornata; firme entro le 14:05 | Claude, Nicola | [ ] |
+| 7 | Kit Classroom consegnato (turno pulito, lingue giuste), poi quiz: solo l'URL a Nicola | Claude | [ ] |
+| 8 | Quiz corretto, voti con il conto, salvati nel riservato, script voti in un riquadro | Claude | [ ] |
+| 9 | Bacheca aggiornata; firme entro le 14:05 | Claude, Nicola | [ ] |
 
-## 08 Conflitti trovati tra i documenti (NON risolti)
+## 11 Conflitti trovati tra i documenti (NON risolti)
 
 Ogni punto: dove dicono cose diverse. Decide Nicola.
 
@@ -151,9 +184,13 @@ Ogni punto: dove dicono cose diverse. Decide Nicola.
 9. **C9, formato dei messaggi con file.** `GUIDA-MESSAGGI-AL-DOCENTE.md:153-163` (03sexies: «niente altro testo») e `:177-182` (03octies: due kit, rosso e verde) contro `:198-208` (03nonies, che le sostituisce «dove in conflitto»); `:208` dice che i controlli automatici non sono ancora allineati. Quale riga valga punto per punto non è chiaro.
 10. **C10, parola «lavagna».** `FRAMEWORK-LAVAGNA.md` indica la pagina con disegni che fanno gli ALLIEVI; il «PDF lavagna» (passo 1, #438) è un documento per Nicola. Servono due nomi diversi.
 11. **C11, prove per quadrimestre.** `FRAMEWORK-LEZIONE.md:79` («3-4, il minimo è 2») contro `CLAUDE.md` R5.5 («almeno 3»).
-12. **C12, versione del documento della Fabbrica.** Nel brief era `INFO-PIU-USATE-v1.2.md`; l'ultima è `INFO-PIU-USATE-v1.16.md` (riservato, `report/`, sezione 9 a riga 151).
+12. **C12, nomi dei file citati nel brief.** Nel brief era `INFO-PIU-USATE-v1.2.md`; l'ultima è `INFO-PIU-USATE-v1.16.md` (riservato, `report/`, sezione 9 a riga 151). Inoltre il modello dei voti era indicato come `VOTI-A-CLASSROOM-1INF-1-12-v1.0.gs`: esiste `VOTI-A-CLASSROOM-1INF-ora2.gs` (e la `.md` v1.0).
+13. **C13, due numerazioni della scaletta.** Scaletta a 6 passi di Nicola (tematiche, frontale, foto, dispensa, integrativo, Moduli) contro i suoi «punto 1/2/3» (PDF lavagna e frontale; foto e dispensa; kit Classroom), con quiz e correzione descritti dopo il «punto 3» che «finisce così». Riportate entrambe nel capitolo 01; non scelgo.
+14. **C14, bangla per la 3INF.** Versione A, `CLAUDE.md` R6 (tabella): «italiano, più una riga in bangla sotto ogni frase solo per l'allievo del PC 14» (stessa cosa in `CHECKLIST-LEZIONE.md:14` e `FRAMEWORK-QUIZ.md` capitolo 05 punto 5). Versione B, Nicola 02/12: «3INF anche il Bangla come secondo titolo». Non risolto: domanda 6.
 
-## 09 DA CONFERMARE (domande a risposta breve per Nicola, solo passo 1-3)
+## 12 DA CONFERMARE (domande a risposta breve per Nicola)
+
+Passo 1-3:
 
 1. **Quanti disegni** deve avere il PDF lavagna? (uno per punto guida? un massimo?)
 2. Se non dai punti guida, va bene che li proponga io dall'Allegato A, marcati «proposti da Claude, da confermare»?
@@ -161,12 +198,20 @@ Ogni punto: dove dicono cose diverse. Decide Nicola.
 4. **Come ti mando le foto** e dove le salvo? (nel riservato in `foto-lezioni/`, oppure altrove)
 5. La dispensa per gli allievi della 1INF deve avere anche arabo e cinese, o solo italiano?
 
-Altre voci già marcate nel testo: immagini del PDF lavagna disegnate da noi come in `FRAMEWORK-LAVAGNA.md` (capitolo 02 punto 3.6); validità sempre del punteggio 30/40/30 (passo 4); ordine della scaletta (C7).
+Passo 4-6:
 
-## 10 Non provato
+6. **Bangla 3INF:** va anche nel titolo e in tutto il testo (per tutta la classe), oppure solo una riga sotto ogni frase per il PC 14 come in R6?
+7. Il quiz si aggiunge **modificando il post del kit** (come hai detto) oppure è un post separato?
+8. Il punteggio 30% calcoli + 40% procedimento + 30% crocette e il voto = 40 + 40 x punti/100 valgono per **tutte** le lezioni, o solo per oggi?
+9. Il quiz va **tradotto** nelle lingue della classe (1INF tre lingue), o resta in italiano?
+10. Dove va il **file integrativo** (esercizi) nella sequenza, e si fa sempre?
 
-Nessuno strumento citato è stato eseguito per scrivere questa bozza. Non riletti: `MODUS-OPERANDI.md`, `GUIDA-STRUMENTI-E-FILE.md`, `REGOLE-COSTRUZIONE-TEORIA.md`, `PROSSIME-LEZIONI.md`; di `METODOLOGIA-CORSO.md` e `REGOLE-NOSTRE-CLAUDE-NICOLA.md` solo i capitoli citati. Il PDF di questo file non esiste ancora (R11.2: MD + PDF quando la bozza diventa versione).
+Altre voci già marcate nel testo: immagini del PDF lavagna disegnate da noi come in `FRAMEWORK-LAVAGNA.md` (capitolo 03 punto 3.6); ordine della scaletta (C7, C13); dove si salvano i quiz corretti.
 
-## 11 Registro delle versioni
+## 13 Non provato
 
-1. **v0.1 BOZZA (02/12/2026):** prima bozza, dalla scaletta e dai passi 1-3 dati da Nicola il 02/12/2026; passi dal 4 da dettagliare.
+Nessuno strumento citato è stato eseguito per scrivere questa bozza. Non letti per intero: `leggi_fabbrica.sh`, `crea_quiz_fabbrica.py`, `esiti_quiz_1inf_ora6.py`, `correggi_quiz_3inf.py`, lo script `.gs` oltre l'intestazione e `test_voti_a_classroom.js` (esistenza verificata, contenuto no). Lo script del 01/12 non fu eseguito. Non riletti: `MODUS-OPERANDI.md`, `GUIDA-STRUMENTI-E-FILE.md`, `REGOLE-COSTRUZIONE-TEORIA.md`, `PROSSIME-LEZIONI.md`; di `METODOLOGIA-CORSO.md` e `REGOLE-NOSTRE-CLAUDE-NICOLA.md` solo i capitoli citati. Il PDF di questo file non esiste ancora (R11.2: MD + PDF quando la bozza diventa versione).
+
+## 14 Registro delle versioni
+
+1. **v0.1 BOZZA (02/12/2026):** prima bozza, dalla scaletta e dai passi 1-6 dati da Nicola il 02/12/2026 (PDF lavagna e frontale, foto e dispensa, kit Classroom, quiz con la Fabbrica, correzione e voti); file integrativo da dettagliare.
