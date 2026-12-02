@@ -288,6 +288,11 @@
    "id": "quiz-1inf-0112-bit-rubinetto",
    "file": "quiz-1inf-0112-bit-rubinetto.txt",
    "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-0212-dimensione-velocita",
+   "file": "quiz-1inf-0212-dimensione-velocita.txt",
+   "tipologia_lezione": "quiz"
   }
  ],
  "cruscotto": {
