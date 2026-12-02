@@ -1197,6 +1197,35 @@ def controllo_regole_messaggio(testo, data):
         return []
 
 
+def _kit_chiusura_valida(testo, data):
+    """True solo se `testo` è la chiusura di un kit Classroom completo (03nonies). Mai eccezioni."""
+    try:
+        nv = [r for r in testo.splitlines() if r.strip()]
+        # chiusura: prima riga 🟦 (chiude il file), poi note senza altro blu/verde, ultima riga 🟥 unica
+        if len(nv) < 2 or not _riga_di("🟦", nv[0]) or not _riga_di("🟥", nv[-1]):
+            return False
+        if sum(1 for r in nv if _riga_di("🟦", r)) != 1 or sum(1 for r in nv if _riga_di("🟥", r)) != 1 \
+                or any(_riga_di("🟩", r) for r in nv):
+            return False
+        tr = data.get("transcript_path")
+        if not tr or not os.path.exists(tr):
+            return False
+        ev, _ = eventi_ultimo_turno(tr)
+        ev = _allinea_finale(ev, testo)
+        if len(ev) < 3 or ev[-1][0] != "text" or ev[-2][0] != "tool" or ev[-2][1] != "SendUserFile" or ev[-3][0] != "text":
+            return False
+        ap = [r for r in ev[-3][1].splitlines() if r.strip()]
+        if len(ap) < 6 or not _riga_di("🟥", ap[0]) or sum(1 for r in ap if _riga_di("🟥", r)) != 1:
+            return False
+        if sum(1 for r in ap if _riga_di("🟦", r)) != 1 or not _riga_di("🟦", ap[-2]) \
+                or not re.match(r"^[\s*_>#\-]*📄", ap[-1]):
+            return False
+        corpo = "\n".join(ap[1:-2])
+        return "TITOLO" in corpo and "OGGETTO" in corpo and corpo.count("```") >= 4
+    except Exception:
+        return False
+
+
 def controllo_regole_py(testo, data):
     """01/12/2026 (ordine del docente): chiama strumenti/controllo_regole.py sul testo dell'ultima risposta, SOLO per i messaggi
     diretti al docente (stessa logica di controllo_regole_messaggio: niente agent_id, che main() già scarta, e un messaggio nuovo
@@ -1220,7 +1249,15 @@ def controllo_regole_py(testo, data):
     righe = testo.splitlines()
     ha_cornice = re.search(r"[🟩🟦🟥]{3}", testo) is not None
     blocchi, avvisi = [], []
+    # Chiusura di un kit Classroom (GUIDA-MESSAGGI 03nonies, Nicola 1/12 ~11:35): schema intero 🟥 / titolo e oggetto in riquadri /
+    # 🟦 / «📄 NOME ⬇️» / FILE / 🟦 / note / 🟥. SendUserFile spezza il messaggio: qui si guarda il messaggio di chiusura E il testo
+    # di apertura dello stesso turno (subito prima del file, letto dalla trascrizione). LIMITAZIONE dichiarata: se la trascrizione
+    # non si legge o l'apertura non è subito prima del file, l'eccezione NON scatta e il controllo resta rigido (rosso).
+    chiusura_kit = _kit_chiusura_valida(testo, data)
     for v in viol:
+        if chiusura_kit and v["tipo"] == "CORNICE" and v["regola"] in ("rosso", "blu") and (
+                v["estratto"].startswith("cornice rossa non chiusa") or v["estratto"].startswith("riga 🟦 senza la riga")):
+            continue
         n = v["riga"] if isinstance(v["riga"], int) else 0
         riga = righe[n - 1] if 0 < n <= len(righe) else ""
         etichetta = "controllo_regole.py [%s] riga %s: %s" % (v["tipo"], v["riga"], v["estratto"])

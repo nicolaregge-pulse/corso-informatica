@@ -188,6 +188,16 @@ trascrizione([("dammi", [BASH(), T_(CLASSROOM), SUF(), T_(CHIUSURA)])])
 caso("main: kit in turno sporco blocca", "turno sporco" in main_con({"last_assistant_message": CHIUSURA, "transcript_path": tr}), True)
 trascrizione([("dammi", [T_(CLASSROOM), SUF(), T_(CHIUSURA)])])
 caso("main: kit giusto non blocca", "block" in main_con({"last_assistant_message": CHIUSURA, "transcript_path": tr}), False)
+# 02/12/2026 (ordine Gestore, schema Nicola 1/12 ~11:35): l'eccezione «chiusura kit» di controllo_regole_py vale SOLO per lo schema intero.
+def _cornice_rotta(chiusura, blocchi):
+    trascrizione([("dammi", blocchi)])
+    return "CORNICE" in main_con({"last_assistant_message": chiusura, "transcript_path": tr})
+caso("schema 1/12 positivo: kit completo con una nota prima del 🟥 finale non blocca", _cornice_rotta(BLU + "\nNota breve.\n" + ROSSO, [T_(CLASSROOM), SUF(), T_(BLU + "\nNota breve.\n" + ROSSO)]), False)
+caso("schema 1/12 NEGATIVO: testo dentro il blu di chiusura resta ROSSO", _cornice_rotta(BLU + "\nTesto tra i blu\n" + BLU + "\n" + ROSSO, [T_(CLASSROOM), SUF(), T_(BLU + "\nTesto tra i blu\n" + BLU + "\n" + ROSSO)]), True)
+caso("schema 1/12 NEGATIVO: 🟥 finale senza apertura rossa nel testo prima del file resta ROSSO", _cornice_rotta(CHIUSURA, [T_("Ecco.\n" + BLU + "\n📄 DOC ⬇️"), SUF(), T_(CHIUSURA)]), True)
+caso("schema 1/12 NEGATIVO: apertura rossa senza TITOLO e OGGETTO in riquadri resta ROSSO", _cornice_rotta(CHIUSURA, [T_(ROSSO + "\nSolo testo.\n" + BLU + "\n📄 DOC ⬇️"), SUF(), T_(CHIUSURA)]), True)
+caso("schema 1/12 NEGATIVO: nessun file mandato prima della chiusura resta ROSSO", _cornice_rotta(CHIUSURA, [T_(CLASSROOM), T_(CHIUSURA)]), True)
+caso("schema 1/12 NEGATIVO: trascrizione illeggibile, l'eccezione non scatta (limitazione dichiarata)", "CORNICE" in main_con({"last_assistant_message": CHIUSURA, "transcript_path": T + "/non-esiste.jsonl"}), True)
 trascrizione([("dammi", [T_("Ecco.\n" + BLU + "\n📄 DOC ⬇️"), SUF(), T_(BLU)])], extra=[
     {"type": "assistant", "isSidechain": True, "uuid": "s1", "message": {"content": [{"type": "tool_use", "id": "z", "name": "SendUserFile", "input": {"files": ["/x/y.pdf"]}}]}}])
 caso("main: il lavoro dei sottoagenti (isSidechain) non conta", "block" in main_con({"last_assistant_message": BLU, "transcript_path": tr}), False)

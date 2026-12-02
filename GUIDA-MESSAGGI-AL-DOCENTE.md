@@ -1,6 +1,6 @@
 # 00 Guida ai messaggi per il docente
 
-**Versione 1.7** — 30/11/2026 (03bis punto 5 e 03ter: ordine esatto dopo il documento, errore #423; prima: 1.6 del 30/11/2026, 1.5 del 12/11/2026, 1.4, 1.3, 1.2, 1.1 del 06/11/2026) — documento interno del docente e di Claude (nessun nome di allievi)
+**Versione 1.8** — 02/12/2026 (nuova sezione 03nonies, schema fisso dei messaggi con file, Nicola 1/12 ~11:35, task #007; la v1.7 è intera in `archivio/GUIDA-MESSAGGI-AL-DOCENTE-v1.7.md`; prima: 1.7 del 30/11/2026: 03bis punto 5 e 03ter: ordine esatto dopo il documento, errore #423; prima: 1.6 del 30/11/2026, 1.5 del 12/11/2026, 1.4, 1.3, 1.2, 1.1 del 06/11/2026) — documento interno del docente e di Claude (nessun nome di allievi)
 
 Dettaglio della regola R4 di `CLAUDE.md` (messaggi al docente). La regola breve sta lì; qui c'è il testo completo da cui nasce.
 
@@ -117,15 +117,15 @@ Il docente ha detto «PERFETTO» a questo formato. Dettaglio di R4 (R4.2, 3bis, 
 2. **Rosso** (🟥): solo le pubblicazioni su Classroom (titolo, oggetto, testo da incollare, registro).
 3. **Blu** (🟦): solo i documenti (PDF e altri file mandati con SendUserFile: il file va subito sotto la riga della cornice).
 4. La prima riga di ogni messaggio resta la cosa bloccante, da sola; la cornice viene dopo.
-5. **Ordine esatto con un documento (30/11/2026, errore #423):** [testo normale in cornice verde, se serve] / riga 🟦 e riga «📄 NOME DEL DOCUMENTO ⬇️» / SendUserFile / riga 🟦 (chiude il documento: è la PRIMA riga del messaggio dopo il file) / poi, se serve un commento, una cornice VERDE 🟩 (riga 🟩, testo, riga 🟩). Il testo non sta MAI tra due righe 🟦 e un messaggio dopo il file non finisce MAI con una riga 🟦: il blu incornicia solo il file. Controllo: `controllo-messaggio.py` errore A2. Eccezione: kit Classroom (🟥), dopo il file 🟦 e poi le righe rosse (03sexies).
+5. **Ordine esatto con un documento (30/11/2026, errore #423):** [testo normale in cornice verde, se serve] / riga 🟦 e riga «📄 NOME DEL DOCUMENTO ⬇️» / SendUserFile / riga 🟦 (chiude il documento: è la PRIMA riga del messaggio dopo il file) / poi, se serve un commento, una cornice VERDE 🟩 (riga 🟩, testo, riga 🟩). Il testo non sta MAI tra due righe 🟦 e un messaggio dopo il file non finisce MAI con una riga 🟦: il blu incornicia solo il file. Controllo: `controllo-messaggio.py` errore A2. Eccezione: kit Classroom (🟥), dopo il file 🟦 e poi le righe rosse (03sexies). **[sostituito da 1/12: vedi 03nonies]**
    Esempio dopo il file: riga 🟦 / riga 🟩 / «La tabella dei voti è il PDF qui sopra.» / riga 🟩.
 
 ## 03ter Il PDF si manda SEMPRE come scheda da scaricare (decisione del docente, 12/11/2026)
 
 1. Ogni volta che nel messaggio c'è un PDF o un altro file per il docente, la **scheda del file va mandata con SendUserFile in quel messaggio**, anche se il file era già stato mandato prima. Scrivere solo il nome del file in un riquadro blu NON basta: il docente non lo trova («mettilo nelle note, MAI PIÙ»).
 2. Questo vale più della vecchia regola «non rimandare lo stesso file» (errore #273): un doppione «(1)» costa meno di un file che non si trova. Se il file non è cambiato si rimanda con lo stesso nome.
-3. **Schema esatto del pacchetto Classroom (approvato dal docente il 11/11, riconfermato il 12/11):** un solo messaggio. Prima riga: la cosa bloccante. Poi riga di quadratini rossi; titolo, oggetto e registro, ciascuno in un riquadro di codice; riga di quadratini **blu** e «📄 FILE DA ALLEGARE: la dispensa è qui sotto ⬇️»; **la scheda del PDF mandata con SendUserFile**; riga di quadratini **blu** (il blu sta SOLO intorno al file); poi nel rosso il quiz o altre note brevi; riga di quadratini rossi; riga «Non provato:». Il blu non si usa per testo, solo per incorniciare il file.
-4. Se il docente ha un PDF solo per sé (dispensa frontale), la sua scheda sta in un riquadro blu a parte, con il file mandato subito prima.
+3. **Schema esatto del pacchetto Classroom (approvato dal docente il 11/11, riconfermato il 12/11):** un solo messaggio. Prima riga: la cosa bloccante. Poi riga di quadratini rossi; titolo, oggetto e registro, ciascuno in un riquadro di codice; riga di quadratini **blu** e «📄 FILE DA ALLEGARE: la dispensa è qui sotto ⬇️»; **la scheda del PDF mandata con SendUserFile**; riga di quadratini **blu** (il blu sta SOLO intorno al file); poi nel rosso il quiz o altre note brevi; riga di quadratini rossi; riga «Non provato:». Il blu non si usa per testo, solo per incorniciare il file. **[sostituito da 1/12: vedi 03nonies]**
+4. Se il docente ha un PDF solo per sé (dispensa frontale), la sua scheda sta in un riquadro blu a parte, con il file mandato subito prima. **[sostituito da 1/12: vedi 03nonies]**
 
 ## 03quater L'ORDINE di ogni ora (decisione del docente, 11/11 e 12/11/2026)
 
@@ -150,7 +150,7 @@ Fuori dalla cornice (sotto): registro, quiz, «Non provato». Il testo prima e d
 
 ## 03sexies STANDARD UNICO del pacchetto Classroom (approvato dal docente il 12/11/2026, «solo questo è accettabile»)
 
-Sostituisce 03ter e 03quinquies per il pacchetto Classroom. Un'ora per messaggio, in questo ordine, e NIENTE altro:
+**[in conflitto sul punto «niente altro» e sulla struttura: sostituito da 1/12, vedi 03nonies; le righe sotto restano come storia]** Sostituisce 03ter e 03quinquies per il pacchetto Classroom. Un'ora per messaggio, in questo ordine, e NIENTE altro:
 
 1. riga di quadratini rossi 🟥;
 2. **TITOLO** in un riquadro di codice;
@@ -195,6 +195,18 @@ Dopo i quattro pezzi, il controllo delle consegne.
 
 Il titolo per il registro resta all'inizio dell'ora, a parte. Poi il controllo delle consegne.
 
+## 03nonies SCHEMA FISSO MESSAGGI CON FILE (Nicola 1/12 ~11:35)
+
+Fonte: Nicola 1/12 ~11:35, riportata dal Gestore (altra chat), ordine del 02/12/2026 (task #007). Testo verbatim.
+
+**KIT CLASSROOM:** stessa struttura ma ROSSA: riga 🟥 / titolo e oggetto in riquadri da copiare / riga 🟦 / «📄 NOME ⬇️» / FILE / riga 🟦 / eventuali note / riga 🟥. Rosso fuori, blu solo intorno al file.
+
+**Messaggio NORMALE con file:** UN solo messaggio, riga 🟩 / testo / riga 🟦 / «📄 NOME ⬇️» / FILE / riga 🟦 / riga 🟩 (verde che apre, blu dentro con il file, blu e verde che chiudono). Cornici come parentesi: aperte e chiuse, mai dispari; mai messaggi a metà.
+
+**REGOLA BLU 1/12 ~11:45: IL BLU RACCHIUDE EVENTUALE FILE, SEMPRE E SOLO FILE PER IL BLU; se non c'è un file, non c'è blu.**
+
+Questo sostituisce 03bis punto 5, 03ter punti 3-4 e 03sexies dove in conflitto. Le righe vecchie non sono cancellate: sono marcate «sostituito da 1/12». I controlli automatici (`controllo-messaggio.py` A2, `controllo_regole.py` CORNICE) non sono ancora allineati a questo schema: stato in `REGISTRO-ERRORI-CLAUDE.md`.
+
 ## 04 Registro delle versioni
 
 3. v1.2 (11/11/2026): nuova sezione 03, formato dei messaggi in classe (riquadro rosso, riquadro blu, pacchetto Classroom), decisione del docente.
@@ -217,3 +229,4 @@ Il titolo per il registro resta all'inizio dell'ora, a parte. Poi il controllo d
 18. v1.17 (12/11/2026): 03octies, lista di controllo prima di emettere un kit; un solo kit per risposta; modello confermato il 12/11 (kit Classroom 6a ora 1INF).
 19. v1.18 (12/11/2026): 03octies, vietato «chiama il prof» nei testi per i ragazzi; errore #312.
 20. v1.7 (30/11/2026): 03bis punto 5 e 03ter, ordine esatto con un documento: dopo il file 🟦, poi il testo in cornice 🟩, mai tra due righe blu; errore #423.
+21. v1.8 (02/12/2026): nuova sezione 03nonies, schema fisso dei messaggi con file e regola blu (Nicola 1/12 ~11:35 e ~11:45, riportate dal Gestore, task #007); marcate «sostituito da 1/12» le righe di 03bis punto 5, 03ter punti 3-4, 03sexies. Nessuna riga cancellata; v1.7 in archivio.

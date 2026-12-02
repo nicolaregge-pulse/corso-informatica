@@ -9,6 +9,7 @@ Stampa «N/N» e i casi sbagliati.
 """
 import importlib.util
 import json
+import re
 import os
 import sys
 
@@ -90,7 +91,20 @@ if os.path.exists(tr):
             ko30 += ("A" in err or "A2" in err)
         elif giorno == "2026-11-30" and docs:
             reali30 += 1
-            caso("trascrizione vera 30/11: invio con SendUserFile segnalato A2", "A2" in err, True)
+            # 02/12/2026: la trascrizione è cresciuta; dopo l'introduzione di A2 (30/11 sera) i turni del 30/11 con file sono
+            # anche CORRETTI (🟦, poi cornice 🟩 chiusa). Atteso: A2 se e solo se il testo dopo il file NON è nello schema.
+            # Oracolo indipendente dal controllo: righe del testo subito dopo ogni file.
+            sbagliato = False
+            for k, x in enumerate(ev):
+                if x[0] == "tool" and x[1] == "SendUserFile" and cm.documenti_del_comando(x[2]):
+                    y = ev[k + 1] if k + 1 < len(ev) else None
+                    rr = [q for q in (y[1].splitlines() if y and y[0] == "text" else []) if q.strip()]
+                    if not rr or not re.match(r"^\s*(?:🟦\s*){3,}$", rr[0]):
+                        continue  # niente testo o manca il 🟦: lo dice l'errore A, non A2
+                    resto = rr[1:]
+                    if resto and not (len(resto) >= 3 and re.match(r"^\s*(?:🟩\s*){3,}$", resto[0]) and re.match(r"^\s*(?:🟩\s*){3,}$", resto[-1])):
+                        sbagliato = True
+            caso("trascrizione vera 30/11: A2 se e solo se il testo dopo il file e' fuori schema (atteso %s)" % sbagliato, "A2" in err, sbagliato)
     caso("trascrizione vera: turni con kit rosso del 20/11 esaminati (n>0)", rossi20 > 0, True)
     caso("trascrizione vera: 0 falsi allarmi A2 su %d turni con kit rossi del 20/11" % rossi20, ko20, 0)
     caso("trascrizione vera: 0 falsi allarmi A/A2 su %d turni del 30/11 senza file" % senza30, ko30, 0)
