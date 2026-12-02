@@ -1,6 +1,232 @@
 # Prossime lezioni
 
-**Versione 3.0** — 30/11/2026, sera, dopo le 18:00 (v3.0: martedì 1 dicembre con tre proposte per la prima e per la quarta informatica, orario di tutta la settimana dal registro, tre proposte per ogni ora nota dal 1 al 4 dicembre; prima: 2.9, 30/11/2026, sera; 2.8, 30/11/2026; 2.7, 29/11/2026, sera)
+**Versione 4.0** — 02/12/2026 (v4.0: piano per LEZIONI numerate da oggi a metà febbraio 2027 per la prima, la seconda e la quarta informatica, e capitolo «Come prepariamo le lezioni in anticipo»; sotto, intero e invariato, il contenuto della v3.0 del 30/11/2026; la v3.0 è copiata in `archivio/PROSSIME-LEZIONI-v3.0.md`). Pubblico, senza nomi di allievi, senza indirizzi IP e senza nomi dei computer della scuola.
+
+## Piano per lezioni da oggi a metà febbraio 2027 (provvisorio)
+
+Richiesta di Nicola del 2 dicembre 2026: un calendario provvisorio in cui contano le LEZIONI, non i giorni, per vedere che cosa fare fino a metà febbraio. Una lezione è un'ora di registro. L1, L2, L3 sono i numeri progressivi di ogni classe. La colonna «Data indicativa» serve solo a ordinare le lezioni: è confermata solo per il 2, il 3 e il 4 dicembre (registro DIDAweb, `orario/settimana-2026-11-30.md` versione 1.1); per tutte le altre date l'orario NON È PROVATO ed è la settimana tipo del 30 novembre ripetuta.
+
+Tutti gli argomenti sono PREVISTI, cioè provvisori: diventano effettivi solo dopo la lezione frontale e le foto della lavagna. Nulla è sviluppato e nulla è pubblicato su Classroom. Voci dell'Allegato A: file `programmi-ufficiali/2026-27/ARCHIVIO-VOCI-PROGRAMMA-v1.0.md`, «r.» è il numero di riga; dopo il 30 ottobre si può solo togliere, mai aggiungere, e dove manca la voce esatta si scrive la più vicina. Parte: 1 = installazione sui PC guasti (lettura DA CONFERMARE), 2 = componenti hardware sui PC guasti, 3 = installazione del sistema operativo e strumenti di amministrazione. Consegna: DQ = dispensa e quiz su Moduli; DOC = compito con Google Documenti (da confermare). Le ore di Sicurezza professionale non sono pianificate: i titoli li mette la direzione e l'orario non è noto.
+
+### Prima informatica: 87 lezioni pianificate, di cui 11 libere e 7 con orario confermato
+
+La prima informatica ha 87 lezioni pianificate fino al 15 febbraio 2027. Di queste 11 restano libere per recuperi, verifiche e imprevisti. L'orario è provato solo per 7 lezioni; per le altre 80 l'orario non è provato.
+
+| L | Data indicativa | Fascia | Argomento PREVISTO | Parte | Voce Allegato A | Consegna | Orario |
+|---|---|---|---|---|---|---|---|
+| L1 | 02/12 | 8-9 | Lazarus: dimensione dei file e velocità di trasmissione (lezione di oggi, scelta di Nicola, fuori dal progetto) | - | da leggere dal registro firmato | - | confermato dal registro |
+| L2 | 02/12 | 9-10 | Lazarus: dimensione dei file e velocità di trasmissione (lezione di oggi, scelta di Nicola, fuori dal progetto) | - | da leggere dal registro firmato | - | confermato dal registro |
+| L3 | 03/12 | 12-13 | Gli indirizzi della rete: IP, maschera, gateway, DNS (teoria, prima lezione per reperire gli IP) | 3 | S1-C16-I-001 r.254 | DQ | confermato dal registro |
+| L4 | 03/12 | 13-14 | La scheda d'identità del PC: nome, postazione, indirizzo | 3 | S1-C16-I-001 r.254 | DQ | confermato dal registro |
+| L5 | 04/12 | 11-12 | La scheda IP del mio PC: ipconfig | 3 | S1-C16-I-001 r.254 | DQ | confermato dal registro |
+| L6 | 04/12 | 12-13 | Il preventivo di un PC nel foglio di calcolo | - (collegata) | S1-C13-I-008 r.202 (la voce esatta di Impresa simulata è da confermare) | DOC | confermato dal registro |
+| L7 | 04/12 | 13-14 | La scheda di intervento e il preventivo di riparazione del PC guasto | 1+2 | S1-C13-I-008 r.202 | DOC | confermato dal registro |
+| L8 | 09/12 | 8-9 | Il PC guasto: sicurezza al banco e riconoscere le parti | 1 | S1-C13-I-009 r.203 | DQ | orario non provato |
+| L9 | 09/12 | 9-10 | Smontare con ordine: case, viti nella vaschetta, cavi (1.1) | 1 | S1-C13-I-009 r.203 | DOC | orario non provato |
+| L10 | 10/12 | 12-13 | Le parti del PC e a che cosa servono (modello di Von Neumann) | 1 | S1-C13-I-006 r.200 | DQ | orario non provato |
+| L11 | 10/12 | 13-14 | RAM, disco, alimentatore, scheda madre: schede e quiz | 1 | S1-C13-I-006 r.200 | DQ | orario non provato |
+| L12 | 11/12 | 11-12 | Scheda madre e alimentatore: rimontaggio (1.2, 1.3) | 1 | S1-C13-I-009 r.203 | DOC | orario non provato |
+| L13 | 11/12 | 12-13 | L'offerta al cliente: presentazione | - | S1-C13-I-008 r.202 | DOC | orario non provato |
+| L14 | 11/12 | 13-14 | Logo e locandina con Canva | - | voce da confermare | DOC | orario non provato |
+| L15 | 14/12 | 8-9 | Sicurezza al banco: scarica statica, spina, attrezzi | 1 | S1-C13-I-009 r.203 | DQ | orario non provato |
+| L16 | 14/12 | 9-10 | Raffreddamento e pasta termica (teoria) | 2 | S1-C13-I-009 r.203 | DQ | orario non provato |
+| L17 | 15/12 | 8-9 | Cablaggio: 24 pin, 4+4 pin, SATA (3.1) | 1 | S1-C13-I-009 r.203 | DOC | orario non provato |
+| L18 | 15/12 | 9-10 | Pannello frontale e chiusura (3.2) | 1 | S1-C13-I-009 r.203 | DOC | orario non provato |
+| L19 | 16/12 | 8-9 | LIBERA: recuperi, verifica o imprevisti | - | - | - | orario non provato |
+| L20 | 16/12 | 9-10 | RAM sul PC guasto (2.2) | 2 | S1-C13-I-009 r.203 | DOC | orario non provato |
+| L21 | 17/12 | 12-13 | LIBERA: recuperi, verifica o imprevisti | - | - | - | orario non provato |
+| L22 | 17/12 | 13-14 | Cavi e connettori: 24 pin, SATA, pannello frontale | 1 | S1-C13-I-009 r.203 | DQ | orario non provato |
+| L23 | 18/12 | 11-12 | Pasta termica su CPU sciolta e dissipatore (2.1) | 2 | S1-C13-I-009 r.203 | DOC | orario non provato |
+| L24 | 18/12 | 12-13 | Il PC ricostruito: scheda di consegna e collaudo | 3 | S1-C13-I-008 r.202 | DOC | orario non provato |
+| L25 | 18/12 | 13-14 | Il preventivo di un PC nel foglio di calcolo | - (collegata) | S1-C13-I-008 r.202 (la voce esatta di Impresa simulata è da confermare) | DOC | orario non provato |
+| L26 | 07/01 | 12-13 | Come si installa un sistema operativo: i passi | 3 | S1-C16-I-003 r.256 (voce più vicina: per l'installazione del sistema operativo in 1INF non c'è una voce esatta) | DQ | orario non provato |
+| L27 | 07/01 | 13-14 | Utente amministratore e utente standard | 3 | S1-C16-I-003 r.256 (voce più vicina: per l'installazione del sistema operativo in 1INF non c'è una voce esatta) | DQ | orario non provato |
+| L28 | 08/01 | 11-12 | Dischi su slitte, con slitte di scorta (2.3) | 2 | S1-C13-I-009 r.203 | DOC | orario non provato |
+| L29 | 08/01 | 12-13 | LIBERA: recuperi, verifica o imprevisti | - | - | - | orario non provato |
+| L30 | 08/01 | 13-14 | La scheda di intervento e il preventivo di riparazione del PC guasto | 1+2 | S1-C13-I-008 r.202 | DOC | orario non provato |
+| L31 | 11/01 | 8-9 | Gli strumenti di Windows per capire il PC: nomi e a che cosa servono | 3 | S1-C16-I-003 r.256 (voce più vicina: per l'installazione del sistema operativo in 1INF non c'è una voce esatta) | DQ | orario non provato |
+| L32 | 11/01 | 9-10 | Diagnosi dei guasti: metodo e fasi | 2 | S1-C16-I-004 r.257 | DQ | orario non provato |
+| L33 | 12/01 | 8-9 | Guasto messo apposta: diagnosi in quattro fasi | 2 | S1-C16-I-004 r.257 | DOC | orario non provato |
+| L34 | 12/01 | 9-10 | PROVA GUIDATA HARDWARE: montaggio a gruppi con checklist | 1+2 | S1-C13-I-009 r.203 | DOC | orario non provato |
+| L35 | 13/01 | 8-9 | Chiavetta USB e ordine di avvio nel BIOS | 3 | S1-C16-I-003 r.256 (voce più vicina: per l'installazione del sistema operativo in 1INF non c'è una voce esatta) | DQ | orario non provato |
+| L36 | 13/01 | 9-10 | LIBERA: recuperi, verifica o imprevisti | - | - | - | orario non provato |
+| L37 | 14/01 | 12-13 | Manutenzione ordinaria e preventiva | 2 | S1-C16-I-003 r.256 | DQ | orario non provato |
+| L38 | 14/01 | 13-14 | LIBERA: recuperi, verifica o imprevisti | - | - | - | orario non provato |
+| L39 | 15/01 | 11-12 | Installare Windows da zero (1) | 3 | S1-C16-I-003 r.256 (voce più vicina: per l'installazione del sistema operativo in 1INF non c'è una voce esatta) | DOC | orario non provato |
+| L40 | 15/01 | 12-13 | L'offerta al cliente: presentazione | - | S1-C13-I-008 r.202 | DOC | orario non provato |
+| L41 | 15/01 | 13-14 | Logo e locandina con Canva | - | voce da confermare | DOC | orario non provato |
+| L42 | 18/01 | 8-9 | Reti domestiche: modem e router | 3 | S1-C16-I-002 r.255 | DQ | orario non provato |
+| L43 | 18/01 | 9-10 | File e cartelle: copia, sposta, elimina | - | S1-C15-I-019 r.250 | DQ | orario non provato |
+| L44 | 19/01 | 8-9 | Installare Windows (2): aggiornamenti e driver | 3 | S1-C16-I-003 r.256 (voce più vicina: per l'installazione del sistema operativo in 1INF non c'è una voce esatta) | DOC | orario non provato |
+| L45 | 19/01 | 9-10 | Il PC nuovo in rete e il suo indirizzo | 3 | S1-C16-I-001 r.254 | DOC | orario non provato |
+| L46 | 20/01 | 8-9 | Utenti: amministratore e standard; Gestione dispositivi | 3 | S1-C16-I-003 r.256 (voce più vicina: per l'installazione del sistema operativo in 1INF non c'è una voce esatta) | DOC | orario non provato |
+| L47 | 20/01 | 9-10 | Visualizzatore eventi e Monitor affidabilità | 3 | S1-C16-I-003 r.256 (voce più vicina: per l'installazione del sistema operativo in 1INF non c'è una voce esatta) | DOC | orario non provato |
+| L48 | 21/01 | 12-13 | Percorso assoluto e relativo | - | S1-C15-I-016 r.247 | DQ | orario non provato |
+| L49 | 21/01 | 13-14 | Estensioni e tipi di file | - | S1-C15-I-017 r.248 | DQ | orario non provato |
+| L50 | 22/01 | 11-12 | Gestione attività | 3 | S1-C16-I-003 r.256 (voce più vicina: per l'installazione del sistema operativo in 1INF non c'è una voce esatta) | DOC | orario non provato |
+| L51 | 22/01 | 12-13 | Il PC ricostruito: scheda di consegna e collaudo | 3 | S1-C13-I-008 r.202 | DOC | orario non provato |
+| L52 | 22/01 | 13-14 | Il preventivo di un PC nel foglio di calcolo | - (collegata) | S1-C13-I-008 r.202 (la voce esatta di Impresa simulata è da confermare) | DOC | orario non provato |
+| L53 | 25/01 | 8-9 | Ripasso a schede del percorso hardware e installazione | 1+2+3 | S1-C13-I-009 r.203 | DQ | orario non provato |
+| L54 | 25/01 | 9-10 | File e cartelle: copia, sposta, elimina | - | S1-C15-I-019 r.250 | DQ | orario non provato |
+| L55 | 26/01 | 8-9 | LIBERA: recuperi, verifica o imprevisti | - | - | - | orario non provato |
+| L56 | 26/01 | 9-10 | Prova dei tool sui PC della classe (sola lettura) | 3 | S1-C16-I-003 r.256 (voce più vicina: per l'installazione del sistema operativo in 1INF non c'è una voce esatta) | DOC | orario non provato |
+| L57 | 27/01 | 8-9 | PROVA GUIDATA SISTEMA OPERATIVO: dal PC guasto a Windows, a gruppi | 3 | S1-C16-I-003 r.256 (voce più vicina: per l'installazione del sistema operativo in 1INF non c'è una voce esatta) | DOC | orario non provato |
+| L58 | 27/01 | 9-10 | Ciclo a gruppi: montaggio del PC guasto con checklist | 1+2 | S1-C13-I-009 r.203 | DOC | orario non provato |
+| L59 | 28/01 | 12-13 | LIBERA: recuperi, verifica o imprevisti | - | - | - | orario non provato |
+| L60 | 28/01 | 13-14 | Percorso assoluto e relativo | - | S1-C15-I-016 r.247 | DQ | orario non provato |
+| L61 | 29/01 | 11-12 | Ciclo a gruppi: installazione di Windows e rete | 3 | S1-C16-I-003 r.256 (voce più vicina: per l'installazione del sistema operativo in 1INF non c'è una voce esatta) | DOC | orario non provato |
+| L62 | 29/01 | 12-13 | La scheda di intervento e il preventivo di riparazione del PC guasto | 1+2 | S1-C13-I-008 r.202 | DOC | orario non provato |
+| L63 | 29/01 | 13-14 | LIBERA: recuperi, verifica o imprevisti | - | - | - | orario non provato |
+| L64 | 01/02 | 8-9 | Estensioni e tipi di file | - | S1-C15-I-017 r.248 | DQ | orario non provato |
+| L65 | 01/02 | 9-10 | Ripasso a schede del percorso hardware e installazione | 1+2+3 | S1-C13-I-009 r.203 | DQ | orario non provato |
+| L66 | 02/02 | 8-9 | Ciclo a gruppi: tool di Windows e diagnosi | 3 | S1-C16-I-004 r.257 | DOC | orario non provato |
+| L67 | 02/02 | 9-10 | Ciclo a gruppi: montaggio del PC guasto con checklist | 1+2 | S1-C13-I-009 r.203 | DOC | orario non provato |
+| L68 | 03/02 | 8-9 | LIBERA: recuperi, verifica o imprevisti | - | - | - | orario non provato |
+| L69 | 03/02 | 9-10 | Ciclo a gruppi: installazione di Windows e rete | 3 | S1-C16-I-003 r.256 (voce più vicina: per l'installazione del sistema operativo in 1INF non c'è una voce esatta) | DOC | orario non provato |
+| L70 | 04/02 | 12-13 | File e cartelle: copia, sposta, elimina | - | S1-C15-I-019 r.250 | DQ | orario non provato |
+| L71 | 04/02 | 13-14 | Percorso assoluto e relativo | - | S1-C15-I-016 r.247 | DQ | orario non provato |
+| L72 | 05/02 | 11-12 | Ciclo a gruppi: tool di Windows e diagnosi | 3 | S1-C16-I-004 r.257 | DOC | orario non provato |
+| L73 | 05/02 | 12-13 | L'offerta al cliente: presentazione | - | S1-C13-I-008 r.202 | DOC | orario non provato |
+| L74 | 05/02 | 13-14 | Logo e locandina con Canva | - | voce da confermare | DOC | orario non provato |
+| L75 | 08/02 | 8-9 | Estensioni e tipi di file | - | S1-C15-I-017 r.248 | DQ | orario non provato |
+| L76 | 08/02 | 9-10 | LIBERA: recuperi, verifica o imprevisti | - | - | - | orario non provato |
+| L77 | 09/02 | 8-9 | Ciclo a gruppi: montaggio del PC guasto con checklist | 1+2 | S1-C13-I-009 r.203 | DOC | orario non provato |
+| L78 | 09/02 | 9-10 | Prova guidata finale: montaggio (a gruppi, checklist) | 1+2 | S1-C13-I-009 r.203 | DOC | orario non provato |
+| L79 | 10/02 | 8-9 | Prova guidata finale: installazione e tool (a gruppi) | 3 | S1-C16-I-003 r.256 (voce più vicina: per l'installazione del sistema operativo in 1INF non c'è una voce esatta) | DOC | orario non provato |
+| L80 | 10/02 | 9-10 | Verifica e ripasso | 1+2+3 | S1-C13-I-009 r.203 | DQ | orario non provato |
+| L81 | 11/02 | 12-13 | Ripasso a schede del percorso hardware e installazione | 1+2+3 | S1-C13-I-009 r.203 | DQ | orario non provato |
+| L82 | 11/02 | 13-14 | File e cartelle: copia, sposta, elimina | - | S1-C15-I-019 r.250 | DQ | orario non provato |
+| L83 | 12/02 | 11-12 | LIBERA: recuperi, verifica o imprevisti | - | - | - | orario non provato |
+| L84 | 12/02 | 12-13 | Il PC ricostruito: scheda di consegna e collaudo | 3 | S1-C13-I-008 r.202 | DOC | orario non provato |
+| L85 | 12/02 | 13-14 | Il preventivo di un PC nel foglio di calcolo | - (collegata) | S1-C13-I-008 r.202 (la voce esatta di Impresa simulata è da confermare) | DOC | orario non provato |
+| L86 | 15/02 | 8-9 | Percorso assoluto e relativo | - | S1-C15-I-016 r.247 | DQ | orario non provato |
+| L87 | 15/02 | 9-10 | Verifica di teoria: parti del PC, installazione e strumenti | 1+2+3 | S1-C13-I-009 r.203 | DQ | orario non provato |
+
+### Seconda informatica: 66 lezioni pianificate, di cui 8 libere e 5 con orario confermato
+
+La seconda informatica ha 66 lezioni pianificate fino al 15 febbraio 2027. Di queste 8 restano libere per recuperi, verifiche e imprevisti. L'orario è provato solo per 5 lezioni; per le altre 61 l'orario non è provato.
+
+| L | Data indicativa | Fascia | Argomento PREVISTO | Parte | Voce Allegato A | Consegna | Orario |
+|---|---|---|---|---|---|---|---|
+| L1 | 03/12 | 8-9 | Teoria: la scheda IP del mio PC con ipconfig (IP, maschera, gateway, DNS, nome PC, postazione) | 3 | S2-C16-II-002 r.461 | DQ | confermato dal registro |
+| L2 | 03/12 | 9-10 | Sicurezza al banco e riconoscere le parti sul PC guasto | 1 | S2-C13-II-002 r.403 | DQ | confermato dal registro |
+| L3 | 03/12 | 10-11 | Apertura e svuotamento del PC guasto (checklist 1.1) | 1 | S2-C13-II-002 r.403 | DOC | confermato dal registro |
+| L4 | 04/12 | 8-9 | Il buon prompt per l'intelligenza artificiale | - | S2-C8-II-003 r.376 | DQ | confermato dal registro |
+| L5 | 04/12 | 9-10 | Profilazione sui social e privacy | - | S2-C8-II-012 r.385; S2-C8-II-013 r.386 | DQ | confermato dal registro |
+| L6 | 10/12 | 8-9 | Scheda madre: torrette, mascherina I/O, viti M3 (1.2) | 1 | S2-C13-II-002 r.403 | DOC | orario non provato |
+| L7 | 10/12 | 9-10 | Alimentatore e viti #6-32 (1.3) | 1 | S2-C13-II-002 r.403 | DOC | orario non provato |
+| L8 | 10/12 | 10-11 | Cavi interni: 24 pin, 4+4 pin CPU, SATA (3.1) | 1 | S2-C13-II-002 r.403 | DOC | orario non provato |
+| L9 | 11/12 | 8-9 | Deepfake | - | S2-C8-II-011 r.384 | DQ | orario non provato |
+| L10 | 11/12 | 9-10 | Rete: la prima rete in Packet Tracer (se il programma c'è sui PC: non provato) | 3 (collegata) | S2-C16-II-004 r.463 | DOC | orario non provato |
+| L11 | 14/12 | 11-12 | LIBERA: recuperi, verifica o imprevisti | - | - | - | orario non provato |
+| L12 | 14/12 | 12-13 | Pannello frontale, USB, audio e chiusura (3.2) | 1 | S2-C13-II-002 r.403 | DOC | orario non provato |
+| L13 | 14/12 | 13-14 | Primo avvio del PC ricostruito e segnali del BIOS (se il PC guasto si accende: non provato) | 1 | S2-C13-II-003 r.404 | DOC | orario non provato |
+| L14 | 17/12 | 8-9 | Pasta termica su CPU sciolta a banco e dissipatore (2.1) | 2 | S2-C13-II-004 r.405 | DOC | orario non provato |
+| L15 | 17/12 | 9-10 | RAM: dual channel, tacca asimmetrica, scatto (2.2) | 2 | S2-C13-II-004 r.405 | DOC | orario non provato |
+| L16 | 17/12 | 10-11 | Dischi su slitte e M.2 sui PC guasti, con slitte di scorta (2.3) | 2 | S2-C13-II-004 r.405 | DOC | orario non provato |
+| L17 | 18/12 | 8-9 | Packet Tracer: switch, router e indirizzi IP | 3 (collegata) | S2-C16-II-004 r.463 | DOC | orario non provato |
+| L18 | 18/12 | 9-10 | Base documentale in Markdown per l'assistente | - | S2-C8-II-002 r.375 | DOC | orario non provato |
+| L19 | 07/01 | 8-9 | Caccia al guasto: un guasto messo apposta e la diagnosi | 2 | S2-C13-II-003 r.404 | DOC | orario non provato |
+| L20 | 07/01 | 9-10 | LIBERA: recuperi, verifica o imprevisti | - | - | - | orario non provato |
+| L21 | 07/01 | 10-11 | Scheda di intervento per il cliente | 2 | S2-C13-II-005 r.406 | DOC | orario non provato |
+| L22 | 08/01 | 8-9 | LIBERA: recuperi, verifica o imprevisti | - | - | - | orario non provato |
+| L23 | 08/01 | 9-10 | Limiti, errori e regole d'uso dell'intelligenza artificiale | - | S2-C8-II-004 r.377 | DQ | orario non provato |
+| L24 | 11/01 | 11-12 | PROVA DI AUTONOMIA HARDWARE 1: montaggio a coppie con checklist e tempo | 1+2 | S2-C13-II-002 r.403; S2-C13-II-004 r.405 | DOC | orario non provato |
+| L25 | 11/01 | 12-13 | Chiavetta USB avviabile e ordine di avvio nel BIOS | 3 | S2-C15-II-017 r.447 | DQ | orario non provato |
+| L26 | 11/01 | 13-14 | Installazione del sistema operativo da zero (1): partizioni e copia dei file | 3 | S2-C15-II-017 r.447 | DOC | orario non provato |
+| L27 | 14/01 | 8-9 | Installazione del sistema operativo (2): driver e aggiornamenti | 3 | S2-C15-II-017 r.447 | DOC | orario non provato |
+| L28 | 14/01 | 9-10 | Il PC nuovo in rete: indirizzo IP concordato, nessun conflitto | 3 | S2-C16-II-002 r.461 | DOC | orario non provato |
+| L29 | 14/01 | 10-11 | LIBERA: recuperi, verifica o imprevisti | - | - | - | orario non provato |
+| L30 | 15/01 | 8-9 | Il preventivo nel foglio di calcolo | - (collegata alla scheda di intervento) | S2-C15-II-026 r.456 | DOC | orario non provato |
+| L31 | 15/01 | 9-10 | Fotoritocco e scontorno | - | S2-C8-II-006 r.379 | DOC | orario non provato |
+| L32 | 18/01 | 11-12 | Utenti e gruppi: account amministratore e standard | 3 | S2-C15-II-018 r.448 | DQ | orario non provato |
+| L33 | 18/01 | 12-13 | Gestione dispositivi e Informazioni di sistema | 3 | S2-C15-II-018 r.448 | DOC | orario non provato |
+| L34 | 18/01 | 13-14 | Visualizzatore eventi e Monitor affidabilità | 3 | S2-C15-II-018 r.448 | DOC | orario non provato |
+| L35 | 21/01 | 8-9 | Gestione attività e Servizi | 3 | S2-C15-II-018 r.448 | DOC | orario non provato |
+| L36 | 21/01 | 9-10 | Gestione disco, solo da amministratore sul PC ricostruito | 3 | S2-C15-II-018 r.448 | DOC | orario non provato |
+| L37 | 21/01 | 10-11 | Prova dei tool sui PC della classe (sola lettura, utente standard) | 3 | S2-C15-II-018 r.448 | DOC | orario non provato |
+| L38 | 22/01 | 8-9 | Montaggio video | - | S2-C8-II-007 r.380 | DOC | orario non provato |
+| L39 | 22/01 | 9-10 | Presentazione tecnica di un progetto | - | S2-C8-II-008 r.381 | DOC | orario non provato |
+| L40 | 25/01 | 11-12 | LIBERA: recuperi, verifica o imprevisti | - | - | - | orario non provato |
+| L41 | 25/01 | 12-13 | PROVA DI AUTONOMIA SISTEMA OPERATIVO 1: installazione cronometrata | 3 | S2-C15-II-017 r.447 | DOC | orario non provato |
+| L42 | 25/01 | 13-14 | Ciclo: montaggio completo a coppie, ruoli a rotazione | 1+2 | S2-C13-II-002 r.403 | DOC | orario non provato |
+| L43 | 28/01 | 8-9 | Ciclo: installazione del sistema operativo e rete, ruoli a rotazione | 3 | S2-C15-II-017 r.447 | DOC | orario non provato |
+| L44 | 28/01 | 9-10 | Ciclo: tool di amministrazione e diagnosi di un guasto | 3 | S2-C15-II-018 r.448 | DOC | orario non provato |
+| L45 | 28/01 | 10-11 | Ciclo: dal PC guasto a Windows funzionante, tutto di seguito | 1+2+3 | S2-C13-II-002 r.403; S2-C15-II-017 r.447 | DOC | orario non provato |
+| L46 | 29/01 | 8-9 | Ripasso: rete e sicurezza informatica | - | S2-C16-II-003 r.462 | DQ | orario non provato |
+| L47 | 29/01 | 9-10 | LIBERA: recuperi, verifica o imprevisti | - | - | - | orario non provato |
+| L48 | 01/02 | 11-12 | Ciclo: montaggio completo a coppie, ruoli a rotazione | 1+2 | S2-C13-II-002 r.403 | DOC | orario non provato |
+| L49 | 01/02 | 12-13 | LIBERA: recuperi, verifica o imprevisti | - | - | - | orario non provato |
+| L50 | 01/02 | 13-14 | Ciclo: installazione del sistema operativo e rete, ruoli a rotazione | 3 | S2-C15-II-017 r.447 | DOC | orario non provato |
+| L51 | 04/02 | 8-9 | Ciclo: tool di amministrazione e diagnosi di un guasto | 3 | S2-C15-II-018 r.448 | DOC | orario non provato |
+| L52 | 04/02 | 9-10 | Ciclo: dal PC guasto a Windows funzionante, tutto di seguito | 1+2+3 | S2-C13-II-002 r.403; S2-C15-II-017 r.447 | DOC | orario non provato |
+| L53 | 04/02 | 10-11 | Ciclo: montaggio completo a coppie, ruoli a rotazione | 1+2 | S2-C13-II-002 r.403 | DOC | orario non provato |
+| L54 | 05/02 | 8-9 | Il buon prompt per l'intelligenza artificiale | - | S2-C8-II-003 r.376 | DQ | orario non provato |
+| L55 | 05/02 | 9-10 | Profilazione sui social e privacy | - | S2-C8-II-012 r.385; S2-C8-II-013 r.386 | DQ | orario non provato |
+| L56 | 08/02 | 11-12 | Ciclo: installazione del sistema operativo e rete, ruoli a rotazione | 3 | S2-C15-II-017 r.447 | DOC | orario non provato |
+| L57 | 08/02 | 12-13 | Ciclo: tool di amministrazione e diagnosi di un guasto | 3 | S2-C15-II-018 r.448 | DOC | orario non provato |
+| L58 | 08/02 | 13-14 | LIBERA: recuperi, verifica o imprevisti | - | - | - | orario non provato |
+| L59 | 11/02 | 8-9 | Ciclo: dal PC guasto a Windows funzionante, tutto di seguito | 1+2+3 | S2-C13-II-002 r.403; S2-C15-II-017 r.447 | DOC | orario non provato |
+| L60 | 11/02 | 9-10 | Ciclo: montaggio completo a coppie, ruoli a rotazione | 1+2 | S2-C13-II-002 r.403 | DOC | orario non provato |
+| L61 | 11/02 | 10-11 | PROVA DI AUTONOMIA FINALE hardware (individuale) | 1+2 | S2-C13-II-002 r.403 | DOC | orario non provato |
+| L62 | 12/02 | 8-9 | Deepfake | - | S2-C8-II-011 r.384 | DQ | orario non provato |
+| L63 | 12/02 | 9-10 | Rete: la prima rete in Packet Tracer (se il programma c'è sui PC: non provato) | 3 (collegata) | S2-C16-II-004 r.463 | DOC | orario non provato |
+| L64 | 15/02 | 11-12 | PROVA DI AUTONOMIA FINALE sistema operativo (individuale) | 3 | S2-C15-II-017 r.447 | DOC | orario non provato |
+| L65 | 15/02 | 12-13 | Recupero delle prove di autonomia | 1+2+3 | S2-C15-II-017 r.447 | DOC | orario non provato |
+| L66 | 15/02 | 13-14 | Verifica del traguardo: checklist firmata e ripasso | 1+2+3 | S2-C13-II-002 r.403 | DQ | orario non provato |
+
+### Quarta: 18 lezioni pianificate, di cui 0 libere e 0 con orario confermato
+
+La quarta ha 18 lezioni pianificate fino al 15 febbraio 2027. Di queste 0 restano libere per recuperi, verifiche e imprevisti. L'orario è provato solo per 0 lezioni; per le altre 18 l'orario non è provato.
+
+| L | Data indicativa | Fascia | Argomento PREVISTO | Parte | Voce Allegato A | Consegna | Orario |
+|---|---|---|---|---|---|---|---|
+| L1 | 15/12 | 10-11 | Da decidere con Nicola (continuazione del progetto individuale e delle reti; fuori dal progetto) | - | vedi Attivita-e-Competenze-4TI v1.1 | - | orario non provato |
+| L2 | 15/12 | 11-12 | Da decidere con Nicola (continuazione del progetto individuale e delle reti; fuori dal progetto) | - | vedi Attivita-e-Competenze-4TI v1.1 | - | orario non provato |
+| L3 | 15/12 | 12-13 | Da decidere con Nicola (continuazione del progetto individuale e delle reti; fuori dal progetto) | - | vedi Attivita-e-Competenze-4TI v1.1 | - | orario non provato |
+| L4 | 12/01 | 10-11 | Da decidere con Nicola (continuazione del progetto individuale e delle reti; fuori dal progetto) | - | vedi Attivita-e-Competenze-4TI v1.1 | - | orario non provato |
+| L5 | 12/01 | 11-12 | Da decidere con Nicola (continuazione del progetto individuale e delle reti; fuori dal progetto) | - | vedi Attivita-e-Competenze-4TI v1.1 | - | orario non provato |
+| L6 | 12/01 | 12-13 | Da decidere con Nicola (continuazione del progetto individuale e delle reti; fuori dal progetto) | - | vedi Attivita-e-Competenze-4TI v1.1 | - | orario non provato |
+| L7 | 19/01 | 10-11 | Da decidere con Nicola (continuazione del progetto individuale e delle reti; fuori dal progetto) | - | vedi Attivita-e-Competenze-4TI v1.1 | - | orario non provato |
+| L8 | 19/01 | 11-12 | Da decidere con Nicola (continuazione del progetto individuale e delle reti; fuori dal progetto) | - | vedi Attivita-e-Competenze-4TI v1.1 | - | orario non provato |
+| L9 | 19/01 | 12-13 | Da decidere con Nicola (continuazione del progetto individuale e delle reti; fuori dal progetto) | - | vedi Attivita-e-Competenze-4TI v1.1 | - | orario non provato |
+| L10 | 26/01 | 10-11 | Da decidere con Nicola (continuazione del progetto individuale e delle reti; fuori dal progetto) | - | vedi Attivita-e-Competenze-4TI v1.1 | - | orario non provato |
+| L11 | 26/01 | 11-12 | Da decidere con Nicola (continuazione del progetto individuale e delle reti; fuori dal progetto) | - | vedi Attivita-e-Competenze-4TI v1.1 | - | orario non provato |
+| L12 | 26/01 | 12-13 | Da decidere con Nicola (continuazione del progetto individuale e delle reti; fuori dal progetto) | - | vedi Attivita-e-Competenze-4TI v1.1 | - | orario non provato |
+| L13 | 02/02 | 10-11 | Da decidere con Nicola (continuazione del progetto individuale e delle reti; fuori dal progetto) | - | vedi Attivita-e-Competenze-4TI v1.1 | - | orario non provato |
+| L14 | 02/02 | 11-12 | Da decidere con Nicola (continuazione del progetto individuale e delle reti; fuori dal progetto) | - | vedi Attivita-e-Competenze-4TI v1.1 | - | orario non provato |
+| L15 | 02/02 | 12-13 | Da decidere con Nicola (continuazione del progetto individuale e delle reti; fuori dal progetto) | - | vedi Attivita-e-Competenze-4TI v1.1 | - | orario non provato |
+| L16 | 09/02 | 10-11 | Da decidere con Nicola (continuazione del progetto individuale e delle reti; fuori dal progetto) | - | vedi Attivita-e-Competenze-4TI v1.1 | - | orario non provato |
+| L17 | 09/02 | 11-12 | Da decidere con Nicola (continuazione del progetto individuale e delle reti; fuori dal progetto) | - | vedi Attivita-e-Competenze-4TI v1.1 | - | orario non provato |
+| L18 | 09/02 | 12-13 | Da decidere con Nicola (continuazione del progetto individuale e delle reti; fuori dal progetto) | - | vedi Attivita-e-Competenze-4TI v1.1 | - | orario non provato |
+
+### Giorni senza lezioni in questo piano
+
+1. 7/12: ponte o Sant'Ambrogio? non provato: 07/12; lezioni non pianificate in quei giorni.
+1. 8/12: festività nazionale (Immacolata): 08/12; lezioni non pianificate in quei giorni.
+1. vacanze di Natale? non provato (21/12-6/01 è solo un'ipotesi): 21/12, 22/12, 23/12, 24/12, 25/12, 28/12, 29/12, 30/12, 31/12, 01/01, 04/01, 05/01, 06/01; lezioni non pianificate in quei giorni.
+
+## Come prepariamo le lezioni in anticipo
+
+Questa sezione è una proposta, DA CONFERMARE da Nicola. Segue la `FRAMEWORK-LEZIONE-STANDARD-v0.3-BOZZA.md`: l'argomento prima della lezione è solo previsto, diventa effettivo dopo la frontale e le foto della lavagna.
+
+1. **Ordine di preparazione.** Le prime due settimane (lezioni fino al 18 dicembre, ipotesi) si preparano in dettaglio, ora per ora. Le settimane dopo le vacanze di Natale si preparano in sintesi, cioè solo la scaletta della lezione, e si dettagliano quando si avvicinano. Le lezioni libere non si preparano.
+2. **Che cosa si può preparare prima.** Il PDF lavagna provvisorio con i disegni semplici (segnato «previsto»). La checklist stampabile del banco con i passi 1.1, 1.2, 1.3, 2.1, 2.2, 2.3, 3.1, 3.2 e 4. La scheda di check-in e check-out dei PC guasti. La scheda IP da compilare con ipconfig. La traccia di dispensa e il modello del compito con Google Documenti, con i campi vuoti. Il pacchetto per il post a mano, con titolo, testo e link, senza il titolo definitivo.
+3. **Che cosa NON si può preparare prima.** Il titolo del registro (al massimo 65 caratteri), perché dipende dall'argomento effettivo. La dispensa finale, perché usa le foto della lavagna e i numeri ricalcolati. Il kit di Classroom, perché il suo titolo coincide con quello firmato sul registro. Il quiz, perché si genera dopo che gli allievi hanno cominciato. La correzione e i voti.
+4. **Che cosa succede se l'argomento cambia.** Si applica la cascata del capitolo 00ter del framework: bacheca, argomenti svolti, PDF lavagna, dispensa in bozza, kit e quiz già preparati si aggiornano nello stesso giro.
+5. **Pubblicazione.** Su Classroom si pubblica solo con il comando «PUBB n» di Nicola, un'ora per volta (R2).
+
+## Non provato in questo piano
+
+1. L'orario dopo il 4 dicembre: la settimana tipo del 30 novembre è solo un'ipotesi. Le settimane degli ultimi mesi non erano uguali (per esempio lunedì 16 novembre l'orario era diverso).
+2. Le vacanze di Natale, i ponti, il 7 dicembre, il Carnevale di metà febbraio e ogni giorno senza lezione: non conosco il calendario scolastico 2026/27. L'8 dicembre è festività nazionale.
+3. La data di inizio dello stage della seconda, della prima e della quarta: non trovata, DA CONFERMARE. Per la terza la bacheca dice dal 23 novembre 2026 al 18 febbraio 2027.
+4. Il totale delle ore annuali per disciplina e le ore già fatte dopo il 19 novembre: non trovati o non ricontati (vedi il progetto nel riservato).
+5. Quanti PC guasti ci sono, quante chiavette USB e quale sistema operativo si installa.
+6. Le tabelle di questa sezione sono pensate per essere lette, non ascoltate: per Alexa valgono i paragrafi di ogni classe.
+
+
+## Contenuto della versione 3.0 (invariato)
 
 Programma 2INF da dicembre (retrospettiva Agile del 30/11, voci confermate dal docente, ordine provvisorio in attesa dei desideri della classe): hardware (montare, smontare, configurare il PC), sistema operativo, rete con Packet Tracer, requisiti e sito, sicurezza informatica e intelligenza artificiale, GitHub di meno. Le tre proposte per la prossima lezione, non sviluppate: assemblaggio e smontaggio di un PC; installazione del sistema operativo; simulazione di una rete con Packet Tracer. Orario di giovedì 3 dicembre non provato. Nessuna voce aggiunta all'Allegato A; per i linguaggi leggeri la voce non c'è.
 
@@ -162,6 +388,8 @@ Punti aperti: i 3 rientrati alla seconda ora di lunedì in 3INF; gli account Git
 Ogni ora della prima si dà qualcosa da ricopiare sul quaderno. I quiz si fanno su Google Moduli e devono permettere più risposte, così chi deve recuperare può rifarli. In seconda e in terza, quando i ragazzi hanno finito, si possono proporre i giochi dei byte e dei pixel della prima.
 
 ## Registro delle versioni
+
+0. v4.0 (02/12/2026): piano per lezioni numerate fino a metà febbraio 2027 (prima, seconda e quarta), capitolo «Come prepariamo le lezioni in anticipo» e «Non provato in questo piano»; il resto è la v3.0 invariata.
 
 1. v1.0: prima versione, con il file unico delle cose fatte, delle ore dei prossimi giorni e delle proposte (04/11/2026).
 2. v1.1 (11/11/2026): la sezione di mercoledì 11 novembre ora riporta quello che dice il registro firmato (prima c'erano le proposte con if, slideshow e quinta ora, errore numero 276); aggiunta la sezione di giovedì 12 novembre con l'orario confermato e le scelte del prof; aggiornate la tabella della bozza e l'intestazione. Le sezioni dal 5 al 10 novembre restano come proposte storiche e non dicono lo svolto: lo svolto è nel registro firmato e in Argomenti svolti.
