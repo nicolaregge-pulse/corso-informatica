@@ -3,7 +3,7 @@
 (bacheca/bacheca-sorgente.json) e scrive docs/bacheca/bacheca.enc.json (pubblico, solo blob cifrato).
 AES-GCM, chiave da PBKDF2-SHA256 con 600000 iterazioni, sale e IV casuali.
 La password si legge SOLO dalla variabile d'ambiente BACHECA_PWD (non è scritta in nessun file).
-Uso:  BACHECA_PWD=... python3 strumenti/bacheca_cifra.py [sorgente.json]
+Uso:  BACHECA_PWD=... python3 strumenti/bacheca_cifra.py [sorgente.json [uscita.json]]
 Questo script non contiene dati né password.
 """
 import base64, json, os, sys
@@ -30,8 +30,10 @@ def main():
     if len(pw) < 8:
         print("Manca BACHECA_PWD (almeno 8 caratteri)."); return 2
     dati = json.load(open(sys.argv[1] if len(sys.argv) > 1 else SORG, encoding="utf-8"))
-    json.dump(cifra_dati(dati, pw), open(OUT, "w"))
-    print("OK scritto", os.path.normpath(OUT)); return 0
+    # Il sorgente intero viene cifrato: le chiavi nuove (importanza, indice, copia, scadenza...) passano da sole.
+    out = sys.argv[2] if len(sys.argv) > 2 else OUT  # secondo argomento facoltativo: file di prova fuori da docs/
+    json.dump(cifra_dati(dati, pw), open(out, "w"))
+    print("OK scritto", os.path.normpath(out), os.path.getsize(out), "byte"); return 0
 
 
 if __name__ == "__main__":
