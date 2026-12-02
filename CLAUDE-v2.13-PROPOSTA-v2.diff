@@ -1,0 +1,58 @@
+--- CLAUDE.md (v2.12)
++++ CLAUDE.md (v2.13 proposta v2)
+@@ -1,6 +1,6 @@
+ # CLAUDE.md — Corso di Informatica (tutte le classi)
+ 
+-**Versione 2.12** — 01/12/2026 (02bis: titoli del registro max 65 caratteri, codice allievo COGNOME, niente modifiche visibili a lezione in corso, messaggi a Nicola solo da «PER NICOLA n», su decisione del docente, 01/12/2026) — prima: 2.11 — 13/11/2026 (R1.4 e R7.4: in chat gli allievi solo con il COGNOME) — prima: 2.10 (R1: la presenza è un dato pubblico come «Nome I.»; lavori pubblicati dagli allievi con i nomi; cognomi dei cruscotti solo nel riservato), 2.9 (R7 punto 6: NON PRESUMERE, CHIEDI), 2.8 (3quater link), 2.7 (3ter riallineato), 2.6 (3quater), 2.5 (3ter), 2.4 (3bis), 2.3, 06/11/2026 — regole di lavoro di Claude, decise dal docente il 04/11/2026 su `REGOLE-DA-DECIDERE.md`
++**Versione 2.13** — 02/12/2026 (R4 punto 3sexies: documenti e kit sulla bacheca, in chat solo messaggi in cornice verde; R10 punto 0ter: scaletta fissa di ogni lezione; R9 punto 7bis: regola del quiz aggiornata, crocette tutte con almeno 2 risposte valide, domande aperte sempre, esercizi numerici; su decisione del docente, 2/12/2026; PROPOSTA v2 da confermare, NON applicata) — prima: 2.12 — 01/12/2026 (02bis: titoli del registro max 65 caratteri, codice allievo COGNOME, niente modifiche visibili a lezione in corso, messaggi a Nicola solo da «PER NICOLA n», su decisione del docente, 01/12/2026) — prima: 2.11 — 13/11/2026 (R1.4 e R7.4: in chat gli allievi solo con il COGNOME) — prima: 2.10 (R1: la presenza è un dato pubblico come «Nome I.»; lavori pubblicati dagli allievi con i nomi; cognomi dei cruscotti solo nel riservato), 2.9 (R7 punto 6: NON PRESUMERE, CHIEDI), 2.8 (3quater link), 2.7 (3ter riallineato), 2.6 (3quater), 2.5 (3ter), 2.4 (3bis), 2.3, 06/11/2026 — regole di lavoro di Claude, decise dal docente il 04/11/2026 su `REGOLE-DA-DECIDERE.md`
+ (riservato, `report/2026-11-04/`). La versione di prima (56 regole) è intera in `archivio/CLAUDE-fino-al-2026-11-04.md`.
+ 
+ ## 00 Come si usa
+@@ -79,6 +79,13 @@
+    riquadro da copiare: nomi di funzioni, indirizzi, titoli, testi. Niente testo tra virgolette o in corsivo al posto del riquadro.
+ 3ter. **Codice, script e testi da copiare (10/11/2026, docente):** si danno in chat in UN riquadro di codice copiabile, da solo, in FONDO o in testa al messaggio e mai in mezzo ai passi; i passi stanno tutti prima (o tutti dopo) il riquadro, scritti per intero, senza spiegazioni dentro il riquadro; i PDF e gli altri file si mandano con SendUserFile subito prima del riquadro blu; niente file .txt al posto del codice.
+ 3quater. **Riferimenti sempre utilizzabili (11/11/2026, docente):** ogni volta che si nomina un file, un foglio, una pagina, un post o un quiz si dà il LINK o il percorso completo, **SEMPRE con l'account** (ribadito dal docente l'11/11/2026, lavora con due account e un link PIAMARTA non si apre su PERSONALE): 1) l'account da usare scritto prima (PIAMARTA o PERSONALE; i repository GitHub e il riservato sono PERSONALE, Classroom, Fogli, Moduli e Apps Script del docente sono PIAMARTA); 2) il link in una CASELLA COPIABILE (blocco di codice), mai come testo cliccabile da solo; 3) un solo link per casella (e per i file l'invio con SendUserFile subito prima). Mai «il foglio Fabbrica», «la scheda Esiti», «il file di prima» senza il link o il percorso esatto: il docente non ricorda dove sta. I link che servono spesso stanno in LINK-UTILI.md nel riservato (report/LINK-UTILI.md), aggiornato a ogni link nuovo; se un link manca lo si chiede al docente una sola volta e lo si salva lì.
++3sexies. **Consegne: i documenti e i kit stanno sulla bacheca; in chat solo messaggi in cornice verde (decisione scritta di Nicola, 2/12/2026:
++   «togliamo il problema delle cornici colorate: teniamo solo la verde per quando ci sono le comunicazioni e tutto il resto andrà su
++   una pagina HTML dedicata, navigabile, protetta da password su GitHub pubblico»).** I kit Classroom, i PDF e i testi da copiare si
++   mettono sulla bacheca (`docs/bacheca/`); in chat va un solo messaggio breve in cornice VERDE 🟩 con il riferimento (R4 3quater).
++   Niente più kit con cornici rosse 🟥 e blu 🟦: per i kit e i documenti questo punto sostituisce il riquadro blu di 3ter e le sezioni
++   03sexies-03nonies di `GUIDA-MESSAGGI-AL-DOCENTE.md` (v1.9, sezione 03decies). La password della bacheca non si scrive mai in chat (R1.5).
++   DA CONFERMARE da Nicola (R7.6): se il riquadro di codice copiabile di 3ter resta in chat per i testi brevi.
+ 4. Ogni testo da scrivere sta in un riquadro da copiare (blocco di codice, un valore per riquadro) subito dopo il passo.
+    Prima si apre la pagina dove si incolla, poi si copia, poi si incolla.
+ 5. Niente log, JSON o output lunghi in chat. I file per il docente si mandano scaricabili.
+@@ -150,6 +157,12 @@
+ 5. Un bottone che consegna davvero: mai «copia, apri, incolla» (controllato da `controlli_pagine.py`).
+ 6. Ogni passo ha un'immagine che lo spiega (screenshot vero o schema dichiarato).
+ 7. I quiz sono sempre su Moduli Google (sono prove), con più risposte permesse; la copia sul sito è solo ripasso.
++7bis. **Regola del quiz (decisione del docente, 30/11 e 2/12/2026; fonte: `REGOLE-QUIZ-STORIA-v1.0.md` nel riservato, `report/2026-12-02/`):**
++   nel Moduli 1) le crocette sono **tutte con almeno 2 risposte valide** (a volte 3), così l'AI non dà una risposta sola;
++   2) ci sono **sempre domande aperte**, con cui si controlla se ha risposto il ragazzo o l'AI, almeno il 25% (detto il 30/11 e il
++   2/12); 3) in terza istanza, **piccoli esercizi numerici** (conti con calcolatrice e computer). Controllo automatico: tipo QUIZ-25
++   di `strumenti/controllo_regole.py` (da scrivere dopo l'approvazione). Schema dettagliato: `FRAMEWORK-QUIZ.md`, capitolo 11.
++   Numero di domande, soglia, voto e tempi NON li fissa questa regola: si chiedono (R7.6; `REGOLE-QUIZ-STORIA-v1.0.md`, parte C).
+ 8. Frasi da quinta elementare, un'azione per passo. Per il contenuto si chiede all'assistente, non al prof.
+ 9. Niente installazioni: browser, Godot portabile, Blocco note, SumatraPDF. Niente carta e penna; per la 1INF una riga
+    «Ricopia sul quaderno» nella pagina.
+@@ -159,6 +172,15 @@
+ 
+ 0. **Ordine fisso (05/11/2026, docente):** 1) prima i TITOLI (registro e Classroom, in riquadri da copiare); 2) il docente
+    decide quale lavoro fare e si pubblica SOLO l'ora in corso (PUBB n); 3) poi si prepara il resto.
++0ter. **Scaletta fissa di ogni lezione (decisione del docente, 2/12/2026):** si segue in questo ordine, una cosa per volta, senza
++   saltare e senza preparare il passo dopo prima di aver chiuso il precedente:
++   1. **tematiche/proposte** (sceglie Nicola);
++   2. **lezione frontale**: PDF per la lavagna;
++   3. **foto della lavagna** (le manda Nicola);
++   4. **dispensa**: PDF stampabile con le foto originali;
++   5. **eventuale file integrativo**;
++   6. **alla fine, Google Moduli** (quiz, R9 punti 7 e 7bis).
++   Su Classroom si pubblica solo con «PUBB n» (R2). Le consegne a Nicola passano solo da «PER NICOLA n», all'altra chat (02bis punto 4).
+ 0bis. **Il giorno prima (05/11/2026, docente):** quando il docente chiede la lezione di domani, per ogni classe in orario
+    si dà la visione dei 15 giorni precedenti: che cosa hanno fatto, che cosa è rimasto aperto (per allievo, COGNOME Nome),
+    e 2-3 ipotesi di lezione. Il docente sceglie, poi si sviluppa.
+@@ -231,3 +253,4 @@
+ 11. v2.10 (13/11/2026): R1 punti 1-2: la presenza/assenza di una lezione è un dato pubblico come «Nome I.» (restano riservati nomi completi, voti dettagliati, note, motivi delle assenze); i lavori pubblicati dagli allievi (giochi, siti personali) possono stare nel pubblico con i nomi, percorsi da confermare e controlli invariati finché non li conferma il docente; cognomi dei cruscotti solo in HTML nel riservato; R8.2-R8.3 allineati (assenti in blocco dopo i presenti). Su decisione del docente, 13/11/2026 (errore: presunte riservate le presenze senza chiedere, R7.6).
+ 12. v2.11 (13/11/2026): R1 punto 4 e R7 punto 4: in chat gli allievi si indicano solo con il COGNOME (non più «COGNOME Nome»); se due allievi hanno lo stesso cognome si aggiunge il nome. Su decisione del docente, 13/11/2026; controllo: avviso non bloccante in `controllo-messaggio.py`.
+ 13. v2.12 (01/12/2026, su decisione del docente): nuova sezione 02bis (titoli del registro max 65 caratteri con motivo e controllo TITOLO-REGISTRO; codice allievo COGNOME; nessuna modifica visibile agli allievi a lezione in corso; messaggi a Nicola solo da «PER NICOLA n»), su decisione del docente, 01/12/2026. Nessun'altra riga cambiata.
++14. v2.13 (02/12/2026, PROPOSTA v2, da confermare): R4 punto 3sexies (documenti e kit sulla bacheca, in chat solo messaggi in cornice verde, su decisione scritta di Nicola); R10 punto 0ter (scaletta fissa di ogni lezione: tematiche, lezione frontale, foto della lavagna, dispensa, file integrativo, Moduli); R9 punto 7bis (quiz: crocette tutte con almeno 2 risposte valide, domande aperte sempre e almeno il 25%, esercizi numerici; controllo QUIZ-25 proposto), su decisione del docente, 2/12/2026. Nessun'altra riga cambiata.
