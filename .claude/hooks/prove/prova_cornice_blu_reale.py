@@ -6,6 +6,10 @@ Parte 1: 3 invii REALI di SendUserFile del 30/11 (testi presi dalla trascrizione
 Parte 2: la trascrizione vera (se esiste): ogni SendUserFile col testo dopo; i kit rossi del 20/11 non devono dare falsi allarmi A2,
          i messaggi del 30/11 senza file non devono dare A/A2; i 3 invii del 30/11 devono dare A2.
 Stampa «N/N» e i casi sbagliati.
+
+02/12/2026 (decisione scritta di Nicola: kit colorati sospesi, resta solo la cornice verde): cm.KIT_COLORATI_SOSPESI = True, quindi
+A e A2 NON scattano più: i casi «sbagliati» ora si aspettano nessun errore. Con vecchio(...) (flag False) si prova che il vecchio
+controllo A2 è ancora intero. I casi «giusti», i falsi allarmi e le righe sulla trascrizione vera restano identici.
 """
 import importlib.util
 import json
@@ -26,6 +30,15 @@ def caso(nome, ottenuto, atteso):
     casi.append((nome, ottenuto, atteso))
 
 
+def vecchio(f):
+    prec = cm.KIT_COLORATI_SOSPESI
+    cm.KIT_COLORATI_SOSPESI = False
+    try:
+        return f()
+    finally:
+        cm.KIT_COLORATI_SOSPESI = prec
+
+
 def codici(blocchi):
     ev = []
     for b in blocchi:
@@ -42,14 +55,15 @@ V2 = [("T", BLU + "\n📄 **ALLEGATO A: REGOLE IN SINTESI** ⬇️"), ("F", "/r/
 V3 = [("T", BLU + "\n📄 **VOTI VERIFICHE 1INF A, B, C (PROPOSTE)** ⬇️"), ("F", "/r/CORREZIONE-VERIFICHE-1INF-TUTTE-v1.0.pdf"),
       ("T", BLU + "\nSì, la tabella dei voti della verifica 1INF è il PDF qui sopra: 17 consegne con voto proposto e motivazione.\n\n**Allegati A:** audit e regole fatti.\n" + BLU)]
 for n, v in (("audit Allegati A", V1), ("regole in sintesi Allegato A", V2), ("voti 1INF", V3)):
-    caso("reale 30/11 %s: testo dopo il file nel formato sbagliato" % n, "A2" in codici(v), True)
+    caso("reale 30/11 %s: nessun errore A2 (kit colorati sospesi 2/12)" % n, "A2" in codici(v), False)
+    caso("reale 30/11 %s: vecchio modo (flag False) segnala ancora A2" % n, "A2" in vecchio(lambda: codici(v)), True)
     giusto = [v[0], v[1], ("T", BLU + "\n" + VERDE + "\n" + v[2][1].split("\n", 1)[1].rstrip("🟦\n") + "\n" + VERDE)]
     caso("riscritto giusto (🟦 poi cornice 🟩): %s" % n, codici(giusto), [])
 caso("giusto: file e solo la riga blu", codici([V3[0], V3[1], ("T", BLU)]), [])
 caso("giusto: file, riga blu, cornice verde con più righe", codici([V3[0], V3[1], ("T", BLU + "\n" + VERDE + "\nUna riga.\nDue righe.\n" + VERDE)]), [])
-caso("sbagliato: verde ma chiude con blu", "A2" in codici([V3[0], V3[1], ("T", BLU + "\n" + VERDE + "\nUna riga.\n" + VERDE + "\n" + BLU)]), True)
-caso("sbagliato: testo semplice senza cornici dopo la riga blu", "A2" in codici([V3[0], V3[1], ("T", BLU + "\nSolo testo.")]), True)
-caso("sbagliato: cornice verde senza riga blu di chiusura", "A" in codici([V3[0], V3[1], ("T", VERDE + "\nTesto.\n" + VERDE)]), True)
+caso("verde ma chiude con blu: nessun errore (sospesi 2/12)", "A2" in codici([V3[0], V3[1], ("T", BLU + "\n" + VERDE + "\nUna riga.\n" + VERDE + "\n" + BLU)]), False)
+caso("testo semplice dopo la riga blu: nessun errore (sospesi 2/12)", "A2" in codici([V3[0], V3[1], ("T", BLU + "\nSolo testo.")]), False)
+caso("verde senza riga blu di chiusura: nessun errore (sospesi 2/12)", "A" in codici([V3[0], V3[1], ("T", VERDE + "\nTesto.\n" + VERDE)]), False)
 ROSSO = "🟥" * 14
 caso("kit rosso: dopo il file 🟦 e riga rossa, nessun A2", codici([("T", ROSSO + "\n**TITOLO**\n```\nx\n```\n**OGGETTO**\n```\ny\n```\n" + BLU + "\n📄 DOC ⬇️"), ("F", "/r/a.pdf"),
                                                                  ("T", BLU + "\n" + ROSSO)]), [])
@@ -104,7 +118,7 @@ if os.path.exists(tr):
                     resto = rr[1:]
                     if resto and not (len(resto) >= 3 and re.match(r"^\s*(?:🟩\s*){3,}$", resto[0]) and re.match(r"^\s*(?:🟩\s*){3,}$", resto[-1])):
                         sbagliato = True
-            caso("trascrizione vera 30/11: A2 se e solo se il testo dopo il file e' fuori schema (atteso %s)" % sbagliato, "A2" in err, sbagliato)
+            caso("trascrizione vera 30/11: A2 mai (sospesi 2/12; il testo fuori schema era %s)" % sbagliato, "A2" in err, False)
     caso("trascrizione vera: turni con kit rosso del 20/11 esaminati (n>0)", rossi20 > 0, True)
     caso("trascrizione vera: 0 falsi allarmi A2 su %d turni con kit rossi del 20/11" % rossi20, ko20, 0)
     caso("trascrizione vera: 0 falsi allarmi A/A2 su %d turni del 30/11 senza file" % senza30, ko30, 0)
