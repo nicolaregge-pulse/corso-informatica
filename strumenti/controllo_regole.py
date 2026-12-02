@@ -21,6 +21,11 @@ PUB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RIS = os.environ.get("CORSO_RISERVATO", "/home/user/corso-informatica-riservato")
 SCRATCH = os.environ.get("CORSO_SCRATCH", "/tmp/claude-0/-home-user/b09df496-825b-5f09-8a08-1a0a65c53666/scratchpad")
 COMMIT_RUBINETTO_VECCHIO = "9ca3050f"
+# 02/12/2026, decisione scritta di Nicola: «teniamo solo [la cornice] verde per quando ci sono le comunicazioni e tutto il resto
+# andrà su una pagina HTML dedicata». Finché è True i kit con cornici rosse 🟥 e blu 🟦 sono SOSPESI: check_cornici non segnala più
+# le regole «rosso» e «blu» e check_un_file (più file/PDF in un messaggio) non segnala nulla. Restano attivi cornice VERDE,
+# cognomi, 🔴, max 5 righe, prova, link, acronimi, titolo registro. False = vecchio comportamento.
+KIT_COLORATI_SOSPESI = True
 
 # ---------------------------------------------------------------- fonti delle regole (lette ogni volta)
 ORDINE = "ordine del docente 1/12/2026 (non ancora scritto in un file di regole)"
@@ -334,6 +339,8 @@ def check_cornici(nome_file, testo, modo):
                     fuori.append(("t", it[1], "riquadro di codice fuori dalla cornice 🟩"))
         if fuori:
             out.append(V("CORNICE", nome_file, fuori[0][1], "%s [+%d righe fuori dalla cornice 🟩]" % (fuori[0][2], len(fuori) - 1), "verde"))
+    if KIT_COLORATI_SOSPESI:
+        out = [v for v in out if v["regola"] not in ("rosso", "blu")]
     return out
 
 
@@ -411,6 +418,8 @@ RX_NOTE = re.compile(r"NOTA\s+PER\s+(?:TE|NICOLA|L['’]ALTR\w+)|non\s+per\s+Nic
 
 
 def check_un_file(nome_file, testo):
+    if KIT_COLORATI_SOSPESI:
+        return []
     marcatori = [(it[1], it[2]) for it in segmenta(testo) if it[0] == "t" and RX_FILE.search(it[2])]
     if len(marcatori) > 1:
         return [V("UN-FILE", nome_file, marcatori[1][0], "%d invii di file in un solo messaggio (ne serve uno)" % len(marcatori), "un_file")]
@@ -721,11 +730,12 @@ def autotest():
     caso("messaggio senza cornice verde = violazione", lambda: check_cornici("m", "Prima riga.\nSeconda riga.\nTerza riga.", "messaggio"), {"CORNICE"})
     doc = ["Il report e' pronto.", "🟦🟦🟦", "📄 REPORT ⬇️", "[file: report.pdf]", "🟦🟦🟦", "🟩🟩🟩", "Il report e' il PDF qui sopra.", "🟩🟩🟩"]
     caso("documento: blu poi commento in verde = pulito", lambda: check_messaggio("m", "\n".join(doc), reg_vuoto), None)
-    caso("documento: testo tra due righe 🟦 = violazione", lambda: check_cornici("m", "\n".join(["Pronto.", "🟦🟦🟦", "📄 R ⬇️", "Un commento", "[file: r.pdf]", "🟦🟦🟦"]), "messaggio"), {"CORNICE"})
-    caso("documento: finisce con 🟦 = violazione", lambda: check_cornici("m", "\n".join(doc[:5]), "messaggio"), {"CORNICE"})
+    caso("documento: testo tra due righe 🟦 = nessuna violazione (cornici blu sospese 2/12/2026)", lambda: check_cornici("m", "\n".join(["Pronto.", "🟦🟦🟦", "📄 R ⬇️", "Un commento", "[file: r.pdf]", "🟦🟦🟦"]), "messaggio"), None)
+    caso("documento: finisce con 🟦 = nessuna violazione (cornici blu sospese 2/12/2026)", lambda: check_cornici("m", "\n".join(doc[:5]), "messaggio"), None)
+    caso("cornice VERDE aperta e mai chiusa = violazione (resta attiva)", lambda: check_cornici("m", "Prima riga.\n🟩🟩🟩\nTesto.\nAltro.", "messaggio"), {"CORNICE"})
     caso("kit Classroom corretto (🟥, TITOLO e OGGETTO in riquadri) = pulito", lambda: check_messaggio("k", _kit_buono(), reg_vuoto, "kit"), None)
-    caso("kit con testo dopo l'ultima riga rossa = violazione", lambda: check_cornici("k", _kit_buono() + "\nNon provato: niente.", "kit"), {"CORNICE"})
-    caso("kit con TITOLO fuori dal riquadro = violazione", lambda: check_cornici("k", _kit_buono().replace("```\n1/12 Ora 2: Prova inventata\n```", "1/12 Ora 2: Prova inventata"), "kit"), {"CORNICE"})
+    caso("kit con testo dopo l'ultima riga rossa = nessuna violazione (kit colorati sospesi 2/12/2026)", lambda: check_cornici("k", _kit_buono() + "\nNon provato: niente.", "kit"), None)
+    caso("kit con TITOLO fuori dal riquadro = nessuna violazione (kit colorati sospesi 2/12/2026)", lambda: check_cornici("k", _kit_buono().replace("```\n1/12 Ora 2: Prova inventata\n```", "1/12 Ora 2: Prova inventata"), "kit"), None)
     caso("kit che finisce con 🟦 non e' violazione (i kit rossi sono esclusi)", lambda: check_cornici("k", _kit_buono(), "kit"), None)
     caso("max 5 righe: 6 righe di testo = violazione", lambda: check_max_righe("m", "\n".join("riga %d" % i for i in range(6))), {"MAX-RIGHE"})
     caso("max 5 righe: 5 righe = ok", lambda: check_max_righe("m", "\n".join("riga %d" % i for i in range(5))), None)
@@ -735,7 +745,7 @@ def autotest():
     caso("«pubblicato» senza prova = violazione", lambda: check_prova("m", "L'ora 2 e' pubblicato su Classroom."), {"PROVA"})
     caso("«pubblicato» con fonte e ora = ok", lambda: check_prova("m", "Pubblicato, letto da Classroom alle 9:58."), None)
     caso("«non pubblicato» = ok (negazione)", lambda: check_prova("m", "L'ora 3 non pubblicato."), None)
-    caso("due invii di file = violazione", lambda: check_un_file("m", "[file: a.pdf]\ntesto\n[file: b.pdf]"), {"UN-FILE"})
+    caso("due invii di file = nessuna violazione (sospeso 2/12/2026)", lambda: check_un_file("m", "[file: a.pdf]\ntesto\n[file: b.pdf]"), None)
     caso("un invio di file = ok", lambda: check_un_file("m", "[file: a.pdf]"), None)
     caso("nota «NOTA PER TE» = violazione", lambda: check_note_interne("m", "NOTA PER TE: non per Nicola"), {"NOTA-INTERNA"})
     caso("etichetta «PER NICOLA 3:» = esclusa (ok)", lambda: check_note_interne("m", "PER NICOLA 3:\nTesto del messaggio"), None)

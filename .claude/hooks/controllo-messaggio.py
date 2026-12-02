@@ -421,6 +421,12 @@ STATO_FORMATO = os.environ.get("CORSO_STATO_FORMATO",
                                os.path.join(tempfile.gettempdir(), "corso-controllo-formato-stato.json"))  # "" = nessuna memoria
 EST_DOCUMENTO = (".pdf", ".docx", ".xlsx", ".csv", ".zip")
 
+# 02/12/2026, decisione scritta di Nicola: «togliamo il problema delle cornici colorate: teniamo solo la verde per quando ci
+# sono le comunicazioni e tutto il resto andrà su una pagina HTML dedicata, navigabile, protetta da password su GitHub pubblico».
+# Finché è True i kit con cornici rosse 🟥 e blu 🟦 sono SOSPESI: R-A, A2, R-B, R-C, R-D (D1-D3) non bloccano e non avvisano.
+# Restano attivi R-E (frase vietata) e R-F (cornice verde obbligatoria). Per riattivare i vecchi controlli: False.
+KIT_COLORATI_SOSPESI = True
+
 
 def _riga_di(simbolo, riga):
     return re.match(r"^\s*(?:%s\s*){3,}$" % simbolo, riga) is not None
@@ -610,9 +616,11 @@ def analizza_formato(eventi, finale):
     ev = _allinea_finale(eventi, finale)
     testi = [e for e in ev if e[0] == "text"]
     errori = []
+    # kit colorati sospesi (Nicola 2/12/2026): R-A, A2, R-B, R-C e R-D lavorano su una lista vuota
+    ev_kit = [] if KIT_COLORATI_SOSPESI else ev
 
     # R-A: ogni documento ha la cornice blu (testo con 🟦 e 📄 prima, testo con 🟦 dopo) (#309, #285)
-    for i, e in enumerate(ev):
+    for i, e in enumerate(ev_kit):
         if e[0] != "tool" or e[1] != "SendUserFile":
             continue
         docs = documenti_del_comando(e[2])
@@ -651,14 +659,14 @@ def analizza_formato(eventi, finale):
     # R-B: un solo PDF per risposta quando ci sono i kit rossi (#311)
     n_pdf = sum(1 for e in ev if e[0] == "tool" and e[1] == "SendUserFile"
                 for f in file_del_comando(e[2]) if f.lower().endswith(".pdf"))
-    if n_pdf >= 2 and any("🟥🟥" in t[1] for t in testi):
+    if not KIT_COLORATI_SOSPESI and n_pdf >= 2 and any("🟥🟥" in t[1] for t in testi):
         errori.append(("B", "turno", "Due kit/due PDF nella stessa risposta (il testo sparisce) (#311): nel turno ci sono %d "
                        "PDF mandati con SendUserFile e righe rosse 🟥🟥: l'app sostituisce con un riassunto il testo scritto "
                        "prima di ogni scheda e il kit non si vede. Un solo kit e un solo PDF per risposta: manda ora il "
                        "primo kit nel formato giusto e il secondo nel messaggio dopo." % n_pdf))
 
     # R-C: il kit si consegna in un turno pulito (#293)
-    for i, e in enumerate(ev):
+    for i, e in enumerate(ev_kit):
         if e[0] == "text" and e_kit(e[1]):
             sporchi = []
             for x in ev[:i]:
@@ -674,7 +682,7 @@ def analizza_formato(eventi, finale):
             break
 
     # R-D: kit Classroom nello standard 03sexies (#287-#289)
-    for i, e in enumerate(ev):
+    for i, e in enumerate(ev_kit):
         if e[0] == "text" and e_kit_classroom(e[1]):
             k = _h(e[1])
             r = _righe(e[1])
