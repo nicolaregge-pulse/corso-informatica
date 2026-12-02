@@ -1,0 +1,41 @@
+--- CLAUDE.md (v2.12)
++++ CLAUDE.md (v2.13 proposta)
+@@ -1,6 +1,6 @@
+ # CLAUDE.md — Corso di Informatica (tutte le classi)
+ 
+-**Versione 2.12** — 01/12/2026 (02bis: titoli del registro max 65 caratteri, codice allievo COGNOME, niente modifiche visibili a lezione in corso, messaggi a Nicola solo da «PER NICOLA n», su decisione del docente, 01/12/2026) — prima: 2.11 — 13/11/2026 (R1.4 e R7.4: in chat gli allievi solo con il COGNOME) — prima: 2.10 (R1: la presenza è un dato pubblico come «Nome I.»; lavori pubblicati dagli allievi con i nomi; cognomi dei cruscotti solo nel riservato), 2.9 (R7 punto 6: NON PRESUMERE, CHIEDI), 2.8 (3quater link), 2.7 (3ter riallineato), 2.6 (3quater), 2.5 (3ter), 2.4 (3bis), 2.3, 06/11/2026 — regole di lavoro di Claude, decise dal docente il 04/11/2026 su `REGOLE-DA-DECIDERE.md`
++**Versione 2.13** — 02/12/2026 (R10 punto 0ter: scaletta fissa di ogni lezione; R9 punto 7bis: regola del quiz, almeno 2 risposte valide nelle crocette e almeno il 25% di domande aperte; su decisione del docente, 2/12/2026; PROPOSTA da confermare) — prima: 2.12 — 01/12/2026 (02bis: titoli del registro max 65 caratteri, codice allievo COGNOME, niente modifiche visibili a lezione in corso, messaggi a Nicola solo da «PER NICOLA n», su decisione del docente, 01/12/2026) — prima: 2.11 — 13/11/2026 (R1.4 e R7.4: in chat gli allievi solo con il COGNOME) — prima: 2.10 (R1: la presenza è un dato pubblico come «Nome I.»; lavori pubblicati dagli allievi con i nomi; cognomi dei cruscotti solo nel riservato), 2.9 (R7 punto 6: NON PRESUMERE, CHIEDI), 2.8 (3quater link), 2.7 (3ter riallineato), 2.6 (3quater), 2.5 (3ter), 2.4 (3bis), 2.3, 06/11/2026 — regole di lavoro di Claude, decise dal docente il 04/11/2026 su `REGOLE-DA-DECIDERE.md`
+ (riservato, `report/2026-11-04/`). La versione di prima (56 regole) è intera in `archivio/CLAUDE-fino-al-2026-11-04.md`.
+ 
+ ## 00 Come si usa
+@@ -150,6 +150,9 @@
+ 5. Un bottone che consegna davvero: mai «copia, apri, incolla» (controllato da `controlli_pagine.py`).
+ 6. Ogni passo ha un'immagine che lo spiega (screenshot vero o schema dichiarato).
+ 7. I quiz sono sempre su Moduli Google (sono prove), con più risposte permesse; la copia sul sito è solo ripasso.
++7bis. **Regola del quiz (decisione del docente, 2/12/2026):** nel Moduli ogni domanda a crocette ha **almeno 2 risposte valide**
++   (più risposte corrette permesse) e **almeno il 25% delle domande è APERTO** (testo o paragrafo). Controllo automatico: tipo
++   QUIZ-25 di `strumenti/controllo_regole.py` (da scrivere dopo l'approvazione). Schema dettagliato: `FRAMEWORK-QUIZ.md`, capitolo 11.
+ 8. Frasi da quinta elementare, un'azione per passo. Per il contenuto si chiede all'assistente, non al prof.
+ 9. Niente installazioni: browser, Godot portabile, Blocco note, SumatraPDF. Niente carta e penna; per la 1INF una riga
+    «Ricopia sul quaderno» nella pagina.
+@@ -159,6 +162,15 @@
+ 
+ 0. **Ordine fisso (05/11/2026, docente):** 1) prima i TITOLI (registro e Classroom, in riquadri da copiare); 2) il docente
+    decide quale lavoro fare e si pubblica SOLO l'ora in corso (PUBB n); 3) poi si prepara il resto.
++0ter. **Scaletta fissa di ogni lezione (decisione del docente, 2/12/2026):** si segue in questo ordine, una cosa per volta, senza
++   saltare e senza preparare il passo dopo prima di aver chiuso il precedente:
++   1. **tematiche/proposte** (sceglie Nicola);
++   2. **lezione frontale**: PDF per la lavagna;
++   3. **foto della lavagna** (le manda Nicola);
++   4. **dispensa**: PDF stampabile con le foto originali;
++   5. **eventuale file integrativo**;
++   6. **alla fine, Google Moduli** (quiz, R9 punti 7 e 7bis).
++   Su Classroom si pubblica solo con «PUBB n» (R2). Le consegne a Nicola passano solo da «PER NICOLA n», all'altra chat (02bis punto 4).
+ 0bis. **Il giorno prima (05/11/2026, docente):** quando il docente chiede la lezione di domani, per ogni classe in orario
+    si dà la visione dei 15 giorni precedenti: che cosa hanno fatto, che cosa è rimasto aperto (per allievo, COGNOME Nome),
+    e 2-3 ipotesi di lezione. Il docente sceglie, poi si sviluppa.
+@@ -231,3 +243,4 @@
+ 11. v2.10 (13/11/2026): R1 punti 1-2: la presenza/assenza di una lezione è un dato pubblico come «Nome I.» (restano riservati nomi completi, voti dettagliati, note, motivi delle assenze); i lavori pubblicati dagli allievi (giochi, siti personali) possono stare nel pubblico con i nomi, percorsi da confermare e controlli invariati finché non li conferma il docente; cognomi dei cruscotti solo in HTML nel riservato; R8.2-R8.3 allineati (assenti in blocco dopo i presenti). Su decisione del docente, 13/11/2026 (errore: presunte riservate le presenze senza chiedere, R7.6).
+ 12. v2.11 (13/11/2026): R1 punto 4 e R7 punto 4: in chat gli allievi si indicano solo con il COGNOME (non più «COGNOME Nome»); se due allievi hanno lo stesso cognome si aggiunge il nome. Su decisione del docente, 13/11/2026; controllo: avviso non bloccante in `controllo-messaggio.py`.
+ 13. v2.12 (01/12/2026, su decisione del docente): nuova sezione 02bis (titoli del registro max 65 caratteri con motivo e controllo TITOLO-REGISTRO; codice allievo COGNOME; nessuna modifica visibile agli allievi a lezione in corso; messaggi a Nicola solo da «PER NICOLA n»), su decisione del docente, 01/12/2026. Nessun'altra riga cambiata.
++14. v2.13 (02/12/2026, PROPOSTA, da confermare): R10 punto 0ter (scaletta fissa di ogni lezione: tematiche, lezione frontale, foto della lavagna, dispensa, file integrativo, Moduli) e R9 punto 7bis (quiz: almeno 2 risposte valide nelle crocette, almeno il 25% di domande aperte; controllo QUIZ-25 proposto), su decisione del docente, 2/12/2026. Nessun'altra riga cambiata.
