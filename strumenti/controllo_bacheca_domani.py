@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Controllo bacheca «Domani» v1.0 (02/12/2026, errore #444, controllo A).
+"""Controllo bacheca «Domani» v1.1 (02/12/2026, errore #444, controllo A).
 
 La bacheca mostrava ancora «Domani: proposte da scegliere» a lezione gia' fatta. Questo controllo legge il sorgente della
 bacheca nel riservato (bacheca/bacheca-sorgente.json), prende i blocchi di domani_classi con giorno <= oggi (Europe/Rome)
 SENZA il campo «svolta» e con proposte non vuote, e li confronta con ARGOMENTI-SVOLTI-2026-27.md e FIRME-REGISTRO-2026-27.md:
 se per quel giorno e quella classe c'e' un argomento svolto o una sezione firme che nomina la classe, ROSSO (blocco e fonte,
-file e riga); altrimenti VERDE. Non scrive niente e non stampa nomi di allievi.
+file e riga); altrimenti VERDE. In piu (v1.1): ROSSO se una riga con stato «risposta-pronta» non ha ne url ne docs. Non scrive niente e non stampa nomi di allievi.
 Uso: python3 strumenti/controllo_bacheca_domani.py [--sorgente FILE] [--oggi AAAA-MM-GG]
 Esce 0 se VERDE, 1 se ROSSO, 2 se il sorgente non si legge."""
 import argparse, datetime, json, os, re, sys
@@ -51,6 +51,12 @@ def controlla(sorgente=SORGENTE, oggi=None, pub=PUB):
             n += 1
             for fonte in fonti(pub, b["giorno"], b.get("classe") or c.get("classe", "")):
                 rossi.append("blocco %s (%s %s): senza «svolta» ma svolto, fonte %s" % (b.get("id"), b.get("classe"), b["giorno"], fonte))
+    # controllo A2 (02/12/2026, ordine di Nicola): ogni riga «risposta-pronta» deve avere il bottone «Apri la risposta»,
+    # cioe un url o dei docs drive.google.com; altrimenti ROSSO (la riga dice «pronta» ma non c'e niente da aprire)
+    for chiave in ("attivita", "consegne"):
+        for r in d.get(chiave, []):
+            if r.get("stato") == "risposta-pronta" and not (str(r.get("url") or "").strip() or r.get("docs")):
+                rossi.append("riga %s #%s (%s): stato «risposta-pronta» senza url né docs (manca il bottone «Apri la risposta»)" % (r.get("id"), r.get("num"), chiave))
     return rossi, n, oggi
 
 def main():
@@ -63,10 +69,10 @@ def main():
     except Exception as e:
         print("GIALLO: sorgente bacheca non letto (%s)" % type(e).__name__); return 2
     if rossi:
-        print("ROSSO: bacheca «Domani» con lezione gia' fatta (oggi %s):" % oggi)
+        print("ROSSO: bacheca non coerente (oggi %s):" % oggi)
         for r in rossi: print("  - " + r)
         return 1
-    print("VERDE: bacheca «Domani» coerente (oggi %s, %d blocchi passati con proposte e senza svolta, nessuno svolto)" % (oggi, n))
+    print("VERDE: bacheca «Domani» coerente (oggi %s, %d blocchi passati con proposte e senza svolta, nessuno svolto; ogni riga «risposta-pronta» ha il suo link)" % (oggi, n))
     return 0
 
 if __name__ == "__main__":

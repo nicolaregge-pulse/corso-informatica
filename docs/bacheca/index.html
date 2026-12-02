@@ -27,13 +27,13 @@ h2{font-size:19px;margin:18px 0 6px}
 .nota{font-size:14px;color:var(--muted);margin:4px 0 10px}
 .lista{list-style:none;margin:8px 0;padding:0}
 .s{background:var(--card);border:2px solid var(--line);border-left:8px solid var(--c);border-radius:8px;padding:10px 12px;margin:8px 0;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
-.s.pronto,.s.risposta-pronta{--c:var(--v)}.s.attesa,.s.in-attesa,.s.non-ricostruibili,.s.sospesa-non-richiesta,.s.sospesa,.s.in-coda{--c:var(--g)}.s.in-corso{--c:var(--b)}.s.progetto-pronto,.s.eseguito{--c:var(--v)}
+.s.pronto,.s.risposta-pronta{--c:var(--v)}.s.attesa,.s.in-attesa,.s.non-ricostruibili,.s.sospesa-non-richiesta,.s.sospesa,.s.in-coda{--c:var(--g)}.s.in-corso,.s.bozza-pronta{--c:var(--b)}.s.progetto-pronto,.s.eseguito{--c:var(--v)}
 .corpo{flex:1 1 260px;min-width:0}
 .tit{font-weight:bold;font-size:17px;overflow-wrap:anywhere}
 .meta{font-size:14px;color:var(--muted);margin-top:2px}
 .tag{display:inline-block;font-size:13px;font-weight:bold;padding:2px 8px;border-radius:6px;background:var(--tint-b);margin:2px 6px 2px 0;color:var(--fg)}
 .st{display:inline-block;font-size:13px;font-weight:bold;padding:2px 8px;border-radius:6px;margin:2px 6px 2px 0;background:var(--tint-g);color:var(--fg)}
-.pronto .st,.eseguito .st,.risposta-pronta .st,.progetto-pronto .st{background:var(--tint-v)}.in-corso .st{background:var(--tint-b)}
+.pronto .st,.eseguito .st,.risposta-pronta .st,.progetto-pronto .st{background:var(--tint-v)}.in-corso .st,.bozza-pronta .st{background:var(--tint-b)}
 .pr{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--b);color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center}
 .serve{border:2px solid var(--r);background:var(--tint-r);border-radius:6px;padding:4px 8px;margin-top:4px;font-weight:bold;font-size:15px}
 .apri{flex:0 0 auto;font-weight:bold;text-decoration:none;background:var(--b);color:#fff;padding:10px 16px;border-radius:8px}
@@ -74,6 +74,20 @@ pre.cp{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 0;padding:10px;f
 .mini{font-size:13px}
 @media (max-width:480px){.sec h2{font-size:19px}}
 .sec,#s-altro{scroll-margin-top:56px}
+/* v1.1: domande con bottoni */
+.dq{margin:10px 0 4px;border:2px solid var(--b);border-radius:10px;padding:10px;background:var(--bg);width:100%}
+.dqd{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.dqdot{font:inherit;font-weight:bold;min-width:44px;min-height:44px;padding:0 8px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}
+.dqdot.ok{border-color:var(--v);background:var(--tint-v)}.dqdot.cur{outline:3px solid var(--b);outline-offset:1px}
+.dqs{font-size:14px;font-weight:bold;color:var(--muted)}.dqs.ok{color:var(--v)}
+.dqt{font-size:18px;font-weight:bold;margin:6px 0 8px}
+.dqo{display:flex;flex-direction:column;gap:8px}
+.dqop{font:inherit;font-size:17px;font-weight:bold;text-align:left;min-height:48px;padding:10px 12px;border:2px solid var(--b);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer;width:100%}
+.dqop.on{background:var(--b);color:#fff}
+.dq input[type=text]{font:inherit;width:100%;min-height:48px;padding:10px;margin-top:8px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+.dqn{display:flex;gap:8px;margin:10px 0 0}.dqn button{flex:1 1 0;font:inherit;font-weight:bold;min-height:48px;border:2px solid var(--b);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}.dqn button:disabled{opacity:.4;cursor:default}
+.dqc{display:block;width:100%;min-height:50px;margin-top:10px;font:inherit;font-size:17px;font-weight:bold;background:var(--v);color:#fff;border:0;border-radius:8px;cursor:pointer}
+.st.dr{background:var(--tint-r)}.st.dr.fin{background:var(--tint-v)}
 </style>
 </head>
 <body><div class="w">
@@ -149,16 +163,17 @@ pre.cp{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 0;padding:10px;f
 <div class="conta" id="conta"></div>
 <ul class="lista" id="lista"></ul></div></details>
 </div>
-<div class="nota" id="ver">Versione v1.0 (2/12/2026): pagina riorganizzata su richiesta di Nicola. In alto DA FARE ADESSO (5 task per «importanza», gli altri in «Altri task»), poi CONSEGNE DI OGGI con i testi da copiare, INDICE di pagine e documenti con ricerca, CRONOLOGIA; comandi, fine giornata, registri, domani e cruscotto sono in sezioni chiuse. Login e cifratura invariati (stesso formato dei dati: chiavi nuove aggiunte, nessuna tolta). Prima: v0.14 (blocco SVOLTA), v0.13 (cronologia), v0.12 (cruscotto lezione), v0.11 (domani), v0.8 (comandi), v0.1 (login e dati cifrati); storico completo in git.</div>
+<div class="nota" id="ver">Versione v1.1 (2/12/2026): nei task con domande aperte compaiono le DOMANDE con bottoni di risposta (una alla volta); «Copia risposte» compone un testo breve da incollare in chat; le scelte restano nel browser; contatore «da rispondere (N)» nel task. Prima: v1.0 (2/12/2026): pagina riorganizzata su richiesta di Nicola. In alto DA FARE ADESSO (5 task per «importanza», gli altri in «Altri task»), poi CONSEGNE DI OGGI con i testi da copiare, INDICE di pagine e documenti con ricerca, CRONOLOGIA; comandi, fine giornata, registri, domani e cruscotto sono in sezioni chiuse. Login e cifratura invariati (stesso formato dei dati: chiavi nuove aggiunte, nessuna tolta). Prima: v0.14 (blocco SVOLTA), v0.13 (cronologia), v0.12 (cruscotto lezione), v0.11 (domani), v0.8 (comandi), v0.1 (login e dati cifrati); storico completo in git.</div>
 </div>
 <script>
 var CLASSI=['1INF','2INF','3INF','4TI'];
 var TIPI={voti:'Voti',valutazioni:'Valutazioni',dispense:'Dispense',compiti:'Compiti',kit:'Kit Classroom',mail:'Mail e analisi',registri:'Registri',progetti:'Progetti'};
-var STATI={'in-corso':'In corso','risposta-pronta':'Risposta pronta','sospesa':'Sospesa','aspetta-nicola':'Aspetta Nicola','in-coda':'In coda','progetto-pronto':'Progetto pronto',pronto:'Pronto','in-attesa':'In attesa','eseguito':'Eseguito da Nicola 12:30','non-ricostruibili':'Non ricostruibili','sospesa-non-richiesta':'Sospesa, non richiesta'};
+var STATI={'in-corso':'In corso','risposta-pronta':'Risposta pronta','sospesa':'Sospesa','aspetta-nicola':'Aspetta Nicola','in-coda':'In coda','progetto-pronto':'Progetto pronto','bozza-pronta':'Bozza pronta, aspetta le tue risposte',pronto:'Pronto','in-attesa':'In attesa','eseguito':'Eseguito da Nicola 12:30','non-ricostruibili':'Non ricostruibili','sospesa-non-richiesta':'Sospesa, non richiesta'};
 var D=null,fc='tutte',ft='tutti',PW=null,KEY={salt:null,key:null},ID=0;
 function $(i){return document.getElementById(i)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function ora(iso){var d=new Date(iso);if(isNaN(d))return '';return d.toLocaleString('it-IT',{timeZone:'Europe/Rome',day:'numeric',month:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'}).replace(',',' ore')}
+function etLink(c){return (c.stato==='risposta-pronta'||c.stato==='bozza-pronta')?'Apri la risposta':'Apri il documento'}
 function drive(u){return /^https:\/\/drive\.google\.com\//.test(u||'')}
 function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
 var KEYS={};
@@ -186,16 +201,16 @@ function riga(c,opt){
  var cl=c.stato,li=el('li','s '+cl);
  if(opt.n!=null)li.appendChild(el('div','pr',opt.n));
  var corpo=el('div','corpo');var tt=el('div','tit');if(c.num!=null)tt.appendChild(el('span','tag','#'+String(c.num).padStart(3,'0')));tt.appendChild(document.createTextNode(c.titolo));corpo.appendChild(tt);
- var m=el('div','meta');m.appendChild(el('span','st',STATI[c.stato]||c.stato));
+ var m=el('div','meta');m.appendChild(el('span','st',STATI[c.stato]||c.stato));var rb1=rBadge(c);if(rb1)m.appendChild(rb1);
  if(c.classe)m.appendChild(el('span','tag',c.classe));
  if(c.tipo)m.appendChild(el('span','tag',TIPI[c.tipo]||c.tipo));
  if(c.punto)m.appendChild(el('span','tag',c.punto));
  if(c.chi)m.appendChild(el('span','tag',c.chi));
  if(c.ora)m.appendChild(document.createTextNode(ora(c.ora)));
  corpo.appendChild(m);
- if(c.serve)corpo.appendChild(el('div','serve','Serve da Nicola: '+c.serve));if(c.nota)corpo.appendChild(el('div','nota',c.nota));
+ if(c.serve)corpo.appendChild(el('div','serve','Serve da Nicola: '+c.serve));if(c.nota)corpo.appendChild(el('div','nota',c.nota));var dq1=domandeBlocco(c);if(dq1)corpo.appendChild(dq1);
  li.appendChild(corpo);
- if(drive(c.url)){var a=el('a','apri','Apri il documento');a.href=c.url;a.target='_blank';a.rel='noopener';li.appendChild(a)}
+ if(drive(c.url)){var a=el('a','apri',etLink(c));a.href=c.url;a.target='_blank';a.rel='noopener';li.appendChild(a)}
  (c.altri||[]).forEach(function(x){if(drive(x.url)){var a2=el('a','apri',x.titolo);a2.href=x.url;a2.target='_blank';a2.rel='noopener';li.appendChild(a2)}});
  if(c.md){var dt=el('details'),sm=el('summary',null,'Mostra il contenuto'),bx=el('div','md'),fatto=false;dt.appendChild(sm);dt.appendChild(bx);
   dt.addEventListener('toggle',function(){if(dt.open&&!fatto){fatto=true;md(bx,c.md)}});li.appendChild(dt)}
@@ -231,11 +246,12 @@ function copiaTesto(t,b){var o=b.textContent;function ok(){b.textContent='Copiat
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
 function taskCard(c,n){var li=el('li','s top '+c.stato);li.appendChild(el('div','pr',n));var corpo=el('div','corpo'),tt=el('div','tit');
  if(c.num!=null)tt.appendChild(el('span','tag','#'+String(c.num).padStart(3,'0')));tt.appendChild(document.createTextNode(c.titolo));corpo.appendChild(tt);
- var m=el('div','meta');m.appendChild(el('span','st',STATI[c.stato]||c.stato));if(c.classe)m.appendChild(el('span','tag',c.classe));if(c.punto)m.appendChild(el('span','tag',c.punto));corpo.appendChild(m);
+ var m=el('div','meta');m.appendChild(el('span','st',STATI[c.stato]||c.stato));var rb0=rBadge(c);if(rb0)m.appendChild(rb0);if(c.classe)m.appendChild(el('span','tag',c.classe));if(c.punto)m.appendChild(el('span','tag',c.punto));corpo.appendChild(m);
  var pq=c.perche||c.serve;if(pq)corpo.appendChild(el('div','perche',(c.perche?'Perché: ':'Serve da te: ')+pq));
  if(c.nota)corpo.appendChild(el('div','nota',c.nota));
  if(c.scadenza||c.scadenza_txt)corpo.appendChild(el('div','scad','Scadenza: '+[c.scadenza?dmy(c.scadenza):'',c.scadenza_txt||''].filter(Boolean).join(' · ')));
- li.appendChild(corpo);if(drive(c.url))li.appendChild(linkBtn(c.url,'Apri il documento'));
+ var dqb=domandeBlocco(c);if(dqb)corpo.appendChild(dqb);
+ li.appendChild(corpo);if(drive(c.url))li.appendChild(linkBtn(c.url,etLink(c)));
  (c.altri||[]).forEach(function(x){if(drive(x.url))li.appendChild(linkBtn(x.url,x.titolo))});return li}
 function topDisegna(){var A=D.attivita||[];if(!cambiato('top',A))return;
  var ap=A.filter(function(a){return CHIUSI.indexOf(a.stato)<0}).sort(ordTask),ch=A.filter(function(a){return CHIUSI.indexOf(a.stato)>=0}).sort(ordTask);
@@ -277,6 +293,30 @@ function indiceDisegna(){var X=D&&D.indice,box=$('ix-lista');box.innerHTML='';
  var pb=$('ix-piu');pb.hidden=F.length<=IX.lim;pb.textContent='Mostra altre voci ('+Math.max(0,F.length-IX.lim)+' rimaste)'}
 $('ix-q').addEventListener('input',function(){IX.q=this.value;IX.lim=120;if(D)indiceDisegna()});
 $('ix-piu').onclick=function(){IX.lim+=120;indiceDisegna()};
+
+/* v1.1: domande con bottoni di risposta (scelte nel browser, localStorage) */
+var DQ={},RMEM=(function(){try{return JSON.parse(localStorage.getItem('bacheca-risposte')||'{}')||{}}catch(e){return {}}})();
+function rSalva(c,q,patch){var o=RMEM[c.id]=RMEM[c.id]||{},v=o[q.id]||{};for(var k in patch)v[k]=patch[k];o[q.id]=v;try{localStorage.setItem('bacheca-risposte',JSON.stringify(RMEM))}catch(e){}}
+function rTesto(c,q){var a=(RMEM[c.id]||{})[q.id]||{},s=(q.opzioni||[]).indexOf(a.s)>=0?a.s:'',t=q.libero?String(a.t||'').trim():'';return s&&t?s+' ('+t+')':(s||t)}
+function rMancano(c){return (c.domande||[]).filter(function(q){return !rTesto(c,q)})}
+function rComponi(c){var ok=[],ma=[];(c.domande||[]).forEach(function(q){var t=rTesto(c,q);if(t)ok.push(q.id+' = '+t.replace(/[;\n]/g,','));else ma.push(q.id)});
+ return 'RISPOSTE '+(c.num!=null?'#'+String(c.num).padStart(3,'0'):c.id)+': '+(ok.join('; ')||'nessuna')+(ma.length?'; mancano: '+ma.join(', '):'')}
+function rAgg(c){var n=rMancano(c).length;Array.prototype.forEach.call(document.querySelectorAll('.dr'),function(e){if(e.getAttribute('data-dr')!==c.id)return;e.textContent=n?'da rispondere ('+n+')':'tutte le risposte date';e.className='st dr'+(n?'':' fin')})}
+function rBadge(c){if(!(c.domande||[]).length)return null;var b=el('span','st dr');b.setAttribute('data-dr',c.id);var n=rMancano(c).length;b.textContent=n?'da rispondere ('+n+')':'tutte le risposte date';if(!n)b.className+=' fin';return b}
+function domandeBlocco(c){var Q=c.domande||[];if(!Q.length)return null;
+ var box=el('div','dq');
+ if(DQ[c.id]==null){DQ[c.id]=0;for(var i=0;i<Q.length;i++){if(!rTesto(c,Q[i])){DQ[c.id]=i;break}}}
+ function draw(){box.innerHTML='';var n=DQ[c.id],q=Q[n],a=(RMEM[c.id]||{})[q.id]||{},dots=el('div','dqd'),dl=[];
+  Q.forEach(function(x,i){var b=el('button','dqdot');b.type='button';b.onclick=function(){DQ[c.id]=i;draw()};dots.appendChild(b);dl.push(b)});box.appendChild(dots);
+  var st=el('div','dqs');box.appendChild(st);box.appendChild(el('div','dqt',q.testo));
+  function ref(){dl.forEach(function(b,i){var h=!!rTesto(c,Q[i]);b.className='dqdot'+(i===DQ[c.id]?' cur':'')+(h?' ok':'');b.textContent=(h?'✓ ':'')+(i+1);b.setAttribute('aria-label','Domanda '+(i+1)+(h?', risposta data':', da rispondere'))});
+   var h2=!!rTesto(c,q);st.className='dqs'+(h2?' ok':'');st.textContent='Domanda '+(n+1)+' di '+Q.length+' · '+(h2?'risposta data':'da rispondere');rAgg(c)}
+  var ops=el('div','dqo');(q.opzioni||[]).forEach(function(o){var on=a.s===o,b=el('button','dqop'+(on?' on':''),o);b.type='button';b.setAttribute('aria-pressed',on?'true':'false');
+   b.onclick=function(){rSalva(c,q,{s:on?'':o});if(!on&&!q.libero&&n<Q.length-1)DQ[c.id]=n+1;draw()};ops.appendChild(b)});box.appendChild(ops);
+  if(q.libero){var t=el('input');t.type='text';t.maxLength=120;t.placeholder='Oppure scrivi una risposta breve';t.value=a.t||'';t.setAttribute('aria-label','Risposta scritta, '+q.id);t.oninput=function(){rSalva(c,q,{t:t.value});ref()};box.appendChild(t)}
+  var nv=el('div','dqn'),pv=el('button',null,'Indietro'),nx=el('button',null,'Avanti');pv.type=nx.type='button';pv.disabled=n===0;nx.disabled=n===Q.length-1;pv.onclick=function(){DQ[c.id]=n-1;draw()};nx.onclick=function(){DQ[c.id]=n+1;draw()};nv.appendChild(pv);nv.appendChild(nx);box.appendChild(nv);
+  var cb=el('button','dqc','Copia risposte');cb.type='button';var pre=el('pre','cp');pre.hidden=true;cb.onclick=function(){var tx=rComponi(c);pre.textContent=tx;pre.hidden=false;copiaTesto(tx,cb)};box.appendChild(cb);box.appendChild(pre);ref()}
+ draw();return box}
 
 /* Comandi, tappa 0: solo composizione del testo */
 var AZ={L:['LAVAGNA_ISTRUZIONI','Istruzioni per la prima parte alla lavagna'],D:['DISPENSA','Crea la dispensa'],Q:['TEST_QUIZ','Crea i test (quiz)']},CUR=null,ORE=['8-9','9-10','10-11','11-12','12-13','13-14'];
