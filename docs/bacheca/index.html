@@ -88,6 +88,15 @@ pre.cp{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 0;padding:10px;f
 .dqn{display:flex;gap:8px;margin:10px 0 0}.dqn button{flex:1 1 0;font:inherit;font-weight:bold;min-height:48px;border:2px solid var(--b);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}.dqn button:disabled{opacity:.4;cursor:default}
 .dqc{display:block;width:100%;min-height:50px;margin-top:10px;font:inherit;font-size:17px;font-weight:bold;background:var(--v);color:#fff;border:0;border-radius:8px;cursor:pointer}
 .st.dr{background:var(--tint-r)}.st.dr.fin{background:var(--tint-v)}
+/* v1.3: SCARICA PDF diretto */
+.kc .scar{display:block;width:100%;box-sizing:border-box;text-align:center;font-size:20px;font-weight:bold;padding:16px;min-height:56px;margin:10px 0 4px;background:var(--v);color:#fff;border:0;border-radius:10px;cursor:pointer}.kc .scar:disabled{opacity:.6}.kc .scs{font-size:14px;color:var(--muted);margin:2px 0 6px}
+.kc{background:var(--card);border:3px solid var(--cc,var(--line));border-radius:12px;margin:12px 0;overflow:hidden}
+.kc.cl-1INF{--cc:#1d4ed8}.kc.cl-2INF{--cc:#047857}.kc.cl-3INF{--cc:#b45309}.kc.cl-4TI{--cc:#7e22ce}
+.kc .kh{background:var(--cc);color:#fff;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.kc .kcl{font-size:18px;font-weight:bold}.kc .kh .kst{margin:0;color:#111;background:#fff}
+.kc .in{padding:4px 12px 14px}.kc .ksz{font-size:16px;font-weight:bold;margin:16px 0 4px;padding-bottom:3px;border-bottom:2px solid var(--cc)}
+.kc .kn{display:inline-block;background:var(--cc);color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:14px;margin-right:8px}
+details.kal>summary{font-weight:bold;font-size:17px;padding:12px;border:2px solid var(--line);border-radius:10px;cursor:pointer}
 /* v1.2: KIT CLASSROOM */
 .nav{grid-template-columns:1.25fr 1fr 1fr 1fr 1.35fr 1fr}
 .nav a.kitn{background:var(--v);color:#fff;border-color:var(--v)}
@@ -99,14 +108,14 @@ details.kit>summary{display:block;font-size:18px;color:var(--fg);padding:12px 14
 details.kit>summary::-webkit-details-marker{display:none}
 details.kit>summary .kt{display:block;margin-top:4px;font-size:18px}
 .kit .in{padding:0 12px 14px}
-.kit .acc{display:inline-block;font-size:14px;font-weight:bold;padding:2px 8px;border-radius:6px;background:var(--tint-b);margin:8px 0 0}
-.kit .sub{font-size:15px;font-weight:bold;margin:14px 0 2px;border-bottom:2px solid var(--line)}
-.kit .cmdr .apri{padding:12px 16px;font-size:16px}
-.kit .cbh .btn{padding:12px 18px;font-size:17px;min-height:46px}
-.kit .nd{padding:10px;border:2px dashed var(--line);border-radius:8px;color:var(--muted);font-weight:bold}
+.kc .acc{display:inline-block;font-size:14px;font-weight:bold;padding:2px 8px;border-radius:6px;background:var(--tint-b);margin:8px 0 0}
+.kc .sub{font-size:15px;font-weight:bold;margin:14px 0 2px;border-bottom:2px solid var(--line)}
+.kc .cmdr .apri{padding:12px 16px;font-size:16px}
+.kc .cbh .btn{padding:12px 18px;font-size:17px;min-height:46px}
+.kc .nd{padding:10px;border:2px dashed var(--line);border-radius:8px;color:var(--muted);font-weight:bold}
 .kst{display:inline-block;font-size:14px;font-weight:bold;padding:2px 8px;border-radius:6px;background:var(--tint-g);margin-right:6px}
 .kst.pronto,.kst.pubblicato{background:var(--tint-v)}
-@media (max-width:480px){.kit .cmdr .apri{flex:1 1 40%;text-align:center}}
+@media (max-width:480px){.kc .cmdr .apri{flex:1 1 40%;text-align:center}}
 </style>
 </head>
 <body><div class="w">
@@ -187,7 +196,7 @@ details.kit>summary .kt{display:block;margin-top:4px;font-size:18px}
 <div class="conta" id="conta"></div>
 <ul class="lista" id="lista"></ul></div></details>
 </div>
-<div class="nota" id="ver">Versione v1.2 (3/12/2026): nuova sezione «Kit Classroom» in cima (titolo, descrizione, file, link, compito su Classroom e cartella dei compiti, ognuno in un riquadro con «Copia»), bottone «Kit Classroom» come primo; «Ultimo aggiornamento» = ora vera della pubblicazione. Prima: v1.1 (2/12/2026): nei task con domande aperte compaiono le DOMANDE con bottoni di risposta (una alla volta); «Copia risposte» compone un testo breve da incollare in chat; le scelte restano nel browser; contatore «da rispondere (N)» nel task. Prima: v1.0 (2/12/2026): pagina riorganizzata su richiesta di Nicola. In alto DA FARE ADESSO (5 task per «importanza», gli altri in «Altri task»), poi CONSEGNE DI OGGI con i testi da copiare, INDICE di pagine e documenti con ricerca, CRONOLOGIA; comandi, fine giornata, registri, domani e cruscotto sono in sezioni chiuse. Login e cifratura invariati (stesso formato dei dati: chiavi nuove aggiunte, nessuna tolta). Prima: v0.14 (blocco SVOLTA), v0.13 (cronologia), v0.12 (cruscotto lezione), v0.11 (domani), v0.8 (comandi), v0.1 (login e dati cifrati); storico completo in git.</div>
+<div class="nota" id="ver">Versione v1.3 (3/12/2026): sezione Kit Classroom rifatta (una scheda per kit, colore per classe, sempre le stesse 6 parti, kit di oggi in cima, altri ripiegati); bottone «Scarica PDF» nei kit con file cifrati in files/ (decifrati nel browser, senza passare da Drive). Prima: v1.2 (3/12/2026): nuova sezione «Kit Classroom» in cima (titolo, descrizione, file, link, compito su Classroom e cartella dei compiti, ognuno in un riquadro con «Copia»), bottone «Kit Classroom» come primo; «Ultimo aggiornamento» = ora vera della pubblicazione. Prima: v1.1 (2/12/2026): nei task con domande aperte compaiono le DOMANDE con bottoni di risposta (una alla volta); «Copia risposte» compone un testo breve da incollare in chat; le scelte restano nel browser; contatore «da rispondere (N)» nel task. Prima: v1.0 (2/12/2026): pagina riorganizzata su richiesta di Nicola. In alto DA FARE ADESSO (5 task per «importanza», gli altri in «Altri task»), poi CONSEGNE DI OGGI con i testi da copiare, INDICE di pagine e documenti con ricerca, CRONOLOGIA; comandi, fine giornata, registri, domani e cruscotto sono in sezioni chiuse. Login e cifratura invariati (stesso formato dei dati: chiavi nuove aggiunte, nessuna tolta). Prima: v0.14 (blocco SVOLTA), v0.13 (cronologia), v0.12 (cruscotto lezione), v0.11 (domani), v0.8 (comandi), v0.1 (login e dati cifrati); storico completo in git.</div>
 </div>
 <script>
 var CLASSI=['1INF','2INF','3INF','4TI'];
@@ -258,7 +267,7 @@ function disegna(){
 
 
 /* v1.2: KIT CLASSROOM (chiave kit_classroom del sorgente; si aggiunge con strumenti/bacheca_kit_aggiungi.py) */
-var KF='tutte',KAPERTO=null,KSTATI={pronto:'Pronto','in-attesa':'In attesa',pubblicato:'Pubblicato'};
+var KF='tutte',KAPERTO=null,KALT=false,KSTATI={pronto:'Pronto','in-attesa':'In attesa',pubblicato:'Pubblicato'};
 function httpsU(u){return /^https:\/\//.test(u||'')}
 function kitRiq(box,lab,txt,acc){var h=el('div','cbh');h.appendChild(el('b',null,lab));var bt=el('button','btn','Copia');bt.type='button';bt.onclick=function(){copiaTesto(txt,bt)};h.appendChild(bt);var w=el('div','cb');if(acc)w.appendChild(el('span','acc','Account '+acc));w.appendChild(h);w.appendChild(el('pre','cp',txt));box.appendChild(w)}
 function kitUrl(box,lab,v,scarica){var u=v.url||'';
@@ -267,33 +276,48 @@ function kitUrl(box,lab,v,scarica){var u=v.url||'';
  if(httpsU(u)){var r=el('div','cmdr');r.appendChild(linkBtn(u,'Apri'));
   var m=/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/.exec(u);if(scarica&&m)r.appendChild(linkBtn('https://drive.google.com/uc?export=download&id='+m[1],'Scarica'));
   box.appendChild(r)}}
-function kitCard(k,aperto){var d=el('details','kit '+k.stato);if(aperto)d.open=true;d.setAttribute('data-id',k.id);
- var sm=el('summary'),l1=el('span');l1.appendChild(el('span','kst '+k.stato,KSTATI[k.stato]||k.stato));l1.appendChild(document.createTextNode(k.classe+' · '+dmy(k.data).slice(0,5)+' · Ora '+k.ora+' ('+k.orario+')'));sm.appendChild(l1);sm.appendChild(el('span','kt',k.titolo));d.appendChild(sm);
- d.addEventListener('toggle',function(){if(d.open)KAPERTO=k.id});
+/* v1.3: scarico diretto dei PDF cifrati (files/*.enc: 'BF1'+sale+iv+ct, stessa password della bacheca) */
+async function scaricaEnc(f,bt,st){var o=bt.textContent;bt.disabled=true;bt.textContent='Preparo il file...';st.textContent='';
+ try{var r=await fetch(f.enc+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('file non trovato');var u=new Uint8Array(await r.arrayBuffer());
+  var pw=PW||'';var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u.slice(3,19),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  var pdf=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(19,31)},key,u.slice(31));
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([pdf],{type:'application/pdf'}));a.download=f.nome_file;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);document.body.removeChild(a)},4000);st.textContent='Scaricato: '+f.nome_file}
+ catch(e){st.textContent='Non riesco a scaricare ('+e.message+').'}
+ bt.disabled=false;bt.textContent=o}
+function kitScarica(box,k){(k.scarica||[]).forEach(function(f){var bt=el('button','scar','Scarica PDF: '+f.etichetta);bt.type='button';var st=el('div','scs');bt.onclick=function(){scaricaEnc(f,bt,st)};box.appendChild(bt);box.appendChild(st)})}
+function kitSez(b,n,t){var h=el('div','ksz');h.appendChild(el('span','kn',n));h.appendChild(document.createTextNode(t));b.appendChild(h)}
+function kitCard(k){var d=el('div','kc cl-'+k.classe);d.setAttribute('data-id',k.id);
+ var h=el('div','kh');h.appendChild(el('span','kcl',k.classe+' · '+dmy(k.data).slice(0,5).replace(/^0/,'').replace('/0','/')+' · ora '+k.ora+', '+k.orario));
+ h.appendChild(el('span','kst '+k.stato,k.stato==='pubblicato'?'Pubblicato su Classroom':((k.data<new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Rome'}))?'Stato non verificato':(KSTATI[k.stato]||k.stato))));d.appendChild(h);
  var b=el('div','in');
- b.appendChild(el('div','sub','1. Titolo del compito'));kitRiq(b,'Titolo',k.titolo);
- b.appendChild(el('div','sub','2. Descrizione (testo del post)'));if(k.descrizione&&k.descrizione!=='non c\'e nel pacchetto')kitRiq(b,'Descrizione',k.descrizione);else b.appendChild(el('div','nd','Descrizione: non c\'e nel pacchetto'));
- b.appendChild(el('div','sub','3. File da allegare (PDF e documenti)'));if(!(k.file||[]).length)b.appendChild(el('div','nd','Nessun file nel pacchetto'));
+ kitSez(b,'1','Titolo per Classroom');if(k.titolo)kitRiq(b,'Titolo',k.titolo);else b.appendChild(el('div','nd','Titolo: non disponibile'));
+ kitSez(b,'2','Descrizione (testo del post)');if(k.descrizione&&k.descrizione!=="non c'e nel pacchetto")kitRiq(b,'Descrizione',k.descrizione);else b.appendChild(el('div','nd','Descrizione: non c\'e nel pacchetto'));
+ kitSez(b,'3','File da allegare');kitScarica(b,k);
  (k.file||[]).forEach(function(f){kitUrl(b,f.nome,f,true)});
- b.appendChild(el('div','sub','4. Link da mettere nel post (quiz, pagine)'));if(!(k.link||[]).length)b.appendChild(el('div','nd','Nessun link nel pacchetto'));
+ if(!(k.scarica||[]).length&&!(k.file||[]).length)b.appendChild(el('div','nd','Nessun file nel pacchetto'));
  (k.link||[]).forEach(function(f){kitUrl(b,f.nome,f,false)});
- b.appendChild(el('div','sub','5. Compito su Classroom'));
- if(k.link_classroom)kitUrl(b,'Compito su Classroom',{url:k.link_classroom,account:'PIAMARTA'},false);else b.appendChild(el('div','nd',k.stato==='pubblicato'?'Compito su Classroom: link non disponibile':'Compito su Classroom: non ancora pubblicato'));
- b.appendChild(el('div','sub','6. Cartella Drive con i compiti da scaricare'));
- var c=k.cartella_consegne;if(c&&c.url)kitUrl(b,c.nome||'Cartella consegne',c,false);else b.appendChild(el('div','nd',(c&&c.nome?c.nome+': ':'')+'link non disponibile'));
- if(k.nota){b.appendChild(el('div','sub','Note'));b.appendChild(el('div','nota',k.nota))}
+ kitSez(b,'4','Compito su Classroom');
+ if(k.link_classroom)kitUrl(b,'Compito su Classroom',{url:k.link_classroom,account:'PIAMARTA'},false);else b.appendChild(el('div','nd',k.stato==='pubblicato'?'Link non disponibile':'Link non disponibile: non ancora pubblicato'));
+ kitSez(b,'5','Cartella Drive con i compiti consegnati');
+ var c=k.cartella_consegne;if(c&&c.url)kitUrl(b,c.nome||'Cartella consegne',c,false);else b.appendChild(el('div','nd','Link non disponibile'));
+ kitSez(b,'6','Account da usare');b.appendChild(el('div','acc','Account PIAMARTA (Classroom e Drive del docente)'));
+ if(k.nota){kitSez(b,'7','Note');b.appendChild(el('div','nota',k.nota))}
  d.appendChild(b);return d}
 function kitDisegna(forza){var K=(D&&D.kit_classroom)||[];var oggi=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Rome'});
  if(!forza&&!cambiato('kit',oggi+'|'+JSON.stringify(K)))return;
  var lim=new Date(Date.parse(oggi+'T12:00:00Z')-7*86400000).toISOString().slice(0,10);
  var V=K.filter(function(k){return k.stato==='in-attesa'||k.data>=lim});
- V.sort(function(a,b){var x=(b.stato==='in-attesa')-(a.stato==='in-attesa');if(x)return x;return a.data<b.data?1:a.data>b.data?-1:a.ora-b.ora});
+ V.sort(function(a,b){return a.data<b.data?1:a.data>b.data?-1:b.ora-a.ora});/* oggi in cima, poi i giorni dal piu recente; nello stesso giorno ora decrescente */
  var bar=$('kit-f');bar.innerHTML='';[['tutte','Tutte']].concat(CLASSI.map(function(c){return [c,c]})).forEach(function(v){var x=el('button',v[0]===KF?'on':'',v[1]);x.type='button';x.onclick=function(){KF=v[0];kitDisegna(true)};bar.appendChild(x)});
  var L=$('kit-l');L.innerHTML='';var R=V.filter(function(k){return KF==='tutte'||k.classe===KF});
- $('kit-info').textContent=V.length?R.length+' kit (ultimi 7 giorni e quelli in attesa). Ogni valore ha il suo bottone «Copia». Apri un kit toccandolo.':'';
+ $('kit-info').textContent=V.length?R.length+' kit (ultimi 7 giorni e quelli in attesa). Ogni valore ha il suo bottone «Copia». Kit di oggi in cima, gli altri sotto.':'';
  if(!R.length){L.appendChild(el('div','vuoto',V.length?'Nessun kit per questa classe.':'Nessun kit pronto'));return}
- var primo=KAPERTO&&R.some(function(k){return k.id===KAPERTO})?KAPERTO:(R.filter(function(k){return k.stato!=='pubblicato'})[0]||R[0]).id;
- R.forEach(function(k){L.appendChild(kitCard(k,k.id===primo))})}
+R.sort(function(a,b){return (b.data===oggi)-(a.data===oggi)});
+ var T=R.filter(function(k){return k.data===oggi}),A=R.filter(function(k){return k.data!==oggi});
+ T.forEach(function(k){L.appendChild(kitCard(k))});if(!T.length)L.appendChild(el('div','nd','Nessun kit di oggi'));
+ if(A.length){var dd=el('details','kal');if(KALT)dd.open=true;dd.addEventListener('toggle',function(){KALT=dd.open});dd.appendChild(el('summary',null,'Altri kit ('+A.length+')'));A.forEach(function(k){dd.appendChild(kitCard(k))});L.appendChild(dd)}}
 
 /* v1.0: DA FARE ADESSO, CONSEGNE DI OGGI, INDICE */
 var CHIUSI=['eseguito','non-ricostruibili','sospesa','sospesa-non-richiesta'],HS={};
