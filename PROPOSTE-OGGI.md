@@ -1,5 +1,17 @@
 # Proposte di lezione di oggi
 
+**Versione 1.17** — 04/12/2026 (notte, prima: 1.16, 02/12/2026). Venerdì 4 dicembre 2026. Orario dal registro (`orario/settimana-2026-11-30.md`): seconda informatica 8-10 Informatica; prima informatica 11-12 Laboratorio professionale e 12-14 Impresa simulata; terza in stage, quarta senza ore. Nulla è sviluppato e nulla è pubblicato su Classroom; la scelta del docente non è registrata. Il piano può cambiare: giovedì la seconda ha fatto l'assemblaggio e la prima smontaggio e rimontaggio.
+
+Seconda informatica, 8-10. Proposta 1 (preferita): ipconfig /all e scheda IP, poi Gestione dispositivi, Informazioni di sistema e Gestione attività, in sola lettura. Proposta 2: il buon prompt per l'intelligenza artificiale. Proposta 3: chiusura del rimontaggio dei muletti, se serve (hardware in aula non provato).
+
+Prima informatica, 11-14. Proposta 1 (preferita): il PC guasto in laboratorio, poi il preventivo di un PC nel foglio di calcolo e la scheda di intervento. Proposta 2: recuperi dell'assemblaggio e preventivo semplificato. Proposta 3: Lazarus, stringhe e interi con quiz di ripasso.
+
+Piani nel cruscotto: `docs/cruscotto/piano/2inf-2026-12-04.json` e `1inf-2026-12-04.json`, scelta vuota.
+
+---
+
+Versione precedente (02/12/2026), conservata sotto.
+
 **Versione 1.16** — 02/12/2026 (notte, prima: 1.15, 29/11/2026). Mercoledì 2 dicembre 2026. Orario dal registro (`orario/settimana-2026-11-30.md`): solo la prima informatica, ore 8-10, Laboratorio professionale, aula non letta. Nulla è sviluppato e nulla è pubblicato su Classroom; la scelta del docente non è registrata.
 
 Prima informatica, ore 8-10, Laboratorio professionale. Primo passo fisso: dieci minuti di recuperi. Proposta 1, «Il tecnico smonta e rimonta il PC»: ora 1 smontaggio, ora 2 montaggio; serve hardware in aula, non provato, domanda al docente. Proposta 2, «Testo o numero: StrToInt, IntToStr e l'if» in Lazarus. Proposta 3, «Lazarus: Button, Edit, Label e Caption», con più componenti e tre bottoni. La preferita non è indicata nel programma proposto: la sceglie il docente.

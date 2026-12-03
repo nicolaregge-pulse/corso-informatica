@@ -535,3 +535,9 @@ Seconda informatica, ore 8-10. Fatto: il 17 novembre HTML e CSS con il quiz di t
 Seconda informatica, ore 10-11, Sicurezza professionale. Il titolo del registro lo mette la direzione: non lo proponiamo. Una sola proposta, secondo lo schema fisso: l'ora nuova più il recupero dei quiz delle ore precedenti. Quale ora nuova resta da chiedere al prof.
 
 Prima informatica, ore 13-14, disciplina da verificare. Fatto: il 18 novembre l'ufficio acquisti e la manutenzione; il 20 novembre la diagnosi dei guasti, con dieci assenti e quiz non fatti. Aperto: i recuperi delle assenze del 6, 13 e 20 novembre; l'«if» in Lazarus non è mai stato svolto; Lazarus non funziona su due computer. Prima proposta, «Il programma che decide» con l'if in Lazarus, una sola ora. Seconda proposta, Computer Essentials: file, cartelle e sistema operativo, in italiano, arabo e cinese. Terza proposta, teoria a schede sul metodo del tecnico con quiz su Moduli.
+
+## Proposte per venerdì 4 dicembre (aggiunte la notte del 04/12/2026, v5.1)
+
+Seconda informatica, 8-10, Informatica. Proposta 1 (preferita): indirizzi del PC con ipconfig /all e scheda IP, poi i primi tre strumenti di Windows, in sola lettura. Proposta 2: il buon prompt per l'intelligenza artificiale. Proposta 3: chiusura del rimontaggio dei muletti, se giovedì non è finito.
+
+Prima informatica, 11-14. Proposta 1 (preferita): il PC guasto, il preventivo di un PC nel foglio di calcolo e la scheda di intervento. Proposta 2: recuperi dell'assemblaggio e preventivo semplificato. Proposta 3: Lazarus, stringhe e interi con quiz di ripasso. Nulla sviluppato, nulla pubblicato su Classroom.

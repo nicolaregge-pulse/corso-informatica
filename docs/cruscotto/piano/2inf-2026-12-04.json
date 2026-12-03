@@ -1,0 +1,31 @@
+{
+ "classe": "2INF",
+ "giorno": "2026-12-04",
+ "modalita": [
+  "teoria-quiz",
+  "guidato"
+ ],
+ "proposte": [
+  {
+   "n": 1,
+   "titolo": "ipconfig /all e la scheda IP, poi i primi tre strumenti di Windows (ore 8-10, Informatica)",
+   "descrizione": "Come da piano L4-L5 di PROSSIME-LEZIONI: ora 1 indirizzi del PC con ipconfig /all e scheda IP (solo lettura); ora 2 Gestione dispositivi, Informazioni di sistema, Gestione attivita (solo lettura). Voci S2-C16-II-002 e S2-C15-II-018. Registro: Indirizzi del PC con ipconfig /all e scheda IP (solo lettura) / Gestione dispositivi, Info di sistema e Gestione attivita.",
+   "preferita": true
+  },
+  {
+   "n": 2,
+   "titolo": "Il buon prompt per l'intelligenza artificiale (ore 8-10)",
+   "descrizione": "Ripresa dalla proposta del 30/11: ora 1 come si scrive un buon prompt, ora 2 prova e confronto. Voce piu vicina: Progettazione dei prompt. Registro: Il buon prompt per l'intelligenza artificiale / Prove di prompt e confronto dei risultati.",
+   "preferita": false
+  },
+  {
+   "n": 3,
+   "titolo": "Chiusura dell'assemblaggio: rimontaggio e prova dei muletti (ore 8-10)",
+   "descrizione": "Se il rimontaggio di giovedi non e finito: ora 1 completare il rimontaggio, ora 2 prova di accensione e documento. Serve hardware in aula: non provato, domanda al docente. Voce S2-C13-II-002.",
+   "preferita": false
+  }
+ ],
+ "scelta": null,
+ "link": [],
+ "mancanze": "Proposte da PROSSIME-LEZIONI v5.0 e dal programma del 30/11; il piano di oggi puo cambiare perche giovedi si e fatto l'assemblaggio. Nulla sviluppato ne pubblicato su Classroom. Titoli registro max 65 caratteri. Mancanze per allievo nel riservato. Dati di consegna non letti: non provato."
+}

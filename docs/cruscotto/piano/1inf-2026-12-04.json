@@ -1,0 +1,31 @@
+{
+ "classe": "1INF",
+ "giorno": "2026-12-04",
+ "modalita": [
+  "guidato",
+  "teoria-quiz"
+ ],
+ "proposte": [
+  {
+   "n": 1,
+   "titolo": "Il preventivo di un PC nel foglio di calcolo (ore 12-14) dopo il PC guasto (ora 11-12)",
+   "descrizione": "Ora 11-12 Laboratorio: il PC guasto, sicurezza al banco e parti, solo se non gia fatto giovedi. Ore 12-13 e 13-14 Impresa simulata: preventivo di un PC nel foglio di calcolo, poi scheda di intervento e preventivo di riparazione. Voci S1-C13-I-009 e S1-C13-I-008. Registro: Il PC guasto: sicurezza al banco e riconoscere le parti / Il preventivo di un PC nel foglio di calcolo / Scheda di intervento e preventivo di riparazione del PC guasto.",
+   "preferita": true
+  },
+  {
+   "n": 2,
+   "titolo": "Recuperi dell'assemblaggio e documento Come ho assemblato il PC (ore 11-14)",
+   "descrizione": "Giovedi smontaggio e rimontaggio sono gia stati fatti: ore 11-12 recuperi per chi non ha consegnato; ore 12-14 preventivo semplificato in tre passi nel foglio di calcolo. Registro: Recupero assemblaggio e documento del PC / Il preventivo di un PC: tre voci / Il preventivo di riparazione.",
+   "preferita": false
+  },
+  {
+   "n": 3,
+   "titolo": "Lazarus: stringhe e interi, ripasso con quiz (ore 11-14)",
+   "descrizione": "Quiz di ripasso su Moduli (sempre su Moduli, R9.7) e un esercizio Lazarus con StrToInt e IntToStr; solo se il docente preferisce restare sul software. Registro: Lazarus: stringhe, interi e conversioni.",
+   "preferita": false
+  }
+ ],
+ "scelta": null,
+ "link": [],
+ "mancanze": "Proposte da PROSSIME-LEZIONI v5.0 (L3-L5) e da COSE-DA-FARE-04-12; giovedi la 1INF ha fatto smontaggio e rimontaggio, quindi il piano puo cambiare. Nulla sviluppato ne pubblicato su Classroom. Orario 11-12 e 12-14 provato dal registro (orario/settimana-2026-11-30.md). Mancanze per allievo nel riservato."
+}
