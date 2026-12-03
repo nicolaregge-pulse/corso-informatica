@@ -11,3 +11,5 @@ Pagina `docs/bacheca/index.html`; dati cifrati `docs/bacheca/bacheca.enc.json` (
 1. Modifica il sorgente nel riservato (a mano, oppure `python3 strumenti/bacheca_aggiungi.py ID CLASSE TIPO "Titolo" STATO URL [file.md]` per le consegne).
 2. Cifra: `BACHECA_PWD=... python3 strumenti/bacheca_cifra.py` (la password non sta in nessun file).
 3. Commit e push: la pagina rilegge il file ogni 60 secondi e ridecifra se la password e gia in questa scheda (sessionStorage).
+
+4. v1.2 (03/12/2026): chiave `kit_classroom` del sorgente (sezione «Kit Classroom» in cima); si aggiunge con `python3 strumenti/bacheca_kit_aggiungi.py` (v1.0). `bacheca_cifra.py` imposta «aggiornato» all ora vera (Europe/Rome) a ogni cifratura.

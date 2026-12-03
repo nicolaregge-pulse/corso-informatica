@@ -7,6 +7,8 @@ Uso:  BACHECA_PWD=... python3 strumenti/bacheca_cifra.py [sorgente.json [uscita.
 Questo script non contiene dati né password.
 """
 import base64, json, os, sys
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from cryptography.hazmat.primitives import hashes
@@ -30,6 +32,8 @@ def main():
     if len(pw) < 8:
         print("Manca BACHECA_PWD (almeno 8 caratteri)."); return 2
     dati = json.load(open(sys.argv[1] if len(sys.argv) > 1 else SORG, encoding="utf-8"))
+    # v1.1 (03/12/2026): «aggiornato» = ora vera della cifratura (Europe/Rome), non l'ora scritta a mano nel sorgente.
+    dati["aggiornato"] = datetime.now(ZoneInfo("Europe/Rome")).replace(microsecond=0).isoformat()
     # Il sorgente intero viene cifrato: le chiavi nuove (importanza, indice, copia, scadenza...) passano da sole.
     out = sys.argv[2] if len(sys.argv) > 2 else OUT  # secondo argomento facoltativo: file di prova fuori da docs/
     json.dump(cifra_dati(dati, pw), open(out, "w"))
