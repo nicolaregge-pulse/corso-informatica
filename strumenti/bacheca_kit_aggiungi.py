@@ -62,6 +62,7 @@ def valida(k):
          "nota": str(k.get("nota", "")).strip(), "link_classroom": str(k.get("link_classroom", "")).strip()}
     p["file"] = [x for x in (_voce(v, "file", err) for v in k.get("file", [])) if x]
     p["link"] = [x for x in (_voce(v, "link", err) for v in k.get("link", [])) if x]
+    p["scarica"] = [s for s in k.get("scarica", []) if isinstance(s, dict) and s.get("enc") and s.get("nome_file")]  # PDF cifrati (bacheca_file_cifra.py)
     c = k.get("cartella_consegne")
     p["cartella_consegne"] = _voce(c, "cartella_consegne", err) if c else None
     for u in [x["url"] for x in p["file"] + p["link"]] + [p["link_classroom"]]:
