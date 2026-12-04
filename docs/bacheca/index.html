@@ -18,7 +18,7 @@ h1{font-size:22px;margin:0 0 6px}h2{font-size:19px;margin:14px 0 6px}
 .box input{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;width:100%;margin:8px 0;background:var(--bg);color:var(--fg)}
 .box button,.btn{font:inherit;font-weight:bold;background:var(--b);color:#fff;border:0;border-radius:8px;padding:10px 18px;cursor:pointer}
 #err{color:var(--r);font-weight:bold;min-height:1em}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:2px solid var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:2px solid var(--line)}
 .tabs button{font:inherit;font-weight:bold;font-size:14px;padding:10px 4px;border:2px solid var(--b);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}
 .tabs button.on{background:var(--b);color:#fff}
 @media (max-width:560px){.tabs{grid-template-columns:1fr 1fr}}
@@ -54,11 +54,12 @@ h3{font-size:17px;margin:14px 0 4px}
 <section id="p-reg" hidden><h2>REGISTRI DEFINITI</h2><div id="r-l"></div></section>
 <section id="p-alg" hidden><h2>DEFINIZIONE ALGORITMI NOTI</h2><div id="a-l"></div></section>
 <section id="p-kit" hidden><h2>KIT CLASSROOM DELLA GIORNATA</h2><div id="k-l"></div></section>
-<div class="nota" id="ver">Versione v2.0 (4/12/2026): la bacheca ha solo 4 pagine (Task in esecuzione, Registri definiti, Definizione algoritmi noti, Kit Classroom della giornata), su ordine del docente. In ogni pagina prima «Oggi» (priorità di oggi), poi «Storico» ripiegato in fondo. Finché i dati nuovi (chiave versione_dati = 2) non sono cifrati e pubblicati, ogni pagina mostra «IN COSTRUZIONE» e nessun dato vecchio. Login e cifratura invariati. Storico in git.</div>
+<section id="p-sch" hidden><h2>TASK SCHEDULATI E RESPONSABILI</h2><div id="s-l"></div></section>
+<div class="nota" id="ver">Versione v2.0 (4/12/2026): la bacheca ha 5 pagine (Task in esecuzione, Registri definiti, Definizione algoritmi noti, Kit Classroom della giornata, Task schedulati; la quinta aggiunta il 4/12 su richiesta del docente), su ordine del docente. In ogni pagina prima «Oggi» (priorità di oggi), poi «Storico» ripiegato in fondo. Finché i dati nuovi (chiave versione_dati = 2) non sono cifrati e pubblicati, ogni pagina mostra «IN COSTRUZIONE» e nessun dato vecchio. Login e cifratura invariati. Storico in git.</div>
 </div>
 <script>
 var D=null,PW=null,ID=0,KEYS={},TAB='task',ORD='priorita';
-var TABS=[['task','Task in esecuzione'],['reg','Registri definiti'],['alg','Definizione algoritmi noti'],['kit','Kit Classroom della giornata']];
+var TABS=[['task','Task in esecuzione'],['reg','Registri definiti'],['alg','Definizione algoritmi noti'],['kit','Kit Classroom della giornata'],['sch','Task schedulati']];
 var PRI={1:'Bloccante',2:'Attività del giorno',3:'PRI',4:'Altro'},STATI={'da-fare':'Da fare','in-corso':'In corso','aspetta-nicola':'Aspetta Nicola','da-verificare':'Da verificare',fatto:'Fatto',pronto:'Pronto',pubblicato:'Pubblicato su Classroom'};
 function $(i){return document.getElementById(i)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -123,9 +124,13 @@ function kitDisegna(){var L=$('k-l');L.innerHTML='';var K=ok2('kit_giornata');if
  if(!V.length)costruzione(L,'nessun kit con la data di oggi ('+dmy(oggi)+'); dati del '+dmy(K.data));
  else{L.appendChild(el('div','nota','In ordine di ora. Ogni valore ha il suo bottone «Copia». Fonte: '+(K.fonte||'non indicata')+'.'));V.forEach(function(k){L.appendChild(kitCard(k))})}
  var S=(K.kit||[]).filter(function(k){return k.data!==oggi});storico(L,S.length,function(b){S.forEach(function(k){b.appendChild(kitCard(k))})},'Nessun kit nello storico dei dati.')}
+/* TASK SCHEDULATI E RESPONSABILI */
+function schDisegna(){var L=$('s-l');L.innerHTML='';var S=ok2('schedulati');if(!S||!(S.elenco||[]).length){costruzione(L);return}
+ titoloOggi(L,'Task schedulati ('+S.elenco.length+')');L.appendChild(el('div','nota',(S.fonte||'')));
+ S.elenco.slice().sort(function(a,b){return String(a.prossimo).localeCompare(String(b.prossimo))}).forEach(function(x){var d=el('div','t');d.appendChild(el('p','tt',x.nome));var m=el('div','mm');m.appendChild(el('span','st',x.quando));m.appendChild(el('span','st','Responsabile: '+x.responsabile));d.appendChild(m);d.appendChild(el('div','mm',x.cosa));d.appendChild(el('div','fo','Prossimo avvio: '+ora(x.prossimo)+(x.ultimo?' · ultimo avvio: '+ora(x.ultimo):'')));L.appendChild(d)})}
 /* pagine e tab */
 function tabsDisegna(){var N=$('tabs');N.innerHTML='';TABS.forEach(function(v){var x=el('button',v[0]===TAB?'on':'',v[1]);x.type='button';x.onclick=function(){TAB=v[0];try{sessionStorage.setItem('bacheca-tab',TAB)}catch(e){}tabsDisegna()};N.appendChild(x);$('p-'+v[0]).hidden=v[0]!==TAB})}
-function disegna(){taskDisegna();regDisegna();algDisegna();kitDisegna();var a=$('agg');if(D&&D.versione_dati===2){a.className='agg';a.textContent='Ultimo aggiornamento: '+ora(D.aggiornato)}else{a.className='agg';a.textContent='Ultimo aggiornamento: dati non ancora pubblicati'}}
+function disegna(){taskDisegna();regDisegna();algDisegna();kitDisegna();schDisegna();var a=$('agg');if(D&&D.versione_dati===2){a.className='agg';a.textContent='Ultimo aggiornamento: '+ora(D.aggiornato)}else{a.className='agg';a.textContent='Ultimo aggiornamento: dati non ancora pubblicati'}}
 async function carica(pw,manuale){var mio=++ID;
  try{var X=await (await fetch('bacheca.enc.json?t='+Date.now(),{cache:'no-store'})).json();var d=await decifra(X,pw);if(mio!==ID)return;D=d;PW=pw;
   try{sessionStorage.setItem('bacheca-pw',pw)}catch(e){}
