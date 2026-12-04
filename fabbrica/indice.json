@@ -312,7 +312,7 @@
    "3INF": "NUOVO 3 INFO",
    "4TI": "NUOVO 4 INFO"
   },
-  "ultimi": 8,
+  "ultimi": 30, "documenti": {"ultimi": 30},
   "laboratorio": {
    "1INF": {
     "titolo": "^\\s*\\d{1,2}\\s*/\\s*\\d{1,2}\\s+Ora\\s*\\d",
