@@ -293,6 +293,21 @@
    "id": "quiz-1inf-0212-dimensione-velocita",
    "file": "quiz-1inf-0212-dimensione-velocita.txt",
    "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-0412-ora6-assemblaggio-it",
+   "file": "quiz-1inf-0412-ora6-assemblaggio-it.txt",
+   "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-0412-ora6-assemblaggio-ar",
+   "file": "quiz-1inf-0412-ora6-assemblaggio-ar.txt",
+   "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-0412-ora6-assemblaggio-zh",
+   "file": "quiz-1inf-0412-ora6-assemblaggio-zh.txt",
+   "tipologia_lezione": "quiz"
   }
  ],
  "cruscotto": {
@@ -312,7 +327,10 @@
    "3INF": "NUOVO 3 INFO",
    "4TI": "NUOVO 4 INFO"
   },
-  "ultimi": 30, "documenti": {"ultimi": 30},
+  "ultimi": 30,
+  "documenti": {
+   "ultimi": 30
+  },
   "laboratorio": {
    "1INF": {
     "titolo": "^\\s*\\d{1,2}\\s*/\\s*\\d{1,2}\\s+Ora\\s*\\d",
