@@ -18,10 +18,11 @@ h1{font-size:22px;margin:0 0 6px}h2{font-size:19px;margin:14px 0 6px}
 .box input{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;width:100%;margin:8px 0;background:var(--bg);color:var(--fg)}
 .box button,.btn{font:inherit;font-weight:bold;background:var(--b);color:#fff;border:0;border-radius:8px;padding:10px 18px;cursor:pointer}
 #err{color:var(--r);font-weight:bold;min-height:1em}
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:2px solid var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:2px solid var(--line)}
 .tabs button{font:inherit;font-weight:bold;font-size:14px;padding:10px 4px;border:2px solid var(--b);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}
 .tabs button.on{background:var(--b);color:#fff}
 @media (max-width:560px){.tabs{grid-template-columns:1fr 1fr}}
+.aa .v{padding:7px 10px;border:1px solid var(--line);border-radius:6px;margin:4px 0;color:#111}.aa .v.F{background:#fff}.aa .v.G{background:#a5d6a7}.aa .v.D{background:#fff176}.aa .v.C{background:#ffe0b2;border:2px dashed #b45309}.aa .v small{display:block;color:#333}.aa .leg span{display:inline-block;padding:4px 10px;border:1px solid #888;border-radius:6px;margin:2px 6px 2px 0;color:#111;font-size:14px}
 .barra{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .barra button{flex:1 1 120px;font:inherit;font-size:16px;font-weight:bold;padding:10px 8px;border:2px solid var(--b);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}.barra button.on{background:var(--b);color:#fff}
 .nota{font-size:14px;color:var(--muted);margin:6px 0}
@@ -54,12 +55,13 @@ h3{font-size:17px;margin:14px 0 4px}
 <section id="p-reg" hidden><h2>REGISTRI DEFINITI</h2><div id="r-l"></div></section>
 <section id="p-alg" hidden><h2>DEFINIZIONE ALGORITMI NOTI</h2><div id="a-l"></div></section>
 <section id="p-kit" hidden><h2>KIT CLASSROOM DELLA GIORNATA</h2><div id="k-l"></div></section>
+<section id="p-aa" hidden><h2>ALLEGATI A</h2><div id="aa-l" class="aa"></div></section>
 <section id="p-sch" hidden><h2>TASK SCHEDULATI E RESPONSABILI</h2><div id="s-l"></div></section>
-<div class="nota" id="ver">Versione v2.0 (4/12/2026): la bacheca ha 5 pagine (Task in esecuzione, Registri definiti, Definizione algoritmi noti, Kit Classroom della giornata, Task schedulati; la quinta aggiunta il 4/12 su richiesta del docente), su ordine del docente. In ogni pagina prima «Oggi» (priorità di oggi), poi «Storico» ripiegato in fondo. Finché i dati nuovi (chiave versione_dati = 2) non sono cifrati e pubblicati, ogni pagina mostra «IN COSTRUZIONE» e nessun dato vecchio. Login e cifratura invariati. Storico in git.</div>
+<div class="nota" id="ver">Versione v2.0 (4/12/2026): la bacheca ha 6 pagine (la sesta, Allegati A, in costruzione) (Task in esecuzione, Registri definiti, Definizione algoritmi noti, Kit Classroom della giornata, Task schedulati; la quinta aggiunta il 4/12 su richiesta del docente), su ordine del docente. In ogni pagina prima «Oggi» (priorità di oggi), poi «Storico» ripiegato in fondo. Finché i dati nuovi (chiave versione_dati = 2) non sono cifrati e pubblicati, ogni pagina mostra «IN COSTRUZIONE» e nessun dato vecchio. Login e cifratura invariati. Storico in git.</div>
 </div>
 <script>
 var D=null,PW=null,ID=0,KEYS={},TAB='task',ORD='priorita';
-var TABS=[['task','Task in esecuzione'],['reg','Registri definiti'],['alg','Definizione algoritmi noti'],['kit','Kit Classroom della giornata'],['sch','Task schedulati']];
+var TABS=[['task','Task in esecuzione'],['reg','Registri definiti'],['alg','Definizione algoritmi noti'],['kit','Kit Classroom della giornata'],['sch','Task schedulati'],['aa','Allegati A']];
 var PRI={1:'Bloccante',2:'Attività del giorno',3:'PRI',4:'Altro'},STATI={'da-fare':'Da fare','in-corso':'In corso','aspetta-nicola':'Aspetta Nicola','da-verificare':'Da verificare',fatto:'Fatto',pronto:'Pronto',pubblicato:'Pubblicato su Classroom'};
 function $(i){return document.getElementById(i)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -130,9 +132,22 @@ function schDisegna(){var L=$('s-l');L.innerHTML='';var S=ok2('schedulati');if(!
  var B=el('div','barra');[['ora','Per orario'],['resp','Per responsabile']].forEach(function(v){var x=el('button',v[0]===SORD?'on':'',v[1]);x.type='button';x.onclick=function(){SORD=v[0];schDisegna()};B.appendChild(x)});L.appendChild(B);
  titoloOggi(L,'Task schedulati ('+S.elenco.length+')');L.appendChild(el('div','nota',(S.fonte||'')));
  S.elenco.slice().sort(function(a,b){var o=String(a.ora).localeCompare(String(b.ora)),r=String(a.responsabile).localeCompare(String(b.responsabile));return SORD==='resp'?(r||o):(o||r)}).forEach(function(x){var d=el('div','t');d.appendChild(el('p','tt',x.ora+' · '+x.nome));var m=el('div','mm');m.appendChild(el('span','st',x.quando));m.appendChild(el('span','st','Responsabile: '+x.responsabile));d.appendChild(m);d.appendChild(el('div','mm',x.cosa));d.appendChild(el('div','fo','Prossimo avvio: '+ora(x.prossimo)+(x.ultimo?' · ultimo avvio: '+ora(x.ultimo)+' (riuscito)':'')+' · id '+(x.id||'')));L.appendChild(d)})}
+/* ALLEGATI A (in costruzione) */
+var AACL='1INF';
+function aaSez(L,cl,tit,k,V,nota){var d=el('details','al');if(k==='D'||k==='C')d.open=true;d.appendChild(el('summary',null,tit+' ('+V.length+')'));var b=el('div','in');if(nota)b.appendChild(el('div','nota',nota));
+ if(!V.length)b.appendChild(el('div','nd','Nessuna voce.'));var cs=[];V.forEach(function(v){if(cs.indexOf(v.comp)<0)cs.push(v.comp)});cs.sort(function(a,b){return parseFloat(a)-parseFloat(b)||a.localeCompare(b)});
+ cs.forEach(function(c){b.appendChild(el('h3',null,'Competenza '+c));V.filter(function(v){return v.comp===c}).forEach(function(v){var x=el('div','v '+k,v.n+'. '+v.t);x.appendChild(el('small',null,v.mod));if(v.nota)x.appendChild(el('small',null,'Da confermare dal docente: '+v.nota));b.appendChild(x)})});d.appendChild(b);L.appendChild(d)}
+function aaDisegna(){var L=$('aa-l');L.innerHTML='';var A=ok2('allegati_a');L.appendChild(el('div','cost','IN COSTRUZIONE: pagina in sviluppo, dati da verificare con il docente'));if(!A){costruzione(L);return}
+ L.appendChild(el('div','nota','Allegato A consegnato il '+A.consegna+' (valido per tutte e 4 le classi). Ultimo aggiornamento cloud: '+A.cloud.testo+'. Fonte: '+A.cloud.fonte+'.'));
+ L.appendChild(el('div','nota',A.letto+'. Traccia: '+A.traccia+'.'));
+ var g=el('div','leg');[['#fff','Bianco: fatto, già nell\'Allegato A del '+A.consegna],['#a5d6a7','Verde: fatto dopo il '+A.consegna+' (la differenza)'],['#ffe0b2','Da confermare dal docente'],['#fff176','Da fare (giallo)']].forEach(function(c){var s=el('span',null,c[1]);s.style.background=c[0];g.appendChild(s)});L.appendChild(g);
+ var B=el('div','barra');A.classi.forEach(function(c){var x=el('button',c.classe===AACL?'on':'',c.classe+' ('+c.da_fare.length+' da fare)');x.type='button';x.onclick=function(){AACL=c.classe;aaDisegna()};B.appendChild(x)});L.appendChild(B);
+ var C=A.classi.filter(function(c){return c.classe===AACL})[0];if(!C)return;
+ L.appendChild(el('div','nota',C.classe+': '+C.bianco.length+' bianco, '+C.verde.length+' verde, '+C.da_confermare.length+' da confermare, '+C.da_fare.length+' da fare.'));
+ aaSez(L,C.classe,'Bianco: già nell\'Allegato A consegnato','F',C.bianco);aaSez(L,C.classe,'Verde: fatte dopo la consegna','G',C.verde);aaSez(L,C.classe,'Da confermare dal docente','C',C.da_confermare,'Abbinamento dubbio o firma non provata: non sono fatte certe.');aaSez(L,C.classe,'DA FARE (voci gialle)','D',C.da_fare)}
 /* pagine e tab */
 function tabsDisegna(){var N=$('tabs');N.innerHTML='';TABS.forEach(function(v){var x=el('button',v[0]===TAB?'on':'',v[1]);x.type='button';x.onclick=function(){TAB=v[0];try{sessionStorage.setItem('bacheca-tab',TAB)}catch(e){}tabsDisegna()};N.appendChild(x);$('p-'+v[0]).hidden=v[0]!==TAB})}
-function disegna(){taskDisegna();regDisegna();algDisegna();kitDisegna();schDisegna();var a=$('agg');if(D&&D.versione_dati===2){a.className='agg';a.textContent='Ultimo aggiornamento: '+ora(D.aggiornato)}else{a.className='agg';a.textContent='Ultimo aggiornamento: dati non ancora pubblicati'}}
+function disegna(){taskDisegna();regDisegna();algDisegna();kitDisegna();schDisegna();aaDisegna();var a=$('agg');if(D&&D.versione_dati===2){a.className='agg';a.textContent='Ultimo aggiornamento: '+ora(D.aggiornato)}else{a.className='agg';a.textContent='Ultimo aggiornamento: dati non ancora pubblicati'}}
 async function carica(pw,manuale){var mio=++ID;
  try{var X=await (await fetch('bacheca.enc.json?t='+Date.now(),{cache:'no-store'})).json();var d=await decifra(X,pw);if(mio!==ID)return;D=d;PW=pw;
   try{sessionStorage.setItem('bacheca-pw',pw)}catch(e){}
