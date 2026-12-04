@@ -76,7 +76,7 @@ function copiaTesto(t,b){var o=b.textContent;function ok(){b.textContent='Copiat
  function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(a)}
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
 function riq(box,lab,txt,acc){var w=el('div','cb');if(acc)w.appendChild(el('span','acc','Account '+acc));var h=el('div','cbh');h.appendChild(el('b',null,lab));var bt=el('button','btn','Copia');bt.type='button';bt.onclick=function(){copiaTesto(txt,bt)};h.appendChild(bt);w.appendChild(h);w.appendChild(el('pre','cp',txt));box.appendChild(w)}
-function urlRiq(box,lab,v){riq(box,lab,v.url,v.account||'PIAMARTA');if(httpsU(v.url)){var r=el('div','cmdr'),a=el('a','apri','Apri');a.href=v.url;a.target='_blank';a.rel='noopener';r.appendChild(a);box.appendChild(r)}}
+function urlRiq(box,lab,v){riq(box,lab,v.url,v.account||'PIAMARTA');if(httpsU(v.url)){var pp=box.querySelectorAll('pre.cp'),pe=pp[pp.length-1];if(pe){var al=document.createElement('a');al.href=v.url;al.target='_blank';al.rel='noopener';al.textContent=v.url;pe.textContent='';pe.appendChild(al)}var r=el('div','cmdr'),a=el('a','apri','Apri');a.href=v.url;a.target='_blank';a.rel='noopener';r.appendChild(a);box.appendChild(r)}}
 function costruzione(box,testo){box.appendChild(el('div','cost','IN COSTRUZIONE (dati non ancora pubblicati)'+(testo?': '+testo:'')))}
 function ok2(chiave){return D&&D.versione_dati===2&&D[chiave]}
 /* ogni pagina: prima OGGI (priorità di oggi), poi STORICO ripiegato in fondo */
