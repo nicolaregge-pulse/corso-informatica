@@ -6,9 +6,9 @@ SCHEMA (il sorgente in chiaro sta SOLO nel riservato: bacheca/bacheca-sorgente.j
 -->
 # Bacheca del docente (v2.0)
 
-Pagina `docs/bacheca/index.html`; dati cifrati `docs/bacheca/bacheca.enc.json` (AES-GCM, PBKDF2-SHA256 600000 iterazioni). In chiaro c'e solo la pagina (login e le 4 pagine vuote).
+Pagina `docs/bacheca/index.html`; dati cifrati `docs/bacheca/bacheca.enc.json` (AES-GCM, PBKDF2-SHA256 600000 iterazioni). In chiaro c'e solo la pagina (login e le 6 pagine vuote).
 
-**Changelog:** v2.0 (04/12/2026, ordine del docente): la bacheca ha SOLO 4 pagine (Task in esecuzione ordinabile per priorita o per data, Registri definiti, Definizione algoritmi noti, Kit Classroom della giornata con SOLO i kit di oggi); in ogni pagina prima «Oggi» poi «Storico» ripiegato; sorgente svuotato (il vecchio e in `bacheca/ARCHIVIO-prima-dello-svuotamento-04-12.json` nel riservato). Fino alla ricifratura la pagina mostra «IN COSTRUZIONE (dati non ancora pubblicati)» e ignora i dati vecchi: i dati nuovi sono validi solo con `versione_dati: 2`. Prima: v1.4, v1.3, v1.2 (storico in git).
+**Changelog:** v2.0 (04/12/2026, ordine del docente): la bacheca ha 6 pagine (Task in esecuzione ordinabile per priorita o per data, Registri definiti, Definizione algoritmi noti, Kit Classroom della giornata con SOLO i kit di oggi, Task schedulati, Allegati A; la sesta approvata dal docente il 4/12/2026); in ogni pagina prima «Oggi» poi «Storico» ripiegato; sorgente svuotato (il vecchio e in `bacheca/ARCHIVIO-prima-dello-svuotamento-04-12.json` nel riservato). Fino alla ricifratura la pagina mostra «IN COSTRUZIONE (dati non ancora pubblicati)» e ignora i dati vecchi: i dati nuovi sono validi solo con `versione_dati: 2`. Prima: v1.4, v1.3, v1.2 (storico in git).
 
 ## Schema del sorgente v2 (solo nel riservato: `bacheca/bacheca-sorgente.json`)
 
