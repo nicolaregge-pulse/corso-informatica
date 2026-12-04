@@ -1,6 +1,6 @@
 # 00 Firme del registro (situazione giorno per giorno)
 
-**Versione 3.22** — 02/12/2026 (v3.22: congruenza DIDAweb v0.2, voci 1 e 3: 29/10 ora 13-14 1INF Sicurezza con il titolo attuale del registro (JSON del 19/11 10:22); presenze 1INF del 18/11 ore 9-11 allineate all'export assenze del 19/11 11:33; prima v3.21: sezione del 02/12 corretta: i titoli delle ore 8-10 della 1INF sono LETTI dallo screenshot DIDAweb delle 9:26 (riferito dal supervisore, non rivisto da me), non proposti da me; prima v3.20: sezione di mercoledì 02/12, 1INF ore 8-10 firmate secondo la dichiarazione del docente, presenze in numeri senza nomi, non provate da me; prima v3.19: sezione di martedì 01/12, 1INF ore 8-10 e 4TI ore 10-13 FIRMATE secondo la dichiarazione del docente riferita dall'altra chat, firme e presenze non provate da me con screenshot, senza nomi; prima v3.18: riepilogo del 30/11 in numeri, nessuna firma nuova; prima v3.17: sezione di audit sui giorni senza firma provata; prima v3.16: 2INF ore 11-14 FIRMATE con titoli del registro «Metodologia Agile», presenze 2INF 16 presenti e 4 assenti, screenshot del docente senza orologio, non riletto dal registro; prima v3.15: ore 11-14 della 2INF, titoli PROPOSTI non confermati, firme non provate; prima v3.14: 08:55, presenze 1INF 18 presenti e 4 assenti, 4 allievi rientrati («Altro» giallo = presente); prima v3.13: 08:40, 1INF ore 8-9 e 9-10 entrambe firmate; prima v3.12: lunedì 30/11, 1INF ora 8-9 firmata, ora 9-10 non firmata, ore 11-14 2INF non provate; prima v3.11, 26/11: giovedì 26/11, nessuna firma letta, orario non verificato; prima v3.10: venerdì 20/11, 5 ore firmate; giovedì 19/11 firma non provata) · prima v3.9, 18/11/2026 — documento interno del docente e di Claude
+**Versione 3.23** — 04/12/2026 (v3.23: firme del 03/12 e del 04/12 dalla schermata DIDAweb del docente, senza nomi; prima v3.22: congruenza DIDAweb v0.2, voci 1 e 3: 29/10 ora 13-14 1INF Sicurezza con il titolo attuale del registro (JSON del 19/11 10:22); presenze 1INF del 18/11 ore 9-11 allineate all'export assenze del 19/11 11:33; prima v3.21: sezione del 02/12 corretta: i titoli delle ore 8-10 della 1INF sono LETTI dallo screenshot DIDAweb delle 9:26 (riferito dal supervisore, non rivisto da me), non proposti da me; prima v3.20: sezione di mercoledì 02/12, 1INF ore 8-10 firmate secondo la dichiarazione del docente, presenze in numeri senza nomi, non provate da me; prima v3.19: sezione di martedì 01/12, 1INF ore 8-10 e 4TI ore 10-13 FIRMATE secondo la dichiarazione del docente riferita dall'altra chat, firme e presenze non provate da me con screenshot, senza nomi; prima v3.18: riepilogo del 30/11 in numeri, nessuna firma nuova; prima v3.17: sezione di audit sui giorni senza firma provata; prima v3.16: 2INF ore 11-14 FIRMATE con titoli del registro «Metodologia Agile», presenze 2INF 16 presenti e 4 assenti, screenshot del docente senza orologio, non riletto dal registro; prima v3.15: ore 11-14 della 2INF, titoli PROPOSTI non confermati, firme non provate; prima v3.14: 08:55, presenze 1INF 18 presenti e 4 assenti, 4 allievi rientrati («Altro» giallo = presente); prima v3.13: 08:40, 1INF ore 8-9 e 9-10 entrambe firmate; prima v3.12: lunedì 30/11, 1INF ora 8-9 firmata, ora 9-10 non firmata, ore 11-14 2INF non provate; prima v3.11, 26/11: giovedì 26/11, nessuna firma letta, orario non verificato; prima v3.10: venerdì 20/11, 5 ore firmate; giovedì 19/11 firma non provata) · prima v3.9, 18/11/2026 — documento interno del docente e di Claude
 
 Nicola, 28/10/2026: «crea un file situazione firme odierne e prima di chiedere guarda lì». Prima di ricordare una firma, Claude legge questo file: se l'ora è segnata «firmata», non chiede niente. Fonte: lo screenshot del registro con l'elenco delle ore firmate (colonna «Firma» con data e ora) o la parola di Nicola.
 
@@ -174,6 +174,24 @@ Fonte: registro DIDAweb, screenshot del docente letti alle 08:36-08:37 del 18/11
 2. Presenze 1INF: 19 presenti e 3 assenti su 22 righe in elenco (screenshot DIDAweb delle 09:26 di Nicola, non provato da me, riferito dall'altra chat). Dei 19 presenti, 16 «Presente» e 3 «Altro» (giallo = presente, R5.1) entrati in ora 2 (9-10): non hanno fatto la frontale dell'ora 1 e vanno recuperati. Senza nomi.
 3. Per la 1INF non resta nessuna firma da ricordare, se la dichiarazione è esatta. Le altre classi: non verificate oggi (non provato).
 
+## Giovedì 03/12/2026
+
+Fonte: schermata del docente (registro DIDAweb, Calendario personale), 04/12/2026 ~08:2x.
+
+1. 2INF ore 8-9, 9-10 e 10-11, Laboratorio professionale: FIRMATE il 03/12/2026 alle 09:12:00.
+2. 1INF ora 12-13: FIRMATA il 03/12/2026 alle 13:21:00; titolo «Smonto il PC».
+3. 1INF ora 13-14: FIRMATA il 03/12/2026 alle 13:43:00; titolo «Rimonto il PC».
+
+## Venerdì 04/12/2026
+
+Fonte: schermata del docente (registro DIDAweb, Calendario personale), 04/12/2026 ~08:2x.
+
+1. 2INF ora 8-9: FIRMATA il 04/12/2026 alle 08:20:00; titolo «Assemblaggio PC: seconda prova di montaggio».
+2. 2INF ora 9-10: FIRMATA il 04/12/2026 alle 07:53:00; titolo «Assemblaggio PC: controllo del montaggio e accensione».
+3. 1INF ora 11-12: FIRMATA il 04/12/2026 alle 07:52:00; titolo «Assemblaggio PC: montaggio guidato per tutti».
+4. 1INF ora 12-13: FIRMATA il 04/12/2026 alle 07:52:00; titolo «Assemblaggio PC: ricontrollo e correzioni dei passi».
+5. 1INF ora 13-14: FIRMATA il 04/12/2026 alle 07:52:00; titolo «Assemblaggio PC: scheda «Come ho assemblato il PC»».
+
 ## Audit del 30/11/2026: giorni senza firma provata
 
 Fonte: confronto tra le date delle lezioni lette da DIDAweb il 19/11 (`ARGOMENTI-DIDAWEB-LETTI-19-11-v1.0.json`, riservato) e le sezioni di questo file; rapporto `report/2026-11-30/AUDIT-DATI-REGISTRO-NEI-FILE-v1.0.md` (riservato). Senza nomi.
@@ -227,3 +245,4 @@ Fonte: confronto tra le date delle lezioni lette da DIDAweb il 19/11 (`ARGOMENTI
 38. v3.18 (30/11/2026): riepilogo del 30/11 in numeri (18 su 22 e 16 su 20), nessuna firma nuova; senza nomi.
 39. v3.19 (01/12/2026): sezione di martedì 01/12: 1INF ore 8-10 e 4TI ore 10-13 firmate (dichiarazione del docente, non provata da me), presenze 16 su 22 e 7 su 9, senza nomi.
 40. v3.22 (02/12/2026): congruenza DIDAweb v0.2 (task #035), voci 1 e 3: titolo attuale della Sicurezza 1INF del 29/10 e presenze 1INF del 18/11 ore 9-11 secondo l'export del 19/11 11:33; nessuna firma cambiata; senza nomi.
+41. v3.23 (04/12/2026): firme del 03/12 (2INF 8-11, 1INF 12-14) e del 04/12 (2INF 8-10, 1INF 11-14) dalla schermata DIDAweb del docente; senza nomi.
