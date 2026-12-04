@@ -94,7 +94,7 @@ function taskDisegna(){var L=$('t-l'),B=$('t-ord');B.innerHTML='';[['priorita','
  storico(L,S.length,function(b){S.forEach(function(t){b.appendChild(taskCard(t))})},'Nessun task nello storico.')}
 /* REGISTRI DEFINITI */
 function regCard(r){var d=el('div','gc');d.style.setProperty('--cc','#334155');d.appendChild(el('div','kh',r.nome));var b=el('div','in');b.appendChild(el('p',null,r.serve));b.appendChild(el('span','st',r.stato));
- if(r.nota)b.appendChild(el('div','nota',r.nota));if(httpsU(r.url))urlRiq(b,r.nome,r);else b.appendChild(el('div','nd','link da confermare'));d.appendChild(b);return d}
+ if(r.nota)b.appendChild(el('div','nota',r.nota));b.appendChild(el('div','prop',r.verifica||'Dati controllati e certi fino a: ancora nessuna verifica registrata'));if(httpsU(r.url))urlRiq(b,r.nome,r);else b.appendChild(el('div','nd','link da confermare'));d.appendChild(b);return d}
 function regDisegna(){var L=$('r-l');L.innerHTML='';var R=ok2('registri_definiti');if(!R||!(R.elenco||[]).length){costruzione(L);return}
  var O=R.elenco.filter(function(r){return !r.storico}),S=R.elenco.filter(function(r){return r.storico});
  titoloOggi(L,'Registri di oggi ('+O.length+')');if(R.nota)L.appendChild(el('div','nota',R.nota));O.forEach(function(r){L.appendChild(regCard(r))});
