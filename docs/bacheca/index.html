@@ -103,7 +103,7 @@ function regDisegna(){var L=$('r-l');L.innerHTML='';var R=ok2('registri_definiti
  storico(L,S.length,function(b){S.forEach(function(r){b.appendChild(regCard(r))})},'Nessun registro nello storico.')}
 /* DEFINIZIONE ALGORITMI NOTI */
 function algDisegna(){var L=$('a-l');L.innerHTML='';var A=ok2('algoritmi_definiti');if(!A||!(A.elenco||[]).length){costruzione(L);return}
- titoloOggi(L,'Algoritmi definiti ('+A.elenco.length+')');L.appendChild(el('div','nota','Testo dalle parole di Nicola. Fonte: '+A.fonte+'.'));
+ titoloOggi(L,'Algoritmi definiti ('+A.elenco.length+')');L.appendChild(el('div','nota','Testo dalle parole di Nicola. Fonte: '+A.fonte+'.'));if(A.regola_generale)L.appendChild(el('div','prop','REGOLA PER TUTTI GLI ALGORITMI: '+A.regola_generale));
  A.elenco.forEach(function(a){var d=el('details','al');d.appendChild(el('summary',null,a.n+'. '+a.nome+(a.passi.length?' ('+a.passi.length+' passi)':' (in costruzione: passi non ancora dettati)')));var b=el('div','in');
   if(a.nota)b.appendChild(el('p','nota',a.nota));
   if(a.passi.length){var o=el('ol');a.passi.forEach(function(p){var li=el('li');li.appendChild(el('span','pn',p.n));li.appendChild(document.createTextNode(p.testo));o.appendChild(li)});b.appendChild(o)}
