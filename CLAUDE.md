@@ -1,6 +1,6 @@
 # CLAUDE.md — Corso di Informatica (tutte le classi)
 
-**Versione 2.12** — 01/12/2026 (02bis: titoli del registro max 65 caratteri, codice allievo COGNOME, niente modifiche visibili a lezione in corso, messaggi a Nicola solo da «PER NICOLA n», su decisione del docente, 01/12/2026) — prima: 2.11 — 13/11/2026 (R1.4 e R7.4: in chat gli allievi solo con il COGNOME) — prima: 2.10 (R1: la presenza è un dato pubblico come «Nome I.»; lavori pubblicati dagli allievi con i nomi; cognomi dei cruscotti solo nel riservato), 2.9 (R7 punto 6: NON PRESUMERE, CHIEDI), 2.8 (3quater link), 2.7 (3ter riallineato), 2.6 (3quater), 2.5 (3ter), 2.4 (3bis), 2.3, 06/11/2026 — regole di lavoro di Claude, decise dal docente il 04/11/2026 su `REGOLE-DA-DECIDERE.md`
+**Versione 2.13** — 04/12/2026 (R2 riscritta: Claude non pubblica più su Classroom, il comando PUBB n non esiste più, i materiali stanno sulla bacheca del docente, su decisione del docente) — prima: 2.12 — 01/12/2026 (02bis: titoli del registro max 65 caratteri, codice allievo COGNOME, niente modifiche visibili a lezione in corso, messaggi a Nicola solo da «PER NICOLA n», su decisione del docente, 01/12/2026) — prima: 2.11 — 13/11/2026 (R1.4 e R7.4: in chat gli allievi solo con il COGNOME) — prima: 2.10 (R1: la presenza è un dato pubblico come «Nome I.»; lavori pubblicati dagli allievi con i nomi; cognomi dei cruscotti solo nel riservato), 2.9 (R7 punto 6: NON PRESUMERE, CHIEDI), 2.8 (3quater link), 2.7 (3ter riallineato), 2.6 (3quater), 2.5 (3ter), 2.4 (3bis), 2.3, 06/11/2026 — regole di lavoro di Claude, decise dal docente il 04/11/2026 su `REGOLE-DA-DECIDERE.md`
 (riservato, `report/2026-11-04/`). La versione di prima (56 regole) è intera in `archivio/CLAUDE-fino-al-2026-11-04.md`.
 
 ## 00 Come si usa
@@ -40,22 +40,18 @@
 4. In chat i nomi sono permessi e richiesti: gli allievi si indicano solo con il COGNOME, come nel registro; se due allievi hanno lo stesso cognome si aggiunge il nome (R7). Il controllo vale solo per il pubblico.
 5. Le password non si scrivono mai in chat. I file per il docente: senza password nel riservato, cifrati se stanno nel pubblico.
 
-### R2 Pubblicare: il comando «PUBB n» — BLOCCANTE
+### R2 Classroom: lo mette il docente, Claude mette i materiali sulla bacheca — BLOCCANTE
 
-1. **PUBB n**, con n da 1 a 6, è l'ora della giornata: 1 = 8-9, 2 = 9-10, 3 = 10-11, 4 = 11-12, 5 = 12-13, 6 = 13-14.
-   Con PUBB n Claude pubblica il lavoro di quell'ora e nella risposta scrive l'orario (per esempio «PUBB 2 (9-10)»).
-2. **Senza PUBB n Claude non pubblica mai su Classroom.** Le pagine del sito possono andare online prima, ma l'ora resta
-   «in arrivo» finché non arriva il suo PUBB n.
-3. **Pacchetto per il post a mano, SEMPRE:** per ogni ora Claude prepara titolo, testo, file e link, ognuno in un riquadro da
-   copiare (R4), così il docente può pubblicare lui in ogni momento.
-4. Come si pubblica:
-   1. prima `bash strumenti/prima_di_pubblicare.sh "<titolo>"`: se il post esiste già si modifica, non si crea un doppione;
-   2. titolo «G/M Ora N: argomento breve», compito senza scadenza, solo il lavoro di quell'ora;
-   3. poi `python3 /home/user/corso-informatica-riservato/generatori/verifica_lezione.py <CLASSE>`.
-5. Esito: con VERDE si scrive «pubblicato» con la prova (R7). Se entro il controllo il compito non risulta PUBLISHED, la prima
-   riga è **«PUBB n NON riuscito: pubblica a mano»**, e subito sotto il pacchetto del punto 3.
-6. Una ora per volta: PUBB n non sblocca le ore dopo.
-7. Per un compito o un quiz NUOVO, se c'è tempo, si guardano insieme prima la teoria e poi il compito; non blocca PUBB n.
+1. **Decisione del docente, 04/12/2026: Claude NON pubblica più su Classroom, mai.** Il comando «PUBB n» non esiste più.
+   Claude mette titolo, testo, file, link e quiz sulla **bacheca del docente** (pagina «Kit Classroom della giornata», R4):
+   il docente copia da lì e mette lui tutto su Classroom. Alla bacheca non si aspetta nessun comando.
+2. **Pacchetto per il post a mano, SEMPRE:** per ogni ora Claude prepara titolo, testo, file e link, ognuno in un riquadro da
+   copiare (R4) sulla bacheca, così il docente può pubblicare lui in ogni momento.
+3. Titolo «G/M Ora N: argomento breve», compito senza scadenza, solo il lavoro di quell'ora (come prima).
+4. Esito: sulla bacheca un kit è «pubblicato sulla bacheca» solo dopo «PUBBLICATO» di `bash strumenti/aspetta_pubblicazione.sh`
+   (R7); su Classroom Claude non scrive «pubblicato» perché non pubblica: lo scrive solo se il docente lo conferma.
+5. Per un compito o un quiz NUOVO, se c'è tempo, si guardano insieme prima la teoria e poi il compito.
+6. Controlli e routine che citano «PUBB n» (hook, `verifica_lezione.py`) restano finché non sono allineati: valgono questo capitolo e la decisione del 04/12/2026.
 
 ### R3 Prefissi del docente
 
@@ -65,11 +61,11 @@
 3. **PRI+ non si usa più** (04/11/2026). Un PRI+ arrivato prima vale come PRI.
 4. **«Aspetta il via»:** finché il docente non dice «via», si risponde solo «Annotato».
 5. «Dammi», «fammi» = si consegna appena è pronto, anche se dopo arrivano dei PPP sullo stesso lavoro.
-6. «PUBB n» è il comando della R2. Altre convenzioni (messaggi tra chat): `REGOLE-NOSTRE-CLAUDE-NICOLA.md`.
+6. Il comando «PUBB n» non esiste più (R2, 04/12/2026). Altre convenzioni (messaggi tra chat): `REGOLE-NOSTRE-CLAUDE-NICOLA.md`.
 
 ### R4 Messaggi al docente — BLOCCANTE (controllo automatico)
 
-1. Prima riga: la cosa bloccante, da sola (firma, uscita, «PUBB n NON riuscito», PC rotto, non compila).
+1. Prima riga: la cosa bloccante, da sola (firma, uscita, PC rotto, non compila).
 2. Poche righe. In ora di lezione: il blocco, il link o il riquadro, il prossimo passo; il resto va in un file.
    Un riassunto dice solo le cose bloccanti.
 3. Ogni passo è una frase che comincia con il verbo («Clicca…», «Premi…») e dice il «dove» a parole. Solo il prossimo passo,
@@ -158,7 +154,7 @@
 ### R10 Preparazione
 
 0. **Ordine fisso (05/11/2026, docente):** 1) prima i TITOLI (registro e Classroom, in riquadri da copiare); 2) il docente
-   decide quale lavoro fare e si pubblica SOLO l'ora in corso (PUBB n); 3) poi si prepara il resto.
+   decide quale lavoro fare e si mette sulla bacheca SOLO il kit dell'ora in corso; 3) poi si prepara il resto.
 0bis. **Il giorno prima (05/11/2026, docente):** quando il docente chiede la lezione di domani, per ogni classe in orario
    si dà la visione dei 15 giorni precedenti: che cosa hanno fatto, che cosa è rimasto aperto (per allievo, COGNOME Nome),
    e 2-3 ipotesi di lezione. Il docente sceglie, poi si sviluppa.
@@ -191,7 +187,7 @@
 ## 03 Controlli automatici (hook)
 
 1. `controllo-messaggio.py` (fine di ogni risposta): cosa bloccante in prima riga; ordine del copia e incolla; «pubblicato» solo
-   con VERDE; link solo dopo PUBBLICATO; orario scritto quando il docente nomina un'ora («prima ora», «PUBB 2»).
+   con VERDE; link solo dopo PUBBLICATO; orario scritto quando il docente nomina un'ora («prima ora»).
 2. `limite-comandi.py` (prima di ogni comando): niente cognomi nei commit e nei push del pubblico (R1); versioni di `docs/` che
    non si cancellano; controlli delle pagine prima del push; al massimo 8 comandi per turno nella chat principale.
 3. `promemoria-errori.py`: a ogni messaggio del docente ricorda queste regole in poche righe.
@@ -231,3 +227,4 @@
 11. v2.10 (13/11/2026): R1 punti 1-2: la presenza/assenza di una lezione è un dato pubblico come «Nome I.» (restano riservati nomi completi, voti dettagliati, note, motivi delle assenze); i lavori pubblicati dagli allievi (giochi, siti personali) possono stare nel pubblico con i nomi, percorsi da confermare e controlli invariati finché non li conferma il docente; cognomi dei cruscotti solo in HTML nel riservato; R8.2-R8.3 allineati (assenti in blocco dopo i presenti). Su decisione del docente, 13/11/2026 (errore: presunte riservate le presenze senza chiedere, R7.6).
 12. v2.11 (13/11/2026): R1 punto 4 e R7 punto 4: in chat gli allievi si indicano solo con il COGNOME (non più «COGNOME Nome»); se due allievi hanno lo stesso cognome si aggiunge il nome. Su decisione del docente, 13/11/2026; controllo: avviso non bloccante in `controllo-messaggio.py`.
 13. v2.12 (01/12/2026, su decisione del docente): nuova sezione 02bis (titoli del registro max 65 caratteri con motivo e controllo TITOLO-REGISTRO; codice allievo COGNOME; nessuna modifica visibile agli allievi a lezione in corso; messaggi a Nicola solo da «PER NICOLA n»), su decisione del docente, 01/12/2026. Nessun'altra riga cambiata.
+14. v2.13 (04/12/2026, su decisione del docente): R2 riscritta, Claude non pubblica più su Classroom e il comando PUBB n non esiste più; i materiali (kit, dispense, quiz, link) stanno sulla bacheca del docente e li mette su Classroom lui; R3 punto 6, R4 punto 1, R10 punto 0 e capitolo 03 allineati. Hook e routine che citano PUBB n da allineare (non ancora fatto).
