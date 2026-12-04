@@ -98,7 +98,7 @@ pre.cp{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 0;padding:10px;f
 .kc .kn{display:inline-block;background:var(--cc);color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:14px;margin-right:8px}
 details.kal>summary{font-weight:bold;font-size:17px;padding:12px;border:2px solid var(--line);border-radius:10px;cursor:pointer}
 /* v1.2: KIT CLASSROOM */
-.nav{grid-template-columns:1.25fr 1fr 1fr 1fr 1.35fr 1fr}
+.nav{grid-template-columns:repeat(4,1fr)}
 .nav a.kitn{background:var(--v);color:#fff;border-color:var(--v)}
 @media (max-width:480px){.nav{grid-template-columns:1fr 1fr 1fr}.nav a{font-size:14px;padding:10px 2px}}
 .sec h2.kith{background:var(--v)}
@@ -116,6 +116,13 @@ details.kit>summary .kt{display:block;margin-top:4px;font-size:18px}
 .kst{display:inline-block;font-size:14px;font-weight:bold;padding:2px 8px;border-radius:6px;background:var(--tint-g);margin-right:6px}
 .kst.pronto,.kst.pubblicato{background:var(--tint-v)}
 @media (max-width:480px){.kc .cmdr .apri{flex:1 1 40%;text-align:center}}
+/* v1.4: ATTIVITA DI OGGI e ALGORITMI DEFINITI */
+.gb{border:3px solid #b91c1c;background:var(--tint-r);border-radius:10px;padding:10px 12px;margin:8px 0;font-weight:bold}
+.gc{background:var(--card);border:3px solid var(--cc,var(--line));border-radius:12px;margin:12px 0;overflow:hidden}.gc.cl-1INF{--cc:#1d4ed8}.gc.cl-2INF{--cc:#047857}
+.gc .kh{background:var(--cc);color:#fff;padding:10px 14px;font-size:18px;font-weight:bold}.gc .in{padding:8px 12px 12px}.gc p{margin:6px 0}.gc .sub{font-size:15px;font-weight:bold;margin:12px 0 2px;border-bottom:2px solid var(--line)}
+.al{border:2px solid var(--line);border-radius:10px;margin:10px 0;background:var(--card)}.al>summary{font-weight:bold;font-size:17px;padding:12px;cursor:pointer}.al .in{padding:0 12px 12px}
+.al ol{padding-left:0;list-style:none;margin:6px 0}.al li{margin:8px 0;padding-left:34px;position:relative}.al li .pn{position:absolute;left:0;top:0;min-width:26px;text-align:center;background:var(--v);color:#fff;border-radius:6px;font-weight:bold;font-size:14px;padding:1px 3px}
+.al .prop{border:2px dashed #b45309;border-radius:8px;padding:10px;margin:10px 0;font-weight:bold}.al .nd{padding:10px;border:2px dashed var(--line);border-radius:8px;color:var(--muted);font-weight:bold}
 </style>
 </head>
 <body><div class="w">
@@ -124,7 +131,10 @@ details.kit>summary .kt{display:block;margin-top:4px;font-size:18px}
 <div class="box" id="chiusa"><b>Solo per il docente.</b> Scrivi la password.
 <input id="pw" type="password" autocomplete="current-password" aria-label="Password"><button id="ok" type="button">Apri</button><div id="err" role="alert"></div></div>
 <div id="aperta" hidden>
-<nav class="nav" aria-label="Sezioni"><a class="kitn" href="#s-kit">Kit Classroom</a><a href="#s-fare">Da fare</a><a href="#s-oggi">Oggi</a><a href="#s-indice">Indice</a><a href="#s-cron">Cronologia</a><a href="#s-altro">Altro</a></nav>
+<nav class="nav" aria-label="Sezioni"><a class="kitn" href="#s-giorno">Attività di oggi</a><a class="kitn" href="#s-kit">Kit Classroom</a><a href="#s-fare">Da fare</a><a href="#s-oggi">Oggi</a><a href="#s-alg" data-tab="alg">Algoritmi definiti</a><a href="#s-alg" data-tab="reg">Registri definiti</a><a href="#s-indice">Indice</a><a href="#s-cron">Cronologia</a><a href="#s-altro">Altro</a></nav>
+<section class="sec" id="s-giorno"><h2 class="kith">ATTIVITÀ DI OGGI</h2>
+<div id="gi-b"></div><div id="gi-l"></div><div class="nota" id="gi-o"></div>
+</section>
 <section class="sec" id="s-kit"><h2 class="kith">KIT CLASSROOM</h2>
 <div class="nota" id="kit-info"></div>
 <div class="barra" id="kit-f"></div>
@@ -141,6 +151,13 @@ details.kit>summary .kt{display:block;margin-top:4px;font-size:18px}
 <section class="sec" id="s-oggi"><h2>CONSEGNE DI OGGI</h2>
 <div class="nota" id="oggi-info"></div>
 <div id="oggi"></div>
+</section>
+
+<section class="sec" id="s-alg"><div class="barra" id="alg-tab"></div>
+<h2 id="alg-h">ALGORITMI DEFINITI</h2>
+<div class="nota" id="alg-info"></div>
+<div id="alg-l"></div>
+<div id="reg-l" hidden></div>
 </section>
 
 <section class="sec" id="s-indice"><h2>INDICE DI TUTTE LE PAGINE E DOCUMENTI</h2>
@@ -196,7 +213,7 @@ details.kit>summary .kt{display:block;margin-top:4px;font-size:18px}
 <div class="conta" id="conta"></div>
 <ul class="lista" id="lista"></ul></div></details>
 </div>
-<div class="nota" id="ver">Versione v1.3 (3/12/2026): sezione Kit Classroom rifatta (una scheda per kit, colore per classe, sempre le stesse 6 parti, kit di oggi in cima, altri ripiegati); bottone «Scarica PDF» nei kit con file cifrati in files/ (decifrati nel browser, senza passare da Drive). Prima: v1.2 (3/12/2026): nuova sezione «Kit Classroom» in cima (titolo, descrizione, file, link, compito su Classroom e cartella dei compiti, ognuno in un riquadro con «Copia»), bottone «Kit Classroom» come primo; «Ultimo aggiornamento» = ora vera della pubblicazione. Prima: v1.1 (2/12/2026): nei task con domande aperte compaiono le DOMANDE con bottoni di risposta (una alla volta); «Copia risposte» compone un testo breve da incollare in chat; le scelte restano nel browser; contatore «da rispondere (N)» nel task. Prima: v1.0 (2/12/2026): pagina riorganizzata su richiesta di Nicola. In alto DA FARE ADESSO (5 task per «importanza», gli altri in «Altri task»), poi CONSEGNE DI OGGI con i testi da copiare, INDICE di pagine e documenti con ricerca, CRONOLOGIA; comandi, fine giornata, registri, domani e cruscotto sono in sezioni chiuse. Login e cifratura invariati (stesso formato dei dati: chiavi nuove aggiunte, nessuna tolta). Prima: v0.14 (blocco SVOLTA), v0.13 (cronologia), v0.12 (cruscotto lezione), v0.11 (domani), v0.8 (comandi), v0.1 (login e dati cifrati); storico completo in git.</div>
+<div class="nota" id="ver">Versione v1.4 (4/12/2026): nuove sezioni «Attività di oggi» (in alto, con le cose bloccanti) e «Algoritmi definiti»; nei kit di oggi la classe con la prima lezione sta per prima (errore n. 455). Prima: v1.3 (3/12/2026): sezione Kit Classroom rifatta (una scheda per kit, colore per classe, sempre le stesse 6 parti, kit di oggi in cima, altri ripiegati); bottone «Scarica PDF» nei kit con file cifrati in files/ (decifrati nel browser, senza passare da Drive). Prima: v1.2 (3/12/2026): nuova sezione «Kit Classroom» in cima (titolo, descrizione, file, link, compito su Classroom e cartella dei compiti, ognuno in un riquadro con «Copia»), bottone «Kit Classroom» come primo; «Ultimo aggiornamento» = ora vera della pubblicazione. Prima: v1.1 (2/12/2026): nei task con domande aperte compaiono le DOMANDE con bottoni di risposta (una alla volta); «Copia risposte» compone un testo breve da incollare in chat; le scelte restano nel browser; contatore «da rispondere (N)» nel task. Prima: v1.0 (2/12/2026): pagina riorganizzata su richiesta di Nicola. In alto DA FARE ADESSO (5 task per «importanza», gli altri in «Altri task»), poi CONSEGNE DI OGGI con i testi da copiare, INDICE di pagine e documenti con ricerca, CRONOLOGIA; comandi, fine giornata, registri, domani e cruscotto sono in sezioni chiuse. Login e cifratura invariati (stesso formato dei dati: chiavi nuove aggiunte, nessuna tolta). Prima: v0.14 (blocco SVOLTA), v0.13 (cronologia), v0.12 (cruscotto lezione), v0.11 (domani), v0.8 (comandi), v0.1 (login e dati cifrati); storico completo in git.</div>
 </div>
 <script>
 var CLASSI=['1INF','2INF','3INF','4TI'];
@@ -254,7 +271,7 @@ function disegna(){
  barra('fc',[['tutte','Tutte']].concat(CLASSI.map(function(c){return [c,c]})),fc,function(v){fc=v});
  barra('ft',[['tutti','Tutti']].concat(Object.keys(TIPI).map(function(k){return [k,TIPI[k]]})),ft,function(v){ft=v});
  if(!D)return;
- kitDisegna();topDisegna();oggiDisegna();
+ giornoDisegna();algDisegna();kitDisegna();topDisegna();oggiDisegna();
  ['fine_giornata:l-fine','domani:l-dom'].forEach(function(z){var k=z.split(':'),X=D[k[0]],L=$(k[1]);L.innerHTML='';if(!X){L.appendChild(el('li','vuoto','Niente ancora.'));return}
   var li=el('li','s risposta-pronta'),c=el('div','corpo');c.appendChild(el('div','tit',X.titolo));c.appendChild(el('div','meta',ora(X.ora)));if(X.nota)c.appendChild(el('div','nota',X.nota));var bx=el('div','md');md(bx,X.md||'');c.appendChild(bx);li.appendChild(c);if(drive(X.url)){var a=el('a','apri','Apri il documento');a.href=X.url;a.target='_blank';a.rel='noopener';li.appendChild(a)}L.appendChild(li)});
  var R=D.registri,LR=$('l-reg');LR.innerHTML='';
@@ -306,18 +323,54 @@ function kitCard(k){var d=el('div','kc cl-'+k.classe);d.setAttribute('data-id',k
  if(k.nota){kitSez(b,'7','Note');b.appendChild(el('div','nota',k.nota))}
  d.appendChild(b);return d}
 function kitDisegna(forza){var K=(D&&D.kit_classroom)||[];var oggi=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Rome'});
- if(!forza&&!cambiato('kit',oggi+'|'+JSON.stringify(K)))return;
+ if(!forza&&!cambiato('kit',oggi+'|'+ordineClassi().join()+'|'+JSON.stringify(K)))return;
  var lim=new Date(Date.parse(oggi+'T12:00:00Z')-7*86400000).toISOString().slice(0,10);
  var V=K.filter(function(k){return k.stato==='in-attesa'||k.data>=lim});
  V.sort(function(a,b){return a.data<b.data?1:a.data>b.data?-1:b.ora-a.ora});/* oggi in cima, poi i giorni dal piu recente; nello stesso giorno ora decrescente */
  var bar=$('kit-f');bar.innerHTML='';[['tutte','Tutte']].concat(CLASSI.map(function(c){return [c,c]})).forEach(function(v){var x=el('button',v[0]===KF?'on':'',v[1]);x.type='button';x.onclick=function(){KF=v[0];kitDisegna(true)};bar.appendChild(x)});
  var L=$('kit-l');L.innerHTML='';var R=V.filter(function(k){return KF==='tutte'||k.classe===KF});
- $('kit-info').textContent=V.length?R.length+' kit (ultimi 7 giorni e quelli in attesa). Ogni valore ha il suo bottone «Copia». Kit di oggi in cima, gli altri sotto.':'';
+ $('kit-info').textContent=V.length?R.length+' kit (ultimi 7 giorni e quelli in attesa). Ogni valore ha il suo bottone «Copia». Kit di oggi in cima (prima la classe con la prima lezione), gli altri sotto.':'';
  if(!R.length){L.appendChild(el('div','vuoto',V.length?'Nessun kit per questa classe.':'Nessun kit pronto'));return}
-R.sort(function(a,b){return (b.data===oggi)-(a.data===oggi)});
+var OC=ordineClassi();function pos(c){var i=OC.indexOf(c);return i<0?99:i}
+R.sort(function(a,b){var t=(b.data===oggi)-(a.data===oggi);if(t)return t;if(a.data===oggi)return pos(a.classe)-pos(b.classe)||a.ora-b.ora;return 0});/* v1.4: oggi in cima, classi nell'ordine della prima lezione (errore 455) */
  var T=R.filter(function(k){return k.data===oggi}),A=R.filter(function(k){return k.data!==oggi});
  T.forEach(function(k){L.appendChild(kitCard(k))});if(!T.length)L.appendChild(el('div','nd','Nessun kit di oggi'));
  if(A.length){var dd=el('details','kal');if(KALT)dd.open=true;dd.addEventListener('toggle',function(){KALT=dd.open});dd.appendChild(el('summary',null,'Altri kit ('+A.length+')'));A.forEach(function(k){dd.appendChild(kitCard(k))});L.appendChild(dd)}}
+
+/* v1.4: ATTIVITA DI OGGI (chiave attivita_giorno) e ALGORITMI DEFINITI (chiave algoritmi_definiti) */
+function oggiRoma(){return new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Rome'})}
+function giornoOk(){var G=D&&D.attivita_giorno;return G&&G.data===oggiRoma()?G:null}
+/* Ordine delle classi di oggi: 1) classi di attivita_giorno (se e di oggi); 2) altrimenti la classe del kit di oggi con l'ora piu bassa; 3) nessun ordine */
+function ordineClassi(){var G=giornoOk();if(G)return (G.classi||[]).map(function(c){return c.classe});var m={},oggi=oggiRoma();((D&&D.kit_classroom)||[]).forEach(function(k){if(k.data===oggi&&(m[k.classe]==null||k.ora<m[k.classe]))m[k.classe]=k.ora});return Object.keys(m).sort(function(a,b){return m[a]-m[b]})}
+function giornoDisegna(){var B=$('gi-b'),L=$('gi-l');var G=giornoOk();if(!cambiato('gio',oggiRoma()+JSON.stringify(G||'')))return;B.innerHTML='';L.innerHTML='';$('gi-o').textContent='';
+ if(!G){L.appendChild(el('div','nd','Attività di oggi: non ancora nei dati ('+(D&&D.attivita_giorno?'sono di un altro giorno':'chiave assente')+')'));return}
+ (G.bloccanti||[]).forEach(function(b){B.appendChild(el('div','gb','BLOCCANTE: '+b.testo))});
+ (G.classi||[]).forEach(function(c){var d=el('div','gc cl-'+c.classe);d.appendChild(el('div','kh',c.classe+' · '+c.orario));var b=el('div','in');
+  b.appendChild(el('p',null,c.attivita));if(c.fine)b.appendChild(el('p',null,c.fine));if(c.post)b.appendChild(el('p','nota','Post: '+c.post));
+  b.appendChild(el('div','sub','Dispense, schede e pacchetti già pronti'));
+  (c.materiali||[]).forEach(function(m){kitRiq(b,m.nome,m.percorso,'PERSONALE (riservato)');if(m.url)kitUrl(b,m.nome+' (link Drive)',{url:m.url,account:m.account||'PIAMARTA'},false)});
+  d.appendChild(b);L.appendChild(d)});
+ if(G.ordine_proposto)$('gi-o').textContent=G.ordine_proposto}
+var TABA='alg';
+function tabAlg(t){TABA=t;var b=$('alg-tab');b.innerHTML='';[['alg','Algoritmi definiti'],['reg','Registri definiti']].forEach(function(v){var x=el('button',v[0]===TABA?'on':'',v[1]);x.type='button';x.onclick=function(){tabAlg(v[0])};b.appendChild(x)});
+ $('alg-l').hidden=TABA!=='alg';$('alg-info').hidden=TABA!=='alg';$('reg-l').hidden=TABA!=='reg';$('alg-h').textContent=TABA==='alg'?'ALGORITMI DEFINITI':'REGISTRI DEFINITI'}
+Array.prototype.forEach.call(document.querySelectorAll('.nav a[data-tab]'),function(a){a.addEventListener('click',function(){tabAlg(a.getAttribute('data-tab'))})});
+function regDisegna(){var R=D&&D.registri_definiti,L=$('reg-l');if(!cambiato('rdef',R||''))return;L.innerHTML='';
+ if(!R||!(R.elenco||[]).length){L.appendChild(el('div','nd','Registri definiti: non ancora nei dati'));return}
+ L.appendChild(el('div','nota',R.nota||''));
+ R.elenco.forEach(function(r){var d=el('div','gc');d.style.setProperty('--cc','#334155');d.appendChild(el('div','kh',r.nome));var b=el('div','in');
+  b.appendChild(el('p',null,r.serve));var st=el('p');st.appendChild(el('span','kst',r.stato));b.appendChild(st);
+  if(httpsU(r.url))kitUrl(b,r.nome,{url:r.url,account:r.account||'PIAMARTA'},false);else b.appendChild(el('div','nd','link da confermare'));
+  d.appendChild(b);L.appendChild(d)})}
+function algDisegna(){tabAlg(TABA);regDisegna();var A=D&&D.algoritmi_definiti,L=$('alg-l');if(!cambiato('alg',A||''))return;L.innerHTML='';
+ if(!A||!(A.elenco||[]).length){$('alg-info').textContent='';L.appendChild(el('div','nd','Algoritmi definiti: non ancora nei dati'));return}
+ $('alg-info').textContent='Testo dalle parole di Nicola. Fonte: '+A.fonte+'.';
+ A.elenco.forEach(function(a){var d=el('details','al');d.appendChild(el('summary',null,a.n+'. '+a.nome+(a.passi.length?' ('+a.passi.length+' passi)':' (passi non ancora dettati)')));var b=el('div','in');
+  if(a.nota)b.appendChild(el('p','nota',a.nota));
+  if(a.passi.length){var o=el('ol');a.passi.forEach(function(p){var li=el('li');li.appendChild(el('span','pn',p.n));li.appendChild(document.createTextNode(p.testo));o.appendChild(li)});b.appendChild(o)}
+  else b.appendChild(el('div','nd','I passi di questo algoritmo non sono ancora stati dettati da Nicola.'));
+  (a.extra||[]).forEach(function(x){b.appendChild(el('div',x.tipo==='proposta'?'prop':'nota',x.testo))});
+  d.appendChild(b);L.appendChild(d)})}
 
 /* v1.0: DA FARE ADESSO, CONSEGNE DI OGGI, INDICE */
 var CHIUSI=['eseguito','non-ricostruibili','sospesa','sospesa-non-richiesta'],HS={};
