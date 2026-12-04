@@ -57,7 +57,7 @@ h3{font-size:17px;margin:14px 0 4px}
 <section id="p-kit" hidden><h2>KIT CLASSROOM DELLA GIORNATA</h2><div id="k-l"></div></section>
 <section id="p-aa" hidden><h2>ALLEGATI A</h2><div id="aa-l" class="aa"></div></section>
 <section id="p-sch" hidden><h2>TASK SCHEDULATI E RESPONSABILI</h2><div id="s-l"></div></section>
-<div class="nota" id="ver">Versione v2.0 (4/12/2026): la bacheca ha 6 pagine (la sesta, Allegati A, in costruzione) (Task in esecuzione, Registri definiti, Definizione algoritmi noti, Kit Classroom della giornata, Task schedulati; la quinta aggiunta il 4/12 su richiesta del docente), su ordine del docente. In ogni pagina prima «Oggi» (priorità di oggi), poi «Storico» ripiegato in fondo. Finché i dati nuovi (chiave versione_dati = 2) non sono cifrati e pubblicati, ogni pagina mostra «IN COSTRUZIONE» e nessun dato vecchio. Login e cifratura invariati. Storico in git.</div>
+<div class="nota" id="ver">Versione v2.0 (4/12/2026): la bacheca ha 6 pagine (la sesta, Allegati A, approvata il 4/12/2026) (Task in esecuzione, Registri definiti, Definizione algoritmi noti, Kit Classroom della giornata, Task schedulati; la quinta aggiunta il 4/12 su richiesta del docente), su ordine del docente. In ogni pagina prima «Oggi» (priorità di oggi), poi «Storico» ripiegato in fondo. Finché i dati nuovi (chiave versione_dati = 2) non sono cifrati e pubblicati, ogni pagina mostra «IN COSTRUZIONE» e nessun dato vecchio. Login e cifratura invariati. Storico in git.</div>
 </div>
 <script>
 var D=null,PW=null,ID=0,KEYS={},TAB='task',ORD='priorita';
@@ -137,7 +137,7 @@ var AACL='1INF';
 function aaSez(L,cl,tit,k,V,nota){var d=el('details','al');if(k==='D'||k==='C')d.open=true;d.appendChild(el('summary',null,tit+' ('+V.length+')'));var b=el('div','in');if(nota)b.appendChild(el('div','nota',nota));
  if(!V.length)b.appendChild(el('div','nd','Nessuna voce.'));var cs=[];V.forEach(function(v){if(cs.indexOf(v.comp)<0)cs.push(v.comp)});cs.sort(function(a,b){return parseFloat(a)-parseFloat(b)||a.localeCompare(b)});
  cs.forEach(function(c){b.appendChild(el('h3',null,'Competenza '+c));V.filter(function(v){return v.comp===c}).forEach(function(v){var x=el('div','v '+k,v.n+'. '+v.t);x.appendChild(el('small',null,v.mod));if(v.nota)x.appendChild(el('small',null,'Da confermare dal docente: '+v.nota));b.appendChild(x)})});d.appendChild(b);L.appendChild(d)}
-function aaDisegna(){var L=$('aa-l');L.innerHTML='';var A=ok2('allegati_a');L.appendChild(el('div','cost','IN COSTRUZIONE: pagina in sviluppo, dati da verificare con il docente'));if(!A){costruzione(L);return}
+function aaDisegna(){var L=$('aa-l');L.innerHTML='';var A=ok2('allegati_a');L.appendChild(el('div','nota','Pagina approvata dal docente il 4/12/2026. Restano «da confermare dal docente» le voci dubbie e la data dell\'ultimo aggiornamento nel cloud.'));if(!A){costruzione(L);return}
  L.appendChild(el('div','nota','Allegato A consegnato il '+A.consegna+' (valido per tutte e 4 le classi). Ultimo aggiornamento cloud: '+A.cloud.testo+'. Fonte: '+A.cloud.fonte+'.'));
  L.appendChild(el('div','nota',A.letto+'. Traccia: '+A.traccia+'.'));
  var g=el('div','leg');[['#fff','Bianco: fatto, già nell\'Allegato A del '+A.consegna],['#a5d6a7','Verde: fatto dopo il '+A.consegna+' (la differenza)'],['#ffe0b2','Da confermare dal docente'],['#fff176','Da fare (giallo)']].forEach(function(c){var s=el('span',null,c[1]);s.style.background=c[0];g.appendChild(s)});L.appendChild(g);
