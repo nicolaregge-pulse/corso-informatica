@@ -1,0 +1,31 @@
+{
+ "classe": "1INF",
+ "giorno": "2026-12-07",
+ "modalita": [
+  "teoria-quiz",
+  "guidato"
+ ],
+ "proposte": [
+  {
+   "n": 1,
+   "titolo": "Gestione dispositivi e driver con un problema, poi winver e dxdiag (ore 8-10)",
+   "descrizione": "Ora 8-9 teoria in sola lettura: Gestione dispositivi, componenti del PC e driver con un problema. Ora 9-10: Informazioni di sistema, winver e dxdiag, una schermata per riconoscere il PC. Voce S1-C16-I-003. La scheda sulla Gestione dispositivi esiste gia (report del 04/12). Registro (max 65 caratteri): Gestione dispositivi: componenti e driver / winver e dxdiag: riconoscere il PC.",
+   "preferita": true
+  },
+  {
+   "n": 2,
+   "titolo": "Recuperi: Come ho assemblato il PC e report di confronto (ore 8-10)",
+   "descrizione": "Per chi era assente giovedi e venerdi: documento Come ho assemblato il PC e report di confronto tra due PC; chi ha gia consegnato rifa il quiz di ripasso. Registro: Recupero: documento di assemblaggio / Report di confronto tra due PC.",
+   "preferita": false
+  },
+  {
+   "n": 3,
+   "titolo": "Quiz di ripasso su Moduli: assemblaggio e Gestione dispositivi (ore 8-10)",
+   "descrizione": "Quiz su Moduli (R9.7) in italiano, arabo e cinese, bozze del 04/12, poi correzione insieme e riga Ricopia sul quaderno. Moduli non ancora creati: non provato. Registro: Ripasso: assemblaggio e Gestione dispositivi.",
+   "preferita": false
+  }
+ ],
+ "scelta": null,
+ "link": [],
+ "mancanze": "Orario NON PROVATO: il 07/12 e Sant'Ambrogio (forse ponte) e non esiste la settimana 07/12 in orario/; qui si usa lunedi della settimana precedente (1INF 8-10 Tecnologia professionale). Nessuna ora di Sicurezza nota. Nulla sviluppato ne mostrato ai ragazzi; i materiali li mette Nicola. Mancanze per allievo nel riservato."
+}

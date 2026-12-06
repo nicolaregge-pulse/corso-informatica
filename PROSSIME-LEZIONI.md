@@ -1,6 +1,6 @@
 # Prossime lezioni
 
-**Versione 5.0** — 02/12/2026 sera (v5.0: il piano per lezioni riparte da giovedì 3 dicembre e a ogni ora assegna il tipo, secondo l'istruzione di Nicola del 2 dicembre: nelle ore di laboratorio si fa lavoro fisico, nelle ore di teoria si vedono i tool di amministrazione di Windows; la v4.0 è copiata in `archivio/PROSSIME-LEZIONI-v4.0.md`; sotto, intero e invariato, il contenuto della v3.0 del 30/11/2026). Pubblico, senza nomi di allievi, senza indirizzi IP e senza nomi dei computer della scuola.
+**Versione 5.1** — 07/12/2026 notte (v5.1: aggiunta la sezione «Lunedì 7 dicembre: proposte» sotto; la v5.0 è copiata in `archivio/PROSSIME-LEZIONI-v5.0.md`). Prima: **v5.0** — 02/12/2026 sera (v5.0: il piano per lezioni riparte da giovedì 3 dicembre e a ogni ora assegna il tipo, secondo l'istruzione di Nicola del 2 dicembre: nelle ore di laboratorio si fa lavoro fisico, nelle ore di teoria si vedono i tool di amministrazione di Windows; la v4.0 è copiata in `archivio/PROSSIME-LEZIONI-v4.0.md`; sotto, intero e invariato, il contenuto della v3.0 del 30/11/2026). Pubblico, senza nomi di allievi, senza indirizzi IP e senza nomi dei computer della scuola.
 
 ## Piano per lezioni da domani 3 dicembre a metà febbraio 2027 (provvisorio)
 
@@ -221,6 +221,13 @@ Con la regola del 2 dicembre questi argomenti della v4.0 non hanno più un'ora a
 | 1INF | Diagnosi dei guasti: metodo e fasi (teoria); manutenzione ordinaria e preventiva | S1-C16-I-004 r.257; S1-C16-I-003 r.256 |
 | 1INF | Reti domestiche: modem e router | S1-C16-I-002 r.255 |
 | 1INF | File e cartelle; percorso assoluto e relativo; estensioni e tipi di file | S1-C15-I-019 r.250; S1-C15-I-016 r.247; S1-C15-I-017 r.248 |
+
+### Lunedì 7 dicembre: proposte (orario non provato)
+
+Il 7 dicembre è Sant'Ambrogio (forse ponte): non provato che ci sia lezione; in `orario/` manca la settimana del 07/12, quindi si usa il lunedì della settimana precedente (prima informatica 8-10 Tecnologia professionale, seconda informatica 11-14 Laboratorio professionale). Tutto PREVISTO, nulla sviluppato per i ragazzi, nulla messo su Classroom.
+
+1. Prima informatica 8-10. Proposta 1 (preferita): Gestione dispositivi e driver con un problema, poi winver e dxdiag. Proposta 2: recuperi del documento di assemblaggio e del report di confronto. Proposta 3: quiz di ripasso su Moduli.
+2. Seconda informatica 11-14. Proposta 1 (preferita): primo avvio del PC ricostruito, segnali del BIOS, pasta termica. Proposta 2: cavi interni, pannello frontale e chiusura. Proposta 3: recuperi e documento di analisi hardware con quiz.
 
 ### Giorni senza lezioni in questo piano
 

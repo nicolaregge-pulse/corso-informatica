@@ -1,0 +1,30 @@
+{
+ "classe": "2INF",
+ "giorno": "2026-12-07",
+ "modalita": [
+  "guidato"
+ ],
+ "proposte": [
+  {
+   "n": 1,
+   "titolo": "Primo avvio del PC ricostruito e segnali del BIOS (ore 11-14)",
+   "descrizione": "Chiusura del rimontaggio dei muletti, primo avvio e lettura dei segnali del BIOS (se il PC si accende: non provato); poi pasta termica su CPU sciolta e dissipatore. Voci S2-C13-II-003 e S2-C13-II-004. Registro: Primo avvio del PC e segnali del BIOS / Pasta termica e dissipatore.",
+   "preferita": true
+  },
+  {
+   "n": 2,
+   "titolo": "Cavi interni, pannello frontale e chiusura (ore 11-14)",
+   "descrizione": "Ripasso fisico: 24 pin, 4+4 pin CPU, SATA, pannello frontale, USB e audio, con checklist per ogni gruppo. Voce S2-C13-II-002. Registro: Cavi interni e pannello frontale del PC.",
+   "preferita": false
+  },
+  {
+   "n": 3,
+   "titolo": "Recuperi e documento Analisi hardware, standard e Gestione dispositivi (ore 11-14)",
+   "descrizione": "Per chi non ha consegnato: scaletta di rimontaggio e documento di analisi; per gli altri quiz di ripasso su Moduli. Registro: Recupero: documento di analisi hardware.",
+   "preferita": false
+  }
+ ],
+ "scelta": null,
+ "link": [],
+ "mancanze": "Orario NON PROVATO: il 07/12 e Sant'Ambrogio (forse ponte); orario del lunedi della settimana precedente (2INF 11-14 Laboratorio professionale). Nessuna ora di Sicurezza nota. Nulla sviluppato ne mostrato ai ragazzi. Mancanze per allievo nel riservato."
+}

@@ -1,5 +1,15 @@
 # Proposte di lezione di oggi
 
+**Versione 1.18** — 07/12/2026 (notte, prima: 1.17, 04/12/2026). Lunedì 7 dicembre 2026. **Orario NON PROVATO:** il 7 dicembre è Sant'Ambrogio (forse ponte) e in `orario/` non c'è la settimana del 07/12; si usa il lunedì della settimana precedente (`orario/settimana-2026-11-30.md`): prima informatica 8-10 Tecnologia professionale, seconda informatica 11-14 Laboratorio professionale. Terza in stage, quarta senza ore. Nessuna ora di Sicurezza nota (i titoli li mette la direzione). Nulla è sviluppato per i ragazzi; i materiali li mette Nicola dalla bacheca; la scelta non è registrata.
+
+Prima informatica, 8-10. Proposta 1 (preferita): Gestione dispositivi e driver con un problema, poi winver e dxdiag (scheda già pronta dal 04/12). Proposta 2: recuperi del documento di assemblaggio e del report di confronto. Proposta 3: quiz di ripasso su Moduli (bozze del 04/12, Moduli non creati).
+
+Seconda informatica, 11-14. Proposta 1 (preferita): primo avvio del PC ricostruito, segnali del BIOS, pasta termica. Proposta 2: cavi interni, pannello frontale e chiusura. Proposta 3: recuperi e documento di analisi hardware con quiz.
+
+Piani nel cruscotto: `docs/cruscotto/piano/1inf-2026-12-07.json` e `2inf-2026-12-07.json`, scelta vuota.
+
+Versione precedente (04/12/2026), conservata sotto.
+
 **Versione 1.17** — 04/12/2026 (notte, prima: 1.16, 02/12/2026). Venerdì 4 dicembre 2026. Orario dal registro (`orario/settimana-2026-11-30.md`): seconda informatica 8-10 Informatica; prima informatica 11-12 Laboratorio professionale e 12-14 Impresa simulata; terza in stage, quarta senza ore. Nulla è sviluppato e nulla è pubblicato su Classroom; la scelta del docente non è registrata. Il piano può cambiare: giovedì la seconda ha fatto l'assemblaggio e la prima smontaggio e rimontaggio.
 
 Seconda informatica, 8-10. Proposta 1 (preferita): ipconfig /all e scheda IP, poi Gestione dispositivi, Informazioni di sistema e Gestione attività, in sola lettura. Proposta 2: il buon prompt per l'intelligenza artificiale. Proposta 3: chiusura del rimontaggio dei muletti, se serve (hardware in aula non provato).
