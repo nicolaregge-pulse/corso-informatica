@@ -229,6 +229,22 @@ Il 7 dicembre è Sant'Ambrogio (forse ponte): non provato che ci sia lezione; in
 1. Prima informatica 8-10. Proposta 1 (preferita): Gestione dispositivi e driver con un problema, poi winver e dxdiag. Proposta 2: recuperi del documento di assemblaggio e del report di confronto. Proposta 3: quiz di ripasso su Moduli.
 2. Seconda informatica 11-14. Proposta 1 (preferita): primo avvio del PC ricostruito, segnali del BIOS, pasta termica. Proposta 2: cavi interni, pannello frontale e chiusura. Proposta 3: recuperi e documento di analisi hardware con quiz.
 
+### Bozza 7 giorni, da martedì 8 a lunedì 14 dicembre (07/12/2026, da scegliere con Nicola)
+
+Bozza leggera, solo PREVISTA: nulla sviluppato, nulla pubblicato per i ragazzi. Il docente ha detto il 07/12 che il 7 e l'8 dicembre non c'è scuola e che si riprende mercoledì 9. Gli orari sono quelli del piano sopra e restano «orario non provato» (manca la settimana del 07/12 in `orario/`). La 3INF è in stage fino al 18/02; per la 4TI il piano non ha ore in questi giorni.
+
+| Classe | Giorno | Ore | Argomento previsto | Obiettivo |
+|---|---|---|---|---|
+| 1INF | mer 09/12 | 8-10 | Apertura del PC guasto, a gruppi; scheda madre: torrette, mascherina I/O, viti M3 | Aprire e svuotare un PC guasto in sicurezza e riconoscere dove si fissa la scheda madre |
+| 2INF | gio 10/12 | 8-11 | Alimentatore e viti #6-32; cavi interni (24 pin, 4+4 pin CPU, SATA); pannello frontale e chiusura | Collegare i cavi interni giusti e chiudere il case |
+| 1INF | gio 10/12 | 12-14 | Teoria: Gestione dispositivi (driver con un problema); Informazioni di sistema, winver e dxdiag | Riconoscere un PC da una schermata e trovare un driver con problema |
+| 2INF | ven 11/12 | 8-10 | Teoria: Gestione dispositivi e driver; Informazioni di sistema, winver e dxdiag | Leggere le informazioni del PC con gli strumenti di Windows |
+| 1INF | ven 11/12 | 11-14 | Alimentatore e viti #6-32; poi impresa simulata: offerta al cliente e locandina con Canva | Montare l'alimentatore; preparare l'offerta al cliente |
+| 1INF | lun 14/12 | 8-10 | Teoria: Gestione attività (CPU, memoria, disco) e Visualizzatore eventi | Chiudere un programma bloccato e leggere errori e avvisi |
+| 2INF | lun 14/12 | 11-14 | Recuperi; primo avvio del PC ricostruito e segnali del BIOS; pasta termica su CPU sciolta | Primo avvio e pasta termica, solo su PC guasti e sempre singolo |
+
+Da confermare dal docente: l'orario vero di mercoledì 9, giovedì 10, venerdì 11 e lunedì 14 (non provato); se la 4TI ha ore.
+
 ### Giorni senza lezioni in questo piano
 
 1. 7/12: ponte o Sant'Ambrogio? non provato: 07/12; lezioni non pianificate in quei giorni.
