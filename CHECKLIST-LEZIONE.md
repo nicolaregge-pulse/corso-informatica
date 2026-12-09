@@ -1,6 +1,6 @@
 # 00 Checklist della lezione (dal registro degli errori)
 
-**Versione 2.11** — 30/11/2026 (v2.11: §06 punto 15, rimando alla sintesi sull'Allegato A; prima v2.10: §04 punto 5, 17/11/2026) — documento interno del docente e di Claude
+**Versione 2.12** — 09/12/2026 (v2.12: §02 punto 2, in chat COGNOME e nome, mai il solo cognome, CLAUDE.md v2.14, #463; prima v2.11: §06 punto 15, rimando alla sintesi sull'Allegato A; prima v2.10: §04 punto 5, 17/11/2026) — documento interno del docente e di Claude
 
 Nicola, 26/10/2026: «finite le lezioni, mettiti a rivedere tutti gli errori e correggi la situazione». Ho riletto tutte le voci di `REGISTRO-ERRORI-CLAUDE.md` (dal #1 al #124) e le ho trasformate in una lista di controlli, nell'ordine in cui servono durante la giornata. Ogni controllo porta il numero dell'errore da cui nasce. Si legge prima di ogni lezione, insieme alle 11 regole di `CLAUDE.md` (v2.2 del 06/11/2026). Dove un punto di questa lista dice una cosa diversa da R1-R11, valgono R1-R11.
 
@@ -35,7 +35,7 @@ Controlli automatici (28/10/2026): una parte di questa lista la fanno da soli gl
 ## 03 Durante la lezione
 
 1. Le domande all'assistente si leggono e si risolvono a ogni giro; domande e risposte stanno nel cruscotto; in chat una riga sola, e in prima riga solo una domanda che è una criticità (CLAUDE.md R8, #123, #124).
-2. In chat: risposte corte, solo il COGNOME, i testi da copiare nei riquadri, un'azione per riga (#56, CLAUDE.md R4 e R7).
+2. In chat: risposte corte, gli allievi con COGNOME e nome (mai il solo cognome, R1.4 v2.14), i testi da copiare nei riquadri, un'azione per riga (#56, CLAUDE.md R4 e R7).
 3. Ogni schermata Veyon va subito nel cruscotto; «fuori lezione» solo quando lo schermo mostra chiaramente un'altra attività (#73, #109).
 4. Uscite: ora di uscita e di rientro; dopo 5 minuti senza rientro è una criticità nel bottone rosso e in prima riga (CLAUDE.md R8).
 5. Durante la lezione NON spingo sul riservato più del necessario: salvo in locale e spingo a fine ora; le consegne dei ragazzi passano dallo stesso repository (#112, #124).
@@ -103,3 +103,4 @@ Controlli automatici (28/10/2026): una parte di questa lista la fanno da soli gl
 20. v2.9 (13/11/2026, audit del pomeriggio): §06 punto 18 sui PDF per i ragazzi.
 21. v2.10 (17/11/2026): §04 punto 5, archiviare una prova: tutto in una cartella, un solo ZIP, COMPLETO prima di dire archiviato (#351).
 22. v2.11 (30/11/2026): §06 punto 15, rimando a `programmi-ufficiali/2026-27/ALLEGATO-A-REGOLE-SINTESI-v1.0.md` (richiesta del docente: «tutte le volte sbagli»).
+23. v2.12 (09/12/2026): §02 punto 2, COGNOME e nome in chat (CLAUDE.md v2.14, decisione del docente, errore #463).
