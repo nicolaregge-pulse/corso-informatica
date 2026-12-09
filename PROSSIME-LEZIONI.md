@@ -1,18 +1,18 @@
 # Prossime lezioni
 
-**Versione 5.2** — 09/12/2026 (v5.2: orario di mer 9, gio 10 e ven 11 dicembre PROVATO dallo screenshot DIDAweb; mer 9 della 1INF è Impresa simulata, non assemblaggio; la v5.1 è copiata in `archivio/PROSSIME-LEZIONI-v5.1.md`). Prima: **Versione 5.1** — 07/12/2026 notte (v5.1: aggiunta la sezione «Lunedì 7 dicembre: proposte» sotto; la v5.0 è copiata in `archivio/PROSSIME-LEZIONI-v5.0.md`). Prima: **v5.0** — 02/12/2026 sera (v5.0: il piano per lezioni riparte da giovedì 3 dicembre e a ogni ora assegna il tipo, secondo l'istruzione di Nicola del 2 dicembre: nelle ore di laboratorio si fa lavoro fisico, nelle ore di teoria si vedono i tool di amministrazione di Windows; la v4.0 è copiata in `archivio/PROSSIME-LEZIONI-v4.0.md`; sotto, intero e invariato, il contenuto della v3.0 del 30/11/2026). Pubblico, senza nomi di allievi, senza indirizzi IP e senza nomi dei computer della scuola.
+**Versione 5.3** — 09/12/2026 (v5.3: la 1INF del 9/12 ore 8-10 è SVOLTA, argomento effettivo il tema sull'intelligenza artificiale e il suo uso con dibattito, titoli del registro firmati; lunedì 7 e martedì 8 dicembre niente scuola, detto dal docente; conteggi delle ore con orario provato corretti; la v5.2 è copiata in `archivio/PROSSIME-LEZIONI-v5.2.md`). Prima: **Versione 5.2** — 09/12/2026 (v5.2: orario di mer 9, gio 10 e ven 11 dicembre PROVATO dallo screenshot DIDAweb; mer 9 della 1INF è Impresa simulata, non assemblaggio; la v5.1 è copiata in `archivio/PROSSIME-LEZIONI-v5.1.md`). Prima: **Versione 5.1** — 07/12/2026 notte (v5.1: aggiunta la sezione «Lunedì 7 dicembre: proposte» sotto; la v5.0 è copiata in `archivio/PROSSIME-LEZIONI-v5.0.md`). Prima: **v5.0** — 02/12/2026 sera (v5.0: il piano per lezioni riparte da giovedì 3 dicembre e a ogni ora assegna il tipo, secondo l'istruzione di Nicola del 2 dicembre: nelle ore di laboratorio si fa lavoro fisico, nelle ore di teoria si vedono i tool di amministrazione di Windows; la v4.0 è copiata in `archivio/PROSSIME-LEZIONI-v4.0.md`; sotto, intero e invariato, il contenuto della v3.0 del 30/11/2026). Pubblico, senza nomi di allievi, senza indirizzi IP e senza nomi dei computer della scuola.
 
 ## Piano per lezioni da domani 3 dicembre a metà febbraio 2027 (provvisorio)
 
 **Istruzione di Nicola del 2 dicembre:** «PPP partendo da domani. Nelle ore di laboratorio facciamo roba fisica, nelle ore di teoria vediamo i tool di admin». Regola applicata a ogni ora: le ore di LABORATORIO PROFESSIONALE sono lavoro fisico (assemblaggio dell'hardware sui PC guasti; sui PC funzionanti solo l'installazione del sistema operativo); le ore di TECNOLOGIA PROFESSIONALE della prima e di INFORMATICA della seconda sono teoria sui tool di amministrazione di Windows, con la prima lezione sul reperimento degli indirizzi con ipconfig. L'ora di Impresa simulata della prima non è né laboratorio né teoria in questa regola: resta com'era nella v4.0. Le lezioni del 2 dicembre non sono più nel piano (la numerazione L1, L2 riparte dal 3 dicembre).
 
-Una lezione è un'ora di registro. La colonna «Data indicativa» serve solo a ordinare le lezioni. **Orario provato:** giovedì 3 dicembre (seconda informatica, Laboratorio professionale 8-11; prima informatica, Tecnologia professionale 12-14: screenshot DIDAweb mandato da Nicola il 2 dicembre) e venerdì 4 dicembre (registro DIDAweb, `orario/settimana-2026-11-30.md` versione 1.1). Per tutte le altre date l'orario NON È PROVATO ed è la settimana tipo del 30 novembre ripetuta.
+Una lezione è un'ora di registro. La colonna «Data indicativa» serve solo a ordinare le lezioni. **Orario provato:** giovedì 3 dicembre (seconda informatica, Laboratorio professionale 8-11; prima informatica, Tecnologia professionale 12-14: screenshot DIDAweb mandato da Nicola il 2 dicembre) e venerdì 4 dicembre (registro DIDAweb, `orario/settimana-2026-11-30.md` versione 1.1); mercoledì 9, giovedì 10 e venerdì 11 dicembre (screenshot DIDAweb del 9/12, `orario/settimana-2026-12-07.md` versione 1.0; lunedì 7 e martedì 8 dicembre niente scuola, detto dal docente). Per tutte le altre date l'orario NON È PROVATO ed è la settimana tipo del 30 novembre ripetuta.
 
 Tutti gli argomenti sono PREVISTI, cioè provvisori: diventano effettivi solo dopo la lezione frontale e le foto della lavagna. Nulla è sviluppato e nulla è pubblicato su Classroom. Voci dell'Allegato A: file `programmi-ufficiali/2026-27/ARCHIVIO-VOCI-PROGRAMMA-v1.0.md`, «r.» è il numero di riga; dopo il 30 ottobre si può solo togliere, mai aggiungere, e dove manca la voce esatta si scrive la più vicina. Parte: 1 = montaggio della struttura base sui PC guasti (lettura DA CONFERMARE), 2 = componenti hardware sui PC guasti, 3L = installazione del sistema operativo nelle ore di laboratorio (lavoro fisico, PC destinazione da confermare), 3T = teoria e tool di amministrazione di Windows, con la prova sui PC della classe in sola lettura. Consegna: DQ = dispensa e quiz su Moduli; DOC = compito con Google Documenti (da confermare). Le ore di Sicurezza professionale non sono pianificate: i titoli li mette la direzione e l'orario non è noto.
 
-### Prima informatica: 85 lezioni pianificate, di cui 11 libere e 5 con orario provato
+### Prima informatica: 85 lezioni pianificate, di cui 11 libere e 12 con orario provato
 
-La prima informatica ha 85 lezioni pianificate dal 3 dicembre al 15 febbraio 2027. Di queste 11 restano libere per recuperi, verifiche e imprevisti. Per tipo di ora: 35 di laboratorio (lavoro fisico), 32 di teoria (tool di amministrazione), 18 di Impresa simulata. L'orario è provato solo per 5 lezioni; per le altre 80 l'orario non è provato.
+La prima informatica ha 85 lezioni pianificate dal 3 dicembre al 15 febbraio 2027. Di queste 11 restano libere per recuperi, verifiche e imprevisti. Per tipo di ora: 35 di laboratorio (lavoro fisico), 32 di teoria (tool di amministrazione), 18 di Impresa simulata. L'orario è provato solo per 12 lezioni (3, 4, 9, 10 e 11 dicembre); per le altre 73 l'orario non è provato.
 
 | L | Data indicativa | Fascia | Tipo di ora | Argomento PREVISTO | Parte | Voce Allegato A | Consegna | Orario |
 |---|---|---|---|---|---|---|---|---|
@@ -21,8 +21,8 @@ La prima informatica ha 85 lezioni pianificate dal 3 dicembre al 15 febbraio 202
 | L3 | 04/12 | 11-12 | LABORATORIO (lavoro fisico) | Il PC guasto: sicurezza al banco e riconoscere le parti | 1 | S1-C13-I-009 r.203 | DQ | provato (registro e screenshot di Nicola) |
 | L4 | 04/12 | 12-13 | Impresa simulata (regola non applicata) | Il preventivo di un PC nel foglio di calcolo | - (collegata) | S1-C13-I-008 r.202 (la voce esatta di Impresa simulata è da confermare) | DOC | provato (registro e screenshot di Nicola) |
 | L5 | 04/12 | 13-14 | Impresa simulata (regola non applicata) | La scheda di intervento e il preventivo di riparazione del PC guasto | 1+2 | S1-C13-I-008 r.202 | DOC | provato (registro e screenshot di Nicola) |
-| L6 | 09/12 | 8-9 | LABORATORIO (lavoro fisico) | Apertura e svuotamento del PC guasto, a gruppi (1.1) | 1 | S1-C13-I-009 r.203 | DOC | provato (screenshot DIDAweb 9/12); materia: Impresa simulata, argomento da scegliere (voce superata) |
-| L7 | 09/12 | 9-10 | LABORATORIO (lavoro fisico) | Scheda madre: torrette, mascherina I/O, viti M3 (1.2) | 1 | S1-C13-I-009 r.203 | DOC | provato (screenshot DIDAweb 9/12); materia: Impresa simulata, argomento da scegliere (voce superata) |
+| L6 | 09/12 | 8-9 | Impresa simulata (SVOLTA) | SVOLTO: dibattito sull'intelligenza artificiale (titolo del registro «9/12 Ora 1-2: Dibattito sull'intelligenza artificiale», firmato). «Apertura e svuotamento del PC guasto (1.1)» NON svolta: da riprogrammare | - | voce da confermare dal docente | - | provato (screenshot DIDAweb 9/12 ore 09:22) |
+| L7 | 09/12 | 9-10 | Impresa simulata (SVOLTA) | SVOLTO: tema di almeno 1000 parole sull'intelligenza artificiale e il suo uso, con 6 parole-guida alla lavagna (titolo del registro «Tema sull'intelligenza artificiale e il tuo uso», firmato). «Scheda madre: torrette, mascherina I/O, viti M3 (1.2)» NON svolta: da riprogrammare | - | voce da confermare dal docente | - | provato (screenshot DIDAweb 9/12 ore 09:22) |
 | L8 | 10/12 | 12-13 | TEORIA (tool di amministrazione) | Gestione dispositivi: i componenti del PC e i driver con un problema | 3T | S1-C16-I-003 r.256 (voce più vicina: per gli strumenti di amministrazione di Windows in 1INF non c'è una voce esatta) | DQ | provato (screenshot DIDAweb 9/12) |
 | L9 | 10/12 | 13-14 | TEORIA (tool di amministrazione) | Informazioni di sistema, winver e dxdiag: una schermata per riconoscere il PC | 3T | S1-C16-I-003 r.256 (voce più vicina: per gli strumenti di amministrazione di Windows in 1INF non c'è una voce esatta) | DQ | provato (screenshot DIDAweb 9/12) |
 | L10 | 11/12 | 11-12 | LABORATORIO (lavoro fisico) | Alimentatore e viti #6-32 (1.3) | 1 | S1-C13-I-009 r.203 | DOC | provato (screenshot DIDAweb 9/12); materia: Impresa simulata, argomento da scegliere (voce superata) |
@@ -102,9 +102,9 @@ La prima informatica ha 85 lezioni pianificate dal 3 dicembre al 15 febbraio 202
 | L84 | 15/02 | 8-9 | TEORIA (tool di amministrazione) | Ciclo: caccia all'errore con Visualizzatore eventi e Monitor affidabilità | 3T | S1-C16-I-004 r.257 | DOC | orario non provato |
 | L85 | 15/02 | 9-10 | TEORIA (tool di amministrazione) | Verifica di teoria: strumenti di amministrazione di Windows | 3T | S1-C16-I-003 r.256 (voce più vicina: per gli strumenti di amministrazione di Windows in 1INF non c'è una voce esatta) | DQ | orario non provato |
 
-### Seconda informatica: 66 lezioni pianificate, di cui 8 libere e 5 con orario provato
+### Seconda informatica: 66 lezioni pianificate, di cui 8 libere e 10 con orario provato
 
-La seconda informatica ha 66 lezioni pianificate dal 3 dicembre al 15 febbraio 2027. Di queste 8 restano libere per recuperi, verifiche e imprevisti. Per tipo di ora: 48 di laboratorio (lavoro fisico), 18 di teoria (tool di amministrazione), 0 di Impresa simulata. L'orario è provato solo per 5 lezioni; per le altre 61 l'orario non è provato.
+La seconda informatica ha 66 lezioni pianificate dal 3 dicembre al 15 febbraio 2027. Di queste 8 restano libere per recuperi, verifiche e imprevisti. Per tipo di ora: 48 di laboratorio (lavoro fisico), 18 di teoria (tool di amministrazione), 0 di Impresa simulata. L'orario è provato solo per 10 lezioni (3, 4, 10 e 11 dicembre); per le altre 56 l'orario non è provato.
 
 | L | Data indicativa | Fascia | Tipo di ora | Argomento PREVISTO | Parte | Voce Allegato A | Consegna | Orario |
 |---|---|---|---|---|---|---|---|---|
@@ -222,9 +222,9 @@ Con la regola del 2 dicembre questi argomenti della v4.0 non hanno più un'ora a
 | 1INF | Reti domestiche: modem e router | S1-C16-I-002 r.255 |
 | 1INF | File e cartelle; percorso assoluto e relativo; estensioni e tipi di file | S1-C15-I-019 r.250; S1-C15-I-016 r.247; S1-C15-I-017 r.248 |
 
-### Lunedì 7 dicembre: proposte (orario non provato)
+### Lunedì 7 dicembre: proposte (SUPERATE: il 7 e l'8 dicembre niente scuola, detto dal docente)
 
-Il 7 dicembre è Sant'Ambrogio (forse ponte): non provato che ci sia lezione; in `orario/` manca la settimana del 07/12, quindi si usa il lunedì della settimana precedente (prima informatica 8-10 Tecnologia professionale, seconda informatica 11-14 Laboratorio professionale). Tutto PREVISTO, nulla sviluppato per i ragazzi, nulla messo su Classroom.
+Il docente ha detto che il 7 e l'8 dicembre non c'è scuola (v5.3): queste proposte non servono più e restano come storia. Prima si diceva: il 7 dicembre è Sant'Ambrogio (forse ponte), non provato; la settimana del 07/12 è ora in `orario/settimana-2026-12-07.md`; si usava il lunedì della settimana precedente (prima informatica 8-10 Tecnologia professionale, seconda informatica 11-14 Laboratorio professionale). Tutto PREVISTO, nulla sviluppato per i ragazzi, nulla messo su Classroom.
 
 1. Prima informatica 8-10. Proposta 1 (preferita): Gestione dispositivi e driver con un problema, poi winver e dxdiag. Proposta 2: recuperi del documento di assemblaggio e del report di confronto. Proposta 3: quiz di ripasso su Moduli.
 2. Seconda informatica 11-14. Proposta 1 (preferita): primo avvio del PC ricostruito, segnali del BIOS, pasta termica. Proposta 2: cavi interni, pannello frontale e chiusura. Proposta 3: recuperi e documento di analisi hardware con quiz.
@@ -235,7 +235,7 @@ Bozza leggera, solo PREVISTA: nulla sviluppato, nulla pubblicato per i ragazzi. 
 
 | Classe | Giorno | Ore | Argomento previsto | Obiettivo |
 |---|---|---|---|---|
-| 1INF | mer 09/12 | 8-10 | Impresa simulata (LAB): argomento da scegliere tra proposte | Da decidere con Nicola |
+| 1INF | mer 09/12 | 8-10 | SVOLTO (v5.3): Impresa simulata (LAB), dibattito e tema di almeno 1000 parole sull'intelligenza artificiale e il suo uso | Argomento effettivo, titoli del registro firmati; voce dell'Allegato A da confermare dal docente |
 | 2INF | gio 10/12 | 8-11 | Laboratorio professionale: alimentatore e viti #6-32; cavi interni; pannello frontale e chiusura | Collegare i cavi interni giusti e chiudere il case |
 | 1INF | gio 10/12 | 12-14 | Tecnologia professionale (teoria): Gestione dispositivi; Informazioni di sistema, winver e dxdiag | Riconoscere un PC da una schermata e trovare un driver con problema |
 | 2INF | ven 11/12 | 8-10 | Informatica (teoria): Gestione dispositivi e driver; Informazioni di sistema, winver e dxdiag | Leggere le informazioni del PC con gli strumenti di Windows |
@@ -243,12 +243,12 @@ Bozza leggera, solo PREVISTA: nulla sviluppato, nulla pubblicato per i ragazzi. 
 | 1INF | lun 14/12 | 8-10 | Teoria: Gestione attività (CPU, memoria, disco) e Visualizzatore eventi | Chiudere un programma bloccato e leggere errori e avvisi |
 | 2INF | lun 14/12 | 11-14 | Recuperi; primo avvio del PC ricostruito e segnali del BIOS; pasta termica su CPU sciolta | Primo avvio e pasta termica, solo su PC guasti e sempre singolo |
 
-Da confermare dal docente: l'orario vero di lunedì 14 (non provato); gli argomenti di mercoledì 9 e venerdì 11 della 1INF (Impresa simulata, da scegliere); se la 4TI ha ore.
+Da confermare dal docente: l'orario vero di lunedì 14 (non provato); l'argomento di venerdì 11 della 1INF (Impresa simulata, da scegliere; mercoledì 9 è già svolto); se la 4TI ha ore.
 
 ### Giorni senza lezioni in questo piano
 
-1. 7/12: ponte o Sant'Ambrogio? non provato: 07/12; lezioni non pianificate in quei giorni.
-1. 8/12: festività nazionale (Immacolata): 08/12; lezioni non pianificate in quei giorni.
+1. 7/12: niente scuola, detto dal docente (9/12/2026); lezioni non pianificate in quel giorno.
+1. 8/12: festività nazionale (Immacolata) e niente scuola, detto dal docente (9/12/2026); lezioni non pianificate in quel giorno.
 1. vacanze di Natale? non provato (21/12-6/01 è solo un'ipotesi): 21/12, 22/12, 23/12, 24/12, 25/12, 28/12, 29/12, 30/12, 31/12, 01/01, 04/01, 05/01, 06/01; lezioni non pianificate in quei giorni.
 
 ## Come prepariamo le lezioni in anticipo
@@ -437,6 +437,7 @@ Ogni ora della prima si dà qualcosa da ricopiare sul quaderno. I quiz si fanno 
 
 ## Registro delle versioni
 
+0ter. v5.3 (09/12/2026): 1INF del 9/12 ore 8-10 SVOLTA (righe L6 e L7 e bozza 7 giorni): dibattito sull'intelligenza artificiale e tema di almeno 1000 parole sull'IA e il suo uso, titoli del registro firmati (screenshot DIDAweb del 9/12 ore 09:22), voce dell'Allegato A da confermare; le due ore di assemblaggio previste per il 9/12 non sono state svolte e vanno riprogrammate dal docente; lunedì 7 e martedì 8 dicembre niente scuola (detto dal docente), proposte del 7/12 segnate come superate; conteggi delle ore con orario provato corretti (1INF 12, 2INF 10); orario 9-11/12 coerente con `orario/settimana-2026-12-07.md` v1.0; la v5.2 è in `archivio/PROSSIME-LEZIONI-v5.2.md`.
 0bis. v5.2 (09/12/2026): bozza 9-14 dicembre e righe L6-L12 (1INF) e L6-L10 (2INF) aggiornate con l'orario provato (screenshot DIDAweb del 9/12: mer 9 1INF Impresa simulata 8-10; gio 10 2INF Laboratorio professionale 8-11 e 1INF Tecnologia professionale 12-14; ven 11 2INF Informatica 8-10 e 1INF Impresa simulata 11-14); la proposta di assemblaggio per mer 9 era sbagliata. Resta «non provato» il resto del piano; la v5.1 è in `archivio/PROSSIME-LEZIONI-v5.1.md`.
 0. v5.0 (02/12/2026): il piano per lezioni riparte dal 3 dicembre e assegna a ogni ora il tipo (laboratorio = lavoro fisico, teoria = tool di amministrazione di Windows); la v4.0 è in `archivio/PROSSIME-LEZIONI-v4.0.md`.
 
