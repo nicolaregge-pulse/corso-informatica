@@ -138,6 +138,32 @@ def _vivo(nome):
     except Exception:
         pass
 
+# v1.17 (09/12/2026, errore di causa: il promemoria era un riassunto scritto a mano, fermo a CLAUDE.md v2.11 e con
+# R2 «PUBB n» già abolita; la 02bis mancava del tutto). Ora a OGNI messaggio il hook legge CLAUDE.md dal disco e
+# iniettare il testo vero dei capitoli 02 e 02bis, con versione e impronta: il riassunto non può più restare indietro.
+def regole_vive(base):
+    import hashlib
+    cand = [os.path.join(base, "CLAUDE.md"),
+            os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "CLAUDE.md")]
+    for p in cand:
+        try:
+            t = open(p, encoding="utf-8").read()
+        except Exception:
+            continue
+        m = re.search(r"\*\*Versione (\d+\.\d+)\*\*", t)
+        a = t.find("## 02 Le regole")
+        b = t.find("## 03 ")
+        if a < 0 or b < 0 or b < a:
+            continue
+        corpo = t[a:b].strip()
+        return ("REGOLE LETTE ADESSO DAL DISCO (CLAUDE.md v%s, impronta %s, %d caratteri): sono il testo vero, valgono "
+                "loro e non i riassunti; se una tua risposta le contraddice, è sbagliata. Prima di rispondere controlla "
+                "le regole che toccano questa risposta.\n\n%s") % (
+            m.group(1) if m else "?", hashlib.sha1(t.encode()).hexdigest()[:8], len(corpo), corpo)
+    return ("ATTENZIONE: il hook NON ha potuto leggere CLAUDE.md (capitoli 02 e 02bis): rileggilo tu per intero con Read "
+            "prima di rispondere e dillo al docente in una riga.")
+
+
 def main():
     _vivo('UserPromptSubmit:promemoria-errori')
     try:
@@ -166,7 +192,11 @@ def main():
             testo = (RILETTURA % oggi) + frase_procedura() + "\n\n" + testo
     except Exception:
         pass
-    if not testo:
+    try:
+        testo = regole_vive(base) + "\n\n" + testo
+    except Exception:
+        pass
+    if not testo.strip():
         return
     out = {
         "hookSpecificOutput": {
