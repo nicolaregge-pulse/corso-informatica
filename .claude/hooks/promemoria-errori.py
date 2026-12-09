@@ -164,6 +164,34 @@ def regole_vive(base):
             "prima di rispondere e dillo al docente in una riga.")
 
 
+# v1.18 (09/12/2026, ordine del docente: «guarda le cose che hai sbagliato più volte e parti da quelle»): a ogni messaggio
+# il hook calcola dal REGISTRO-ERRORI le famiglie di errori che si ripetono di più e le mette davanti a Claude.
+def errori_ricorrenti(base):
+    import subprocess
+    script = os.path.join(base, "strumenti", "conta_errori_famiglie.py")
+    if not os.path.exists(script):
+        return ""
+    try:
+        out = subprocess.run([sys.executable, script], capture_output=True, text=True, timeout=6, cwd=base).stdout
+    except Exception:
+        return ""
+    fam = []
+    for r in out.splitlines():
+        m = re.match(r"^(\w)\s+(\d+)\s+ultimo #(\d+) \((\d+/\d+/\d+).*?dal 18/11:\s+(\d+)\s+(.*)$", r)
+        if m:
+            fam.append((int(m.group(5)), int(m.group(2)), m.group(1), m.group(4), m.group(6).strip()))
+    if not fam:
+        return ""
+    rec = sorted(fam, reverse=True)[:5]
+    tot = sorted(fam, key=lambda x: -x[1])[:3]
+    righe = ["GLI ERRORI CHE RIPETI DI PIÙ (calcolati adesso da REGISTRO-ERRORI-CLAUDE.md; il docente ha ordinato di partire da questi):"]
+    righe.append("Più frequenti dal 18/11: " + "; ".join("%s «%s» %d volte" % (f[2], f[4], f[0]) for f in rec))
+    righe.append("Più frequenti in tutto: " + "; ".join("%s «%s» %d volte" % (f[2], f[4], f[1]) for f in tot))
+    righe.append("Prima di scrivere la risposta chiediti: sto cercando nei file prima di chiedere? sto presumendo qualcosa che il docente non ha detto? "
+                 "ho la prova di ogni «fatto»? il formato (cornice, riquadro, 5 righe, sigle spiegate) è giusto? Se manca la prova: scrivi «non provato».")
+    return "\n".join(righe)
+
+
 def main():
     _vivo('UserPromptSubmit:promemoria-errori')
     try:
@@ -193,7 +221,7 @@ def main():
     except Exception:
         pass
     try:
-        testo = regole_vive(base) + "\n\n" + testo
+        testo = regole_vive(base) + "\n\n" + errori_ricorrenti(base) + "\n\n" + testo
     except Exception:
         pass
     if not testo.strip():
