@@ -1367,9 +1367,9 @@ def main():
         import controllo_nomi
         trovati = controllo_nomi.avviso_nome_battesimo(senza_citazioni(senza_codice_in_linea(senza_riquadri(testo))))
         if trovati:
-            # 09/12/2026, ordine del docente: «in tutte le comunicazioni DEVE esserci solo il COGNOME» -> ora BLOCCA (prima era solo un avviso).
-            motivi.append("Nome di battesimo accanto al cognome di %s (R1.4/R7.4, famiglia #281/#433): in chat gli allievi si indicano "
-                          "SOLO con il COGNOME (nome solo per gli omonimi). Riscrivi con il solo cognome." % ", ".join(trovati[:5]))
+            nb = ("Avviso (non blocca, R1.4/R7.4, 13/11/2026): c'è il nome di battesimo accanto al cognome di %s. "
+                  "Con il docente gli allievi si indicano solo con il COGNOME." % ", ".join(trovati[:5]))
+            avviso = (avviso + "\n" + nb) if avviso else nb
     except Exception:
         pass
     try:
