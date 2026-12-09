@@ -115,6 +115,7 @@ function sez(b,n,t){b.appendChild(el('div','sub',n+'. '+t))}
 function kitCard(k){var d=el('div','gc cl-'+k.classe);var h=el('div','kh');h.appendChild(el('span',null,k.classe+' · '+dmy(k.data).slice(0,5)+' · ora '+k.ora+', '+k.orario));h.appendChild(el('span','st',STATI[k.stato]||k.stato));d.appendChild(h);var b=el('div','in');
  sez(b,1,'Titolo per Classroom');if(k.titolo)riq(b,'Titolo',k.titolo);else b.appendChild(el('div','nd','Titolo: non disponibile'));
  sez(b,2,'Descrizione (testo del post)');if(k.descrizione)riq(b,'Descrizione',k.descrizione);else b.appendChild(el('div','nd','Descrizione: non disponibile'));
+ (k.testi_lingue||[]).forEach(function(x){riq(b,'Testo in '+x.lingua,x.testo)});
  sez(b,3,'File da allegare');if(!(k.file||[]).length)b.appendChild(el('div','nd','Nessun file nel pacchetto'));(k.file||[]).forEach(function(f){urlRiq(b,f.nome,f)});
  sez(b,4,'Compito su Classroom');if(httpsU(k.link_classroom))urlRiq(b,'Compito su Classroom',{url:k.link_classroom,account:'PIAMARTA'});else b.appendChild(el('div','nd','Link non disponibile: non ancora pubblicato'));
  sez(b,5,'Account da usare');b.appendChild(el('div','acc','Account PIAMARTA (Classroom e Drive del docente)'));
