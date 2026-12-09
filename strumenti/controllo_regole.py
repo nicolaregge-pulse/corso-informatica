@@ -31,7 +31,7 @@ KIT_COLORATI_SOSPESI = True
 ORDINE = "ordine del docente 1/12/2026 (non ancora scritto in un file di regole)"
 FONTI = {
     "cognome": {"fonti": [("CLAUDE.md", "In chat i nomi sono permessi e richiesti"),
-                          ("CLAUDE.md", "4. In chat gli allievi si indicano solo con il COGNOME"),
+                          ("CLAUDE.md", "4. In chat e nei documenti gli allievi si indicano sempre con COGNOME e nome"),
                           ("REGOLE-NOSTRE-CLAUDE-NICOLA.md", "**Nomi doppi:**")],
                 "nota": "Ordine 1/12/2026: l'identificativo/codice allievo e' il COGNOME (+ nome solo per gli omonimi), mai «Nome I.»"},
     "cognome_v211": {"fonti": [("CLAUDE.md", "12. v2.11 (13/11/2026)")], "nota": None},
@@ -234,8 +234,7 @@ def check_cognome_messaggio(nome_file, testo):
     for n, r in enumerate(testo.splitlines(), 1):
         if any(rx.search(r) for rx in RX_ID[:3]) or RX_NOME_I.search(r) or (RX_ESEMPIO_NI.search(r) and RX_ID_CONTESTO.search(r)):
             out.append(V("COGNOME", nome_file, n, r, "cognome"))
-        elif RX_COGNOME_NOME.search(r):
-            out.append(V("COGNOME", nome_file, n, r, "cognome_v211"))
+        # 09/12/2026 (v2.14): «COGNOME Nome» e' ora la forma corretta in chat, non si segnala piu
     return out
 
 
@@ -726,7 +725,7 @@ def autotest():
     # messaggi
     caso("messaggio buono in cornice verde = pulito", lambda: check_messaggio("m", _msg_buono(), reg_vuoto), None)
     caso("messaggio: «Nome I.» = violazione", lambda: check_messaggio("m", _msg_buono() + "\nSara era Nome I.", reg_vuoto), {"COGNOME"})
-    caso("messaggio: «COGNOME Nome» (v2.11) = violazione", lambda: check_cognome_messaggio("m", "Mancano COGNOME Nome."), {"COGNOME"})
+    caso("messaggio: «COGNOME Nome» (v2.14) = ok", lambda: check_cognome_messaggio("m", "Mancano COGNOME Nome."), set())
     caso("messaggio senza cornice verde = violazione", lambda: check_cornici("m", "Prima riga.\nSeconda riga.\nTerza riga.", "messaggio"), {"CORNICE"})
     doc = ["Il report e' pronto.", "🟦🟦🟦", "📄 REPORT ⬇️", "[file: report.pdf]", "🟦🟦🟦", "🟩🟩🟩", "Il report e' il PDF qui sopra.", "🟩🟩🟩"]
     caso("documento: blu poi commento in verde = pulito", lambda: check_messaggio("m", "\n".join(doc), reg_vuoto), None)

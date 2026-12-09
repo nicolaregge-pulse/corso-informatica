@@ -1,6 +1,6 @@
 # CLAUDE.md — Corso di Informatica (tutte le classi)
 
-**Versione 2.13** — 04/12/2026 (R2 riscritta: Claude non pubblica più su Classroom, il comando PUBB n non esiste più, i materiali stanno sulla bacheca del docente, su decisione del docente) — prima: 2.12 — 01/12/2026 (02bis: titoli del registro max 65 caratteri, codice allievo COGNOME, niente modifiche visibili a lezione in corso, messaggi a Nicola solo da «PER NICOLA n», su decisione del docente, 01/12/2026) — prima: 2.11 — 13/11/2026 (R1.4 e R7.4: in chat gli allievi solo con il COGNOME) — prima: 2.10 (R1: la presenza è un dato pubblico come «Nome I.»; lavori pubblicati dagli allievi con i nomi; cognomi dei cruscotti solo nel riservato), 2.9 (R7 punto 6: NON PRESUMERE, CHIEDI), 2.8 (3quater link), 2.7 (3ter riallineato), 2.6 (3quater), 2.5 (3ter), 2.4 (3bis), 2.3, 06/11/2026 — regole di lavoro di Claude, decise dal docente il 04/11/2026 su `REGOLE-DA-DECIDERE.md`
+**Versione 2.14** — 09/12/2026 (R1.4 e R7.4: in chat e nei documenti gli allievi si indicano con COGNOME e nome, mai il solo cognome, su decisione del docente, 09/12/2026) — prima: 2.13 — 04/12/2026 (R2 riscritta: Claude non pubblica più su Classroom, il comando PUBB n non esiste più, i materiali stanno sulla bacheca del docente, su decisione del docente) — prima: 2.12 — 01/12/2026 (02bis: titoli del registro max 65 caratteri, codice allievo COGNOME, niente modifiche visibili a lezione in corso, messaggi a Nicola solo da «PER NICOLA n», su decisione del docente, 01/12/2026) — prima: 2.11 — 13/11/2026 (R1.4 e R7.4: in chat gli allievi solo con il COGNOME) — prima: 2.10 (R1: la presenza è un dato pubblico come «Nome I.»; lavori pubblicati dagli allievi con i nomi; cognomi dei cruscotti solo nel riservato), 2.9 (R7 punto 6: NON PRESUMERE, CHIEDI), 2.8 (3quater link), 2.7 (3ter riallineato), 2.6 (3quater), 2.5 (3ter), 2.4 (3bis), 2.3, 06/11/2026 — regole di lavoro di Claude, decise dal docente il 04/11/2026 su `REGOLE-DA-DECIDERE.md`
 (riservato, `report/2026-11-04/`). La versione di prima (56 regole) è intera in `archivio/CLAUDE-fino-al-2026-11-04.md`.
 
 ## 00 Come si usa
@@ -37,7 +37,7 @@
    2. ogni `git push` del pubblico: pagine di `docs/` e messaggi dei commit da pushare;
    3. strumenti: `.claude/hooks/limite-comandi.py` + `controllo_nomi.py` (elenchi del riservato) e il hook git `commit-msg`
       (`strumenti/installa_commit_msg.sh`). Un falso allarme si toglie con «parole_comuni» in `config/nomi-controllo.json` del riservato.
-4. In chat i nomi sono permessi e richiesti: gli allievi si indicano solo con il COGNOME, come nel registro; se due allievi hanno lo stesso cognome si aggiunge il nome (R7). Il controllo vale solo per il pubblico.
+4. In chat i nomi sono permessi e richiesti: gli allievi si indicano sempre con COGNOME e nome (per esempio «ROSSI Mario»), mai il solo cognome (decisione del docente, 09/12/2026). Il controllo vale solo per il pubblico.
 5. Le password non si scrivono mai in chat. I file per il docente: senza password nel riservato, cifrati se stanno nel pubblico.
 
 ### R2 Classroom: lo mette il docente, Claude mette i materiali sulla bacheca — BLOCCANTE
@@ -117,7 +117,7 @@
    la fonte e l'ora del dato (per esempio «letto da Classroom alle 13:58»).
 2. «Pubblicato» solo con `verifica_lezione.py` VERDE di meno di 15 minuti (R2).
 3. Un link al sito solo dopo «PUBBLICATO» di `bash strumenti/aspetta_pubblicazione.sh`.
-4. In chat gli allievi si indicano solo con il COGNOME, come nel registro; se due allievi hanno lo stesso cognome si aggiunge il nome.
+4. In chat e nei documenti gli allievi si indicano sempre con COGNOME e nome (per esempio «ROSSI Mario»), mai il solo cognome (decisione del docente, 09/12/2026).
 5. Ciò che non ho potuto provare porta la scritta «non provato».
 6. **NON PRESUMERE, CHIEDI (regola fondamentale, 11/11/2026, docente).** Un numero, una soglia, un nome, un PC, un account, un titolo, una data che il docente non ha detto in questa chat o che non sta scritto in un documento verificato si CHIEDE, con una domanda sola e risposte brevi; mai inventarlo, mai prenderlo da un altro lavoro. Nel dubbio non si scrive nel testo per i ragazzi.
 
@@ -228,3 +228,4 @@
 12. v2.11 (13/11/2026): R1 punto 4 e R7 punto 4: in chat gli allievi si indicano solo con il COGNOME (non più «COGNOME Nome»); se due allievi hanno lo stesso cognome si aggiunge il nome. Su decisione del docente, 13/11/2026; controllo: avviso non bloccante in `controllo-messaggio.py`.
 13. v2.12 (01/12/2026, su decisione del docente): nuova sezione 02bis (titoli del registro max 65 caratteri con motivo e controllo TITOLO-REGISTRO; codice allievo COGNOME; nessuna modifica visibile agli allievi a lezione in corso; messaggi a Nicola solo da «PER NICOLA n»), su decisione del docente, 01/12/2026. Nessun'altra riga cambiata.
 14. v2.13 (04/12/2026, su decisione del docente): R2 riscritta, Claude non pubblica più su Classroom e il comando PUBB n non esiste più; i materiali (kit, dispense, quiz, link) stanno sulla bacheca del docente e li mette su Classroom lui; R3 punto 6, R4 punto 1, R10 punto 0 e capitolo 03 allineati. Hook e routine che citano PUBB n da allineare (non ancora fatto).
+15. v2.14 (09/12/2026, su decisione del docente): R1 punto 4 e R7 punto 4: in tutte le comunicazioni gli allievi si indicano con COGNOME e nome, mai il solo cognome (la v2.11 del 13/11/2026 diceva «solo il COGNOME»: corretta). Il codice allievo nelle pagine per i ragazzi (02bis punto 2) non cambia.

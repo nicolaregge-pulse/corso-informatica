@@ -4,7 +4,7 @@
 *Convenzioni operative INTERNE tra Nicola e Claude. NON sono le regole per i
 ragazzi (quelle stanno nei materiali di classe, es. `classe-1/regole-classe/`).*
 *Dal 04/11/2026 le regole di lavoro sono le 11 di `CLAUDE.md` (v2.2, R1-R11): se questo file
-dice una cosa diversa, vale `CLAUDE.md`. Dove qui si legge «scratchpad, mai su Git» per i dati dei ragazzi, vale R1 e R11.4: repository RISERVATO (mai il pubblico). Per i testi ai ragazzi vale R6 (3INF: riga in bangla sotto ogni frase solo per il PC 14). Nomi in chat: solo il COGNOME (R7.4, v2.11 del 13/11/2026). Presente che non consegna: proposta da 40 a 80 (R8.3), non più 30.*
+dice una cosa diversa, vale `CLAUDE.md`. Dove qui si legge «scratchpad, mai su Git» per i dati dei ragazzi, vale R1 e R11.4: repository RISERVATO (mai il pubblico). Per i testi ai ragazzi vale R6 (3INF: riga in bangla sotto ogni frase solo per il PC 14). Nomi in chat: COGNOME e nome (R7.4, v2.14 del 09/12/2026). Presente che non consegna: proposta da 40 a 80 (R8.3), non più 30.*
 
 > **Come è ordinato questo file (riorganizzazione v2.0):** in cima le poche cose
 > da non sbagliare mai (**Regole d'oro**) e la **Checklist pre-invio**; poi tutte

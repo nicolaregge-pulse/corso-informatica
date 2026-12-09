@@ -45,7 +45,7 @@ controlli ai controlli essenziali. Se ne trova uno, blocca la fine del turno con
    docente di oggi (verbo imperativo); 4 «errore»/«discrepanza» senza «nomefile riga N» o «nomefile.md:N». Prova: prove/prova_regole_messaggio.py.
 Controlli tolti il 04/11/2026 (elenco completo in LEGGIMI-controlli.md, capitolo 05):
 c, f, g, h, i, j, k, l, n, p, q, r, s, t, u, v, w, x, y, z, aa, bb, cc, dd, ee, ff, hh, ii.
-Il controllo dei cognomi nel PUBBLICO NON sta qui (in chat gli allievi sono indicati solo con il COGNOME, R1.4 e R7.4): sta
+Il controllo dei cognomi nel PUBBLICO NON sta qui (in chat gli allievi sono indicati con COGNOME e nome, R1.4 e R7.4): sta
 in limite-comandi.py + controllo_nomi.py, sui commit e sui push del repository pubblico (R1).
 Contro i cicli: se stop_hook_active è true non blocca di nuovo.
 Robusto: per qualunque errore interno esce 0 senza output.
@@ -1130,7 +1130,7 @@ def controlli_rimessi(testo, data):
         soli = controllo_nomi.avviso_nome_solo(t)
         if soli:
             avvisi.append("Avviso (non blocca, errore #281, R1.4/R7.4): c'è il solo nome di battesimo di %s. In chat gli allievi si "
-                          "indicano solo con il COGNOME." % ", ".join(soli[:5]))
+                          "indicano con COGNOME e nome." % ", ".join(soli[:5]))
     except Exception:
         pass
     return blocchi, avvisi
@@ -1362,16 +1362,7 @@ def main():
             avviso = (avviso + "\n" + ac) if avviso else ac
     except Exception:
         pass
-    try:
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        import controllo_nomi
-        trovati = controllo_nomi.avviso_nome_battesimo(senza_citazioni(senza_codice_in_linea(senza_riquadri(testo))))
-        if trovati:
-            nb = ("Avviso (non blocca, R1.4/R7.4, 13/11/2026): c'è il nome di battesimo accanto al cognome di %s. "
-                  "Con il docente gli allievi si indicano solo con il COGNOME." % ", ".join(trovati[:5]))
-            avviso = (avviso + "\n" + nb) if avviso else nb
-    except Exception:
-        pass
+    # 09/12/2026 (v2.14): il nome accanto al cognome non si avvisa più
     try:
         lungo = avviso_lunghezza(testo)
         if lungo:
