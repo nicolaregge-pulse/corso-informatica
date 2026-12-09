@@ -1,6 +1,6 @@
 # Prossime lezioni
 
-**Versione 5.1** — 07/12/2026 notte (v5.1: aggiunta la sezione «Lunedì 7 dicembre: proposte» sotto; la v5.0 è copiata in `archivio/PROSSIME-LEZIONI-v5.0.md`). Prima: **v5.0** — 02/12/2026 sera (v5.0: il piano per lezioni riparte da giovedì 3 dicembre e a ogni ora assegna il tipo, secondo l'istruzione di Nicola del 2 dicembre: nelle ore di laboratorio si fa lavoro fisico, nelle ore di teoria si vedono i tool di amministrazione di Windows; la v4.0 è copiata in `archivio/PROSSIME-LEZIONI-v4.0.md`; sotto, intero e invariato, il contenuto della v3.0 del 30/11/2026). Pubblico, senza nomi di allievi, senza indirizzi IP e senza nomi dei computer della scuola.
+**Versione 5.2** — 09/12/2026 (v5.2: orario di mer 9, gio 10 e ven 11 dicembre PROVATO dallo screenshot DIDAweb; mer 9 della 1INF è Impresa simulata, non assemblaggio; la v5.1 è copiata in `archivio/PROSSIME-LEZIONI-v5.1.md`). Prima: **Versione 5.1** — 07/12/2026 notte (v5.1: aggiunta la sezione «Lunedì 7 dicembre: proposte» sotto; la v5.0 è copiata in `archivio/PROSSIME-LEZIONI-v5.0.md`). Prima: **v5.0** — 02/12/2026 sera (v5.0: il piano per lezioni riparte da giovedì 3 dicembre e a ogni ora assegna il tipo, secondo l'istruzione di Nicola del 2 dicembre: nelle ore di laboratorio si fa lavoro fisico, nelle ore di teoria si vedono i tool di amministrazione di Windows; la v4.0 è copiata in `archivio/PROSSIME-LEZIONI-v4.0.md`; sotto, intero e invariato, il contenuto della v3.0 del 30/11/2026). Pubblico, senza nomi di allievi, senza indirizzi IP e senza nomi dei computer della scuola.
 
 ## Piano per lezioni da domani 3 dicembre a metà febbraio 2027 (provvisorio)
 
@@ -21,13 +21,13 @@ La prima informatica ha 85 lezioni pianificate dal 3 dicembre al 15 febbraio 202
 | L3 | 04/12 | 11-12 | LABORATORIO (lavoro fisico) | Il PC guasto: sicurezza al banco e riconoscere le parti | 1 | S1-C13-I-009 r.203 | DQ | provato (registro e screenshot di Nicola) |
 | L4 | 04/12 | 12-13 | Impresa simulata (regola non applicata) | Il preventivo di un PC nel foglio di calcolo | - (collegata) | S1-C13-I-008 r.202 (la voce esatta di Impresa simulata è da confermare) | DOC | provato (registro e screenshot di Nicola) |
 | L5 | 04/12 | 13-14 | Impresa simulata (regola non applicata) | La scheda di intervento e il preventivo di riparazione del PC guasto | 1+2 | S1-C13-I-008 r.202 | DOC | provato (registro e screenshot di Nicola) |
-| L6 | 09/12 | 8-9 | LABORATORIO (lavoro fisico) | Apertura e svuotamento del PC guasto, a gruppi (1.1) | 1 | S1-C13-I-009 r.203 | DOC | orario non provato |
-| L7 | 09/12 | 9-10 | LABORATORIO (lavoro fisico) | Scheda madre: torrette, mascherina I/O, viti M3 (1.2) | 1 | S1-C13-I-009 r.203 | DOC | orario non provato |
-| L8 | 10/12 | 12-13 | TEORIA (tool di amministrazione) | Gestione dispositivi: i componenti del PC e i driver con un problema | 3T | S1-C16-I-003 r.256 (voce più vicina: per gli strumenti di amministrazione di Windows in 1INF non c'è una voce esatta) | DQ | orario non provato |
-| L9 | 10/12 | 13-14 | TEORIA (tool di amministrazione) | Informazioni di sistema, winver e dxdiag: una schermata per riconoscere il PC | 3T | S1-C16-I-003 r.256 (voce più vicina: per gli strumenti di amministrazione di Windows in 1INF non c'è una voce esatta) | DQ | orario non provato |
-| L10 | 11/12 | 11-12 | LABORATORIO (lavoro fisico) | Alimentatore e viti #6-32 (1.3) | 1 | S1-C13-I-009 r.203 | DOC | orario non provato |
-| L11 | 11/12 | 12-13 | Impresa simulata (regola non applicata) | L'offerta al cliente: presentazione | - | S1-C13-I-008 r.202 | DOC | orario non provato |
-| L12 | 11/12 | 13-14 | Impresa simulata (regola non applicata) | Logo e locandina con Canva | - | voce da confermare | DOC | orario non provato |
+| L6 | 09/12 | 8-9 | LABORATORIO (lavoro fisico) | Apertura e svuotamento del PC guasto, a gruppi (1.1) | 1 | S1-C13-I-009 r.203 | DOC | provato (screenshot DIDAweb 9/12); materia: Impresa simulata, argomento da scegliere (voce superata) |
+| L7 | 09/12 | 9-10 | LABORATORIO (lavoro fisico) | Scheda madre: torrette, mascherina I/O, viti M3 (1.2) | 1 | S1-C13-I-009 r.203 | DOC | provato (screenshot DIDAweb 9/12); materia: Impresa simulata, argomento da scegliere (voce superata) |
+| L8 | 10/12 | 12-13 | TEORIA (tool di amministrazione) | Gestione dispositivi: i componenti del PC e i driver con un problema | 3T | S1-C16-I-003 r.256 (voce più vicina: per gli strumenti di amministrazione di Windows in 1INF non c'è una voce esatta) | DQ | provato (screenshot DIDAweb 9/12) |
+| L9 | 10/12 | 13-14 | TEORIA (tool di amministrazione) | Informazioni di sistema, winver e dxdiag: una schermata per riconoscere il PC | 3T | S1-C16-I-003 r.256 (voce più vicina: per gli strumenti di amministrazione di Windows in 1INF non c'è una voce esatta) | DQ | provato (screenshot DIDAweb 9/12) |
+| L10 | 11/12 | 11-12 | LABORATORIO (lavoro fisico) | Alimentatore e viti #6-32 (1.3) | 1 | S1-C13-I-009 r.203 | DOC | provato (screenshot DIDAweb 9/12); materia: Impresa simulata, argomento da scegliere (voce superata) |
+| L11 | 11/12 | 12-13 | Impresa simulata (regola non applicata) | L'offerta al cliente: presentazione | - | S1-C13-I-008 r.202 | DOC | provato (screenshot DIDAweb 9/12) |
+| L12 | 11/12 | 13-14 | Impresa simulata (regola non applicata) | Logo e locandina con Canva | - | voce da confermare | DOC | provato (screenshot DIDAweb 9/12) |
 | L13 | 14/12 | 8-9 | TEORIA (tool di amministrazione) | Gestione attività: CPU, memoria e disco; chiudere un programma bloccato | 3T | S1-C16-I-003 r.256 (voce più vicina: per gli strumenti di amministrazione di Windows in 1INF non c'è una voce esatta) | DQ | orario non provato |
 | L14 | 14/12 | 9-10 | TEORIA (tool di amministrazione) | Visualizzatore eventi: leggere errori e avvisi (registri Applicazioni e Sistema) | 3T | S1-C16-I-004 r.257 | DQ | orario non provato |
 | L15 | 15/12 | 8-9 | LABORATORIO (lavoro fisico) | Cavi interni: 24 pin, 4+4 pin CPU, SATA (3.1) | 1 | S1-C13-I-009 r.203 | DOC | orario non provato |
@@ -113,11 +113,11 @@ La seconda informatica ha 66 lezioni pianificate dal 3 dicembre al 15 febbraio 2
 | L3 | 03/12 | 10-11 | LABORATORIO (lavoro fisico) | Scheda madre: torrette, mascherina I/O, viti M3 (1.2) | 1 | S2-C13-II-002 r.403 | DOC | provato (registro e screenshot di Nicola) |
 | L4 | 04/12 | 8-9 | TEORIA (tool di amministrazione) | Prima lezione: reperire gli indirizzi del PC con ipconfig /all e compilare la scheda IP (solo lettura) | 3T | S2-C16-II-002 r.461 | DQ | provato (registro e screenshot di Nicola) |
 | L5 | 04/12 | 9-10 | TEORIA (tool di amministrazione) | I primi tre strumenti di Windows: Gestione dispositivi, Informazioni di sistema e Gestione attività (solo lettura) | 3T | S2-C15-II-018 r.448 | DQ | provato (registro e screenshot di Nicola) |
-| L6 | 10/12 | 8-9 | LABORATORIO (lavoro fisico) | Alimentatore e viti #6-32 (1.3) | 1 | S2-C13-II-002 r.403 | DOC | orario non provato |
-| L7 | 10/12 | 9-10 | LABORATORIO (lavoro fisico) | Cavi interni: 24 pin, 4+4 pin CPU, SATA (3.1) | 1 | S2-C13-II-002 r.403 | DOC | orario non provato |
-| L8 | 10/12 | 10-11 | LABORATORIO (lavoro fisico) | Pannello frontale, USB, audio e chiusura (3.2) | 1 | S2-C13-II-002 r.403 | DOC | orario non provato |
-| L9 | 11/12 | 8-9 | TEORIA (tool di amministrazione) | Gestione dispositivi e driver con un problema | 3T | S2-C15-II-018 r.448 | DQ | orario non provato |
-| L10 | 11/12 | 9-10 | TEORIA (tool di amministrazione) | Informazioni di sistema, winver e dxdiag | 3T | S2-C15-II-018 r.448 | DQ | orario non provato |
+| L6 | 10/12 | 8-9 | LABORATORIO (lavoro fisico) | Alimentatore e viti #6-32 (1.3) | 1 | S2-C13-II-002 r.403 | DOC | provato (screenshot DIDAweb 9/12) |
+| L7 | 10/12 | 9-10 | LABORATORIO (lavoro fisico) | Cavi interni: 24 pin, 4+4 pin CPU, SATA (3.1) | 1 | S2-C13-II-002 r.403 | DOC | provato (screenshot DIDAweb 9/12) |
+| L8 | 10/12 | 10-11 | LABORATORIO (lavoro fisico) | Pannello frontale, USB, audio e chiusura (3.2) | 1 | S2-C13-II-002 r.403 | DOC | provato (screenshot DIDAweb 9/12) |
+| L9 | 11/12 | 8-9 | TEORIA (tool di amministrazione) | Gestione dispositivi e driver con un problema | 3T | S2-C15-II-018 r.448 | DQ | provato (screenshot DIDAweb 9/12) |
+| L10 | 11/12 | 9-10 | TEORIA (tool di amministrazione) | Informazioni di sistema, winver e dxdiag | 3T | S2-C15-II-018 r.448 | DQ | provato (screenshot DIDAweb 9/12) |
 | L11 | 14/12 | 11-12 | LABORATORIO (lavoro fisico) | LIBERA: recuperi, verifica o imprevisti | - | - | - | orario non provato |
 | L12 | 14/12 | 12-13 | LABORATORIO (lavoro fisico) | Primo avvio del PC ricostruito e segnali del BIOS (se il PC guasto si accende: non provato) | 1 | S2-C13-II-003 r.404 | DOC | orario non provato |
 | L13 | 14/12 | 13-14 | LABORATORIO (lavoro fisico) | Pasta termica su CPU sciolta a banco e dissipatore (2.1) | 2 | S2-C13-II-004 r.405 | DOC | orario non provato |
@@ -231,19 +231,19 @@ Il 7 dicembre è Sant'Ambrogio (forse ponte): non provato che ci sia lezione; in
 
 ### Bozza 7 giorni, da martedì 8 a lunedì 14 dicembre (07/12/2026, da scegliere con Nicola)
 
-Bozza leggera, solo PREVISTA: nulla sviluppato, nulla pubblicato per i ragazzi. Il docente ha detto il 07/12 che il 7 e l'8 dicembre non c'è scuola e che si riprende mercoledì 9. Gli orari sono quelli del piano sopra e restano «orario non provato» (manca la settimana del 07/12 in `orario/`). La 3INF è in stage fino al 18/02; per la 4TI il piano non ha ore in questi giorni.
+Bozza leggera, solo PREVISTA: nulla sviluppato, nulla pubblicato per i ragazzi. Il docente ha detto il 07/12 che il 7 e l'8 dicembre non c'è scuola e che si riprende mercoledì 9. Gli orari sono quelli del piano sopra ; per mer 9, gio 10 e ven 11 l'orario è PROVATO (screenshot DIDAweb del 9/12, aggiornato nella v5.2), per lun 14 resta «orario non provato». La 3INF è in stage fino al 18/02; per la 4TI il piano non ha ore in questi giorni.
 
 | Classe | Giorno | Ore | Argomento previsto | Obiettivo |
 |---|---|---|---|---|
-| 1INF | mer 09/12 | 8-10 | Apertura del PC guasto, a gruppi; scheda madre: torrette, mascherina I/O, viti M3 | Aprire e svuotare un PC guasto in sicurezza e riconoscere dove si fissa la scheda madre |
-| 2INF | gio 10/12 | 8-11 | Alimentatore e viti #6-32; cavi interni (24 pin, 4+4 pin CPU, SATA); pannello frontale e chiusura | Collegare i cavi interni giusti e chiudere il case |
-| 1INF | gio 10/12 | 12-14 | Teoria: Gestione dispositivi (driver con un problema); Informazioni di sistema, winver e dxdiag | Riconoscere un PC da una schermata e trovare un driver con problema |
-| 2INF | ven 11/12 | 8-10 | Teoria: Gestione dispositivi e driver; Informazioni di sistema, winver e dxdiag | Leggere le informazioni del PC con gli strumenti di Windows |
-| 1INF | ven 11/12 | 11-14 | Alimentatore e viti #6-32; poi impresa simulata: offerta al cliente e locandina con Canva | Montare l'alimentatore; preparare l'offerta al cliente |
+| 1INF | mer 09/12 | 8-10 | Impresa simulata (LAB): argomento da scegliere tra proposte | Da decidere con Nicola |
+| 2INF | gio 10/12 | 8-11 | Laboratorio professionale: alimentatore e viti #6-32; cavi interni; pannello frontale e chiusura | Collegare i cavi interni giusti e chiudere il case |
+| 1INF | gio 10/12 | 12-14 | Tecnologia professionale (teoria): Gestione dispositivi; Informazioni di sistema, winver e dxdiag | Riconoscere un PC da una schermata e trovare un driver con problema |
+| 2INF | ven 11/12 | 8-10 | Informatica (teoria): Gestione dispositivi e driver; Informazioni di sistema, winver e dxdiag | Leggere le informazioni del PC con gli strumenti di Windows |
+| 1INF | ven 11/12 | 11-14 | Impresa simulata (LAB): offerta al cliente e locandina con Canva; argomento da confermare | Preparare l'offerta al cliente |
 | 1INF | lun 14/12 | 8-10 | Teoria: Gestione attività (CPU, memoria, disco) e Visualizzatore eventi | Chiudere un programma bloccato e leggere errori e avvisi |
 | 2INF | lun 14/12 | 11-14 | Recuperi; primo avvio del PC ricostruito e segnali del BIOS; pasta termica su CPU sciolta | Primo avvio e pasta termica, solo su PC guasti e sempre singolo |
 
-Da confermare dal docente: l'orario vero di mercoledì 9, giovedì 10, venerdì 11 e lunedì 14 (non provato); se la 4TI ha ore.
+Da confermare dal docente: l'orario vero di lunedì 14 (non provato); gli argomenti di mercoledì 9 e venerdì 11 della 1INF (Impresa simulata, da scegliere); se la 4TI ha ore.
 
 ### Giorni senza lezioni in questo piano
 
@@ -437,6 +437,7 @@ Ogni ora della prima si dà qualcosa da ricopiare sul quaderno. I quiz si fanno 
 
 ## Registro delle versioni
 
+0bis. v5.2 (09/12/2026): bozza 9-14 dicembre e righe L6-L12 (1INF) e L6-L10 (2INF) aggiornate con l'orario provato (screenshot DIDAweb del 9/12: mer 9 1INF Impresa simulata 8-10; gio 10 2INF Laboratorio professionale 8-11 e 1INF Tecnologia professionale 12-14; ven 11 2INF Informatica 8-10 e 1INF Impresa simulata 11-14); la proposta di assemblaggio per mer 9 era sbagliata. Resta «non provato» il resto del piano; la v5.1 è in `archivio/PROSSIME-LEZIONI-v5.1.md`.
 0. v5.0 (02/12/2026): il piano per lezioni riparte dal 3 dicembre e assegna a ogni ora il tipo (laboratorio = lavoro fisico, teoria = tool di amministrazione di Windows); la v4.0 è in `archivio/PROSSIME-LEZIONI-v4.0.md`.
 
 0. v4.0 (02/12/2026): piano per lezioni numerate fino a metà febbraio 2027 (prima, seconda e quarta), capitolo «Come prepariamo le lezioni in anticipo» e «Non provato in questo piano»; il resto è la v3.0 invariata.
