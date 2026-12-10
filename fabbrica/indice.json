@@ -326,6 +326,24 @@
    "file": "quiz-1inf-1012-ora6-casi-zh.txt",
    "lingua": "zh",
    "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-1012-ora6-casib-it",
+   "file": "quiz-1inf-1012-ora6-casib-it.txt",
+   "lingua": "it",
+   "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-1012-ora6-casib-ar",
+   "file": "quiz-1inf-1012-ora6-casib-ar.txt",
+   "lingua": "ar",
+   "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-1012-ora6-casib-zh",
+   "file": "quiz-1inf-1012-ora6-casib-zh.txt",
+   "lingua": "zh",
+   "tipologia_lezione": "quiz"
   }
  ],
  "cruscotto": {
