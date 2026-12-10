@@ -308,6 +308,24 @@
    "id": "quiz-1inf-0412-ora6-assemblaggio-zh",
    "file": "quiz-1inf-0412-ora6-assemblaggio-zh.txt",
    "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-1012-ora6-casi-it",
+   "file": "quiz-1inf-1012-ora6-casi-it.txt",
+   "lingua": "it",
+   "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-1012-ora6-casi-ar",
+   "file": "quiz-1inf-1012-ora6-casi-ar.txt",
+   "lingua": "ar",
+   "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-1012-ora6-casi-zh",
+   "file": "quiz-1inf-1012-ora6-casi-zh.txt",
+   "lingua": "zh",
+   "tipologia_lezione": "quiz"
   }
  ],
  "cruscotto": {
