@@ -1057,6 +1057,20 @@ def controllo_firma_ricordata(testo, adesso=None):
             "scrivi solo per quali ore non risulta firmata." % t[max(0, m.start() - 20):m.end() + 40].replace("\n", " ").strip())
 
 
+def controllo_firma_presto(testo, adesso=None, richiesta_docente=""):
+    """R5.1, errore #470 (10/12/2026): il docente ha detto «la firma dalle 13 in poi»: prima delle 13:00 (Roma)
+    nessun promemoria della firma, salvo che sia lui a chiederne. BLOCCO."""
+    adesso = adesso or datetime.datetime.now(TZ_ROMA)
+    if adesso.hour >= 13 or re.search(r"firm", richiesta_docente or "", re.I):
+        return None
+    t = senza_citazioni(senza_codice_in_linea(senza_riquadri(testo)))
+    m = RE_RICORDA_FIRMA.search(t) or re.search(r"^\W*FIRMA\s*:", t, re.M)
+    if not m:
+        return None
+    return ("Promemoria della firma prima delle 13:00 (R5.1, errore #470): il docente ha detto «la firma dalle 13 in poi» "
+            "(10/12/2026). Togli la firma dal messaggio; si ricorda solo da 13:00, entro le 14:05.")
+
+
 def _documenti_turno(ev):
     return [(i, e) for i, e in enumerate(ev) if e[0] == "tool" and e[1] == "SendUserFile" and documenti_del_comando(e[2])]
 
@@ -1115,6 +1129,12 @@ def controlli_rimessi(testo, data):
             pass
     try:
         m = controllo_firma_ricordata(testo)
+        if m:
+            blocchi.append(m)
+    except Exception:
+        pass
+    try:
+        m = controllo_firma_presto(testo, None, ultimo_messaggio_docente(data.get("transcript_path") or ""))
         if m:
             blocchi.append(m)
     except Exception:

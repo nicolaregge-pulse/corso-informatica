@@ -184,3 +184,11 @@ tot += 1
 ok += 0 if falsi else 1   # i falsi allarmi sul lavoro normale contano come una prova: devono essere 0
 print("%d/%d" % (ok, tot))
 sys.exit(0 if ok == tot else 1)
+
+# ---- firma prima delle 13:00 (blocco, errore #470, 10/12/2026)
+_mat = datetime.datetime(2026, 12, 10, 9, 0, tzinfo=cm.TZ_ROMA)
+_pom = datetime.datetime(2026, 12, 10, 13, 30, tzinfo=cm.TZ_ROMA)
+verifica("firma presto: promemoria alle 9", bool(cm.controllo_firma_presto("FIRMA: ricordati di firmare entro le 14:05.", _mat, "ciao")))
+verifica("firma presto: niente alle 13:30", not cm.controllo_firma_presto("FIRMA: ricordati di firmare entro le 14:05.", _pom, "ciao"))
+verifica("firma presto: se lo chiede il docente", not cm.controllo_firma_presto("FIRMA: da firmare le ore 9-10.", _mat, "quali ore devo firmare?"))
+verifica("firma presto: messaggio senza firma", not cm.controllo_firma_presto("Nessuna azione tua.", _mat, "ciao"))
