@@ -344,6 +344,60 @@
    "file": "quiz-1inf-1012-ora6-casib-zh.txt",
    "lingua": "zh",
    "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-1112-kit1-it",
+   "file": "quiz-1inf-1112-kit1-it.txt",
+   "lingua": "it",
+   "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-1112-kit1-ar",
+   "file": "quiz-1inf-1112-kit1-ar.txt",
+   "lingua": "ar",
+   "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-1112-kit1-zh",
+   "file": "quiz-1inf-1112-kit1-zh.txt",
+   "lingua": "zh",
+   "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-1112-kit2-it",
+   "file": "quiz-1inf-1112-kit2-it.txt",
+   "lingua": "it",
+   "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-1112-kit2-ar",
+   "file": "quiz-1inf-1112-kit2-ar.txt",
+   "lingua": "ar",
+   "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-1112-kit2-zh",
+   "file": "quiz-1inf-1112-kit2-zh.txt",
+   "lingua": "zh",
+   "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-1112-kit3-it",
+   "file": "quiz-1inf-1112-kit3-it.txt",
+   "lingua": "it",
+   "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-1112-kit3-ar",
+   "file": "quiz-1inf-1112-kit3-ar.txt",
+   "lingua": "ar",
+   "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-1112-kit3-zh",
+   "file": "quiz-1inf-1112-kit3-zh.txt",
+   "lingua": "zh",
+   "tipologia_lezione": "quiz"
   }
  ],
  "cruscotto": {
