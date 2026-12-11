@@ -95,7 +95,7 @@ K.ruote=function(box,o){
 K.compito=function(box,api,o){
   var m=K.mkmsg(box);api.mx&&api.mx(o.pt||3);
   box.appendChild(K.el("<div class='passo'>"+K.tri(o.dom)+"</div>"));
-  var inp=K.el("<input type='text' autocomplete='off' autocapitalize='characters' spellcheck='false' maxlength='20'>");
+  var inp=K.el("<input type='text' autocomplete='off' autocapitalize='characters' spellcheck='false' maxlength='40'>");
   var fatto=false,err=0;
   var b=K.btn("vio",K.S.controlla,ctrl);
   var riga=K.el("<div class='riga'></div>");riga.appendChild(inp);riga.appendChild(b);box.appendChild(riga);
