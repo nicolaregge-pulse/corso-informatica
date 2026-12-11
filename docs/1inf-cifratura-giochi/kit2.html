@@ -103,6 +103,9 @@ var NEW={
  sim2:{t:"PROVA",h:T("Simulatore, livello 2: la firma","المحاكي، المستوى 2: التوقيع","模拟器，第 2 级：签名"),b:function(box,api){
   K.passo(box,T("Ora firma e controllo della firma. Scegli la chiave giusta. 8 domande.","الآن التوقيع والتحقق منه. اختر المفتاح الصحيح. 8 أسئلة.","现在是签名和检查签名。选对钥匙。共 8 题。"));
   var L=sim(["firma","ver"]);K.quiz(box,api,L.slice(0,4).concat(sim(["cif","apri","firma","ver"]).slice(0,4)),{shuffle:false});}},
+ sim3:{t:"GIOCA",h:T("Simulatore, sfida finale","المحاكي، التحدي الأخير","模拟器，最终挑战"),b:function(box,api){
+  K.passo(box,T("Tutto mescolato: chiudere, aprire, firmare, controllare. 12 domande, 2 punti ciascuna.","كل شيء مختلط: إغلاق وفتح وتوقيع وتحقق. 12 سؤالًا، نقطتان لكل سؤال.","全部混在一起：锁上、打开、签名、检查。共 12 题，每题 2 分。"));
+  K.quiz(box,api,K.mischia(sim(["cif","apri","firma","ver"]).concat(sim(["cif","apri","firma","ver"]))).slice(0,12),{shuffle:false});}},
  ordAtt:{t:"PROVA",h:T("Ordina l'attacco di Mallory","رتّب هجوم مالوري","排好马洛里的攻击"),b:function(box,api){
   K.passo(box,T("Tocca i passi dell'attacco nell'ordine giusto.","المس خطوات الهجوم بالترتيب الصحيح.","按正确顺序点攻击的步骤。"));
   K.ordina(box,api,[
@@ -169,5 +172,5 @@ var NEW={
    T("Bob legge il messaggio, sicuro che sia di Alice.","يقرأ بوب الرسالة وهو متأكد أنها من أليس.","鲍勃读消息，并确信是爱丽丝写的。")]);}}
 };
 K.avvia({id:"kit2",titolo:T("Il gioco dei lucchetti: chiave pubblica e privata","لعبة الأقفال: المفتاح العام والخاص","锁的游戏：公钥和私钥"),
- steps:[A[0],A[1],A[2],NEW.sim1,A[3],A[4],NEW.ordAtt,NEW.scen,A[5],NEW.ordFirma,NEW.sim2,A[6],NEW.vf,A[7],NEW.m1,NEW.m2,NEW.m3]});
+ steps:[A[0],A[1],A[2],NEW.sim1,A[3],A[4],NEW.ordAtt,NEW.scen,A[5],NEW.ordFirma,NEW.sim2,A[6],NEW.vf,A[7],NEW.sim3,NEW.m1,NEW.m2,NEW.m3]});
 </script></body></html>
