@@ -59,6 +59,47 @@ K.mkmsg=function(box){var m=K.el("<div class='msg'></div>");box.appendChild(m);r
 K.P=function(box,t){box.appendChild(K.el("<div class='teo'>"+K.tri(t)+"</div>"))};
 K.passo=function(box,t){box.appendChild(K.el("<div class='passo'>"+K.tri(t)+"</div>"))};
 K.sch=function(box,h){box.appendChild(K.el("<div class='schema'>"+h+"</div>"))};
+/* ---------- invio avanzamento e risposte al prof (best effort, mai bloccante) ----------
+   Stesso meccanismo delle altre pagine 1INF: POST no-cors "d=JSON" verso l'indirizzo "invio" di ../verifica/config.json,
+   modo "avanzamento" (segnale leggero: va solo nel foglio di riserva dello script). Codice allievo = COGNOME (02bis.2). */
+K.txt=function(t){var o=(t&&t.it!==undefined)?t.it:t;return String(o==null?"":o).replace(/<[^>]*>/g,"").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim().slice(0,160)};
+K.net={url:"",codice:"",kit:"",passo:0,totale:0,titolo:"",punti:0,sess:Math.random().toString(36).slice(2,8),vivo:false};
+K.codiceOk=function(v){v=String(v||"").trim().replace(/\s+/g," ").toUpperCase();return /^[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ' -]{1,23}$/.test(v)?v:""};
+K.manda=function(extra){
+  try{var n=K.net;if(!n.url||!n.codice)return;
+    var d={id:"1inf-"+n.kit,modo:"avanzamento",classe:"1INF",nome:"codice "+n.codice,codice:n.codice,kit:n.kit,
+      passo:Math.min(n.passo+1,n.totale),fatti:n.passo,totale:n.totale,titolo_passo:n.titolo,punti:n.punti,sess:n.sess,
+      quando:new Date().toISOString(),ora:new Date().toLocaleTimeString("it-IT")};
+    for(var k in extra)d[k]=extra[k];
+    fetch(n.url,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"d="+encodeURIComponent(JSON.stringify(d))}).catch(function(){});
+  }catch(e){}
+};
+/* una risposta data: domanda, risposta, esito ("giusta"/"sbagliata"), ora */
+K.ris=function(dom,ris,ok){try{K.manda({tipo:"risposta",domanda:K.txt(dom),risposta:K.txt(ris),esito:ok?"giusta":"sbagliata",ora_risposta:new Date().toLocaleTimeString("it-IT")})}catch(e){}};
+K.chiediCodice=function(){
+  var salvato="";try{salvato=localStorage.getItem("c1inf-codice")||""}catch(e){}
+  salvato=K.codiceOk(salvato);
+  if(salvato){K.net.codice=salvato;return}
+  try{
+    var b=document.createElement("div");b.id="codice-box";
+    b.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:99999;font:20px system-ui";
+    b.innerHTML="<div id='codice-f' style='background:#fff;color:#111;padding:20px;border-radius:14px;max-width:340px;margin:12px'><p><b>Scrivi il tuo COGNOME</b><br>اكتب اسم العائلة · 写下你的姓</p><input id='codice-in' autocomplete='off' autocapitalize='characters' maxlength='24' style='width:100%;font:inherit;padding:8px;box-sizing:border-box'><p id='codice-er' style='color:#b42318;margin:6px 0'></p><button id='codice-ok' style='font:inherit;padding:8px 16px'>Vai ▶</button> <button id='codice-no' style='font:inherit;padding:8px 12px'>Salta</button></div>";
+    document.body.appendChild(b);
+    function vai(){var c=K.codiceOk(b.querySelector("#codice-in").value);
+      if(!c){b.querySelector("#codice-er").textContent="Solo lettere, per esempio ROSSI.";return}
+      K.net.codice=c;try{localStorage.setItem("c1inf-codice",c)}catch(e){}b.remove();K.manda({tipo:"inizio"})}
+    b.querySelector("#codice-ok").onclick=vai;
+    b.querySelector("#codice-in").onkeydown=function(e){if(e.key==="Enter")vai()};
+    b.querySelector("#codice-no").onclick=function(){b.remove()};
+    setTimeout(function(){try{b.querySelector("#codice-in").focus()}catch(e){}},50);
+  }catch(e){}
+};
+K.avviaInvio=function(kit,N){
+  K.net.kit=kit;K.net.totale=N;
+  try{fetch("../verifica/config.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(c){if(c&&typeof c.invio==="string"&&/^https:\/\//.test(c.invio)){K.net.url=c.invio;K.manda({tipo:"inizio"})}}).catch(function(){})}catch(e){}
+  K.chiediCodice();
+  if(!K.net.vivo){K.net.vivo=true;try{setInterval(function(){if(document.visibilityState==="visible")K.manda({tipo:"battito"})},120000)}catch(e){}}
+};
 K.btn=function(cl,t,fn){var b=K.el("<button class='btn "+cl+"'>"+K.tri(t)+"</button>");b.onclick=fn;return b};
 
 /* ---------- ruote del cifrario ---------- */
@@ -101,8 +142,8 @@ K.compito=function(box,api,o){
   var riga=K.el("<div class='riga'></div>");riga.appendChild(inp);riga.appendChild(b);box.appendChild(riga);
   inp.onkeydown=function(e){if(e.key==="Enter")ctrl()};
   function ctrl(){if(fatto)return;var v=o.num?inp.value.replace(/\D/g,""):inp.value.toUpperCase().replace(/[^A-Z]/g,"");
-    if(v===(o.num?o.atteso:o.atteso.replace(/[^A-Z]/g,""))){fatto=true;api.pt(err?1:(o.pt||3));m(K.S.giusto,true);inp.disabled=true;b.classList.add("off");o.ok&&o.ok()}
-    else{err++;m(K.S.riprova,false)}}
+    if(v===(o.num?o.atteso:o.atteso.replace(/[^A-Z]/g,""))){fatto=true;api.pt(err?1:(o.pt||3));K.ris(o.dom,inp.value,true);m(K.S.giusto,true);inp.disabled=true;b.classList.add("off");o.ok&&o.ok()}
+    else{err++;K.ris(o.dom,inp.value,false);m(K.S.riprova,false)}}
 };
 
 /* ---------- serie di compiti generati (gen(r) -> {dom, atteso, num?}) ---------- */
@@ -127,7 +168,7 @@ K.miner=function(box,api,o){
   var lab=K.el("<div class='passo' style='direction:ltr;text-align:left;font-family:ui-monospace,monospace'></div>");
   box.appendChild(lab);box.appendChild(out);
   function prova(){n++;var h=K.md5(o.base+n);lab.textContent="MD5(\""+o.base+n+"\")";out.textContent=h;return h.indexOf(o.pre)===0}
-  function ok(){if(fatto)return;fatto=true;out.innerHTML="<b>"+out.textContent.slice(0,o.pre.length)+"</b>"+out.textContent.slice(o.pre.length);api.pt(o.pt||3);m(T("Trovato! Tentativi: "+n,"وجدتها! عدد المحاولات: "+n,"找到了！尝试次数："+n),true);api.done()}
+  function ok(){if(fatto)return;fatto=true;out.innerHTML="<b>"+out.textContent.slice(0,o.pre.length)+"</b>"+out.textContent.slice(o.pre.length);api.pt(o.pt||3);K.ris(T("Minatore: "+o.base+"N con MD5 che inizia per "+o.pre),"N="+n,true);m(T("Trovato! Tentativi: "+n,"وجدتها! عدد المحاولات: "+n,"找到了！尝试次数："+n),true);api.done()}
   var b1=K.btn("vio",T("Prova il numero dopo","جرّب الرقم التالي","试下一个数字"),function(){if(fatto)return;if(prova())ok()});
   box.appendChild(b1);
   if(o.auto){box.appendChild(K.btn("aran",T("Prova da solo, molto veloce","جرّب تلقائيًا بسرعة","自动快速尝试"),function(){if(fatto)return;var h=false;while(!h&&n<2000000)h=prova();if(h)ok()}))}
@@ -139,8 +180,8 @@ K.forza=function(box,api,o){
     var t=K.cesare(o.cifrato,-k);
     var b=K.el("<button class='btn tea'>"+k+": "+t+"</button>");
     b.onclick=function(){if(fatto)return;
-      if(k===o.chiave){fatto=true;b.className="btn ver";api.pt(err?1:3);m(K.S.giusto,true);api.done()}
-      else{err++;b.classList.add("off");m(K.S.riprova,false)}};
+      if(k===o.chiave){fatto=true;b.className="btn ver";api.pt(err?1:3);K.ris("Forza bruta: chiave di "+o.cifrato,"chiave "+k,true);m(K.S.giusto,true);api.done()}
+      else{err++;K.ris("Forza bruta: chiave di "+o.cifrato,"chiave "+k,false);b.classList.add("off");m(K.S.riprova,false)}};
     g.appendChild(b)})(k);
   box.appendChild(g);
 };
@@ -151,6 +192,7 @@ K.ordina=function(box,api,items){
   K.mischia(items.map(function(t,i){return {t:t,i:i}})).forEach(function(c){
     var b=K.el("<button class='btn carta' style='color:var(--ink)'>"+K.tri(c.t)+"</button>");
     b.onclick=function(){
+      K.ris("Ordina i passi (posto "+(n+1)+")",c.t,c.i===n);
       if(c.i===n){n++;b.classList.add("fatta");b.insertBefore(K.el("<span class='num'>"+n+"</span>"),b.firstChild);
         if(n===items.length){api.pt(Math.max(1,4-err));m(K.S.giusto,true);api.done()}else m(K.S.giusto,true)}
       else{err++;m(K.S.riprova,false)}};
@@ -170,6 +212,7 @@ K.quiz=function(box,api,items,cfg){
     if(cfg.shuffle!==false)os=K.mischia(os);
     os.forEach(function(o,k){var b=K.el("<button class='btn "+cl[k%4]+"'>"+K.tri(o.t)+"</button>");
       b.onclick=function(){
+        K.ris(it.q,o.t,o.c);
         if(o.c){if(prima)api.pt(cfg.pt||2);m(K.S.giusto,true);
           Array.prototype.forEach.call(w.children,function(x){x.classList.add("off")});
           if(it.sp)area.appendChild(K.el("<div class='teo'>"+K.tri(it.sp)+"</div>"));
@@ -193,26 +236,27 @@ K.avvia=function(cfg){
   var key="c1inf-"+cfg.id,steps=cfg.steps,N=steps.length;
   var st={i:0,p:0,m:0};
   try{var s=JSON.parse(localStorage.getItem(key));if(s&&typeof s.i==="number"&&typeof s.p==="number")st=s}catch(e){}
-  var base=st.p,cur=0,doneNow=false,baseM=st.m||0,curM=0;
+  if(cfg.invio===true)K.avviaInvio(cfg.id,N);   /* solo i kit che lo chiedono (kit2, kit3); kit1 resta invariato */
+    var base=st.p,cur=0,doneNow=false,baseM=st.m||0,curM=0;
   var cima=document.getElementById("cima"),perc=document.getElementById("percorso");
   cima.innerHTML="<div id='barra'><div></div></div><div id='info'><a class='btn pic aran' href='index.html' id='hm'>"+K.tri(K.S.home)+"</a><span id='passo'></span><span id='punti'></span><button class='btn ros pic' id='rt'>"+K.tri(K.S.ricomincia)+"</button></div>";
   var barra=cima.querySelector("#barra div"),pas=cima.querySelector("#passo"),pun=cima.querySelector("#punti");
   function save(){try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}}
   function info(){
-    var k=Math.min(st.i+1,N);
+    var k=Math.min(st.i+1,N);K.net.passo=st.i;K.net.punti=base+cur;K.net.titolo=(steps[Math.min(st.i,N-1)]||{h:{}}).h.it||"";
     pas.innerHTML=K.tri(T("Passo "+k+" di "+N,"الخطوة "+k+" من "+N,"第 "+k+" 步，共 "+N+" 步"));
     pun.innerHTML=K.tri(T(K.S.punti.it+": "+(base+cur),K.S.punti.ar+": "+(base+cur),K.S.punti.zh+"："+(base+cur)));
     barra.style.width=Math.round(100*st.i/N)+"%"}
   function chiuso(j){var s=steps[j];return K.el("<div class='step chiuso "+s.t+"'>✔ "+K.S.tag[s.t].it+" · "+s.h.it+"</div>")}
   function apri(j){
     var s=steps[j],box=K.el("<div class='step "+s.t+"' id='s"+j+"'><span class='tag'>"+K.S.tag[s.t].it+" · "+K.S.tag[s.t].ar+" · "+K.S.tag[s.t].zh+"</span><h2>"+K.tri(s.h)+"</h2></div>");
-    perc.appendChild(box);doneNow=false;cur=0;curM=0;info();
+    perc.appendChild(box);doneNow=false;cur=0;curM=0;info();K.manda({tipo:"passo"});
     var api={mx:function(n){curM+=n},pt:function(n){cur+=n;info()},done:function(){
       if(doneNow)return;doneNow=true;
       var a=K.el("<div class='avanti'></div>");
       a.appendChild(K.btn("ver",K.S.avanti,function(){
         a.classList.add("off");base+=cur;cur=0;baseM+=curM;curM=0;box.parentNode.replaceChild(chiuso(j),box);
-        st.i=j+1;st.p=base;st.m=baseM;save();info();
+        st.i=j+1;st.p=base;st.m=baseM;save();info();K.manda({tipo:"passo_fatto"});
         if(j+1<N)apri(j+1);else fine();
         try{window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})}catch(e){}}));
       box.appendChild(a);
@@ -231,7 +275,7 @@ K.avvia=function(cfg){
     var r=K.el("<div class='riga'></div>");
     var h=K.el("<a class='btn' href='index.html'>"+K.tri(K.S.home)+"</a>");
     r.appendChild(h);r.appendChild(K.btn("ros",K.S.ricomincia,reset));f.appendChild(r);perc.appendChild(f);
-    st.fin=true;save();
+    st.fin=true;save();K.net.passo=N;K.manda({tipo:"finito",finito:true});
   }
   function avvio(){
     perc.innerHTML="";
