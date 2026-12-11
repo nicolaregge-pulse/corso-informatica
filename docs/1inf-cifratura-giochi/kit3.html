@@ -28,7 +28,7 @@ var M={
 function it(m,si,a,b,c){var o=sp(si,a,b,c);o.html=K.mock(m);return o}
 var orig="Gioco-v1: livello 1, livello 2, livello 3";
 var HASH=K.md5(orig);
-K.avvia({id:"kit3",steps:[
+var A=[
  {t:"TEORIA",h:T("http e https","http و https","http 和 https"),b:function(box,api){
   P(box,T("Quando apri un sito, i dati viaggiano su una strada. Con <b>http</b> la strada è aperta: chiunque può leggere.","عندما تفتح موقعًا، تسير البيانات في طريق. مع <b>http</b> الطريق مفتوح: يستطيع أي شخص أن يقرأ.","打开网站时，数据在一条路上走。用 <b>http</b>，路是开放的：谁都能读。"));
   P(box,T("Con <b>https</b> i dati sono chiusi in una scatola. Nel browser vedi il lucchetto vicino all'indirizzo.","مع <b>https</b> تكون البيانات في صندوق مغلق. ترى القفل في المتصفح بجانب العنوان.","用 <b>https</b>，数据被锁在箱子里。浏览器地址旁边会有一把锁。"));
@@ -110,5 +110,122 @@ K.avvia({id:"kit3",steps:[
    {q:T("Sei su un wifi pubblico. Cosa fai?","أنت على واي فاي عام. ماذا تفعل؟","你在公共 wifi 上。怎么做？"),o:[T("Non scrivo password né dati della banca","لا أكتب كلمات المرور ولا بيانات البنك","不输入密码和银行信息"),T("Scrivo la password della banca","أكتب كلمة مرور البنك","输入银行密码"),T("Dico la password a tutti","أقول كلمة المرور للجميع","把密码告诉大家")],ok:0},
    {q:T("Il browser dice: certificato scaduto. Cosa fai?","المتصفح يقول: الشهادة منتهية. ماذا تفعل؟","浏览器提示：证书已过期。怎么做？"),o:[T("Mi fermo e esco dal sito","أتوقف وأخرج من الموقع","停下来，离开网站"),T("Vado avanti lo stesso","أتابع على أي حال","还是继续"),T("Scrivo la password","أكتب كلمة المرور","输入密码")],ok:0}
   ]);}}
-]});
+];
+
+function v(a,b,c,val){return {q:T(a,b,c),v:val}}
+function sc(q,ok,o){return {q:q,o:o,ok:ok}}
+var VAL=T("✔ Valido","✔ صالح","✔ 有效"),NOV=T("✖ Non valido","✖ غير صالح","✖ 无效");
+var HT=T("http: strada aperta","http: طريق مفتوح","http：开放的路"),HS=T("https: strada chiusa, con lucchetto","https: طريق مغلق، مع قفل","https：封闭的路，有锁");
+function url(u,ok){return {q:T(x(u),x(u),x(u)),o:[HT,HS],ok:ok}}
+function dist1(a,b){if(a===b)return 0;var la=a.length,lb=b.length,i;
+ if(la===lb){var c=0;for(i=0;i<la;i++)if(a[i]!==b[i])c++;return c}
+ if(Math.abs(la-lb)!==1)return 9;var s=la<lb?a:b,l=la<lb?b:a;
+ for(i=0;i<l.length;i++){if(l.slice(0,i)+l.slice(i+1)===s)return 1}return 9}
+/* serie di controlli di file: list [{o:testo, m:[[da,a]]}], ncop copie */
+function fileRounds(box,api,list,ncop){
+ var r=0,area=K.el("<div></div>");box.appendChild(area);
+ var inner={pt:function(n){api.pt(n)},mx:function(n){api.mx&&api.mx(n)},done:function(){r++;setTimeout(function(){if(r<list.length)go();else api.done()},900)}};
+ function go(){var L=list[r],orig=L.o,H=K.md5(orig),bad=Math.floor(Math.random()*ncop),calc=0;area.innerHTML="";
+  area.appendChild(K.el("<b>"+(r+1)+" / "+list.length+"</b>"));
+  K.passo(area,T("Impronta ufficiale del file:","البصمة الرسمية للملف:","文件的官方指纹："));
+  area.appendChild(K.el("<div class='md5'>"+H+"</div>"));
+  var q=K.el("<div></div>");
+  for(var i=0;i<ncop;i++)(function(i){
+   var t=i===bad?orig.replace(L.m[0],L.m[1]):orig;
+   var c=K.el("<div class='copia'><b>"+(i+1)+"</b> <code>"+K.esc(t)+"</code></div>"),out=K.el("<div class='md5' style='display:none'></div>");
+   var bt=K.btn("vio",T("Calcola impronta","احسب البصمة","计算指纹"),function(){var h=K.md5(t);out.style.display="block";out.innerHTML=K.diff(h,H)+" "+(h===H?"✔":"✖");bt.classList.add("off");calc++;
+     if(calc===ncop){var o=[];for(var j=0;j<ncop;j++)o.push(T("Copia "+(j+1),"النسخة "+(j+1),"第 "+(j+1)+" 份"));
+       K.quiz(q,inner,[{q:T("Quale copia è stata manomessa?","أي نسخة تم التلاعب بها؟","哪一份被改动过？"),o:o,ok:bad}],{shuffle:false,pt:3})}});
+   c.appendChild(bt);c.appendChild(out);area.appendChild(c)})(i);
+  area.appendChild(q)}
+ go()}
+var NEW={
+ classHttp:{t:"PROVA",h:T("http o https?","http أم https؟","http 还是 https？"),b:function(box,api){
+  K.passo(box,T("Guarda l'indirizzo. La strada è aperta o chiusa? 8 domande.","انظر إلى العنوان. هل الطريق مفتوح أم مغلق؟ 8 أسئلة.","看网址。路是开放的还是封闭的？共 8 题。"));
+  K.quiz(box,api,[url("http://scuola-esempio.it",0),url("https://biblioteca-esempio.it",1),url("https://www.comune-esempio.it",1),url("http://gioco-esempio.it/login",0),url("https://banca-esempio.it",1),url("http://negozio-esempio.it",0),url("https://mail-esempio.it/posta",1),url("http://www.museo-esempio.it",0)],{shuffle:false});}},
+ certOK:{t:"PROVA",h:T("Certificato valido o no?","شهادة صالحة أم لا؟","证书有效吗？"),b:function(box,api){
+  K.passo(box,T("Oggi è dicembre 2026. Leggi il certificato e decidi.","اليوم ديسمبر 2026. اقرأ الشهادة وقرّر.","今天是 2026 年 12 月。读证书，然后判断。"));
+  function cert(a,b,c,ok){return {q:T(a,b,c),o:[VAL,NOV],ok:ok?0:1}}
+  K.quiz(box,api,[
+   cert("Nome: scuola-esempio.it. Indirizzo visitato: scuola-esempio.it. Scade nel 2027. Firmato da un ente di fiducia.","الاسم: scuola-esempio.it. العنوان المزار: scuola-esempio.it. ينتهي في 2027. موقّعة من جهة موثوقة.","名称：scuola-esempio.it。访问的网址：scuola-esempio.it。2027 年到期。由可信机构签发。",true),
+   cert("Nome: negozio-esempio.it. Scaduto nel 2023.","الاسم: negozio-esempio.it. انتهت في 2023.","名称：negozio-esempio.it。2023 年已过期。",false),
+   cert("Nome nel certificato: negozio-esempio.it. Indirizzo visitato: banca-esempio.it.","الاسم في الشهادة: negozio-esempio.it. العنوان المزار: banca-esempio.it.","证书上的名称：negozio-esempio.it。访问的网址：banca-esempio.it。",false),
+   cert("Nome giusto. Scade tra 6 mesi. Firmato da un ente di fiducia.","الاسم صحيح. ينتهي بعد 6 أشهر. موقّعة من جهة موثوقة.","名称正确。6 个月后到期。由可信机构签发。",true),
+   cert("Nome giusto, ma firmato dal sito stesso (nessun ente di fiducia).","الاسم صحيح لكنها موقّعة من الموقع نفسه (لا جهة موثوقة).","名称正确，但是网站自己签的名（没有可信机构）。",false),
+   cert("Nome giusto. Scade nel 2028. Firmato da un ente di fiducia.","الاسم صحيح. ينتهي في 2028. موقّعة من جهة موثوقة.","名称正确。2028 年到期。由可信机构签发。",true)],{shuffle:false});}},
+ mock3:{t:"PROVA",h:T("Occhio ai dettagli (livello 3)","انتبه للتفاصيل (المستوى 3)","注意细节（第 3 级）"),b:function(box,api){
+  K.passo(box,T("Casi più difficili. Leggi ogni lettera dell'indirizzo. 6 casi.","حالات أصعب. اقرأ كل حرف في العنوان. 6 حالات.","更难的情况。把网址里的每个字母都读一遍。共 6 个。"));
+  var M3={
+   a:{url:"https://www.scu0la-esempio.it",lock:"ok",cert:valido,pag:T("Accedi al registro","الدخول إلى السجل","登录班级记录")},
+   b:{url:"https://comune-esempio.it/login",lock:"ok",cert:valido,pag:T("Area riservata del comune","المنطقة المحجوزة للبلدية","市政府的专区")},
+   c:{url:"https://www.comune-esempio.it@sito-strano.xyz",lock:"ok",cert:valido,pag:T("Inserisci i tuoi dati","أدخل بياناتك","输入你的资料")},
+   d:{url:"http://www.scuola-esempio.it",lock:"no",lab:nolock,pag:T("Accedi al registro","الدخول إلى السجل","登录班级记录")},
+   e:{url:"https://www.museo-esempio.it",lock:"ok",cert:valido,pag:T("Orari e biglietti","المواعيد والتذاكر","开放时间和门票")},
+   f:{url:"https://www.banca-esempio.it",lock:"rosso",lab:T("Certificato non fidato: firmato dal sito stesso","شهادة غير موثوقة: موقّعة من الموقع نفسه","证书不可信：网站自己签的名"),pag:T("Entra nel tuo conto","ادخل إلى حسابك","进入你的账户")}};
+  K.quiz(box,api,[
+   it(M3.a,0,"No: c'è uno zero al posto della «o». Il nome è falso.","لا: يوجد صفر بدل الحرف «o». الاسم مزيّف.","危险：用数字 0 代替了字母「o」。名字是假的。"),
+   it(M3.b,1,"Sì: nome giusto, lucchetto e certificato valido.","نعم: الاسم صحيح وقفل وشهادة صالحة.","安全：名字对，有锁，证书有效。"),
+   it(M3.c,0,"No: quello che c'è prima della @ non conta. Il sito vero è «sito-strano.xyz».","لا: ما قبل @ لا يهم. الموقع الحقيقي هو «sito-strano.xyz».","危险：@ 前面的部分不算数。真正的网站是「sito-strano.xyz」。"),
+   it(M3.d,0,"No: http senza lucchetto.","لا: http بلا قفل.","危险：只有 http，没有锁。"),
+   it(M3.e,1,"Sì: tutto in regola.","نعم: كل شيء سليم.","安全：一切正常。"),
+   it(M3.f,0,"No: certificato non fidato. Fermati.","لا: شهادة غير موثوقة. توقّف.","危险：证书不可信。停下来。")],{shuffle:false});}},
+ cambia:{t:"PROVA",h:T("Cambia una lettera","غيّر حرفًا واحدًا","改一个字母"),b:function(box,api){
+  var base="Gioco di ruolo",done={},n=0,m=K.mkmsg(box);api.mx&&api.mx(6);
+  K.passo(box,T("Cambia UNA sola lettera del testo (cambia, togli o aggiungi una lettera) e premi il bottone viola. Guarda quante cifre dell'impronta cambiano. Fallo 3 volte con cambi diversi.","غيّر حرفًا واحدًا فقط من النص (بدّل أو احذف أو أضف حرفًا) واضغط الزر البنفسجي. انظر كم خانة تتغير في البصمة. افعل ذلك 3 مرات بتغييرات مختلفة.","只改文字里的一个字母（改、删或加一个字母），然后按紫色按钮。看指纹里有多少个字符变了。用不同的改法做 3 次。"));
+  var Hb=K.md5(base);
+  box.appendChild(K.el("<div class='md5'>"+K.esc(base)+"<br>"+Hb+"</div>"));
+  var inp=K.el("<input type='text' maxlength='40' autocomplete='off' spellcheck='false'>");inp.value=base;
+  var out=K.el("<div class='md5'>—</div>");
+  var b=K.btn("vio",K.S.controlla,function(){var t=inp.value,d=dist1(t,base),h=K.md5(t);
+    var c=0;for(var i=0;i<32;i++)if(h[i]!==Hb[i])c++;out.innerHTML=K.diff(h,Hb);
+    if(d!==1){m(T("Devi cambiare esattamente UNA lettera.","يجب تغيير حرف واحد بالضبط.","必须正好改一个字母。"),false);return}
+    if(done[t]){m(T("Questo cambio l'hai già fatto. Prova un altro.","هذا التغيير فعلته من قبل. جرّب آخر.","这个改法你已经做过了。换一个。"),false);return}
+    done[t]=1;n++;api.pt(2);m(T("Una lettera cambiata: "+c+" cifre su 32 sono diverse! ("+n+"/3)","غيّرت حرفًا واحدًا: "+c+" خانة من 32 تغيرت! ("+n+"/3)","只改了一个字母：32 个字符里有 "+c+" 个变了！（"+n+"/3）"),true);
+    if(n===3)api.done()});
+  var r=K.el("<div class='riga'></div>");r.appendChild(inp);r.appendChild(b);box.appendChild(r);box.appendChild(out);}},
+ files:{t:"PROVA",h:T("Tre file da controllare","ثلاثة ملفات للفحص","要检查的三个文件"),b:function(box,api){
+  K.passo(box,T("Per ogni file: calcola l'impronta di ogni copia (bottone viola) e trova la copia manomessa. 3 file.","لكل ملف: احسب بصمة كل نسخة (الزر البنفسجي) واعثر على النسخة المعدَّلة. 3 ملفات.","每个文件：计算每一份的指纹（紫色按钮），找出被改动的那份。共 3 个文件。"));
+  fileRounds(box,api,[{o:"Compiti.txt: matematica pagina 12, italiano pagina 30",m:["12","21"]},{o:"Foto-gita: 25 immagini, 3 video, 1 mappa",m:["25","52"]},{o:"Gioco-v2: mondo 1, mondo 2, mondo 3, boss finale",m:["mondo 2","mondo 5"]}],3)}},
+ miner1:{t:"GIOCA",h:T("Il cercatore di impronte","باحث البصمات","指纹搜寻者"),b:function(box,api){
+  K.passo(box,T("Cerca un numero che renda l'impronta di «ciao»+numero uguale a una che INIZIA con la cifra 0. Premi il bottone viola tante volte: è forza bruta anche questa!","ابحث عن رقم تجعل بصمة «ciao»+الرقم تبدأ بالرقم 0. اضغط الزر البنفسجي مرات كثيرة: هذه أيضًا قوة غاشمة!","找一个数字，让「ciao」+数字的指纹以数字 0 开头。多按几次紫色按钮：这也是暴力破解！"));
+  K.miner(box,api,{base:"ciao",pre:"0",pt:3})}},
+ ordTLS:{t:"PROVA",h:T("Cosa succede con https","ماذا يحدث مع https","https 里发生了什么"),b:function(box,api){
+  K.passo(box,T("Metti in ordine quello che succede quando apri un sito https.","رتّب ما يحدث عندما تفتح موقع https.","把打开 https 网站时发生的事情排好顺序。"));
+  K.ordina(box,api,[
+   T("Il browser chiede il certificato al sito.","يطلب المتصفح الشهادة من الموقع.","浏览器向网站要证书。"),
+   T("Il sito manda il suo certificato.","يرسل الموقع شهادته.","网站发来它的证书。"),
+   T("Il browser controlla nome, scadenza e firma.","يتحقق المتصفح من الاسم وتاريخ الانتهاء والتوقيع.","浏览器检查名称、有效期和签名。"),
+   T("Browser e sito si mettono d'accordo su una chiave segreta.","يتفق المتصفح والموقع على مفتاح سري.","浏览器和网站约定一把秘密密钥。"),
+   T("Il lucchetto compare nel browser.","يظهر القفل في المتصفح.","浏览器里出现锁。"),
+   T("I dati viaggiano chiusi nella scatola.","تسير البيانات مغلقة في الصندوق.","数据被锁在箱子里传输。")]);}},
+ vf:{t:"GIOCA",h:T("Vero o falso?","صحيح أم خطأ؟","对还是错？"),b:function(box,api){
+  K.vf(box,api,[
+   v("Il lucchetto da solo non basta: devo leggere bene l'indirizzo.","القفل وحده لا يكفي: يجب أن أقرأ العنوان جيدًا.","光有锁还不够：我还要把网址读仔细。",true),
+   v("Se il certificato è scaduto posso andare avanti lo stesso.","إذا انتهت الشهادة أستطيع المتابعة على أي حال.","证书过期了，我还是可以继续。",false),
+   v("Sul wifi pubblico posso scrivere la password della banca.","في الواي فاي العام أستطيع كتابة كلمة مرور البنك.","在公共 wifi 上我可以输入银行密码。",false),
+   v("L'impronta MD5 cambia se cambia una sola lettera.","تتغير بصمة MD5 إذا تغير حرف واحد.","只改一个字母，MD5 指纹就会变。",true),
+   v("Dall'impronta si può ricostruire il file.","من البصمة يمكن إعادة بناء الملف.","从指纹可以还原出文件。",false),
+   v("Posso usare la stessa password per tutti i siti.","أستطيع استخدام كلمة المرور نفسها لكل المواقع.","我可以所有网站都用同一个密码。",false),
+   v("http senza lucchetto manda i dati in chiaro.","http بلا قفل يرسل البيانات مكشوفة.","没有锁的 http 会明文发送数据。",true),
+   v("Se l'impronta del file scaricato è uguale a quella del sito, il file non è stato cambiato.","إذا تطابقت بصمة الملف المنزَّل مع بصمة الموقع فلم يتغير الملف.","下载的文件指纹和网站上的一样，说明文件没被改过。",true)]);}},
+ m1:{t:"GIOCA",h:T("Missione 1: controllo dei download","المهمة 1: فحص التنزيلات","任务 1：检查下载文件"),b:function(box,api){
+  K.passo(box,T("2 file, ognuno con 4 copie. Una sola è manomessa. Calcola le impronte e trovala.","ملفان، لكل منهما 4 نسخ. نسخة واحدة فقط معدَّلة. احسب البصمات واعثر عليها.","2 个文件，每个有 4 份。只有一份被改动。计算指纹，把它找出来。"));
+  fileRounds(box,api,[{o:"Programma-prova.zip: versione 3.1, firmato, 12 file",m:["3.1","3.7"]},{o:"Musica-gita.zip: 14 canzoni, 1 copertina, 1 testo",m:["14","41"]}],4)}},
+ m2:{t:"GIOCA",h:T("Missione 2: cosa fai?","المهمة 2: ماذا تفعل؟","任务 2：你怎么做？"),b:function(box,api){
+  K.passo(box,T("Scegli la cosa giusta da fare. Ogni risposta giusta: 3 punti.","اختر التصرف الصحيح. كل إجابة صحيحة: 3 نقاط.","选择正确的做法。每个答对：3 分。"));
+  function s(q,a,b,c,d,e,f){return sc(T(q,a,b?b:a,c),0,[T(d,e,f)])}
+  K.quiz(box,api,[
+   sc(T("Avviso rosso: certificato scaduto sul sito della banca.","تحذير أحمر: شهادة منتهية على موقع البنك.","红色警告：银行网站的证书已过期。"),0,[T("Mi fermo e chiudo la pagina","أتوقف وأغلق الصفحة","停下来，关掉页面"),T("Vado avanti, sarà un errore","أتابع، ربما هو خطأ","继续，可能是个错误"),T("Scrivo la password per provare","أكتب كلمة المرور للتجربة","输入密码试试")]),
+   sc(T("Una email dice: «Il tuo conto è bloccato, clicca qui!»","رسالة بريد تقول: «حسابك محظور، اضغط هنا!»","一封邮件说：「你的账户被冻结了，点这里！」"),0,[T("Non clicco: scrivo io l'indirizzo vero nel browser","لا أضغط: أكتب العنوان الحقيقي بنفسي في المتصفح","不点：我自己在浏览器里输入真正的网址"),T("Clicco subito","أضغط فورًا","马上点"),T("Rispondo con la mia password","أرد بكلمة مروري","回复我的密码")]),
+   sc(T("Un sito con http chiede la password.","موقع http يطلب كلمة المرور.","一个 http 网站要你输入密码。"),0,[T("Non la scrivo","لا أكتبها","不输入"),T("La scrivo, tanto è veloce","أكتبها، فهو سريع","输入，反正很快"),T("La scrivo due volte","أكتبها مرتين","输入两遍")]),
+   sc(T("Sei sul wifi della biblioteca e vuoi guardare il conto in banca.","أنت على واي فاي المكتبة وتريد النظر إلى حسابك البنكي.","你在图书馆的 wifi 上，想看银行账户。"),0,[T("Aspetto di usare la mia rete","أنتظر حتى أستخدم شبكتي","等用自己的网络再看"),T("Guardo subito","أنظر فورًا","马上看"),T("Mando la password a un amico","أرسل كلمة المرور لصديق","把密码发给朋友")]),
+   sc(T("Hai scaricato un gioco: la sua impronta non coincide con quella del sito.","نزّلت لعبة: بصمتها لا تطابق بصمة الموقع.","你下载了一个游戏：它的指纹和网站上的不一样。"),0,[T("Cancello il file e non lo apro","أحذف الملف ولا أفتحه","删掉文件，不打开"),T("Lo apro lo stesso","أفتحه رغم ذلك","还是打开"),T("Lo mando ai compagni","أرسله إلى الزملاء","发给同学")]),
+   sc(T("Indirizzo giusto, https, certificato valido.","العنوان صحيح، https، شهادة صالحة.","网址对，https，证书有效。"),0,[T("Posso usare il sito","أستطيع استخدام الموقع","可以使用这个网站"),T("Non lo uso mai","لا أستخدمه أبدًا","永远不用"),T("Cambio computer","أغيّر الحاسوب","换一台电脑")])
+  ],{pt:3});}},
+ m3:{t:"GIOCA",h:T("Missione 3: il minatore","المهمة 3: المنقّب","任务 3：矿工"),b:function(box,api){
+  K.passo(box,T("Ora cerca un numero che renda l'impronta di «ciao»+numero INIZIARE con due zeri «00». A mano sono troppi tentativi: premi il bottone arancione e lascia lavorare il computer.","الآن ابحث عن رقم تبدأ معه بصمة «ciao»+الرقم بصفرين «00». باليد المحاولات كثيرة جدًا: اضغط الزر البرتقالي واترك الحاسوب يعمل.","现在找一个数字，让「ciao」+数字的指纹以两个零「00」开头。手动试太多次了：按橙色按钮，让电脑来做。"));
+  K.miner(box,api,{base:"ciao",pre:"00",pt:5,auto:true})}}
+};
+K.avvia({id:"kit3",titolo:T("HTTPS, certificati e impronta","HTTPS والشهادات والبصمة","HTTPS、证书和指纹"),
+ steps:[A[0],NEW.classHttp,A[1],NEW.certOK,A[2],NEW.mock3,A[3],A[4],NEW.cambia,A[5],NEW.files,NEW.miner1,NEW.ordTLS,A[6],NEW.vf,A[7],A[8],NEW.m1,NEW.m2,NEW.m3]});
 </script></body></html>

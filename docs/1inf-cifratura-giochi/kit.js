@@ -93,21 +93,48 @@ K.ruote=function(box,o){
 
 /* ---------- compito di cifratura (scrivi la parola) ---------- */
 K.compito=function(box,api,o){
-  var m=K.mkmsg(box);
+  var m=K.mkmsg(box);api.mx&&api.mx(o.pt||3);
   box.appendChild(K.el("<div class='passo'>"+K.tri(o.dom)+"</div>"));
   var inp=K.el("<input type='text' autocomplete='off' autocapitalize='characters' spellcheck='false' maxlength='20'>");
   var fatto=false,err=0;
   var b=K.btn("vio",K.S.controlla,ctrl);
   var riga=K.el("<div class='riga'></div>");riga.appendChild(inp);riga.appendChild(b);box.appendChild(riga);
   inp.onkeydown=function(e){if(e.key==="Enter")ctrl()};
-  function ctrl(){if(fatto)return;var v=inp.value.toUpperCase().replace(/[^A-Z]/g,"");
-    if(v===o.atteso){fatto=true;api.pt(err?1:(o.pt||3));m(K.S.giusto,true);inp.disabled=true;b.classList.add("off");o.ok&&o.ok()}
+  function ctrl(){if(fatto)return;var v=o.num?inp.value.replace(/\D/g,""):inp.value.toUpperCase().replace(/[^A-Z]/g,"");
+    if(v===(o.num?o.atteso:o.atteso.replace(/[^A-Z]/g,""))){fatto=true;api.pt(err?1:(o.pt||3));m(K.S.giusto,true);inp.disabled=true;b.classList.add("off");o.ok&&o.ok()}
     else{err++;m(K.S.riprova,false)}}
 };
 
+/* ---------- serie di compiti generati (gen(r) -> {dom, atteso, num?}) ---------- */
+K.serie=function(box,api,o){
+  var r=0,area=K.el("<div></div>");
+  var inner={pt:function(n){api.pt(n)},mx:function(n){api.mx&&api.mx(n)},done:function(){}};
+  if(o.ruote)K.ruote(box,{k:0});
+  box.appendChild(area);
+  function giro(){var g=o.gen(r);area.innerHTML="";var sub=K.el("<div></div>");area.appendChild(sub);
+    sub.appendChild(K.el("<b>"+(r+1)+" / "+o.n+"</b>"));
+    K.compito(sub,inner,{dom:g.dom,atteso:g.atteso,num:g.num,pt:o.pt||3,ok:function(){r++;setTimeout(function(){if(r<o.n)giro();else api.done()},1100)}})}
+  giro();
+};
+K.S.vero=K.T("Vero","صحيح","对");K.S.falso=K.T("Falso","خطأ","错");
+/* vero/falso: items {q:T, v:true|false, sp:T opz} */
+K.vf=function(box,api,items,cfg){
+  K.quiz(box,api,items.map(function(i){return {q:i.q,o:[K.S.vero,K.S.falso],ok:i.v?0:1,sp:i.sp,html:i.html}}),{shuffle:false,pt:(cfg&&cfg.pt)||2});
+};
+/* ---------- minatore di impronte: trova N con MD5(base+N) che inizia per pre ---------- */
+K.miner=function(box,api,o){
+  var n=0,m=K.mkmsg(box),out=K.el("<div class='md5'>—</div>"),fatto=false;api.mx&&api.mx(o.pt||3);
+  var lab=K.el("<div class='passo' style='direction:ltr;text-align:left;font-family:ui-monospace,monospace'></div>");
+  box.appendChild(lab);box.appendChild(out);
+  function prova(){n++;var h=K.md5(o.base+n);lab.textContent="MD5(\""+o.base+n+"\")";out.textContent=h;return h.indexOf(o.pre)===0}
+  function ok(){if(fatto)return;fatto=true;out.innerHTML="<b>"+out.textContent.slice(0,o.pre.length)+"</b>"+out.textContent.slice(o.pre.length);api.pt(o.pt||3);m(T("Trovato! Tentativi: "+n,"وجدتها! عدد المحاولات: "+n,"找到了！尝试次数："+n),true);api.done()}
+  var b1=K.btn("vio",T("Prova il numero dopo","جرّب الرقم التالي","试下一个数字"),function(){if(fatto)return;if(prova())ok()});
+  box.appendChild(b1);
+  if(o.auto){box.appendChild(K.btn("aran",T("Prova da solo, molto veloce","جرّب تلقائيًا بسرعة","自动快速尝试"),function(){if(fatto)return;var h=false;while(!h&&n<2000000)h=prova();if(h)ok()}))}
+};
 /* ---------- forza bruta ---------- */
 K.forza=function(box,api,o){
-  var m=K.mkmsg(box),g=K.el("<div class='forza'></div>"),err=0,fatto=false;
+  var m=K.mkmsg(box),g=K.el("<div class='forza'></div>"),err=0,fatto=false;api.mx&&api.mx(3);
   for(var k=1;k<=25;k++)(function(k){
     var t=K.cesare(o.cifrato,-k);
     var b=K.el("<button class='btn tea'>"+k+": "+t+"</button>");
@@ -120,7 +147,7 @@ K.forza=function(box,api,o){
 
 /* ---------- ordina i passi ---------- */
 K.ordina=function(box,api,items){
-  var m=K.mkmsg(box),n=0,err=0,w=K.el("<div class='opts' style='grid-template-columns:1fr'></div>");
+  api.mx&&api.mx(4);var m=K.mkmsg(box),n=0,err=0,w=K.el("<div class='opts' style='grid-template-columns:1fr'></div>");
   K.mischia(items.map(function(t,i){return {t:t,i:i}})).forEach(function(c){
     var b=K.el("<button class='btn carta' style='color:var(--ink)'>"+K.tri(c.t)+"</button>");
     b.onclick=function(){
@@ -134,7 +161,7 @@ K.ordina=function(box,api,items){
 /* ---------- quiz a scelta ---------- */
 /* items: {q:T, o:[T...], ok:indice, sp:T opz., html:'...' opz.}  cfg:{shuffle:false, pt:2} */
 K.quiz=function(box,api,items,cfg){
-  cfg=cfg||{};var i=0,prima=true,area=K.el("<div></div>");box.appendChild(area);
+  cfg=cfg||{};var i=0,prima=true,area=K.el("<div></div>");box.appendChild(area);api.mx&&api.mx((cfg.pt||2)*items.length);
   var cl=["","aran","vio","tea"];
   function dom(){var it=items[i];prima=true;
     area.innerHTML="<b>"+(i+1)+" / "+items.length+"</b>"+(it.html||"")+"<div class='passo' style='font-size:21px'>"+K.tri(it.q)+"</div>";
@@ -164,9 +191,9 @@ K.mock=function(m){
 /* ---------- motore del percorso ---------- */
 K.avvia=function(cfg){
   var key="c1inf-"+cfg.id,steps=cfg.steps,N=steps.length;
-  var st={i:0,p:0};
+  var st={i:0,p:0,m:0};
   try{var s=JSON.parse(localStorage.getItem(key));if(s&&typeof s.i==="number"&&typeof s.p==="number")st=s}catch(e){}
-  var base=st.p,cur=0,doneNow=false;
+  var base=st.p,cur=0,doneNow=false,baseM=st.m||0,curM=0;
   var cima=document.getElementById("cima"),perc=document.getElementById("percorso");
   cima.innerHTML="<div id='barra'><div></div></div><div id='info'><a class='btn pic aran' href='index.html' id='hm'>"+K.tri(K.S.home)+"</a><span id='passo'></span><span id='punti'></span><button class='btn ros pic' id='rt'>"+K.tri(K.S.ricomincia)+"</button></div>";
   var barra=cima.querySelector("#barra div"),pas=cima.querySelector("#passo"),pun=cima.querySelector("#punti");
@@ -179,13 +206,13 @@ K.avvia=function(cfg){
   function chiuso(j){var s=steps[j];return K.el("<div class='step chiuso "+s.t+"'>✔ "+K.S.tag[s.t].it+" · "+s.h.it+"</div>")}
   function apri(j){
     var s=steps[j],box=K.el("<div class='step "+s.t+"' id='s"+j+"'><span class='tag'>"+K.S.tag[s.t].it+" · "+K.S.tag[s.t].ar+" · "+K.S.tag[s.t].zh+"</span><h2>"+K.tri(s.h)+"</h2></div>");
-    perc.appendChild(box);doneNow=false;cur=0;info();
-    var api={pt:function(n){cur+=n;info()},done:function(){
+    perc.appendChild(box);doneNow=false;cur=0;curM=0;info();
+    var api={mx:function(n){curM+=n},pt:function(n){cur+=n;info()},done:function(){
       if(doneNow)return;doneNow=true;
       var a=K.el("<div class='avanti'></div>");
       a.appendChild(K.btn("ver",K.S.avanti,function(){
-        a.classList.add("off");base+=cur;cur=0;box.parentNode.replaceChild(chiuso(j),box);
-        st.i=j+1;st.p=base;save();info();
+        a.classList.add("off");base+=cur;cur=0;baseM+=curM;curM=0;box.parentNode.replaceChild(chiuso(j),box);
+        st.i=j+1;st.p=base;st.m=baseM;save();info();
         if(j+1<N)apri(j+1);else fine();
         try{window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})}catch(e){}}));
       box.appendChild(a);
@@ -194,6 +221,12 @@ K.avvia=function(cfg){
   }
   function fine(){
     info();
+    var pc=baseM?Math.round(100*base/baseM):100,lv=pc>=85?0:(pc>=65?1:2);
+    var LV=[T("🥇 Livello ORO","🥇 المستوى الذهبي","🥇 金牌"),T("🥈 Livello ARGENTO","🥈 المستوى الفضي","🥈 银牌"),T("🥉 Livello BRONZO","🥉 المستوى البرونزي","🥉 铜牌")][lv];
+    var att=K.el("<div class='attestato' id='attestato'><div style='font-size:48px'>🏅</div><div class='ti'>"+K.tri(T("ATTESTATO","شهادة تقدير","证书"))+"</div>"
+      +K.tri(T("Hai completato il percorso","أكملت المسار","你完成了这条路线"))+"<div class='nm'>"+K.tri(cfg.titolo)+"</div><div class='lv'>"+K.tri(LV)+"</div>"
+      +K.tri(T("Punti: "+base+" su "+baseM+" ("+pc+"%)","النقاط: "+base+" من "+baseM+" ("+pc+"%)","分数："+base+" / "+baseM+"（"+pc+"%）"))+"</div>");
+    perc.appendChild(att);
     var f=K.el("<div class='fin' id='fine'>"+K.tri(K.S.bravo)+"<div style='font-size:34px;color:var(--ros)'>"+K.tri(T(K.S.punti.it+": "+base,K.S.punti.ar+": "+base,K.S.punti.zh+"："+base))+"</div></div>");
     var r=K.el("<div class='riga'></div>");
     var h=K.el("<a class='btn' href='index.html'>"+K.tri(K.S.home)+"</a>");
@@ -206,7 +239,7 @@ K.avvia=function(cfg){
     if(st.i<N)apri(st.i);else{base=st.p;fine()}
     info();
   }
-  function reset(){try{localStorage.removeItem(key)}catch(e){}st={i:0,p:0};base=0;cur=0;avvio();try{window.scrollTo(0,0)}catch(e){}}
+  function reset(){try{localStorage.removeItem(key)}catch(e){}st={i:0,p:0,m:0};base=0;cur=0;baseM=0;curM=0;avvio();try{window.scrollTo(0,0)}catch(e){}}
   cima.querySelector("#rt").onclick=reset;
   avvio();
 };

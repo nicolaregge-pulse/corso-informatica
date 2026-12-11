@@ -65,3 +65,7 @@ input[type=text]{width:100%;max-width:340px;font-size:22px;padding:8px;border:3p
 .nota{font-size:13px;opacity:.75;margin:14px auto;text-align:center;max-width:900px}
 .copia{border:3px solid #c9c9f0;border-radius:12px;padding:8px;margin:8px 0;background:#fafaff}
 .copia code{font-family:ui-monospace,Consolas,monospace;font-size:15px;word-break:break-all;direction:ltr;display:block;text-align:left}
+.attestato{border:8px double #d4a017;background:linear-gradient(#fffbea,#fff3c4);border-radius:20px;text-align:center;padding:16px;margin:16px 0;font-size:19px}
+.attestato .ti{font-size:30px;font-weight:800;letter-spacing:2px}
+.attestato .nm{font-size:26px;font-weight:800;margin:8px 0;color:var(--blu)}
+.attestato .lv{font-size:30px;font-weight:800;margin:8px 0;color:#b57a00}
