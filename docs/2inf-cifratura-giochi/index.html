@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Percorso cifratura 2INF</title>
+<style>
+:root{--bg:#fff7d6;--ink:#1d1d3b;--blu:#2b6fff;--ros:#ff3b5c;--ver:#18b85a;--aran:#ff9500;--vio:#8a4dff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Arial,sans-serif;font-size:19px;line-height:1.4;padding:12px}
+h1{font-size:30px;margin:6px 0;text-align:center}h2{font-size:23px;margin:4px 0}
+#cima{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;max-width:900px;margin:0 auto}
+#barra{height:18px;background:#fff;border:3px solid var(--ink);border-radius:12px;overflow:hidden}
+#barra div{height:100%;width:0;background:var(--ver);transition:width .4s}
+#info{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-weight:800;margin-top:4px}
+#punti{background:#fff;border:3px solid var(--ver);border-radius:12px;padding:2px 12px}
+#percorso{max-width:900px;margin:8px auto}
+.btn{min-height:48px;font-size:19px;font-weight:700;border:0;border-radius:14px;padding:8px 16px;margin:4px;color:#fff;background:var(--blu);cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25);font-family:inherit;touch-action:manipulation}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.btn.ros{background:var(--ros)}.btn.ver{background:var(--ver)}.btn.aran{background:var(--aran)}.btn.vio{background:var(--vio)}
+.btn.pic{font-size:15px;min-height:38px;padding:4px 10px}
+.btn.off{opacity:.45;pointer-events:none}
+.step{background:#fff;border-radius:20px;padding:14px;margin:14px 0;box-shadow:0 3px 0 rgba(0,0,0,.15);border-left:10px solid var(--blu)}
+.step.PROVA{border-left-color:var(--aran)}.step.GIOCA{border-left-color:var(--vio)}
+.step.chiuso{padding:8px 14px;border-left-color:var(--ver);opacity:.85}
+.tag{display:inline-block;color:#fff;border-radius:8px;padding:1px 10px;font-size:15px;font-weight:800;background:var(--blu)}
+.PROVA .tag{background:var(--aran)}.GIOCA .tag{background:var(--vio)}
+.sub{font-size:15px;font-weight:700;opacity:.7}
+.passo{background:#eef3ff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:700}
+.teo p{margin:8px 0}
+.schema{background:#f4f4ff;border:3px dashed #b9b9f0;border-radius:14px;padding:10px;margin:10px 0;text-align:center;font-size:26px;line-height:1.7}
+.schema small{display:block;font-size:14px}
+.msg{min-height:28px;font-weight:800;margin:6px 0}.ok{color:var(--ver)}.no{color:var(--ros)}
+.griglia{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.griglia .btn{margin:0}
+.carta{background:#f4f4ff;color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.2);border:3px solid #c9c9f0;text-align:center}
+.carta.fatta{background:#c8f4d8;border-color:var(--ver);pointer-events:none}
+.carta.sel{outline:5px solid var(--blu)}
+.carta .e{font-size:36px;display:block}
+.carta small{display:block;font-weight:400;font-size:15px}
+textarea,input[type=text]{width:100%;font-size:19px;padding:8px;border:3px solid #c9c9f0;border-radius:10px;font-family:inherit}
+.md5{font-family:ui-monospace,Consolas,monospace;font-size:15px;word-break:break-all;background:#222;color:#7CFC9A;padding:8px;border-radius:10px;margin:6px 0;text-align:left}
+.md5 b{color:#fff;background:var(--ros);border-radius:3px}
+.fine{border:5px solid var(--ver);border-radius:16px;padding:10px;margin:10px 0;font-size:22px;font-weight:800;text-align:center}
+.riga{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+.chiave{font-size:34px;font-weight:800;min-width:60px;text-align:center}
+.bro{border:3px solid #888;border-radius:12px;overflow:hidden;margin:8px 0;text-align:left;background:#fff}
+.bro .ind{background:#e8e8ee;padding:8px;font-family:ui-monospace,Consolas,monospace;font-size:16px;word-break:break-all}
+.bro .pag{padding:10px;font-size:16px}
+.bro .rosso{color:var(--ros);font-weight:800}
+.cert{border:3px solid var(--ver);border-radius:10px;padding:8px;margin:8px 0;background:#f2fff6;font-size:16px}
+.nota{font-size:13px;opacity:.7;margin:14px 0;text-align:center}
+.ordine{list-style:none;padding:0;margin:0}.ordine li{margin:6px 0}
+</style></head><body>
+<h1>🔐 Percorso: cifratura e sicurezza</h1>
+<div id="cima"><div id="barra"><div></div></div>
+<div id="info"><span id="passo">Passo 1 di 14</span><span id="punti">Punti: 0</span><button class="btn ros pic" id="rt">🔄 Ricomincia tutto</button></div></div>
+<div id="percorso"></div>
+<div class="nota">Pagina per la 2INF · funziona anche da telefono · nessun nome, nessuna password. Tocca solo i bottoni: il passo dopo si apre quando finisci questo.</div>
+<script>
+"use strict";
+/* ---------- MD5 in JavaScript puro ---------- */
+function md5(str){
+  var bytes=new TextEncoder().encode(str);
+  function rol(x,n){return (x<<n)|(x>>>(32-n))}
+  var K=[],S=[7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21];
+  for(var i=0;i<64;i++)K[i]=Math.floor(Math.abs(Math.sin(i+1))*4294967296)>>>0;
+  var len=bytes.length,total=((len+8)>>6)+1<<6;
+  var buf=new Uint8Array(total);buf.set(bytes);buf[len]=0x80;
+  var dv=new DataView(buf.buffer);
+  dv.setUint32(total-8,(len*8)>>>0,true);dv.setUint32(total-4,Math.floor(len*8/4294967296),true);
+  var a0=0x67452301,b0=0xefcdab89,c0=0x98badcfe,d0=0x10325476;
+  for(var off=0;off<total;off+=64){
+    var M=[];for(var j=0;j<16;j++)M[j]=dv.getUint32(off+j*4,true);
+    var A=a0,B=b0,C=c0,D=d0;
+    for(var i2=0;i2<64;i2++){
+      var F,g;
+      if(i2<16){F=(B&C)|(~B&D);g=i2}
+      else if(i2<32){F=(D&B)|(~D&C);g=(5*i2+1)%16}
+      else if(i2<48){F=B^C^D;g=(3*i2+5)%16}
+      else{F=C^(B|~D);g=(7*i2)%16}
+      F=(F+A+K[i2]+M[g])|0;A=D;D=C;C=B;B=(B+rol(F,S[i2]))|0;
+    }
+    a0=(a0+A)|0;b0=(b0+B)|0;c0=(c0+C)|0;d0=(d0+D)|0;
+  }
+  var out="";[a0,b0,c0,d0].forEach(function(v){for(var k=0;k<4;k++){out+=("0"+((v>>>(k*8))&255).toString(16)).slice(-2)}});
+  return out;
+}
+/* ---------- utilita ---------- */
+function el(h){var d=document.createElement("div");d.innerHTML=h;return d.firstChild}
+function mischia(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function mostra(h,ref){if(!ref)return h;var o="";for(var i=0;i<h.length;i++)o+=h[i]!==ref[i]?"<b>"+h[i]+"</b>":h[i];return o}
+var ALF="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+function cesare(t,k){return t.toUpperCase().replace(/[A-Z]/g,function(c){return ALF[(ALF.indexOf(c)+k+260)%26]})}
+function mkmsg(box){var m=el("<div class='msg'></div>");box.appendChild(m);return function(t,ok){m.textContent=t;m.className="msg "+(ok?"ok":"no")}}
+
+/* quiz a scelta: items {q,html,opts[],ok,sp} */
+function quiz(box,items,api,fine){
+  var i=0,prima=true,area=el("<div></div>");box.appendChild(area);
+  function dom(){var it=items[i];prima=true;
+    area.innerHTML="<b>Domanda "+(i+1)+" di "+items.length+"</b>"+(it.html||"")+"<p style='font-size:21px;margin:8px 0'>"+it.q+"</p>";
+    var m=mkmsg(area),riga=el("<div class='riga'></div>");area.appendChild(riga);
+    it.opts.forEach(function(o,k){var b=el("<button class='btn "+(["ver","ros","aran","vio"][k%4])+"'>"+o+"</button>");
+      b.onclick=function(){if(k===it.ok){if(prima)api.pt(2);m("Giusto! "+(it.sp||"")+(prima?" +2":""),true);
+          Array.prototype.forEach.call(riga.children,function(x){x.classList.add("off")});
+          i++;setTimeout(function(){if(i<items.length)dom();else{area.innerHTML="";fine&&fine()}},1500)}
+        else{prima=false;m("Non è questa. Riprova.",false)}};riga.appendChild(b)})}
+  dom()}
+
+/* ---------- giochi riusabili ---------- */
+function abbina(box,api,fine){
+  var C=[["👆","Impronta MD5","Un codice corto che cambia se cambi una lettera"],
+   ["🔒","Lucchetto","Chiude il messaggio: nessuno lo legge"],
+   ["🔑","Chiave","Serve per chiudere e aprire il messaggio"],
+   ["📜","Certificato","Dice che il sito è davvero quello giusto"],
+   ["🕵️","Man-in-the-middle","Uno si mette in mezzo e spia o cambia i messaggi"],
+   ["🌐","HTTPS","Il sito parla con te in modo chiuso e sicuro"]];
+  box.appendChild(el("<div class='passo'>Abbina: tocca una figura, poi il nome giusto.</div>"));
+  var sx=null,fatti=0,m=mkmsg(box),L=el("<div class='griglia'></div>"),R=el("<div class='griglia' style='margin-top:10px'></div>");
+  mischia(C).forEach(function(c){var b=el("<button class='btn carta'><span class='e'>"+c[0]+"</span><small>"+c[2]+"</small></button>");b.dataset.n=c[1];
+    b.onclick=function(){if(sx)sx.classList.remove("sel");sx=b;b.classList.add("sel");m("Ora tocca il nome giusto.",true)};L.appendChild(b)});
+  mischia(C).forEach(function(c){var b=el("<button class='btn aran'>"+c[1]+"</button>");b.dataset.n=c[1];
+    b.onclick=function(){if(!sx){m("Prima tocca una figura.",false);return}
+      if(sx.dataset.n===b.dataset.n){sx.classList.add("fatta");sx.classList.remove("sel");b.classList.add("off");sx=null;fatti++;api.pt(2);m("Giusto! +2",true);if(fatti===6)fine()}
+      else m("Non è questo. Riprova.",false)};R.appendChild(b)});
+  box.appendChild(L);box.appendChild(R)}
+
+function ordina(box,api,fine){
+  box.appendChild(el("<div class='passo'>Ordina: tocca i passi del gioco dei lucchetti, dal primo all'ultimo.</div>"));
+  var P=["Alice mette il messaggio in una scatola e la chiude con il suo lucchetto.",
+   "Alice manda la scatola a Bob. Mallory la vede ma non può aprirla.",
+   "Bob aggiunge il suo lucchetto e rimanda la scatola ad Alice.",
+   "Alice toglie il suo lucchetto e rimanda la scatola a Bob.",
+   "Bob toglie il suo lucchetto e legge il messaggio."];
+  var n=0,m=mkmsg(box),ul=el("<ul class='ordine'></ul>");
+  mischia(P.map(function(t,i){return [t,i]})).forEach(function(p){
+    var li=el("<li></li>"),b=el("<button class='btn carta' style='width:100%;text-align:left'>"+p[0]+"</button>");
+    b.onclick=function(){if(p[1]===n){n++;b.classList.add("fatta");b.textContent=n+". "+p[0];api.pt(2);m("Giusto! +2",true);if(n===5)fine()}
+      else m("Non è il passo "+(n+1)+". Riprova.",false)};
+    li.appendChild(b);ul.appendChild(li)});
+  box.appendChild(ul)}
+
+function intruso(box,api,fine){
+  box.appendChild(el("<div class='passo'>Trova Mallory: leggi le 4 frasi e tocca quella dell'intruso.</div>"));
+  var R=[
+   [["Alice","Voglio mandare un messaggio a Bob."],["Bob","Ho ricevuto la scatola con un lucchetto."],["Mallory","Ho aperto la busta di nascosto e ho letto tutto."],["Alice","Chiudo il messaggio prima di spedirlo."]],
+   [["Bob","Controllo il certificato del sito."],["Mallory","Ho cambiato il messaggio mentre passava."],["Alice","Scrivo a Bob e uso HTTPS."],["Bob","Confronto l'impronta del file."]],
+   [["Alice","Il lucchetto verde è nel browser."],["Bob","Il file ha la stessa impronta MD5, è uguale."],["Alice","Il sito ha un certificato valido."],["Mallory","Ho messo un sito falso identico a quello vero."]]];
+  var r=0,area=el("<div></div>");box.appendChild(area);
+  function turno(){area.innerHTML="<b>Giro "+(r+1)+" di "+R.length+"</b>";var m=mkmsg(area);
+    var gr=el("<div class='griglia' style='margin-top:8px'></div>");
+    mischia(R[r]).forEach(function(c){var b=el("<button class='btn carta'><span class='e'>"+(c[0]==="Mallory"?"❓":c[0]==="Alice"?"👩":"👨")+"</span>"+esc(c[1])+"</button>");
+      b.onclick=function(){if(c[0]==="Mallory"){api.pt(3);m("Trovato! Questo è Mallory. +3",true);r++;
+          if(r<R.length)setTimeout(turno,900);else{area.innerHTML="";fine()}}
+        else m("Questo non è Mallory. Riprova.",false)};gr.appendChild(b)});
+    area.appendChild(gr)}
+  turno()}
+
+/* ---------- i passi del percorso ---------- */
+var STEPS=[
+/* 1 */{t:"TEORIA",c:"Impronta MD5",f:function(b,api){
+  b.innerHTML="<div class='teo'><p>L'<b>impronta MD5</b> è un codice di 32 lettere e numeri.</p><p>Si calcola da un testo o da un file.</p><p>Lo stesso testo dà sempre la stessa impronta.</p><p>Se cambi una sola lettera, l'impronta cambia tutta.</p><p>Serve a controllare che un file non sia stato cambiato.</p>"+
+  "<div class='schema'>📄 testo ➡️ ⚙️ MD5 ➡️ 🧬 d41d8cd9…<small>Il testo entra, esce l'impronta.</small></div></div>";api.done()}},
+/* 2 */{t:"PROVA",c:"Impronta MD5",f:function(b,api){
+  var iniz="Ciao classe",m=[false,false,false];
+  b.innerHTML="<div class='passo'>Passo 1: guarda l'impronta del testo qui sotto.</div><textarea id='t1' rows='2'>"+iniz+"</textarea><div class='md5' id='h0'></div>"+
+   "<div class='passo'>Passo 2: cambia UNA lettera nel testo. Poi guarda l'impronta: le lettere rosse sono cambiate.</div><div class='md5' id='h1'></div><div class='msg' id='mm1'></div>"+
+   "<div class='passo'>Passo 3: scrivi due testi uguali. Le impronte devono essere uguali.</div>"+
+   "<textarea id='a' rows='2'>ciao</textarea><textarea id='b' rows='2' style='margin-top:6px'>ciao</textarea><div class='md5' id='ha'></div><div class='md5' id='hb'></div><div class='msg' id='conf'></div>"+
+   "<div class='passo'>Passo 4: cambia una lettera in un solo testo. Le impronte devono diventare diverse.</div>";
+  var h0=md5(iniz);b.querySelector("#h0").innerHTML="Impronta di partenza:<br>"+h0;
+  var ms=mkmsg(b);
+  function chk(i,t){if(!m[i]){m[i]=true;api.pt(3);ms(t+" +3",true);if(m[0]&&m[1]&&m[2])api.done()}}
+  function u1(){var t=b.querySelector("#t1").value,h=md5(t);b.querySelector("#h1").innerHTML="Impronta del tuo testo:<br>"+mostra(h,h0);
+    if(t!==iniz&&h!==h0&&Math.abs(t.length-iniz.length)<=1)chk(0,"Passo 2 fatto: una lettera, impronta tutta diversa!")}
+  function u2(){var a=b.querySelector("#a").value,c=b.querySelector("#b").value,ha=md5(a),hb=md5(c),f=b.querySelector("#conf");
+    b.querySelector("#ha").innerHTML="Impronta del testo 1:<br>"+ha;b.querySelector("#hb").innerHTML="Impronta del testo 2:<br>"+mostra(hb,ha);
+    if(ha===hb){f.textContent="✅ Impronte UGUALI: i testi sono uguali.";f.className="msg ok";chk(1,"Passo 3 fatto!")}
+    else{f.textContent="❌ Impronte DIVERSE: i testi non sono uguali.";f.className="msg no";if(m[1])chk(2,"Passo 4 fatto!")}}
+  b.querySelector("#t1").oninput=u1;b.querySelector("#a").oninput=u2;b.querySelector("#b").oninput=u2;u1();u2()}},
+/* 3 */{t:"GIOCA",c:"Impronta MD5",f:function(b,api){
+  b.appendChild(el("<div class='passo'>Gioco: i due testi hanno la stessa impronta? Tocca UGUALI o DIVERSE.</div>"));
+  var P=[["ciao","ciao"],["Ciao","ciao"],["rete","rete "],["scuola","scuola"],["file1","file2"]];
+  var items=mischia(P).map(function(p){var h1=md5(p[0]),h2=md5(p[1]);
+    return {html:"<div class='md5'>Testo 1: «"+esc(p[0])+"»<br>Testo 2: «"+esc(p[1])+"»</div>",q:"Le impronte sono uguali?",opts:["UGUALI","DIVERSE"],ok:h1===h2?0:1,
+      sp:"Impronta 1: "+h1.slice(0,8)+"… Impronta 2: "+h2.slice(0,8)+"…"}});
+  quiz(b,items,api,function(){b.appendChild(el("<div class='fine'>🏆 Gioco finito!</div>"));api.done()})}},
+/* 4 */{t:"TEORIA",c:"Lucchetti",f:function(b,api){
+  b.innerHTML="<div class='teo'><p>Alice vuole mandare un segreto a Bob.</p><p>In mezzo c'è Mallory, che guarda tutto quello che passa.</p><p>Alice chiude la scatola con il suo lucchetto. Bob ci mette anche il suo.</p><p>Poi tolgono i lucchetti uno alla volta, ognuno il suo.</p><p>Mallory non ha mai una chiave: non apre niente.</p>"+
+  "<div class='schema'>👩 Alice ➡️ 📦🔒 ➡️ 👨 Bob<br>🕵️ Mallory guarda, ma non apre<small>Ognuno ha solo la chiave del proprio lucchetto.</small></div></div>";api.done()}},
+/* 5 */{t:"PROVA",c:"Lucchetti",f:function(b,api){
+  var S=[["📦🔒A","Alice chiude la scatola con il suo lucchetto A."],["📦🔒A ➡️","Alice manda la scatola. Mallory la vede ma non ha la chiave di A."],["📦🔒A🔒B","Bob mette sopra anche il suo lucchetto B e la rimanda ad Alice."],["📦🔒B","Alice toglie il suo lucchetto A e rimanda la scatola a Bob."],["📦 ✉️","Bob toglie il suo lucchetto B, apre la scatola e legge il messaggio."]];
+  var i=0;b.innerHTML="<div class='passo'>Premi il bottone verde 5 volte e guarda la scatola.</div><div class='schema' id='sc'>📦</div><div id='tx' style='font-weight:700'></div>";
+  var bt=el("<button class='btn ver'>▶ Prossimo passo</button>");b.appendChild(bt);
+  bt.onclick=function(){var s=S[i];b.querySelector("#sc").textContent=s[0];b.querySelector("#tx").textContent=(i+1)+". "+s[1];i++;api.pt(1);
+    if(i===S.length){bt.classList.add("off");api.done()}}}},
+/* 6 */{t:"GIOCA",c:"Lucchetti",f:function(b,api){
+  var a=el("<div></div>"),c=el("<div style='margin-top:14px'></div>");b.appendChild(a);b.appendChild(c);
+  ordina(a,api,function(){a.appendChild(el("<div class='fine'>🏆 Ordine giusto!</div>"));intruso(c,api,function(){c.innerHTML="<div class='fine'>🏆 Hai trovato Mallory!</div>";api.done()})})}},
+/* 7 */{t:"TEORIA",c:"Chiavi",f:function(b,api){
+  b.innerHTML="<div class='teo'><p>Cifrare vuol dire chiudere un messaggio con una <b>chiave</b>.</p><p><b>Simmetrica:</b> una sola chiave per chiudere e per aprire. Come il cifrario di Cesare.</p><p><b>Asimmetrica:</b> due chiavi. La <b>pubblica</b> chiude: la può avere chiunque. La <b>privata</b> apre: resta solo tua.</p><p>Problema della simmetrica: come dai la chiave a Bob senza che Mallory la veda? L'asimmetrica risolve questo problema.</p>"+
+  "<div class='schema'>🔑 una chiave ➡️ chiude e apre<small>simmetrica</small>🔓 pubblica chiude · 🔑 privata apre<small>asimmetrica</small></div></div>";api.done()}},
+/* 8 */{t:"PROVA",c:"Chiavi",f:function(b,api){
+  var k=3,f=[false,false];
+  b.innerHTML="<div class='passo'>Passo 1: scegli la chiave con + e −. Il numero dice di quante lettere spostarsi.</div>"+
+   "<div class='riga'><button class='btn' id='m'>−</button><span class='chiave' id='k'>3</span><button class='btn' id='p'>+</button></div>"+
+   "<div class='passo'>Passo 2: scrivi un testo (solo lettere A-Z) e premi CIFRA o DECIFRA.</div><input type='text' id='in' value='CIAO'>"+
+   "<div class='riga'><button class='btn ver' id='c'>🔒 CIFRA</button><button class='btn aran' id='d'>🔓 DECIFRA</button></div><div class='md5' id='out'>Risultato...</div>"+
+   "<div class='passo'>Missione 1: cifra CIAO con la chiave 3. Scrivi qui il risultato:</div><input type='text' id='r1' placeholder='risposta'><button class='btn' id='v1'>Controlla</button>"+
+   "<div class='passo'>Missione 2: decifra GRPDQL con la chiave 3. Scrivi qui la parola:</div><input type='text' id='r2' placeholder='risposta'><button class='btn' id='v2'>Controlla</button>";
+  var ms=mkmsg(b);
+  b.querySelector("#m").onclick=function(){k=k>1?k-1:25;b.querySelector("#k").textContent=k};
+  b.querySelector("#p").onclick=function(){k=k<25?k+1:1;b.querySelector("#k").textContent=k};
+  b.querySelector("#c").onclick=function(){b.querySelector("#out").textContent=cesare(b.querySelector("#in").value,k)};
+  b.querySelector("#d").onclick=function(){b.querySelector("#out").textContent=cesare(b.querySelector("#in").value,-k)};
+  [["FLDR"],["DOMANI"]].forEach(function(x,i){b.querySelector("#v"+(i+1)).onclick=function(){
+    var v=b.querySelector("#r"+(i+1)).value.trim().toUpperCase();
+    if(v===x[0]){if(!f[i]){f[i]=true;api.pt(3)}ms("Giusto! Missione "+(i+1)+" fatta. +3",true);if(f[0]&&f[1])api.done()}
+    else ms("Non è questa. Usa CIFRA o DECIFRA qui sopra.",false)}})}},
+/* 9 */{t:"GIOCA",c:"Chiavi",f:function(b,api){
+  b.appendChild(el("<div class='passo'>Gioco: la frase parla di cifratura simmetrica o asimmetrica?</div>"));
+  var items=mischia([
+   ["C'è una sola chiave per chiudere e aprire.",0],["Ci sono una chiave pubblica e una privata.",1],["Il cifrario di Cesare è un esempio.",0],
+   ["La chiave pubblica la può avere chiunque.",1],["Il problema è dare la chiave a Bob senza farla vedere a Mallory.",0],["Apre solo chi ha la chiave privata.",1]]).map(function(x){
+    return {q:x[0],opts:["SIMMETRICA","ASIMMETRICA"],ok:x[1]}});
+  quiz(b,items,api,function(){b.appendChild(el("<div class='fine'>🏆 Gioco finito!</div>"));api.done()})}},
+/* 10 */{t:"TEORIA",c:"HTTPS e certificati",f:function(b,api){
+  b.innerHTML="<div class='teo'><p><b>HTTP</b> manda i dati in chiaro: chi sta in mezzo li può leggere.</p><p><b>HTTPS</b> li chiude con la cifratura: chi sta in mezzo non capisce niente.</p><p>Il sito mostra il suo <b>certificato</b>: la carta d'identità del sito, firmata da un ente di fiducia.</p><p>Il browser controlla il certificato. Se va bene, mostra il lucchetto.</p><p>Il lucchetto vuol dire «strada chiusa». Non vuol dire che il sito sia buono.</p>"+
+  "<div class='schema'>💻 tu ⇄ 🔒 HTTPS ⇄ 🌐 sito<br>📜 certificato = carta d'identità<small>Il browser controlla la carta prima di fidarsi.</small></div></div>";api.done()}},
+/* 11 */{t:"PROVA",c:"HTTPS e certificati",f:function(b,api){
+  b.innerHTML="<div class='passo'>Passo 1: premi «Apri il sito».</div><div id='z'></div><div class='msg' id='mm'></div>";
+  var z=b.querySelector("#z"),bt=el("<button class='btn ver'>🌐 Apri il sito</button>");z.appendChild(bt);
+  bt.onclick=function(){bt.classList.add("off");api.pt(1);
+    z.appendChild(el("<div class='bro'><div class='ind'>🔒 https://www.esempio.it</div><div class='pag'>Benvenuto sul sito di prova.</div></div>"));
+    z.appendChild(el("<div class='passo'>Passo 2: premi il lucchetto per vedere il certificato.</div>"));
+    var lk=el("<button class='btn aran'>🔒 Premi il lucchetto</button>");z.appendChild(lk);
+    lk.onclick=function(){lk.classList.add("off");api.pt(1);
+      z.appendChild(el("<div class='cert'>📜 <b>Certificato</b><br>Rilasciato a: www.esempio.it<br>Rilasciato da: ente di fiducia<br>Scade tra: 200 giorni<br>Esito del browser: ✅ valido</div>"));
+      z.appendChild(el("<div class='passo'>Passo 3: premi «Ho capito» quando hai letto la carta d'identità del sito.</div>"));
+      var ok=el("<button class='btn'>👍 Ho capito</button>");z.appendChild(ok);ok.onclick=function(){ok.classList.add("off");api.pt(1);api.done()}}}}},
+/* 12 */{t:"GIOCA",c:"HTTPS e certificati",f:function(b,api){
+  var a=el("<div></div>"),c=el("<div style='margin-top:14px'></div>");b.appendChild(a);b.appendChild(c);
+  a.appendChild(el("<div class='passo'>Gioco 1: vero o falso?</div>"));
+  var items=mischia([["HTTPS manda i dati in modo chiuso.",0],["Un certificato dice se un sito è quello giusto.",0],
+   ["Il lucchetto nel browser vuol dire che il sito è sempre buono.",1],["Con HTTP i dati viaggiano chiusi, come con HTTPS.",1],
+   ["Il browser controlla il certificato prima di mostrare il lucchetto.",0],["Un certificato scaduto va bene lo stesso.",1]]).map(function(x){return {q:x[0],opts:["VERO","FALSO"],ok:x[1]}});
+  quiz(a,items,api,function(){a.innerHTML="<div class='fine'>🏆 Vero o falso finito!</div>";abbina(c,api,function(){c.appendChild(el("<div class='fine'>🏆 Abbinato tutto!</div>"));api.done()})})}},
+/* 13 */{t:"TEORIA",c:"Riconosci l'attacco",f:function(b,api){
+  b.innerHTML="<div class='teo'><p>Mallory si può notare. Cerca questi tre segni:</p><p>1. Il <b>lucchetto è rosso</b> o barrato.</p><p>2. Il <b>certificato è scaduto</b> o è di un altro sito.</p><p>3. L'indirizzo è <b>http</b> e non c'è il lucchetto.</p><p>Se vedi un segno: non scrivere password, chiudi la pagina e chiedi aiuto.</p>"+
+  "<div class='schema'>🔴🔒 lucchetto rosso<br>📜⌛ certificato scaduto<br>http:// senza 🔒<small>Tre segni: ti fermi.</small></div></div>";api.done()}},
+/* 14 */{t:"GIOCA",c:"Riconosci l'attacco",f:function(b,api){
+  b.appendChild(el("<div class='passo'>Gioco finale: guarda la barra del browser. Che cosa fai?</div>"));
+  var O=["ATTACCO: mi fermo","SICURO: continuo"];
+  var items=mischia([
+   {html:"<div class='bro'><div class='ind'><span class='rosso'>🔒̸ lucchetto rosso</span> https://banca-esempio.it</div><div class='pag'>Accedi con la tua password</div></div>",q:"Che cosa vedi?",opts:O,ok:0,sp:"Il lucchetto rosso è un segno di Mallory."},
+   {html:"<div class='bro'><div class='ind'>⚠️ https://www.scuola-esempio.it</div><div class='pag rosso'>Certificato scaduto: la connessione non è privata.</div></div>",q:"Che cosa vedi?",opts:O,ok:0,sp:"Certificato scaduto: non ti fidi."},
+   {html:"<div class='bro'><div class='ind'><span class='rosso'>Non sicuro</span> http://login-esempio.it</div><div class='pag'>Inserisci la password</div></div>",q:"Che cosa vedi?",opts:O,ok:0,sp:"http senza lucchetto: i dati viaggiano in chiaro."},
+   {html:"<div class='bro'><div class='ind'>🔒 https://www.esempio.it</div><div class='pag'>Certificato valido, rilasciato a www.esempio.it</div></div>",q:"Che cosa vedi?",opts:O,ok:1,sp:"Lucchetto e certificato validi."}]);
+  quiz(b,items,api,function(){b.appendChild(el("<div class='fine'>🏆 Sai riconoscere Mallory!</div>"));api.done()})}}
+];
+var N=STEPS.length,cur=0,scores=[],KEY="cifra2inf-v1";
+function salva(){try{localStorage.setItem(KEY,JSON.stringify({c:cur,s:scores}))}catch(e){}}
+function carica(){try{var d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&typeof d.c==="number"&&d.c>=0&&d.c<=N){cur=d.c;scores=(d.s||[]).slice(0,N)}}catch(e){}}
+function tot(){var t=0;for(var i=0;i<N;i++)t+=scores[i]||0;document.getElementById("punti").textContent="Punti: "+t;
+  document.getElementById("barra").firstChild.style.width=Math.round(100*cur/N)+"%";
+  document.getElementById("passo").textContent=cur>=N?"Percorso finito: "+N+" passi di "+N:"Passo "+(cur+1)+" di "+N}
+var P=document.getElementById("percorso");
+function sezione(i,chiuso){
+  var S=STEPS[i],sec=el("<section class='step "+S.t+"'></section>"),head=el("<div></div>"),body=el("<div></div>"),foot=el("<div class='riga' style='justify-content:flex-start'></div>");
+  sec.appendChild(head);sec.appendChild(body);sec.appendChild(foot);
+  function testa(ch){head.innerHTML="<span class='tag'>"+S.t+"</span> <span class='sub'>Passo "+(i+1)+" di "+N+" · "+S.c+"</span>"+(ch?" ✅":"")}
+  function costruisci(){
+    body.innerHTML="";foot.innerHTML="";scores[i]=0;tot();sec.className="step "+S.t;testa(i<cur);body.style.display="";
+    var fatto=false;
+    var api={pt:function(n){scores[i]=(scores[i]||0)+n;tot()},
+      done:function(){if(fatto)return;fatto=true;salva();
+        if(i===cur){var av=el("<button class='btn ver'>"+(i===N-1?"🏁 Fine":"Avanti ▶")+"</button>");foot.appendChild(av);
+          av.onclick=function(){cur=i+1;salva();tot();chiudi();if(cur<N){var s=sezione(cur,false);P.appendChild(s);s.scrollIntoView({behavior:"smooth",block:"start"})}else fineTutto()};}}};
+    var rb=el("<button class='btn ros pic'>🔄 Ricomincia</button>");rb.onclick=costruisci;foot.appendChild(rb);
+    S.f(body,api)}
+  function chiudi(){body.style.display="none";foot.innerHTML="";sec.className="step chiuso "+S.t;head.innerHTML="";testa(true);
+    var pt=scores[i]||0;head.appendChild(el("<span class='sub'> · "+pt+" punti </span>"));
+    var rf=el("<button class='btn pic'>Rifai</button>");rf.onclick=function(){if(body.style.display==="none"||!body.innerHTML)costruisci();else body.style.display=""};head.appendChild(rf)}
+  if(chiuso){chiudi()}else costruisci();
+  return sec}
+function fineTutto(){var t=0;scores.forEach(function(x){t+=x||0});P.appendChild(el("<div class='fine'>🎉 Percorso finito! Punti totali: "+t+"</div>"))}
+function avvia(){P.innerHTML="";tot();for(var i=0;i<Math.min(cur+1,N);i++)P.appendChild(sezione(i,i<cur));if(cur>=N)fineTutto()}
+document.getElementById("rt").onclick=function(){cur=0;scores=[];salva();avvia();window.scrollTo(0,0)};
+carica();avvia();
+</script>
+</body></html>
