@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Percorso 1 cifrario</title>
+<link rel="stylesheet" href="kit.css">
+</head><body>
+<h1>🔐 1 · Cifrario di Cesare</h1>
+<div id="cima"></div>
+<div id="percorso"></div>
+<div class="nota">1INF · 中文和阿拉伯语由 Claude 写成，未经母语者审阅 · العربية والصينية كتبهما Claude ولم يراجعهما متحدث أصلي · Arabo e cinese scritti da Claude, non riletti da un madrelingua · nessun nome, nessuna password.</div>
+<script src="kit.js"></script>
+<script>
+var T=K.T,x=K.x,P=K.P;
+function gioco_sfida(box,api){
+  var parole=["SOLE","LUNA","MARE","GATTO","PIZZA","CASA","PANE","GIOCO","SCUOLA","AMICO"],sc=K.mischia(parole).slice(0,3),r=0;
+  var w=K.ruote(box,{k:0});var area=K.el("<div></div>");box.appendChild(area);
+  function giro(){
+    var k=2+Math.floor(Math.random()*8),par=sc[r],cif=K.cesare(par,k);
+    area.innerHTML="";
+    var sub=K.el("<div></div>");area.appendChild(sub);
+    K.compito(sub,api,{dom:T("Round "+(r+1)+" di 3. Chiave "+k+". Decifra: "+x(cif),"الجولة "+(r+1)+" من 3. المفتاح "+k+". فكّ تشفير: "+x(cif),"第 "+(r+1)+" 轮，共 3 轮。密钥 "+k+"。解密："+x(cif)),atteso:par,pt:3,
+      ok:function(){r++;setTimeout(function(){if(r<3)giro();else api.done()},1200)}});
+  }
+  giro();
+}
+K.avvia({id:"kit1",steps:[
+ {t:"TEORIA",h:T("Il messaggio segreto","الرسالة السرية","秘密消息"),b:function(box,api){
+  P(box,T("Un messaggio normale si chiama <b>messaggio in chiaro</b>. Lo può leggere chiunque.","الرسالة العادية اسمها <b>رسالة واضحة</b>. يستطيع أي شخص قراءتها.","普通的消息叫<b>明文</b>。谁都可以读。"));
+  P(box,T("Se lo trasformiamo in un messaggio strano, si chiama <b>messaggio cifrato</b>. Cifrare vuol dire nascondere il significato.","إذا حوّلناها إلى رسالة غريبة تصبح <b>رسالة مشفّرة</b>. التشفير يعني إخفاء المعنى.","把它变成奇怪的消息，就叫<b>密文</b>。加密就是把意思藏起来。"));
+  P(box,T("Decifrare vuol dire tornare al messaggio in chiaro. Per farlo serve la <b>chiave</b>.","فكّ التشفير يعني العودة إلى الرسالة الواضحة. لهذا نحتاج إلى <b>المفتاح</b>.","解密就是变回明文。这需要<b>密钥</b>。"));
+  K.sch(box,"💬 → 🔒 → ✉️❓ → 🔑 → 💬");
+  api.done();}},
+ {t:"TEORIA",h:T("Il cifrario di Cesare","شيفرة قيصر","凯撒密码"),b:function(box,api){
+  P(box,T("Giulio Cesare mandava messaggi segreti. Spostava ogni lettera in avanti nell'alfabeto.","كان يوليوس قيصر يرسل رسائل سرية. كان ينقل كل حرف إلى الأمام في الأبجدية.","尤利乌斯·凯撒用过秘密消息。他把每个字母在字母表里往后移。"));
+  P(box,T("La <b>chiave</b> è il numero di posti. Con chiave 3: "+x("A → D")+", "+x("B → E")+", "+x("C → F")+".","<b>المفتاح</b> هو عدد الأماكن. مع المفتاح 3: "+x("A → D")+"، "+x("B → E")+"، "+x("C → F")+".","<b>密钥</b>就是移动的位数。密钥是 3："+x("A → D")+"，"+x("B → E")+"，"+x("C → F")+"。"));
+  P(box,T("Alla fine dell'alfabeto si ricomincia: "+x("X → A")+".","في نهاية الأبجدية نبدأ من جديد: "+x("X → A")+".","到了字母表的末尾就从头开始："+x("X → A")+"。"));
+  var h="<div class='strip'>";for(var i=0;i<26;i++)h+="<div><span class='a'>"+K.ALF[i]+"</span><span class='b'>"+K.ALF[(i+3)%26]+"</span></div>";
+  box.appendChild(K.el(h+"</div>"));
+  api.done();}},
+ {t:"PROVA",h:T("Cifra con le ruote","شفّر بالعجلتين","用转盘加密"),b:function(box,api){
+  K.passo(box,T("Premi il bottone blu «+» per girare la ruota interna. Metti la chiave 3. Le lettere della ruota esterna (blu) diventano quelle della ruota interna (arancione).","اضغط الزر الأزرق «+» لتدوير العجلة الداخلية. اجعل المفتاح 3. حروف العجلة الخارجية (زرقاء) تصبح حروف العجلة الداخلية (برتقالية).","按蓝色的「+」按钮转动里面的圈。把密钥调到 3。外圈（蓝色）的字母会变成里圈（橙色）的字母。"));
+  K.ruote(box,{k:0});
+  K.compito(box,api,{dom:T("Cifra la parola "+x("CIAO")+" con la chiave 3. Scrivi qui la parola cifrata.","شفّر الكلمة "+x("CIAO")+" بالمفتاح 3. اكتب هنا الكلمة المشفّرة.","用密钥 3 加密单词 "+x("CIAO")+"。在这里写出密文。"),atteso:"FLDR",pt:3,ok:function(){api.done()}});}},
+ {t:"PROVA",h:T("Decifra con le ruote","فكّ التشفير بالعجلتين","用转盘解密"),b:function(box,api){
+  K.passo(box,T("Metti la chiave 5. Cerca ogni lettera cifrata sulla ruota interna (arancione) e leggi la lettera sulla ruota esterna (blu).","اجعل المفتاح 5. ابحث عن كل حرف مشفّر على العجلة الداخلية (برتقالية) واقرأ الحرف على العجلة الخارجية (زرقاء).","把密钥调到 5。在里圈（橙色）找到每个密文字母，在外圈（蓝色）读出明文字母。"));
+  K.ruote(box,{k:0});
+  K.compito(box,api,{dom:T("Decifra la parola "+x("XTQJ")+" (chiave 5).","فكّ تشفير الكلمة "+x("XTQJ")+" (المفتاح 5).","解密单词 "+x("XTQJ")+"（密钥 5）。"),atteso:"SOLE",pt:3,ok:function(){api.done()}});}},
+ {t:"TEORIA",h:T("Provare tutte le chiavi","تجربة كل المفاتيح","把所有密钥都试一遍"),b:function(box,api){
+  P(box,T("Il cifrario di Cesare ha solo 25 chiavi utili.","شيفرة قيصر لها 25 مفتاحًا مفيدًا فقط.","凯撒密码只有 25 个有用的密钥。"));
+  P(box,T("Un ladro prova tutte le chiavi, una dopo l'altra. Si chiama <b>forza bruta</b>.","يجرّب اللص كل المفاتيح واحدًا تلو الآخر. هذا يسمى <b>القوة الغاشمة</b>.","小偷把所有密钥一个一个试。这叫<b>暴力破解</b>。"));
+  P(box,T("Con un computer ci mette un attimo. Una chiave corta è una <b>chiave debole</b>.","الحاسوب يفعل ذلك في لحظة. المفتاح القصير <b>مفتاح ضعيف</b>.","电脑一瞬间就能做完。短密钥就是<b>弱密钥</b>。"));
+  api.done();}},
+ {t:"PROVA",h:T("Sei tu il ladro","أنت اللص","你来当小偷"),b:function(box,api){
+  K.passo(box,T("Il ladro ha preso il messaggio "+x("FYSRKMSVRS")+". Sotto ci sono tutte le chiavi provate. Tocca la riga che ha senso in italiano.","أخذ اللص الرسالة "+x("FYSRKMSVRS")+". في الأسفل كل المفاتيح المجرَّبة. المس السطر الذي له معنى بالإيطالية.","小偷拿到了消息 "+x("FYSRKMSVRS")+"。下面是试过的所有密钥。点一下读起来有意义的意大利语那一行。"));
+  K.forza(box,api,{cifrato:"FYSRKMSVRS",chiave:4});}},
+ {t:"TEORIA",h:T("Una chiave sola per tutti e due","مفتاح واحد للاثنين","两个人用同一把密钥"),b:function(box,api){
+  P(box,T("Nel cifrario di Cesare chi scrive e chi legge usano la <b>stessa chiave</b>. Si chiama cifratura simmetrica.","في شيفرة قيصر يستخدم الكاتب والقارئ <b>المفتاح نفسه</b>. هذا يسمى التشفير المتماثل.","凯撒密码里，写的人和读的人用<b>同一把密钥</b>。这叫对称加密。"));
+  P(box,T("Il problema: come do la chiave al mio amico? Se il ladro la ascolta, legge tutto.","المشكلة: كيف أعطي المفتاح لصديقي؟ إذا سمعه اللص فسيقرأ كل شيء.","问题是：怎么把密钥交给朋友？如果小偷听到了，他就能读到一切。"));
+  P(box,T("Nel percorso 2 scopriamo la soluzione: due chiavi.","في المسار الثاني نكتشف الحل: مفتاحان.","在第 2 条路线里我们会学到办法：两把密钥。"));
+  K.sch(box,"🧑 🔑 ➜ ❓ ➜ 🧑 🔑<small>"+"come passo la chiave? / كيف أمرّر المفتاح؟ / 怎么传递密钥？"+"</small>");
+  api.done();}},
+ {t:"GIOCA",h:T("Quiz del cifrario","اختبار الشيفرة","密码小测验"),b:function(box,api){
+  var s3=T("A B C D E F ...","A B C D E F ...","A B C D E F ...");
+  K.quiz(box,api,[
+   {q:T("Come si chiama il messaggio nascosto?","ما اسم الرسالة المخفية؟","隐藏起来的消息叫什么？"),o:[T("Messaggio cifrato","رسالة مشفّرة","密文"),T("Messaggio in chiaro","رسالة واضحة","明文"),T("Messaggio rotto","رسالة مكسورة","坏消息")],ok:0},
+   {q:T("Chiave 3: che lettera diventa la "+x("B")+"?","المفتاح 3: ماذا يصبح الحرف "+x("B")+"؟","密钥 3："+x("B")+" 变成什么字母？"),o:[T("E","E","E"),T("A","A","A"),T("D","D","D")],ok:0},
+   {q:T("Il ladro prova tutte le chiavi. Come si chiama?","اللص يجرّب كل المفاتيح. ما اسم هذا؟","小偷把所有密钥都试一遍。这叫什么？"),o:[T("Forza bruta","القوة الغاشمة","暴力破解"),T("Firma","التوقيع","签名"),T("Certificato","الشهادة","证书")],ok:0},
+   {q:T("Quale chiave è più debole?","أي مفتاح هو الأضعف؟","哪把密钥更弱？"),o:[T("Una con 25 possibilità","مفتاح له 25 احتمالًا","只有 25 种可能"),T("Una con un milione di possibilità","مفتاح له مليون احتمال","有一百万种可能"),T("Sono uguali","متساويان","一样")],ok:0},
+   {q:T("Nella cifratura simmetrica quante chiavi si usano?","كم مفتاحًا نستخدم في التشفير المتماثل؟","对称加密用几把密钥？"),o:[T("Una, uguale per tutti e due","واحد، متطابق للاثنين","一把，两个人相同"),T("Due chiavi diverse","مفتاحان مختلفان","两把不同的密钥"),T("Nessuna chiave","لا مفتاح","没有密钥")],ok:0}
+  ]);}},
+ {t:"GIOCA",h:T("Sfida del messaggio segreto","تحدّي الرسالة السرية","秘密消息挑战"),b:function(box,api){
+  K.passo(box,T("3 round. Usa le ruote con la chiave che vedi e decifra la parola. Prima prova giusta: 3 punti.","3 جولات. استخدم العجلتين بالمفتاح الذي تراه وفكّ تشفير الكلمة. المحاولة الأولى الصحيحة: 3 نقاط.","3 轮。用你看到的密钥转动转盘，解密单词。第一次就对：3 分。"));
+  gioco_sfida(box,api);}}
+]});
+</script></body></html>

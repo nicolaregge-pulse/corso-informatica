@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Cifratura 1INF</title>
+<link rel="stylesheet" href="kit.css">
+</head><body>
+<h1>🔐 Cifratura e sicurezza</h1>
+<div class="tri" style="text-align:center;max-width:900px;margin:0 auto" id="intro"></div>
+<div class="menu" id="menu"></div>
+<div class="nota">1INF · 中文和阿拉伯语由 Claude 写成，未经母语者审阅 · العربية والصينية كتبهما Claude ولم يراجعهما متحدث أصلي · Arabo e cinese scritti da Claude, non riletti da un madrelingua · nessun nome, nessuna password.</div>
+<script src="kit.js"></script>
+<script>
+var T=K.T;
+document.getElementById("intro").innerHTML=K.tri(T("Scegli un percorso. Vai dall'alto in basso: teoria, prova, gioco. Il bottone verde «Avanti» è in basso.","اختر مسارًا. اذهب من الأعلى إلى الأسفل: نظرية، تجربة، لعبة. الزر الأخضر «التالي» في الأسفل.","选一条路线。从上往下走：知识、练习、游戏。绿色的「下一步」按钮在下面。"));
+var L=[["kit1.html","🔐","ver"," ",T("1 · Cifrario di Cesare e chiave","1 · شيفرة قيصر والمفتاح","1 · 凯撒密码和密钥"),"c1inf-kit1","blu"],
+["kit2.html","🔑","aran","",T("2 · Il gioco dei lucchetti","2 · لعبة الأقفال","2 · 锁的游戏"),"c1inf-kit2",""],
+["kit3.html","🌐","vio","",T("3 · HTTPS, certificati, impronta","3 · HTTPS والشهادات والبصمة","3 · HTTPS、证书和指纹"),"c1inf-kit3",""]];
+var cols=["","aran","vio"];
+L.forEach(function(l,i){
+  var st=null;try{st=JSON.parse(localStorage.getItem(l[5]))}catch(e){}
+  var txt=st&&st.fin?T("✔ Finito","✔ انتهى","✔ 已完成"):(st&&st.i>0?T("Continua","تابع","继续"):T("Comincia","ابدأ","开始"));
+  var a=K.el("<a class='btn "+cols[i]+"' href='"+l[0]+"'><span class='e'>"+l[1]+"</span>"+K.tri(l[4])+"<br>"+K.tri(txt)+"</a>");
+  document.getElementById("menu").appendChild(a)});
+</script></body></html>

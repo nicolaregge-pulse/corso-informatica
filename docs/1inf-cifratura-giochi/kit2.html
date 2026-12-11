@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Percorso 2 lucchetti</title>
+<link rel="stylesheet" href="kit.css">
+</head><body>
+<h1>🔑 2 · Il gioco dei lucchetti</h1>
+<div id="cima"></div>
+<div id="percorso"></div>
+<div class="nota">1INF · 中文和阿拉伯语由 Claude 写成，未经母语者审阅 · العربية والصينية كتبهما Claude ولم يراجعهما متحدث أصلي · Arabo e cinese scritti da Claude, non riletti da un madrelingua · nessun nome, nessuna password.</div>
+<script src="kit.js"></script>
+<script>
+var T=K.T,x=K.x,P=K.P;
+K.avvia({id:"kit2",steps:[
+ {t:"TEORIA",h:T("Due chiavi","مفتاحان","两把密钥"),b:function(box,api){
+  P(box,T("Con una chiave sola c'è un problema: come la passo? Allora si usano <b>DUE chiavi</b>.","مع مفتاح واحد توجد مشكلة: كيف أعطيه للآخر؟ لذلك نستخدم <b>مفتاحين</b>.","只用一把密钥有个问题：怎么交给对方？所以我们用<b>两把密钥</b>。"));
+  P(box,T("La <b>chiave pubblica</b> è un lucchetto aperto: lo do a tutti.","<b>المفتاح العام</b> قفل مفتوح: أعطيه للجميع.","<b>公钥</b>像一把打开的锁：我把它发给所有人。"));
+  P(box,T("La <b>chiave privata</b> è la chiave del lucchetto: la tengo solo io.","<b>المفتاح الخاص</b> هو مفتاح القفل: أحتفظ به أنا فقط.","<b>私钥</b>是这把锁的钥匙：只有我自己保管。"));
+  P(box,T("Chi chiude con il lucchetto non può riaprire. Solo la chiave privata apre.","من يغلق بالقفل لا يستطيع أن يفتحه من جديد. المفتاح الخاص وحده يفتح.","用锁把箱子锁上的人，自己也打不开。只有私钥能打开。"));
+  K.sch(box,"🔓 = pubblica / عام / 公钥 &nbsp;&nbsp; 🔑 = privata / خاص / 私钥");
+  api.done();}},
+ {t:"TEORIA",h:T("Alice, Bob e Mallory","أليس وبوب ومالوري","爱丽丝、鲍勃和马洛里"),b:function(box,api){
+  P(box,T("<b>Alice</b> vuole mandare un messaggio segreto a <b>Bob</b>.","تريد <b>أليس</b> أن ترسل رسالة سرية إلى <b>بوب</b>.","<b>爱丽丝</b>想给<b>鲍勃</b>发一条秘密消息。"));
+  P(box,T("<b>Mallory</b> è la cattiva: ascolta e vuole leggere o cambiare il messaggio.","<b>مالوري</b> هي الشريرة: تتنصّت وتريد قراءة الرسالة أو تغييرها.","<b>马洛里</b>是坏人：她偷听，想读或改这条消息。"));
+  P(box,T("Il gioco: Bob dà ad Alice il suo lucchetto aperto. Alice chiude il messaggio in una scatola con quel lucchetto e la manda. Bob apre con la sua chiave privata. Mallory vede la scatola chiusa ma non può aprirla.","اللعبة: يعطي بوب أليس قفله المفتوح. تغلق أليس الرسالة في صندوق بهذا القفل وترسله. يفتحه بوب بمفتاحه الخاص. ترى مالوري الصندوق مغلقًا لكنها لا تستطيع فتحه.","游戏是这样：鲍勃把他打开的锁交给爱丽丝。爱丽丝把消息锁进箱子寄出。鲍勃用自己的私钥打开。马洛里看到锁着的箱子，但打不开。"));
+  K.sch(box,"👩 Alice ➜ 📦🔒 ➜ 👨 Bob<br>🕵️ Mallory 👀 📦🔒 ✖");
+  api.done();}},
+ {t:"PROVA",h:T("Ordina i passi","رتّب الخطوات","排好步骤"),b:function(box,api){
+  K.passo(box,T("Tocca i passi nell'ordine giusto, dal primo all'ultimo. Se sbagli, riprova.","المس الخطوات بالترتيب الصحيح من الأولى إلى الأخيرة. إذا أخطأت حاول مرة أخرى.","按正确的顺序点这些步骤，从第一步到最后一步。点错了就再试。"));
+  K.ordina(box,api,[
+   T("Bob dà ad Alice il suo lucchetto aperto.","يعطي بوب أليس قفله المفتوح.","鲍勃把他打开的锁交给爱丽丝。"),
+   T("Alice scrive il messaggio e lo mette nella scatola.","تكتب أليس الرسالة وتضعها في الصندوق.","爱丽丝写好消息，放进箱子。"),
+   T("Alice chiude la scatola con il lucchetto di Bob.","تغلق أليس الصندوق بقفل بوب.","爱丽丝用鲍勃的锁把箱子锁上。"),
+   T("Alice manda la scatola chiusa.","ترسل أليس الصندوق المغلق.","爱丽丝寄出锁好的箱子。"),
+   T("Bob apre la scatola con la sua chiave privata.","يفتح بوب الصندوق بمفتاحه الخاص.","鲍勃用自己的私钥打开箱子。"),
+   T("Bob legge il messaggio.","يقرأ بوب الرسالة.","鲍勃读到消息。")]);}},
+ {t:"TEORIA",h:T("Mallory in mezzo","مالوري في المنتصف","躲在中间的马洛里"),b:function(box,api){
+  P(box,T("Attenzione! Mallory può mettersi in mezzo. Si chiama attacco <b>«uomo in mezzo»</b>.","انتبه! تستطيع مالوري أن تضع نفسها في المنتصف. يسمى هذا هجوم <b>«الرجل في المنتصف»</b>.","注意！马洛里可以躲在中间。这叫<b>「中间人攻击」</b>。"));
+  P(box,T("Prende il lucchetto di Bob e dà ad Alice il SUO lucchetto. Alice crede di usare il lucchetto di Bob.","تأخذ قفل بوب وتعطي أليس قفلها هي. تظن أليس أنها تستخدم قفل بوب.","她拿走鲍勃的锁，把她自己的锁交给爱丽丝。爱丽丝以为用的是鲍勃的锁。"));
+  P(box,T("Mallory apre la scatola con la sua chiave, legge, poi richiude con il vero lucchetto di Bob. Nessuno se ne accorge.","تفتح مالوري الصندوق بمفتاحها، وتقرأ، ثم تغلقه بقفل بوب الحقيقي. لا أحد يلاحظ.","马洛里用自己的钥匙打开箱子，读完，再用鲍勃真正的锁锁好。谁也没发现。"));
+  P(box,T("Per questo servono i <b>certificati</b>: dicono di chi è davvero il lucchetto (percorso 3).","لهذا نحتاج إلى <b>الشهادات</b>: فهي تقول لمن ينتمي القفل حقًا (المسار 3).","所以需要<b>证书</b>：它说明这把锁到底是谁的（第 3 条路线）。"));
+  K.sch(box,"👩 Alice ➜ 🔓M ➜ 🕵️ ➜ 🔓B ➜ 👨 Bob");
+  api.done();}},
+ {t:"PROVA",h:T("Trova Mallory","اعثر على مالوري","找出马洛里"),b:function(box,api){
+  K.passo(box,T("Alice manda un messaggio a Bob. In mezzo c'è Mallory. Leggi con attenzione e rispondi.","أليس ترسل رسالة إلى بوب. في المنتصف توجد مالوري. اقرأ بانتباه وأجب.","爱丽丝给鲍勃发消息。中间有马洛里。仔细读，然后回答。"));
+  K.quiz(box,api,[
+   {q:T("Tre persone sul percorso. Chi è Mallory?","ثلاثة أشخاص في الطريق. من هي مالوري؟","路上有三个人。谁是马洛里？"),
+    o:[T("Persona 1: ha un solo lucchetto aperto, quello di Bob.","الشخص 1: معه قفل مفتوح واحد فقط، قفل بوب.","1 号：只有一把打开的锁，是鲍勃的。"),
+       T("Persona 2: ha due lucchetti diversi e due chiavi.","الشخص 2: معه قفلان مختلفان ومفتاحان.","2 号：有两把不同的锁和两把钥匙。"),
+       T("Persona 3: ha solo la sua chiave privata.","الشخص 3: معه مفتاحه الخاص فقط.","3 号：只有自己的私钥。")],ok:1,
+    sp:T("Giusto: Mallory ha due lucchetti, uno per Alice e uno per Bob.","صحيح: مالوري معها قفلان، واحد لأليس وواحد لبوب.","对：马洛里有两把锁，一把给爱丽丝，一把给鲍勃。")},
+   {q:T("Quando può cambiare il lucchetto Mallory?","متى تستطيع مالوري تبديل القفل؟","马洛里什么时候能换掉锁？"),
+    o:[T("Quando Bob manda il lucchetto ad Alice","عندما يرسل بوب القفل إلى أليس","鲍勃把锁寄给爱丽丝的时候"),T("Quando Alice scrive il messaggio","عندما تكتب أليس الرسالة","爱丽丝写消息的时候"),T("Quando Bob legge il messaggio","عندما يقرأ بوب الرسالة","鲍勃读消息的时候")],ok:0},
+   {q:T("Mallory vede solo la scatola chiusa con il lucchetto giusto di Bob. Può leggere?","ترى مالوري الصندوق المغلق بقفل بوب الصحيح فقط. هل تستطيع القراءة؟","马洛里只看到用鲍勃真锁锁好的箱子。她能读吗？"),
+    o:[T("No, non ha la chiave privata di Bob","لا، ليس معها مفتاح بوب الخاص","不能，她没有鲍勃的私钥"),T("Sì, vede la scatola","نعم، ترى الصندوق","能，她看得到箱子")],ok:0}
+  ],{shuffle:false});}},
+ {t:"TEORIA",h:T("La firma","التوقيع","签名"),b:function(box,api){
+  P(box,T("La coppia di chiavi funziona anche al contrario.","زوج المفاتيح يعمل أيضًا في الاتجاه المعاكس.","这一对密钥也可以反过来用。"));
+  P(box,T("Se scrivo con la mia chiave privata (<b>firma</b>), tutti possono controllare con la mia chiave pubblica.","إذا وقّعت بمفتاحي الخاص (<b>التوقيع</b>)، يستطيع الجميع التحقق بمفتاحي العام.","我用自己的私钥<b>签名</b>，所有人都可以用我的公钥检查。"));
+  P(box,T("Se il controllo funziona, il messaggio l'ho scritto davvero io e nessuno l'ha cambiato.","إذا نجح التحقق، فأنا من كتب الرسالة فعلًا ولم يغيّرها أحد.","检查通过，就说明消息真的是我写的，而且没有人改过。"));
+  P(box,T("Cifrare: lucchetto pubblico di chi riceve. Firmare: chiave privata di chi scrive.","للتشفير: القفل العام للمستلم. للتوقيع: المفتاح الخاص للكاتب.","加密：用收件人的公钥。签名：用写信人的私钥。"));
+  api.done();}},
+ {t:"GIOCA",h:T("Chi ha cosa?","من يملك ماذا؟","谁有什么？"),b:function(box,api){
+  K.passo(box,T("Per ogni frase scegli: chiave pubblica o chiave privata.","لكل جملة اختر: المفتاح العام أو المفتاح الخاص.","每句话选：公钥还是私钥。"));
+  var pub=T("🔓 Chiave pubblica","🔓 المفتاح العام","🔓 公钥"),pri=T("🔑 Chiave privata","🔑 المفتاح الخاص","🔑 私钥");
+  function it(q,a){return {q:q,o:[pub,pri],ok:a}}
+  K.quiz(box,api,[
+   it(T("Il lucchetto aperto che do a tutti","القفل المفتوح الذي أعطيه للجميع","我发给所有人的打开的锁"),0),
+   it(T("La chiave che tengo solo io","المفتاح الذي أحتفظ به وحدي","只有我自己保管的钥匙"),1),
+   it(T("Mallory può averla senza problemi","يمكن أن تحصل عليه مالوري دون مشكلة","马洛里拿到也没关系"),0),
+   it(T("Bob la usa per aprire la scatola","يستخدمه بوب لفتح الصندوق","鲍勃用它来打开箱子"),1),
+   it(T("Alice la usa per chiudere la scatola per Bob","تستخدمه أليس لإغلاق الصندوق لبوب","爱丽丝用它把给鲍勃的箱子锁上"),0),
+   it(T("Non la devo mai dare a nessuno","يجب ألا أعطيه لأي شخص أبدًا","绝对不能给任何人"),1)
+  ],{shuffle:false});}},
+ {t:"GIOCA",h:T("Quiz dei lucchetti","اختبار الأقفال","锁的小测验"),b:function(box,api){
+  K.quiz(box,api,[
+   {q:T("Quale chiave si può dare a tutti?","أي مفتاح يمكن إعطاؤه للجميع؟","哪把钥匙可以给所有人？"),o:[T("La pubblica","العام","公钥"),T("La privata","الخاص","私钥"),T("Nessuna","لا شيء","都不行")],ok:0},
+   {q:T("Chi può aprire la scatola chiusa con il lucchetto di Bob?","من يستطيع فتح الصندوق المغلق بقفل بوب؟","谁能打开用鲍勃的锁锁上的箱子？"),o:[T("Solo Bob, con la sua chiave privata","بوب فقط، بمفتاحه الخاص","只有鲍勃，用他的私钥"),T("Chiunque abbia il lucchetto","أي شخص معه القفل","任何有这把锁的人"),T("Mallory","مالوري","马洛里")],ok:0},
+   {q:T("Cosa fa Mallory nell'attacco «uomo in mezzo»?","ماذا تفعل مالوري في هجوم «الرجل في المنتصف»؟","在「中间人攻击」里马洛里做什么？"),o:[T("Scambia i lucchetti e legge i messaggi","تبدّل الأقفال وتقرأ الرسائل","换掉锁，读取消息"),T("Rompe il computer","تكسر الحاسوب","弄坏电脑"),T("Dimentica la chiave","تنسى المفتاح","忘记钥匙")],ok:0},
+   {q:T("A cosa serve la firma?","ما فائدة التوقيع؟","签名有什么用？"),o:[T("A sapere chi ha scritto davvero","معرفة من كتب الرسالة فعلًا","知道到底是谁写的"),T("A nascondere il messaggio","إخفاء الرسالة","把消息藏起来"),T("A fare il messaggio più lungo","جعل الرسالة أطول","让消息变长")],ok:0},
+   {q:T("Quante chiavi ha Bob nella sua coppia?","كم مفتاحًا لدى بوب في زوجه؟","鲍勃这一对钥匙有几把？"),o:[T("Due: una pubblica e una privata","اثنان: عام وخاص","两把：一把公钥，一把私钥"),T("Una sola","واحد فقط","只有一把"),T("Cento","مئة","一百把")],ok:0}
+  ]);}}
+]});
+</script></body></html>
