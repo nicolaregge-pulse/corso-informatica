@@ -1,5 +1,15 @@
 # Proposte di lezione di oggi
 
+**Versione 1.19** — 14/12/2026 (notte, prima: 1.18, 07/12/2026). Lunedi 14 dicembre 2026. **Orario NON PROVATO, da confermare:** non c'e l'orario del 14/12 (ultimo file `orario/settimana-2026-12-07.md`); si usa il lunedi della settimana del 30/11 e `PROSSIME-LEZIONI.md` v5.3: prima informatica 8-10, seconda informatica 11-14. Terza in stage, quarta senza ore (non provato). Nessuna ora di Sicurezza nota (i titoli li mette la direzione). Nulla e sviluppato per i ragazzi; niente Classroom; la scelta non e registrata.
+
+Prima informatica, 8-10. Proposta 1 (preferita): Gestione attivita (CPU, memoria, disco), chiudere un programma bloccato. Proposta 2: Visualizzatore eventi, errori e avvisi. Proposta 3: recuperi dei kit di venerdi 11/12 e ripasso con quiz.
+
+Seconda informatica, 11-14. Proposta 1 (preferita): primo avvio del PC ricostruito, segnali del BIOS, pasta termica. Proposta 2: recuperi e documento di analisi hardware con quiz. Proposta 3: ripasso di cifratura e MD5 di venerdi con percorso web e quiz.
+
+Piani nel cruscotto: `docs/cruscotto/piano/1inf-2026-12-14.json` e `2inf-2026-12-14.json`, scelta vuota.
+
+Versione precedente (07/12/2026), conservata sotto.
+
 **Versione 1.18** — 07/12/2026 (notte, prima: 1.17, 04/12/2026). Lunedì 7 dicembre 2026. **Orario NON PROVATO:** il 7 dicembre è Sant'Ambrogio (forse ponte) e in `orario/` non c'è la settimana del 07/12; si usa il lunedì della settimana precedente (`orario/settimana-2026-11-30.md`): prima informatica 8-10 Tecnologia professionale, seconda informatica 11-14 Laboratorio professionale. Terza in stage, quarta senza ore. Nessuna ora di Sicurezza nota (i titoli li mette la direzione). Nulla è sviluppato per i ragazzi; i materiali li mette Nicola dalla bacheca; la scelta non è registrata.
 
 Prima informatica, 8-10. Proposta 1 (preferita): Gestione dispositivi e driver con un problema, poi winver e dxdiag (scheda già pronta dal 04/12). Proposta 2: recuperi del documento di assemblaggio e del report di confronto. Proposta 3: quiz di ripasso su Moduli (bozze del 04/12, Moduli non creati).

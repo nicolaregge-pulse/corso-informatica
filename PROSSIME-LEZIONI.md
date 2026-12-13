@@ -1,6 +1,6 @@
 # Prossime lezioni
 
-**Versione 5.3** — 09/12/2026 (v5.3: la 1INF del 9/12 ore 8-10 è SVOLTA, argomento effettivo il tema sull'intelligenza artificiale e il suo uso con dibattito, titoli del registro firmati; lunedì 7 e martedì 8 dicembre niente scuola, detto dal docente; conteggi delle ore con orario provato corretti; la v5.2 è copiata in `archivio/PROSSIME-LEZIONI-v5.2.md`). Prima: **Versione 5.2** — 09/12/2026 (v5.2: orario di mer 9, gio 10 e ven 11 dicembre PROVATO dallo screenshot DIDAweb; mer 9 della 1INF è Impresa simulata, non assemblaggio; la v5.1 è copiata in `archivio/PROSSIME-LEZIONI-v5.1.md`). Prima: **Versione 5.1** — 07/12/2026 notte (v5.1: aggiunta la sezione «Lunedì 7 dicembre: proposte» sotto; la v5.0 è copiata in `archivio/PROSSIME-LEZIONI-v5.0.md`). Prima: **v5.0** — 02/12/2026 sera (v5.0: il piano per lezioni riparte da giovedì 3 dicembre e a ogni ora assegna il tipo, secondo l'istruzione di Nicola del 2 dicembre: nelle ore di laboratorio si fa lavoro fisico, nelle ore di teoria si vedono i tool di amministrazione di Windows; la v4.0 è copiata in `archivio/PROSSIME-LEZIONI-v4.0.md`; sotto, intero e invariato, il contenuto della v3.0 del 30/11/2026). Pubblico, senza nomi di allievi, senza indirizzi IP e senza nomi dei computer della scuola.
+**Versione 5.4** — 14/12/2026 (v5.4: proposte di lunedi 14/12, orario non provato; prima v5.3, 09/12/2026: v5.3: la 1INF del 9/12 ore 8-10 è SVOLTA, argomento effettivo il tema sull'intelligenza artificiale e il suo uso con dibattito, titoli del registro firmati; lunedì 7 e martedì 8 dicembre niente scuola, detto dal docente; conteggi delle ore con orario provato corretti; la v5.2 è copiata in `archivio/PROSSIME-LEZIONI-v5.2.md`). Prima: **Versione 5.2** — 09/12/2026 (v5.2: orario di mer 9, gio 10 e ven 11 dicembre PROVATO dallo screenshot DIDAweb; mer 9 della 1INF è Impresa simulata, non assemblaggio; la v5.1 è copiata in `archivio/PROSSIME-LEZIONI-v5.1.md`). Prima: **Versione 5.1** — 07/12/2026 notte (v5.1: aggiunta la sezione «Lunedì 7 dicembre: proposte» sotto; la v5.0 è copiata in `archivio/PROSSIME-LEZIONI-v5.0.md`). Prima: **v5.0** — 02/12/2026 sera (v5.0: il piano per lezioni riparte da giovedì 3 dicembre e a ogni ora assegna il tipo, secondo l'istruzione di Nicola del 2 dicembre: nelle ore di laboratorio si fa lavoro fisico, nelle ore di teoria si vedono i tool di amministrazione di Windows; la v4.0 è copiata in `archivio/PROSSIME-LEZIONI-v4.0.md`; sotto, intero e invariato, il contenuto della v3.0 del 30/11/2026). Pubblico, senza nomi di allievi, senza indirizzi IP e senza nomi dei computer della scuola.
 
 ## Piano per lezioni da domani 3 dicembre a metà febbraio 2027 (provvisorio)
 
@@ -228,6 +228,12 @@ Il docente ha detto che il 7 e l'8 dicembre non c'è scuola (v5.3): queste propo
 
 1. Prima informatica 8-10. Proposta 1 (preferita): Gestione dispositivi e driver con un problema, poi winver e dxdiag. Proposta 2: recuperi del documento di assemblaggio e del report di confronto. Proposta 3: quiz di ripasso su Moduli.
 2. Seconda informatica 11-14. Proposta 1 (preferita): primo avvio del PC ricostruito, segnali del BIOS, pasta termica. Proposta 2: cavi interni, pannello frontale e chiusura. Proposta 3: recuperi e documento di analisi hardware con quiz.
+
+### Lunedi 14 dicembre: proposte (14/12/2026 notte, orario NON PROVATO, da confermare)
+
+1. Prima informatica 8-10. Proposta 1 (preferita): Gestione attivita (CPU, memoria, disco). Proposta 2: Visualizzatore eventi. Proposta 3: recuperi dei kit di venerdi 11/12 e ripasso con quiz.
+2. Seconda informatica 11-14. Proposta 1 (preferita): primo avvio del PC ricostruito, segnali del BIOS, pasta termica. Proposta 2: recuperi e documento di analisi hardware con quiz. Proposta 3: ripasso di cifratura e MD5 con percorso web e quiz.
+3. Nessuna ora di Sicurezza nota: se c'e, il titolo lo mette la direzione. Nulla sviluppato, nulla pubblicato.
 
 ### Bozza 7 giorni, da martedì 8 a lunedì 14 dicembre (07/12/2026, da scegliere con Nicola)
 

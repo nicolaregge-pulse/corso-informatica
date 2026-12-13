@@ -1,0 +1,30 @@
+{
+ "classe": "2INF",
+ "giorno": "2026-12-14",
+ "modalita": [
+  "guidato"
+ ],
+ "proposte": [
+  {
+   "n": 1,
+   "titolo": "Primo avvio del PC ricostruito e segnali del BIOS (ore 11-14, da confermare)",
+   "descrizione": "Primo avvio e lettura dei segnali del BIOS (se il PC si accende: non provato); poi pasta termica su CPU sciolta e dissipatore, solo su PC guasti e sempre singolo. Voci S2-C13-II-003 e S2-C13-II-004.",
+   "preferita": true
+  },
+  {
+   "n": 2,
+   "titolo": "Recuperi e documento di analisi hardware (ore 11-14, da confermare)",
+   "descrizione": "Per chi non ha consegnato: scaletta di rimontaggio e documento di analisi; per gli altri quiz di ripasso su Moduli.",
+   "preferita": false
+  },
+  {
+   "n": 3,
+   "titolo": "Ripasso cifratura e MD5 di venerdi con percorso web e quiz (ore 11-14, da confermare)",
+   "descrizione": "Lezione frontale di venerdi 11/12 (MD5 e cifratura): ripasso con il percorso web gia pronto e quiz di fine ora su Moduli. Se l'ora e di Sicurezza, il titolo lo mette la direzione.",
+   "preferita": false
+  }
+ ],
+ "scelta": null,
+ "link": [],
+ "mancanze": "Orario NON PROVATO (da confermare): nessun file orario oltre l'11/12; si usa il lunedi della settimana precedente e PROSSIME-LEZIONI v5.3. Nessuna ora di Sicurezza nota (i titoli li mette la direzione). Nulla sviluppato ne mostrato ai ragazzi; nessuna pubblicazione. Mancanze per allievo nel riservato."
+}

@@ -1,0 +1,30 @@
+{
+ "classe": "1INF",
+ "giorno": "2026-12-14",
+ "modalita": [
+  "teoria-quiz"
+ ],
+ "proposte": [
+  {
+   "n": 1,
+   "titolo": "Gestione attivita: CPU, memoria e disco (ore 8-10, da confermare)",
+   "descrizione": "Teoria: aprire Gestione attivita, leggere CPU, memoria e disco, chiudere un programma bloccato. Voce S1-C16-I-003 (voce piu vicina). Registro: Gestione attivita: chiudere un programma bloccato.",
+   "preferita": true
+  },
+  {
+   "n": 2,
+   "titolo": "Visualizzatore eventi: errori e avvisi (ore 8-10, da confermare)",
+   "descrizione": "Teoria: leggere errori e avvisi nei registri Applicazioni e Sistema. Voce S1-C16-I-004. Registro: Visualizzatore eventi: errori e avvisi.",
+   "preferita": false
+  },
+  {
+   "n": 3,
+   "titolo": "Recuperi dei kit di venerdi e ripasso con quiz (ore 8-10, da confermare)",
+   "descrizione": "Per chi era assente o non ha finito i kit 1-3 di venerdi 11/12: recupero guidato; per gli altri ripasso con quiz su Moduli. Chi manca cosa e nel riservato.",
+   "preferita": false
+  }
+ ],
+ "scelta": null,
+ "link": [],
+ "mancanze": "Orario NON PROVATO (da confermare): nessun file orario oltre l'11/12; si usa il lunedi della settimana precedente e PROSSIME-LEZIONI v5.3. Nessuna ora di Sicurezza nota (i titoli li mette la direzione). Nulla sviluppato ne mostrato ai ragazzi; nessuna pubblicazione. Mancanze per allievo nel riservato."
+}
