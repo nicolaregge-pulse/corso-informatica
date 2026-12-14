@@ -402,6 +402,19 @@
   {
    "id": "quiz-1inf-1412-ripasso-assemblaggio-it",
    "file": "quiz-1inf-1412-ripasso-assemblaggio-it.txt",
+   "lingua": "it",
+   "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-1412-ripasso-assemblaggio-ar",
+   "file": "quiz-1inf-1412-ripasso-assemblaggio-ar.txt",
+   "lingua": "ar",
+   "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-1412-ripasso-assemblaggio-zh",
+   "file": "quiz-1inf-1412-ripasso-assemblaggio-zh.txt",
+   "lingua": "zh",
    "tipologia_lezione": "quiz"
   }
  ],
