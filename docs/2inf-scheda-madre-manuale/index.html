@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Scheda madre, manuale e beep</title>
+<style>
+:root{--bg:#fff7d6;--ink:#1d1d3b;--blu:#2b6fff;--ros:#d62a4a;--ver:#128a43;--aran:#e07b00;--vio:#7a3fe0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.45 system-ui,"Segoe UI",Arial,sans-serif;padding:12px}
+main{max-width:860px;margin:0 auto}
+h1{font-size:26px;text-align:center;margin:6px 0}
+h2{font-size:22px;margin:4px 0 8px}
+#cima{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:5}
+#barra{height:18px;background:#fff;border:3px solid var(--ink);border-radius:12px;overflow:hidden}
+#barra div{height:100%;width:0;background:var(--ver);transition:width .4s}
+#info{font-weight:800;font-size:16px;margin-top:4px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.step{background:#fff;border-radius:18px;padding:14px;margin:14px 0;box-shadow:0 3px 0 rgba(0,0,0,.15);border-left:10px solid var(--blu)}
+.step.fatto{border-left-color:var(--ver);opacity:.9}
+.step.chiuso h2{font-size:18px;margin:0}
+.step.chiuso .corpo{display:none}
+.tag{display:inline-block;background:var(--blu);color:#fff;border-radius:8px;padding:1px 10px;font-size:15px;font-weight:800}
+.avviso{background:#ffe3e3;border:3px solid var(--ros);border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:700}
+.nota{background:#eef3ff;border-radius:12px;padding:8px 12px;margin:8px 0}
+ol.az{padding-left:26px;margin:8px 0}ol.az li{margin:8px 0}
+.btn{display:inline-block;min-height:52px;font:700 20px system-ui;border:0;border-radius:14px;padding:10px 18px;margin:6px 4px 6px 0;color:#fff;background:var(--blu);box-shadow:0 4px 0 rgba(0,0,0,.25);cursor:pointer;touch-action:manipulation}
+.btn.ver{background:var(--ver)}.btn.off{opacity:.45;pointer-events:none}
+.btn.gr{width:100%;font-size:22px}
+label{display:block;font-weight:700;margin:10px 0 2px}
+input[type=text]{width:100%;font:20px system-ui;padding:10px;border:3px solid #c9c9f0;border-radius:10px}
+.tab{width:100%;border-collapse:collapse;font-size:16px;margin:8px 0}
+.tab th,.tab td{border:2px solid #c9c9f0;padding:6px;text-align:left;vertical-align:top}
+.tab th{background:#eef3ff}
+svg{display:block;width:100%;max-width:560px;height:auto;margin:8px auto;background:#f4f4ff;border:3px dashed #b9b9f0;border-radius:12px}
+.did{font-size:14px;text-align:center;opacity:.8;margin:0 0 8px}
+.msg{font-weight:800;min-height:26px;margin:6px 0}.ok{color:var(--ver)}.no{color:var(--ros)}
+.grid3{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:700px){.grid3{grid-template-columns:1fr 1fr 1fr}}
+.beep{border:2px solid #c9c9f0;border-radius:12px;padding:8px}
+.piede{font-size:13px;opacity:.75;text-align:center;margin:14px 0}
+#cod{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:99;padding:12px}
+#cod div{background:#fff;border-radius:14px;padding:18px;max-width:360px;width:100%}
+</style></head><body><main>
+<h1>Scheda madre, manuale PDF e codici beep</h1>
+<div id="cima"><div id="barra"><div></div></div><div id="info"><span id="pas"></span><span id="chi"></span></div></div>
+<div id="percorso"></div>
+<div class="piede">2INF · le figure sono schemi, non foto · nessuna password.</div>
+</main>
+<div id="cod"><div><p><b>Scrivi il tuo COGNOME</b></p><input type="text" id="cin" autocomplete="off" autocapitalize="characters" maxlength="24"><p id="cer" class="no"></p><button class="btn" id="cok">Vai</button></div></div>
+<script>
+"use strict";
+var ST={i:0,d:{}},CODICE="",URL_INVIO="",SESS=Math.random().toString(36).slice(2,8),KEY="c2inf-manuale";
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+try{var s0=JSON.parse(localStorage.getItem(KEY));if(s0&&typeof s0.i==="number")ST=s0}catch(e){}
+function salva(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
+function codiceOk(v){v=String(v||"").trim().replace(/\s+/g," ").toUpperCase();return /^[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ' -]{1,23}$/.test(v)?v:""}
+try{CODICE=codiceOk(localStorage.getItem("c2inf-codice"))}catch(e){}
+function post(d){try{if(!URL_INVIO)return Promise.resolve(false);
+  return fetch(URL_INVIO,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"d="+encodeURIComponent(JSON.stringify(d))}).then(function(){return true}).catch(function(){return false})}catch(e){return Promise.resolve(false)}}
+var TITOLI=["Il modello della scheda madre","Cerca e scarica il manuale PDF","I codici beep nel manuale","Consegna"];
+var N=TITOLI.length;
+function avanz(tipo,extra){if(!CODICE)return;var d={id:"2inf-scheda-madre",modo:"avanzamento",classe:"2INF",nome:"codice "+CODICE,codice:CODICE,kit:"scheda-madre",tipo:tipo,
+  passo:Math.min(ST.i+1,N),fatti:ST.i,totale:N,titolo_passo:TITOLI[Math.min(ST.i,N-1)],sess:SESS,quando:new Date().toISOString(),ora:new Date().toLocaleTimeString("it-IT")};
+  for(var k in extra)d[k]=extra[k];post(d)}
+function chiediCodice(cb){
+  if(CODICE){cb();return}
+  var b=$("#cod");b.style.display="flex";$("#cin").focus();
+  function vai(){var c=codiceOk($("#cin").value);if(!c){$("#cer").textContent="Solo lettere, per esempio ROSSI.";return}
+    CODICE=c;try{localStorage.setItem("c2inf-codice",c)}catch(e){}b.style.display="none";cb()}
+  $("#cok").onclick=vai;$("#cin").onkeydown=function(e){if(e.key==="Enter")vai()}}
+
+/* ---- schemi (disegni dichiarati, non foto) ---- */
+var SVG={
+1:'<svg viewBox="0 0 560 200" role="img" aria-label="Schema: finestra Informazioni di sistema"><rect x="10" y="10" width="540" height="180" rx="8" fill="#fff" stroke="#1d1d3b" stroke-width="3"/><rect x="10" y="10" width="540" height="30" fill="#2b6fff"/><text x="22" y="32" font-size="17" fill="#fff" font-weight="700">Informazioni di sistema</text><g font-size="16"><text x="25" y="70">Produttore scheda base ....... ?</text><text x="25" y="98">Modello scheda base .......... ?</text><text x="25" y="126">Prodotto scheda base ......... ?</text></g><rect x="20" y="140" width="520" height="40" fill="#ffe27a"/><text x="280" y="166" text-anchor="middle" font-size="16">Win + R, scrivi msinfo32, Invio</text></svg>',
+2:'<svg viewBox="0 0 560 130" role="img" aria-label="Schema: ricerca nel browser"><rect x="10" y="10" width="540" height="110" rx="10" fill="#fff" stroke="#1d1d3b" stroke-width="3"/><rect x="30" y="30" width="400" height="40" rx="20" fill="#eef3ff" stroke="#2b6fff" stroke-width="3"/><text x="45" y="57" font-size="18">MODELLO scheda madre + manual pdf</text><rect x="445" y="30" width="90" height="40" rx="12" fill="#2b6fff"/><text x="490" y="57" text-anchor="middle" font-size="18" fill="#fff">Cerca</text><text x="30" y="100" font-size="16">1. Sito del produttore  2. Supporto / Download  3. Manuale (PDF)</text></svg>',
+3:'<svg viewBox="0 0 560 190" role="img" aria-label="Schema: pagina di un manuale con la tabella dei beep"><rect x="150" y="8" width="260" height="174" fill="#fff" stroke="#1d1d3b" stroke-width="3"/><text x="280" y="32" text-anchor="middle" font-size="15" font-weight="700">Troubleshooting / POST codes</text><g font-size="13"><text x="165" y="62">1 beep corto ..... ?</text><text x="165" y="86">3 beep brevi ..... ?</text><text x="165" y="110">1 lungo, 2 corti . ?</text></g><rect x="160" y="150" width="240" height="24" fill="#ffe27a"/><text x="280" y="167" text-anchor="middle" font-size="14">pagina n. __  (in basso)</text></svg>',
+4:'<svg viewBox="0 0 560 120" role="img" aria-label="Schema: invio dei dati"><rect x="30" y="30" width="150" height="60" rx="10" fill="#fff" stroke="#1d1d3b" stroke-width="3"/><text x="105" y="66" text-anchor="middle" font-size="18">I tuoi dati</text><path d="M190 60 H360" stroke="#128a43" stroke-width="6" marker-end="url(#a)"/><defs><marker id="a" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#128a43"/></marker></defs><rect x="370" y="30" width="160" height="60" rx="10" fill="#fff" stroke="#1d1d3b" stroke-width="3"/><text x="450" y="66" text-anchor="middle" font-size="18">Il prof</text></svg>'
+};
+function fig(n,t){return SVG[n]+'<p class="did">Schema: '+t+'</p>'}
+var BEEP='<table class="tab"><tr><th colspan="3">Tabella generica dei beep: nel manuale della TUA scheda può essere diverso</th></tr><tr><th>Tipo</th><th>Segnale</th><th>Significato</th></tr>'
++'<tr><td>AMI</td><td>1 corto</td><td>Problema alla memoria RAM (refresh)</td></tr>'
++'<tr><td>AMI</td><td>3 corti</td><td>Errore nella RAM (primi 64 KB)</td></tr>'
++'<tr><td>AMI</td><td>5 corti</td><td>Problema alla CPU</td></tr>'
++'<tr><td>AMI</td><td>8 corti</td><td>Problema alla scheda video</td></tr>'
++'<tr><td>Award</td><td>1 corto</td><td>Avvio normale, tutto a posto</td></tr>'
++'<tr><td>Award</td><td>1 lungo + 2 corti</td><td>Problema alla scheda video</td></tr>'
++'<tr><td>Award</td><td>suono continuo o ripetuto</td><td>Da verificare nel manuale (spesso RAM o alimentazione)</td></tr>'
++'<tr><td>Phoenix</td><td>1-1-3</td><td>Da verificare nel manuale (errore lettura CMOS)</td></tr>'
++'<tr><td>Phoenix</td><td>1-1-4</td><td>Da verificare nel manuale (errore nel chip del BIOS)</td></tr>'
++'<tr><td>Phoenix</td><td>altre sequenze</td><td>Da verificare nel manuale</td></tr></table>'
++'<div class="nota">Molte schede nuove non hanno l\'altoparlante: niente beep non vuol dire che va tutto bene. Alcune usano luci (LED) o codici numerici. Fa fede il manuale della tua scheda.</div>';
+var PASSI=[
+ {h:"Il modello della scheda madre",c:function(){return fig(1,"la finestra Informazioni di sistema, non una foto")
+  +'<ol class="az"><li>Accendi il PC e aspetta che parta Windows.</li><li>Premi insieme il tasto Windows e il tasto R.</li><li>Scrivi <b>msinfo32</b> e premi Invio.</li><li>Nella finestra cerca le voci <b>Produttore scheda base</b> e <b>Modello scheda base</b> (a volte <b>Prodotto scheda base</b>). Guarda e basta, non cambiare niente.</li></ol>'
+  +'<label>Numero del PC (scritto sull\'etichetta)</label><input type="text" id="f_pc" maxlength="10" autocomplete="off">'
+  +'<label>Produttore scheda base</label><input type="text" id="f_prod" maxlength="40" autocomplete="off">'
+  +'<label>Modello (o Prodotto) scheda base</label><input type="text" id="f_mod" maxlength="80" autocomplete="off">'},
+  dati:["f_pc","f_prod","f_mod"],ok:function(){return v("f_pc").length>0&&v("f_prod").length>1&&v("f_mod").length>2}},
+ {h:"Cerca e scarica il manuale PDF",c:function(){return fig(2,"la ricerca del manuale")
+  +'<ol class="az"><li>Apri il browser.</li><li>Scrivi: <b>modello della scheda + manual pdf</b>.</li><li>Scegli il sito del produttore (non un sito che non conosci).</li><li>Se c\'è la pagina «Supporto» o «Download», cerca lì il modello e poi «Manuale» o «User guide».</li><li>Scarica il PDF e controlla che il modello sia uguale al tuo.</li><li>Copia l\'indirizzo (URL) della pagina da cui hai scaricato il PDF e incollalo qui sotto.</li></ol>'
+  +'<div class="nota">Siti ufficiali (solo il nome del sito, poi cerca il modello): asus.com, gigabyte.com, msi.com, asrock.com, dell.com, hp.com, lenovo.com, acer.com.</div>'
+  +'<label>URL (link) da cui hai scaricato il manuale</label><input type="text" id="f_url" maxlength="300" autocomplete="off">'},
+  dati:["f_url"],ok:function(){return v("f_url").length>8}},
+ {h:"I codici beep nel manuale",c:function(){return fig(3,"una pagina di manuale con i beep")
+  +'<ol class="az"><li>Nel PDF premi <b>Ctrl + F</b> e cerca <b>beep</b>. Se non trovi, cerca <b>POST</b>, <b>troubleshooting</b> o <b>error</b>.</li><li>Leggi la tabella dei segnali.</li><li>Scegli 3 codici. Scrivi il segnale, che cosa vuol dire e il numero di pagina.</li></ol>'
+  +'<div class="grid3">'+[1,2,3].map(function(n){return '<div class="beep"><b>Codice '+n+'</b><label>Segnale (es. 3 corti)</label><input type="text" id="f_b'+n+'" maxlength="40" autocomplete="off"><label>Che cosa vuol dire</label><input type="text" id="f_s'+n+'" maxlength="100" autocomplete="off"><label>Pagina del PDF</label><input type="text" id="f_p'+n+'" maxlength="10" autocomplete="off"></div>'}).join('')+'</div>'
+  +'<p>Per capire: ecco una tabella generale.</p>'+BEEP},
+  dati:["f_b1","f_s1","f_p1","f_b2","f_s2","f_p2","f_b3","f_s3","f_p3"],ok:function(){return [1,2,3].every(function(n){return v("f_b"+n).length>0&&v("f_s"+n).length>2&&/\d/.test(v("f_p"+n))})}},
+ {h:"Consegna",c:function(){return fig(4,"i dati vanno al prof")
+  +'<p>Premi il bottone verde. I dati partono subito.</p><button class="btn ver gr" id="b_cons">Consegna al prof</button><div class="msg" id="m_cons"></div>'},
+  dati:[],ok:function(){return false}}
+];
+function v(id){var e=document.getElementById(id);return e?e.value.trim():""}
+function raccogli(){var o={};PASSI.forEach(function(p){p.dati.forEach(function(id){var x=ST.d[id];if(x)o[id]=x})});return o}
+
+function disegna(){
+  var P=$("#percorso");P.innerHTML="";
+  for(var j=0;j<=Math.min(ST.i,N-1);j++){
+    var cur=j===ST.i,d=document.createElement("div");d.className="step"+(cur?"":" fatto chiuso");
+    d.innerHTML='<span class="tag">Passo '+(j+1)+' di '+N+'</span><h2>'+(cur?"":"✔ ")+esc(TITOLI[j])+'</h2><div class="corpo">'+PASSI[j].c()+'</div>';
+    P.appendChild(d);
+    if(cur){PASSI[j].dati.forEach(function(id){var e=document.getElementById(id);if(e){e.value=ST.d[id]||"";e.oninput=function(){ST.d[id]=e.value.trim();salva();agg()}}});
+      if(j<N-1){var b=document.createElement("button");b.className="btn ver gr";b.id="b_av";b.textContent="Fatto, avanti";var m=document.createElement("div");m.className="msg";m.id="m_av";
+        d.querySelector(".corpo").appendChild(m);d.querySelector(".corpo").appendChild(b);b.onclick=avanti}
+      else $("#b_cons").onclick=consegna}}
+  agg();
+}
+function agg(){var j=Math.min(ST.i,N-1);$("#pas").textContent="Passo "+(j+1)+" di "+N;$("#chi").textContent=CODICE?"Codice: "+CODICE:"";$("#barra div").style.width=Math.round(100*ST.i/N)+"%";
+  var b=$("#b_av");if(b)b.classList.toggle("off",!PASSI[ST.i].ok())}
+function avanti(){
+  if(!PASSI[ST.i].ok()){$("#m_av").className="msg no";$("#m_av").textContent="Mancano dei campi. Compila tutto.";return}
+  var ex={};PASSI[ST.i].dati.forEach(function(id){ex[id]=ST.d[id]||""});
+  avanz("passo_fatto",ex);ST.i++;salva();disegna();avanz("passo",{});
+  try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){}
+}
+function consegna(){
+  var d=raccogli();var o={id:"2inf-scheda-madre-manuale",modo:"verifica",classe:"2INF",cosa:"scheda_madre_manuale_beep",nome:"codice "+CODICE,codice:CODICE,
+   pc:d.f_pc||"",produttore:d.f_prod||"",modello:d.f_mod||"",url_manuale:d.f_url||"",
+   beep:[1,2,3].map(function(n){return {segnale:d["f_b"+n]||"",significato:d["f_s"+n]||"",pagina:d["f_p"+n]||""}}),consegnata:true,quando:new Date().toISOString()};
+  var m=$("#m_cons");m.className="msg";m.textContent="Invio in corso...";
+  post(o).then(function(ok){if(ok){ST.i=N;ST.fin=true;salva();m.className="msg ok";m.textContent="Consegnato alle "+new Date().toLocaleTimeString("it-IT")+". Bravo!";avanz("finito",{finito:true});$("#barra div").style.width="100%"}
+    else{m.className="msg no";m.textContent="Non è partito. Controlla la rete e premi di nuovo."}})
+}
+fetch("../verifica/config.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(c){if(c&&typeof c.invio==="string"&&/^https:\/\//.test(c.invio)){URL_INVIO=c.invio;avanz("inizio",{})}}).catch(function(){});
+setInterval(function(){if(document.visibilityState==="visible")avanz("battito",{})},120000);
+chiediCodice(function(){disegna();avanz("inizio",{})});
+disegna();
+</script></body></html>
