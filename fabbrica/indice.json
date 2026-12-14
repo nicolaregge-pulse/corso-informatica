@@ -416,6 +416,11 @@
    "file": "quiz-1inf-1412-ripasso-assemblaggio-zh.txt",
    "lingua": "zh",
    "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-2inf-1412-bios-primo-menu-it",
+   "file": "quiz-2inf-1412-bios-primo-menu-it.txt",
+   "tipologia_lezione": "quiz"
   }
  ],
  "cruscotto": {
