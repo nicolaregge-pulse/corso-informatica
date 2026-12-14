@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""crea_quiz_fabbrica.py v1.0 (19/11/2026)
+"""crea_quiz_fabbrica.py v1.1 (14/12/2026: R6 bloccante per la 1INF, errore #485)
 
 Costruisce il file fabbrica/<id>.txt (JSON in base64, stesso formato dei quiz gia' in uso) e aggiunge la riga in
 fabbrica/indice.json (lavori; con --sicurezza-ora anche sicurezza[classe].ore), poi con --commit/--push fa commit e push.
@@ -80,6 +80,17 @@ def controlla(spec, indice, dirf):
     return err
 
 
+def lingue_1inf(spec, dirf):
+    """R6, 1INF: id con suffisso -it/-ar/-zh; l'invio (--commit/--push) solo se esistono tutte e 3 le lingue. Ritorna (errori_id, mancanti)."""
+    if str(spec.get("classe", "")).upper() != "1INF":
+        return [], []
+    m = re.fullmatch(r"(.+)-(it|ar|zh)", spec.get("id", ""))
+    if not m:
+        return ["1INF: l'id deve finire con -it, -ar o -zh (R6: la 1INF vuole sempre italiano, arabo e cinese)"], []
+    base = m.group(1)
+    return [], [l for l in ("it", "ar", "zh") if l != m.group(2) and not os.path.exists(os.path.join(dirf, "%s-%s.txt" % (base, l)))]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("spec", nargs="?")
@@ -101,6 +112,9 @@ def main():
     err = controlla(spec, indice, a.fabbrica)
     if err:
         print("NON CREATO:\n - " + "\n - ".join(err)); return 2
+    e_id, manca = lingue_1inf(spec, a.fabbrica)
+    if e_id or (manca and (a.commit or a.push)):
+        print("NON CREATO (R6 BLOCCANTE, 1INF):\n - " + "\n - ".join(e_id or ["mancano le lingue: %s (scrivi prima le altre senza --commit, poi invia tutte e 3 insieme)" % ", ".join(manca)])); return 2
     testo = codifica(spec)
     if decodifica(testo)["domande"] != spec["domande"]:
         print("NON CREATO: la prova di decodifica non coincide"); return 2
@@ -134,6 +148,10 @@ def main():
     if a.commit or a.push:
         g = lambda *c: subprocess.run(["git", "-C", RADICE] + list(c), capture_output=True, text=True)
         g("add", os.path.join(a.fabbrica, spec["id"] + ".txt"), pind)
+        for l in ("it", "ar", "zh"):
+            f = os.path.join(a.fabbrica, re.sub(r"-(it|ar|zh)$", "-" + l, spec["id"]) + ".txt")
+            if str(spec["classe"]).upper() == "1INF" and os.path.exists(f):
+                g("add", f)
         r = g("commit", "-m", "Fabbrica: quiz %s (%s)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>" % (spec["id"], spec["classe"]))
         print("commit:", (r.stdout + r.stderr).strip().splitlines()[0] if (r.stdout + r.stderr).strip() else r.returncode)
         if r.returncode:
