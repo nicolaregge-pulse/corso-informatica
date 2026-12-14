@@ -398,6 +398,11 @@
    "file": "quiz-1inf-1112-kit3-zh.txt",
    "lingua": "zh",
    "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-1inf-1412-ripasso-assemblaggio-it",
+   "file": "quiz-1inf-1412-ripasso-assemblaggio-it.txt",
+   "tipologia_lezione": "quiz"
   }
  ],
  "cruscotto": {
