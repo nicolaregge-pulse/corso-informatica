@@ -972,6 +972,25 @@ def avviso_non_posso_moduli(testo):
             "non chiedere al docente di lanciare uno script." % m.group(0))
 
 
+# (pp) DIDAweb a mano con F12/Console (errore #486, 14/12/2026; ricorrenza di #350/#367): avviso NON bloccante.
+# I voti su DIDAweb = SOLO i segnalibri «Voti DIDAweb AUTO» + il pacchetto (INFO-PIU-USATE sezione 2, riservato).
+RE_DIDAWEB_VOTI = re.compile(r"didaweb|did[a]?\s*web", re.I)
+RE_F12_CONSOLE = re.compile(r"\bF12\b|\bconsole\b", re.I)
+
+
+def avviso_didaweb_f12(testo):
+    t = senza_citazioni(testo)
+    if not (RE_DIDAWEB_VOTI.search(t) and re.search(r"\bvot[oi]\b", t, re.I)):
+        return None
+    m = RE_F12_CONSOLE.search(t)
+    if not m:
+        return None
+    return ("Avviso (non blocca, #486, 14/12/2026): hai scritto «%s» parlando di DIDAweb e voti. Gli script dei voti sono SEMPRE E SOLO "
+            "i segnalibri di Chrome (cartella DidaWeb): leggi INFO-PIU-USATE sezione 2 (riservato) e dai SOLO il segnalibro "
+            "«Voti DIDAweb AUTO» + il pacchetto (GG/MM/AAAA h N | Argomento max 65 caratteri | Cognome Nome;voto ...), "
+            "senza F12, Console o script nuovi." % m.group(0))
+
+
 # (nn) Più valori in UN riquadro (30/11/2026, errore #420; R4.4 «un valore per riquadro», GUIDA-MESSAGGI 02ter): i titoli (registro,
 # Classroom) vanno ciascuno in una casella a parte. Un TESTO lungo o uno script (scaletta, codice) resta in UN riquadro (R4 3ter).
 RE_TITOLO_CLASSE = re.compile(r"^\s*[1-4]\s*(?:INF|INFO|TI)\b[^\n]{0,40}?:", re.I)
@@ -1393,6 +1412,12 @@ def main():
         npm = avviso_non_posso_moduli(testo)
         if npm:
             avviso = (avviso + "\n" + npm) if avviso else npm
+    except Exception:
+        pass
+    try:
+        ndv = avviso_didaweb_f12(testo)
+        if ndv:
+            avviso = (avviso + "\n" + ndv) if avviso else ndv
     except Exception:
         pass
     try:
