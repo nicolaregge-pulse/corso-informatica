@@ -1,0 +1,49 @@
+{
+ "classe": "1INF",
+ "giorno": "2026-12-15",
+ "modalita": [
+  "teoria-quiz",
+  "guidato"
+ ],
+ "proposte": [
+  {
+   "n": 1,
+   "titolo": "Cavi interni: 24 pin, 4+4 CPU, SATA",
+   "descrizione": "Ore 8-9. Collegare sul PC guasto il cavo a 24 pin, quello 4+4 della CPU e i SATA, con scheda guidata. Voce S1-C13-I-009 r.203. Registro: Cavi interni: 24 pin, 4+4 CPU, SATA.",
+   "preferita": true
+  },
+  {
+   "n": 2,
+   "titolo": "Recupero del quiz di ripasso e cavi solo guardati",
+   "descrizione": "Ore 8-9. Chiudere le domande aperte del quiz di ripasso del 14/12 e vedere i cavi sulla scheda illustrata. Voce piu vicina S1-C13-I-009.",
+   "preferita": false
+  },
+  {
+   "n": 3,
+   "titolo": "Caccia al cavo sbagliato su un PC gia montato",
+   "descrizione": "Ore 8-9. Trovare e correggere un cavo messo male su un PC preparato, con scheda a passi. Voce piu vicina S1-C13-I-009.",
+   "preferita": false
+  },
+  {
+   "n": 4,
+   "titolo": "Pannello frontale e chiusura del PC",
+   "descrizione": "Ore 9-10. Collegare pulsanti, LED e USB frontali, poi chiudere il PC. Voce S1-C13-I-009 r.203. Registro: Pannello frontale e chiusura del PC.",
+   "preferita": true
+  },
+  {
+   "n": 5,
+   "titolo": "Primo avvio e collaudo del PC chiuso",
+   "descrizione": "Ore 9-10. Accendere il PC chiuso, controllare che parta e compilare la scheda di collaudo. Voce piu vicina S1-C13-I-009.",
+   "preferita": false
+  },
+  {
+   "n": 6,
+   "titolo": "Ripasso cavi e chiusura con la scheda di consegna",
+   "descrizione": "Ore 9-10. Scheda di consegna del PC ricostruito, con le domande sui cavi di ora 1. Voce piu vicina S1-C13-I-009.",
+   "preferita": false
+  }
+ ],
+ "scelta": null,
+ "link": [],
+ "mancanze": "Orario NON PROVATO (da confermare): fonte PROSSIME-LEZIONI v5.5 e settimana tipo; nessun file orario oltre l'11/12. Nessuna ora di Sicurezza nota (i titoli li mette la direzione). Nulla sviluppato ne mostrato ai ragazzi; nessuna pubblicazione. Lavoro assegnato = scheda o documento, mai pagina web non richiesta (decisione del docente, 14/12). Mancanze per allievo nel riservato."
+}

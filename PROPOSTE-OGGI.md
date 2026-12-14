@@ -1,5 +1,17 @@
 # Proposte di lezione di oggi
 
+**Versione 1.20** — 15/12/2026 (notte, prima: 1.19, 14/12/2026). Martedi 15 dicembre 2026. **Orario NON PROVATO, da confermare:** non c'e l'orario del 15/12 (ultimo file `orario/settimana-2026-12-07.md`); si usa `PROSSIME-LEZIONI.md` v5.5: prima informatica 8-10, quarta 10-13. Seconda in orario non nota (prossima giovedi 17/12), terza in stage. Nessuna ora di Sicurezza nota (i titoli li mette la direzione). Titoli del registro al massimo 65 caratteri. Lavoro assegnato = scheda o documento, mai pagina web non richiesta (decisione del docente, 14/12). Nulla sviluppato, niente Classroom, niente bacheca; la scelta non e registrata.
+
+Prima informatica, ora 8-9. Proposta 1 (preferita): cavi interni, 24 pin, 4+4 CPU, SATA. Proposta 2: recupero del quiz di ripasso del 14/12 e cavi solo guardati. Proposta 3: caccia al cavo sbagliato su un PC gia montato.
+
+Prima informatica, ora 9-10. Proposta 1 (preferita): pannello frontale e chiusura del PC. Proposta 2: primo avvio e collaudo del PC chiuso. Proposta 3: ripasso dei cavi con la scheda di consegna.
+
+Quarta, 10-13. Proposta 1 (preferita): Packet Tracer, rete con VLAN e collaudo con ping. Proposta 2: progetto individuale, commit su GitHub e relazione. Proposta 3: firewall, segmentazione, backup e password.
+
+Piani nel cruscotto: `docs/cruscotto/piano/1inf-2026-12-15.json` e `4ti-2026-12-15.json`, scelta vuota.
+
+Versione precedente (14/12/2026), conservata sotto.
+
 **Versione 1.19** — 14/12/2026 (notte, prima: 1.18, 07/12/2026). Lunedi 14 dicembre 2026. **Orario NON PROVATO, da confermare:** non c'e l'orario del 14/12 (ultimo file `orario/settimana-2026-12-07.md`); si usa il lunedi della settimana del 30/11 e `PROSSIME-LEZIONI.md` v5.3: prima informatica 8-10, seconda informatica 11-14. Terza in stage, quarta senza ore (non provato). Nessuna ora di Sicurezza nota (i titoli li mette la direzione). Nulla e sviluppato per i ragazzi; niente Classroom; la scelta non e registrata.
 
 Prima informatica, 8-10. Proposta 1 (preferita): Gestione attivita (CPU, memoria, disco), chiudere un programma bloccato. Proposta 2: Visualizzatore eventi, errori e avvisi. Proposta 3: recuperi dei kit di venerdi 11/12 e ripasso con quiz.

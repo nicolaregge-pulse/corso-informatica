@@ -1,0 +1,31 @@
+{
+ "classe": "4TI",
+ "giorno": "2026-12-15",
+ "modalita": [
+  "guidato",
+  "versioning"
+ ],
+ "proposte": [
+  {
+   "n": 1,
+   "titolo": "Packet Tracer: rete con VLAN e collaudo con ping",
+   "descrizione": "Ore 10-13. Progetto logico di una rete con switch, router e VLAN, poi collaudo con il ping. Comp. 14, voce piu vicina Progettazione di una rete in Packet Tracer. Registro per ora: Packet Tracer: progetto logico, VLAN, ping.",
+   "preferita": true
+  },
+  {
+   "n": 2,
+   "titolo": "Progetto individuale: sviluppo, commit su GitHub e relazione",
+   "descrizione": "Ore 10-13. Far avanzare il progetto individuale con un commit e le prime righe della relazione tecnica. Comp. 13, Progetto individuale. Scheda a passi per ognuno.",
+   "preferita": false
+  },
+  {
+   "n": 3,
+   "titolo": "Sicurezza di rete: firewall, segmentazione, backup e password",
+   "descrizione": "Ore 10-13. Ripresa di firewall e segmentazione del 1/12 con backup e password; scheda con esercizi. Comp. 15, Sicurezza dell'informazione.",
+   "preferita": false
+  }
+ ],
+ "scelta": null,
+ "link": [],
+ "mancanze": "Orario NON PROVATO: 4TI il martedi 10-13 da PROSSIME-LEZIONI v5.5 (settimana tipo). Ultima lezione 4TI nei dati: 1/12 (firewall, DMZ, switch, ping); 8/12 niente scuola (detto dal docente). Nessun file presenze della 4TI: non provato. Nulla sviluppato ne pubblicato; lavoro assegnato = scheda o documento."
+}
