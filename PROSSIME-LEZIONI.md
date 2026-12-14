@@ -1,6 +1,6 @@
 # Prossime lezioni
 
-**Versione 5.4** — 14/12/2026 (v5.4: proposte di lunedi 14/12, orario non provato; prima v5.3, 09/12/2026: v5.3: la 1INF del 9/12 ore 8-10 è SVOLTA, argomento effettivo il tema sull'intelligenza artificiale e il suo uso con dibattito, titoli del registro firmati; lunedì 7 e martedì 8 dicembre niente scuola, detto dal docente; conteggi delle ore con orario provato corretti; la v5.2 è copiata in `archivio/PROSSIME-LEZIONI-v5.2.md`). Prima: **Versione 5.2** — 09/12/2026 (v5.2: orario di mer 9, gio 10 e ven 11 dicembre PROVATO dallo screenshot DIDAweb; mer 9 della 1INF è Impresa simulata, non assemblaggio; la v5.1 è copiata in `archivio/PROSSIME-LEZIONI-v5.1.md`). Prima: **Versione 5.1** — 07/12/2026 notte (v5.1: aggiunta la sezione «Lunedì 7 dicembre: proposte» sotto; la v5.0 è copiata in `archivio/PROSSIME-LEZIONI-v5.0.md`). Prima: **v5.0** — 02/12/2026 sera (v5.0: il piano per lezioni riparte da giovedì 3 dicembre e a ogni ora assegna il tipo, secondo l'istruzione di Nicola del 2 dicembre: nelle ore di laboratorio si fa lavoro fisico, nelle ore di teoria si vedono i tool di amministrazione di Windows; la v4.0 è copiata in `archivio/PROSSIME-LEZIONI-v4.0.md`; sotto, intero e invariato, il contenuto della v3.0 del 30/11/2026). Pubblico, senza nomi di allievi, senza indirizzi IP e senza nomi dei computer della scuola.
+**Versione 5.5** — 14/12/2026 (v5.5: bozza della tabella dei 7 giorni da martedì 15 a lunedì 21 dicembre, in fondo al file, da scegliere con Nicola; la v5.4 è copiata in `archivio/PROSSIME-LEZIONI-v5.4.md`). Prima: **Versione 5.4** — 14/12/2026 (v5.4: proposte di lunedi 14/12, orario non provato; prima v5.3, 09/12/2026: v5.3: la 1INF del 9/12 ore 8-10 è SVOLTA, argomento effettivo il tema sull'intelligenza artificiale e il suo uso con dibattito, titoli del registro firmati; lunedì 7 e martedì 8 dicembre niente scuola, detto dal docente; conteggi delle ore con orario provato corretti; la v5.2 è copiata in `archivio/PROSSIME-LEZIONI-v5.2.md`). Prima: **Versione 5.2** — 09/12/2026 (v5.2: orario di mer 9, gio 10 e ven 11 dicembre PROVATO dallo screenshot DIDAweb; mer 9 della 1INF è Impresa simulata, non assemblaggio; la v5.1 è copiata in `archivio/PROSSIME-LEZIONI-v5.1.md`). Prima: **Versione 5.1** — 07/12/2026 notte (v5.1: aggiunta la sezione «Lunedì 7 dicembre: proposte» sotto; la v5.0 è copiata in `archivio/PROSSIME-LEZIONI-v5.0.md`). Prima: **v5.0** — 02/12/2026 sera (v5.0: il piano per lezioni riparte da giovedì 3 dicembre e a ogni ora assegna il tipo, secondo l'istruzione di Nicola del 2 dicembre: nelle ore di laboratorio si fa lavoro fisico, nelle ore di teoria si vedono i tool di amministrazione di Windows; la v4.0 è copiata in `archivio/PROSSIME-LEZIONI-v4.0.md`; sotto, intero e invariato, il contenuto della v3.0 del 30/11/2026). Pubblico, senza nomi di allievi, senza indirizzi IP e senza nomi dei computer della scuola.
 
 ## Piano per lezioni da domani 3 dicembre a metà febbraio 2027 (provvisorio)
 
@@ -572,3 +572,25 @@ Prima informatica, ore 13-14, disciplina da verificare. Fatto: il 18 novembre l'
 Seconda informatica, 8-10, Informatica. Proposta 1 (preferita): indirizzi del PC con ipconfig /all e scheda IP, poi i primi tre strumenti di Windows, in sola lettura. Proposta 2: il buon prompt per l'intelligenza artificiale. Proposta 3: chiusura del rimontaggio dei muletti, se giovedì non è finito.
 
 Prima informatica, 11-14. Proposta 1 (preferita): il PC guasto, il preventivo di un PC nel foglio di calcolo e la scheda di intervento. Proposta 2: recuperi dell'assemblaggio e preventivo semplificato. Proposta 3: Lazarus, stringhe e interi con quiz di ripasso. Nulla sviluppato, nulla pubblicato su Classroom.
+
+## BOZZA: i 7 giorni da martedì 15 a lunedì 21 dicembre (14/12/2026, da scegliere con Nicola)
+
+Bozza leggera, non sviluppata e non pubblicata per i ragazzi. Prese dal piano sopra e da ciò che è stato fatto il 14/12 (1INF: ripasso sull'assemblaggio con quiz; 2INF: BIOS, primo menu e scheda madre). Orario NON PROVATO per tutte le date: è la settimana tipo. Lunedì 21 dicembre: orario non noto.
+
+| Classe | Giorno | Ora | Argomento | Obiettivo |
+|---|---|---|---|---|
+| 1INF | mar 15/12 | 8-9 | Cavi interni: 24 pin, 4+4 pin CPU, SATA | collegare i cavi giusti sul PC guasto |
+| 1INF | mar 15/12 | 9-10 | Pannello frontale e chiusura | finire il montaggio del PC |
+| 1INF | mer 16/12 | 8-9 | Libera: recuperi sul quiz di ripasso | chiudere le domande aperte del 14/12 |
+| 1INF | mer 16/12 | 9-10 | RAM sul PC guasto | inserire la RAM nel verso giusto |
+| 1INF | gio 17/12 | 12-13 | Libera: recuperi o imprevisti | recupero |
+| 1INF | gio 17/12 | 13-14 | Monitor affidabilità | leggere l'indice di stabilità |
+| 1INF | ven 18/12 | 11-12 | Pasta termica su CPU e dissipatore | montare il dissipatore |
+| 1INF | ven 18/12 | 12-13 | Il PC ricostruito: scheda di consegna | collaudare e consegnare il PC |
+| 1INF | ven 18/12 | 13-14 | Il preventivo di un PC nel foglio di calcolo | calcolare il costo di un PC |
+| 2INF | gio 17/12 | 8-9 | RAM: dual channel e scatto | montare la RAM in dual channel |
+| 2INF | gio 17/12 | 9-10 | Dischi su slitte e M.2 | montare un disco sul PC guasto |
+| 2INF | gio 17/12 | 10-11 | Caccia al guasto | trovare un guasto messo apposta |
+| 2INF | ven 18/12 | 8-9 | Gestione attività e Servizi | leggere i processi e i servizi |
+| 2INF | ven 18/12 | 9-10 | Visualizzatore eventi e Monitor affidabilità | leggere gli errori di Windows |
+| 4TI | mar 15/12 | 10-13 | Da decidere con Nicola | continuazione del progetto individuale e delle reti |
