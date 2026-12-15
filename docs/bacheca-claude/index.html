@@ -40,6 +40,10 @@ pre.cp{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0;padding:12px;f
 .lk{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .acc{font-weight:bold;font-size:16px;background:var(--tint-b);padding:6px 10px;border-radius:6px}
 a.apri{padding:14px 20px;font-size:19px}
+.fl{display:block}.fl .acc{display:inline-block;margin-bottom:8px}
+button.scarica{display:block;width:100%;text-align:left;background:var(--v);font-size:20px;padding:16px 20px;overflow-wrap:anywhere}
+button.scarica:disabled{opacity:.7;cursor:wait}
+.dlerr{color:var(--r);font-weight:bold;min-height:1.2em;margin-top:4px}
 .nota{font-size:15px;color:var(--muted);margin:6px 0}
 details.imp{margin:22px 0;border:2px solid var(--line);border-radius:10px;background:var(--card)}details.imp>summary{padding:12px;font-weight:bold;cursor:pointer}details.imp .in{padding:0 14px 14px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
@@ -98,7 +102,7 @@ details.imp{margin:22px 0;border:2px solid var(--line);border-radius:10px;backgr
 </div></details>
 </section>
 <input type="file" id="file" accept=".json,application/json" hidden>
-<div class="nota">Pagina cifrata: i messaggi si leggono solo con la tua frase segreta, nel tuo browser. Versione v0.1 (15/12/2026).</div>
+<div class="nota">Pagina cifrata: i messaggi si leggono solo con la tua frase segreta, nel tuo browser. Versione v0.2 (15/12/2026).</div>
 </div>
 <script>
 var ITER=300000,PRIV=null,PUB=null,STORE=null,MSG={},ILLEG=0,ULTIMO=null,ERRORE=false,ARRIVATI=false,TIMER=null;
@@ -154,6 +158,22 @@ function importa(txt){
 }
 function chiediFile(){$('file').value='';$('file').click()}
 function salvaCopia(){var b=new Blob([JSON.stringify(STORE)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bacheca-claude-copia-sicurezza.json';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+/* file da scaricare */
+function nomeSicuro(n){return String(n||'file').replace(/[\\\/:*?"<>|\u0000-\u001f]+/g,'_').slice(0,120)||'file'}
+function dimTesto(n){return n>=1048576?(n/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(n/1024))+' KB'}
+async function scaricaFile(f,b,E){
+ var t0=b.textContent;E.textContent='';b.disabled=true;b.textContent='Scarico il file...';
+ try{
+  if(!f.url||/^[a-z]+:|^\/|\.\./i.test(f.url))throw 0;
+  var r=await fetch(f.url+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
+  var buf=await r.arrayBuffer(),ak=await crypto.subtle.importKey('raw',b64d(f.k),'AES-GCM',false,['decrypt']);
+  var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(f.iv)},ak,buf);
+  var bl=new Blob([pt],{type:f.tipo||'application/octet-stream'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(bl);a.download=nomeSicuro(f.nome);document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+ }catch(x){E.textContent='Non riesco a scaricare il file. Premi di nuovo il bottone.'}
+ b.disabled=false;b.textContent=t0;
+}
 /* messaggi */
 async function leggi(env){
  var raw=await crypto.subtle.decrypt({name:'RSA-OAEP'},PRIV,b64d(env.k));
@@ -186,6 +206,9 @@ function card(m){
  if(m.riga)c.appendChild(el('div','riga',m.riga));
  (m.riquadri||[]).forEach(function(q){var w=el('div','cb'),hh=el('div','cbh');hh.appendChild(el('b',null,q.etichetta||''));var b=el('button',null,'Copia');b.type='button';b.onclick=function(ev){ev.stopPropagation();copia(q.testo,b)};hh.appendChild(b);w.appendChild(hh);w.appendChild(el('pre','cp',q.testo));c.appendChild(w)});
  (m.link||[]).forEach(function(l){if(!/^https:\/\//.test(l.url||''))return;var w=el('div','lk');w.appendChild(el('span','acc','Account '+l.account));var a=el('a','apri','Apri: '+(l.etichetta||'link'));a.href=l.url;a.target='_blank';a.rel='noopener';w.appendChild(a);c.appendChild(w)});
+ (m.file||[]).forEach(function(f){var w=el('div','lk fl'),E=el('div','dlerr');E.setAttribute('role','alert');w.appendChild(el('span','acc',f.etichetta||'File'));
+  var bt=el('button','scarica','Scarica file: '+nomeSicuro(f.nome)+(f.dimensione?' ('+dimTesto(f.dimensione)+')':''));bt.type='button';
+  bt.onclick=function(ev){ev.stopPropagation();scaricaFile(f,bt,E)};w.appendChild(bt);w.appendChild(E);c.appendChild(w)});
  var b=el('button',s.fatto?'annulla':'fatto',s.fatto?'Annulla «Fatto»':'Fatto');b.type='button';
  b.onclick=function(ev){ev.stopPropagation();if(s.fatto){try{localStorage.removeItem('bc_f_'+m._id)}catch(e){}}else LS.set('bc_f_'+m._id,'1');LS.set('bc_v_'+m._id,'1');disegna()};
  if(blk!=='consegnato'||s.fatto)c.appendChild(b);
