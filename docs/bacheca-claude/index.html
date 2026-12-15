@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Bacheca Claude</title>
+<style>
+:root{--bg:#f3f5f9;--fg:#111827;--card:#fff;--line:#bcc4d0;--muted:#46505f;--v:#1b7a2f;--r:#b71c1c;--b:#1558c0;--a:#b45309;--tint-b:#e3ecfb;--tint-r:#fbe4e4;--tint-y:#fff1cc}
+@media (prefers-color-scheme:dark){:root{--bg:#10141b;--fg:#f1f4f9;--card:#1a212c;--line:#465166;--muted:#c0c8d6;--tint-b:#182f57;--tint-r:#471b1b;--tint-y:#4a3a10;--b:#5b9bff;--v:#4cc368;--r:#ff6b6b;--a:#f0a64b}}
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;margin:0;padding:12px 16px 40px;background:var(--bg);color:var(--fg);font-size:18px;line-height:1.45}
+.w{max-width:900px;margin:0 auto}
+h1{font-size:26px;margin:4px 0 8px}h2{font-size:22px;margin:0 0 6px}
+.dato{font-size:20px;font-weight:bold;background:var(--tint-b);border:3px solid var(--b);border-radius:10px;padding:10px 14px;margin:6px 0 12px}
+.dato.vecchio{background:var(--r);color:#fff;border-color:var(--r)}
+.dato small{display:block;font-weight:normal;font-size:15px}
+.box{background:var(--card);border:3px solid var(--b);border-radius:12px;padding:16px;margin:12px 0}
+.box ol{padding-left:26px}.box li{margin:10px 0}
+input[type=password]{font:inherit;padding:12px;border:2px solid var(--line);border-radius:8px;width:100%;margin:6px 0;background:var(--bg);color:var(--fg)}
+button,.btn,a.apri{font:inherit;font-weight:bold;background:var(--b);color:#fff;border:0;border-radius:10px;padding:12px 20px;cursor:pointer;text-decoration:none;display:inline-block}
+button.sec{background:var(--card);color:var(--fg);border:2px solid var(--b)}
+button.fatto{background:var(--v);font-size:19px;padding:14px 26px;margin-top:12px}
+button.annulla{background:#6b7280}
+.err{color:var(--r);font-weight:bold;min-height:1.2em}
+.blocco{margin:18px 0}
+.bt{font-size:21px;font-weight:bold;padding:8px 12px;border-radius:8px;color:#fff;margin:0 0 8px;display:flex;justify-content:space-between}
+.bt.serve{background:var(--r)}.bt.consegnato{background:var(--v)}.bt.incorso{background:var(--a)}.bt.nonandato{background:#111;border:1px solid var(--line)}
+.vuoto{border:2px dashed var(--line);border-radius:8px;padding:10px;color:var(--muted);font-weight:bold}
+.m{background:var(--card);border:2px solid var(--line);border-left:10px solid var(--r);border-radius:10px;padding:12px 14px;margin:10px 0}
+.m.consegnato{border-left-color:var(--v)}.m.incorso{border-left-color:var(--a)}.m.nonandato{border-left-color:#000}
+.m .mh{font-size:15px;color:var(--muted)}
+.nuovo{display:inline-block;background:var(--r);color:#fff;font-weight:bold;font-size:14px;padding:2px 10px;border-radius:12px;margin-right:8px}
+.m .mt{font-size:24px;font-weight:bold;margin:4px 0}
+.m .riga{font-size:21px;font-weight:bold;background:var(--tint-y);border-radius:8px;padding:8px 10px;margin:8px 0}
+.cb{margin:12px 0 0}.cbh{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.cbh b{font-size:17px;flex:1 1 180px}
+.cbh button{padding:10px 18px;font-size:17px}
+pre.cp{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0;padding:12px;font:17px/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:2px solid var(--b);border-radius:8px;color:var(--fg);user-select:all;-webkit-user-select:all}
+.lk{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.acc{font-weight:bold;font-size:16px;background:var(--tint-b);padding:6px 10px;border-radius:6px}
+a.apri{padding:14px 20px;font-size:19px}
+.nota{font-size:15px;color:var(--muted);margin:6px 0}
+details.imp{margin:22px 0;border:2px solid var(--line);border-radius:10px;background:var(--card)}details.imp>summary{padding:12px;font-weight:bold;cursor:pointer}details.imp .in{padding:0 14px 14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+[hidden]{display:none!important}
+@media (max-width:560px){body{font-size:19px}.m .mt{font-size:25px}}
+</style>
+</head>
+<body><div class="w">
+<h1>Bacheca Claude</h1>
+
+<section id="setup" hidden>
+<div class="box">
+<h2>Prima volta: crea la tua chiave</h2>
+<p>Scegli una frase segreta. Serve solo a te. Non si può recuperare: scrivila in un posto sicuro.</p>
+<label for="f1">Frase segreta (almeno 8 caratteri)</label>
+<input id="f1" type="password" autocomplete="new-password">
+<label for="f2">Scrivila ancora una volta</label>
+<input id="f2" type="password" autocomplete="new-password">
+<div class="err" id="e-setup" role="alert"></div>
+<button id="b-crea" type="button">Crea la mia chiave</button>
+<p class="nota">La frase e la chiave privata restano in questo browser e non vengono mai inviate.</p>
+<p>Hai già una copia di sicurezza? <button class="sec" id="b-imp0" type="button">Importa copia</button></p>
+</div>
+</section>
+
+<section id="blocca" hidden>
+<div class="box">
+<h2>Sblocca la bacheca</h2>
+<label for="fs">Scrivi la tua frase segreta</label>
+<input id="fs" type="password" autocomplete="current-password">
+<div class="err" id="e-sbl" role="alert"></div>
+<button id="b-sbl" type="button">Sblocca</button>
+<p class="nota">Secondo dispositivo? <button class="sec" id="b-imp1" type="button">Importa copia</button></p>
+</div>
+</section>
+
+<section id="main" hidden>
+<div class="dato" id="dato">Dati: in caricamento</div>
+<div class="row"><button id="b-agg" type="button">Aggiorna adesso</button></div>
+<div id="avviso-nuova" class="box" hidden>
+<h2>Chiave creata. Ora fai 3 passi</h2>
+<ol>
+<li>Premi il bottone «Copia» qui sotto.</li>
+<li>Incolla la chiave nella chat con Claude.</li>
+<li>Premi «Salva copia di sicurezza» in fondo alla pagina e ricorda la frase segreta.</li>
+</ol>
+</div>
+<div id="blocchi"></div>
+<div class="nota" id="illeggibili"></div>
+<details class="imp" id="imp"><summary>Chiave e copia di sicurezza</summary><div class="in">
+<p><b>Chiave pubblica</b> (da incollare nella chat con Claude; non è segreta):</p>
+<div class="cb"><div class="cbh"><b>Chiave pubblica</b><button id="b-cpub" type="button">Copia</button></div><pre class="cp" id="pubtxt"></pre></div>
+<div class="row"><button id="b-salva" type="button">Salva copia di sicurezza</button><button class="sec" id="b-imp2" type="button">Importa copia</button><button class="sec" id="b-lock" type="button">Blocca la pagina</button></div>
+<p class="nota">La copia di sicurezza è un file cifrato con la tua frase segreta. Per un secondo dispositivo: salva la copia, aprila lì con «Importa copia» e scrivi la stessa frase.</p>
+<div class="err" id="e-imp" role="alert"></div>
+</div></details>
+</section>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<div class="nota">Pagina cifrata: i messaggi si leggono solo con la tua frase segreta, nel tuo browser. Versione v0.1 (15/12/2026).</div>
+</div>
+<script>
+var ITER=300000,PRIV=null,PUB=null,STORE=null,MSG={},ILLEG=0,ULTIMO=null,ERRORE=false,ARRIVATI=false,TIMER=null;
+var BLOCCHI=[['serve','SERVE DA TE'],['consegnato','CONSEGNATO'],['incorso','IN CORSO'],['nonandato','NON ANDATO']];
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}};
+function enc(s){return new TextEncoder().encode(s)}
+function b64e(u){var s='',i;u=new Uint8Array(u);for(i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)}
+function b64d(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+function hms(d){return d.toLocaleTimeString('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+function oraTesto(s){var d=new Date(s);if(!s||isNaN(d))return s||'';return d.toLocaleString('it-IT',{timeZone:'Europe/Rome',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+function mostra(id){['setup','blocca','main'].forEach(function(x){$(x).hidden=(x!==id)})}
+async function chiaveFrase(frase,salt,iter){var base=await crypto.subtle.importKey('raw',enc(frase),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+function copia(t,b){var o=b.textContent;function ok(){b.textContent='Copiato';setTimeout(function(){b.textContent=o},1500)}
+ function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(a)}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
+/* chiavi */
+async function crea(){
+ var f1=$('f1').value,f2=$('f2').value,E=$('e-setup');E.textContent='';
+ if(f1.length<8){E.textContent='La frase deve avere almeno 8 caratteri.';return}
+ if(f1!==f2){E.textContent='Le due frasi sono diverse. Riprova.';return}
+ $('b-crea').disabled=true;$('b-crea').textContent='Attendi...';
+ try{
+  var kp=await crypto.subtle.generateKey({name:'RSA-OAEP',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['encrypt','decrypt']);
+  var pj=await crypto.subtle.exportKey('jwk',kp.publicKey),sj=await crypto.subtle.exportKey('jwk',kp.privateKey);
+  var pub={kty:'RSA',n:pj.n,e:pj.e,alg:'RSA-OAEP-256'};
+  var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  var k=await chiaveFrase(f1,salt,ITER),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,enc(JSON.stringify(sj)));
+  STORE={tipo:'bacheca-claude-copia',v:1,pub:pub,iter:ITER,salt:b64e(salt),iv:b64e(iv),ct:b64e(ct)};
+  if(!LS.set('bc_chiave',JSON.stringify(STORE))){E.textContent='Questo browser non permette di salvare. Apri la pagina in una finestra normale.'}
+  PRIV=kp.privateKey;PUB=pub;$('f1').value='';$('f2').value='';
+  avvia(true);
+ }catch(x){E.textContent='Errore nella creazione della chiave.'}
+ $('b-crea').disabled=false;$('b-crea').textContent='Crea la mia chiave';
+}
+async function sblocca(){
+ var E=$('e-sbl');E.textContent='';var f=$('fs').value;if(!f)return;
+ $('b-sbl').disabled=true;
+ try{
+  var k=await chiaveFrase(f,b64d(STORE.salt),STORE.iter);
+  var t=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(STORE.iv)},k,b64d(STORE.ct));
+  PRIV=await crypto.subtle.importKey('jwk',JSON.parse(new TextDecoder().decode(t)),{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+  PUB=STORE.pub;$('fs').value='';avvia(false);
+ }catch(x){E.textContent='Frase sbagliata. Riprova.'}
+ $('b-sbl').disabled=false;
+}
+function importa(txt){
+ var E=$('e-imp'),E1=$('e-sbl'),E0=$('e-setup');[E,E1,E0].forEach(function(e){e.textContent=''});
+ try{var o=JSON.parse(txt);if(o.tipo!=='bacheca-claude-copia'||!o.pub||!o.ct||!o.salt||!o.iv||!o.iter)throw 0;
+  STORE=o;LS.set('bc_chiave',JSON.stringify(o));PRIV=null;fermaAgg();mostra('blocca');$('fs').focus();E1.textContent='Copia importata. Scrivi la frase segreta.'}
+ catch(x){var m='Il file non è una copia di sicurezza valida.';E.textContent=m;E1.textContent=m;E0.textContent=m}
+}
+function chiediFile(){$('file').value='';$('file').click()}
+function salvaCopia(){var b=new Blob([JSON.stringify(STORE)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bacheca-claude-copia-sicurezza.json';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+/* messaggi */
+async function leggi(env){
+ var raw=await crypto.subtle.decrypt({name:'RSA-OAEP'},PRIV,b64d(env.k));
+ var ak=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+ var t=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(env.iv)},ak,b64d(env.ct));
+ return JSON.parse(new TextDecoder().decode(t));
+}
+async function aggiorna(){
+ if(!PRIV)return;
+ try{
+  var r=await fetch('messaggi.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
+  var L=await r.json();if(!Array.isArray(L))throw 0;
+  var nuovi={},bad=0;
+  for(var i=0;i<L.length;i++){var e=L[i],ch=e.id+'|'+e.iv;
+   if(MSG[ch]){nuovi[ch]=MSG[ch];continue}
+   try{var m=await leggi(e);m._id=e.id;m._ora=m.ora||e.ora;m._ts=Date.parse(e.ora)||0;nuovi[ch]=m}catch(x){bad++}}
+  /* stesso id: vince l'ultimo */
+  var perId={};Object.keys(nuovi).forEach(function(c){var m=nuovi[c];if(!perId[m._id]||perId[m._id]._ts<=m._ts)perId[m._id]=m});
+  MSG=nuovi;MSG._vis=perId;ILLEG=bad;ULTIMO=new Date();ERRORE=false;ARRIVATI=true;
+ }catch(x){ERRORE=true}
+ disegna();
+}
+function stato(id){return {visto:LS.get('bc_v_'+id)==='1',fatto:LS.get('bc_f_'+id)}}
+function card(m){
+ var s=stato(m._id),blk=s.fatto?'consegnato':(m.blocco||'serve');
+ var c=el('div','m '+blk),h=el('div','mh');
+ if(!s.visto)h.appendChild(el('span','nuovo','NUOVO'));
+ h.appendChild(document.createTextNode(oraTesto(m._ora)+(m.hash?' · '+m.hash:'')+(s.fatto?' · fatto da te':'')));c.appendChild(h);
+ c.appendChild(el('div','mt',m.titolo||'(senza titolo)'));
+ if(m.riga)c.appendChild(el('div','riga',m.riga));
+ (m.riquadri||[]).forEach(function(q){var w=el('div','cb'),hh=el('div','cbh');hh.appendChild(el('b',null,q.etichetta||''));var b=el('button',null,'Copia');b.type='button';b.onclick=function(ev){ev.stopPropagation();copia(q.testo,b)};hh.appendChild(b);w.appendChild(hh);w.appendChild(el('pre','cp',q.testo));c.appendChild(w)});
+ (m.link||[]).forEach(function(l){if(!/^https:\/\//.test(l.url||''))return;var w=el('div','lk');w.appendChild(el('span','acc','Account '+l.account));var a=el('a','apri','Apri: '+(l.etichetta||'link'));a.href=l.url;a.target='_blank';a.rel='noopener';w.appendChild(a);c.appendChild(w)});
+ var b=el('button',s.fatto?'annulla':'fatto',s.fatto?'Annulla «Fatto»':'Fatto');b.type='button';
+ b.onclick=function(ev){ev.stopPropagation();if(s.fatto){try{localStorage.removeItem('bc_f_'+m._id)}catch(e){}}else LS.set('bc_f_'+m._id,'1');LS.set('bc_v_'+m._id,'1');disegna()};
+ if(blk!=='consegnato'||s.fatto)c.appendChild(b);
+ c.onclick=function(){if(!stato(m._id).visto){LS.set('bc_v_'+m._id,'1');var n=c.querySelector('.nuovo');if(n)n.remove();conta()}};
+ return c;
+}
+function conta(){var n=0,V=MSG._vis||{};Object.keys(V).forEach(function(i){if(!stato(i).visto)n++});document.title=(n?'('+n+') ':'')+'Bacheca Claude'}
+function disegna(){
+ var B=$('blocchi'),V=MSG._vis||{},ids=Object.keys(V).map(function(i){return V[i]}).sort(function(a,b){return b._ts-a._ts});
+ B.innerHTML='';
+ BLOCCHI.forEach(function(x){
+  var lista=ids.filter(function(m){var s=stato(m._id);return (s.fatto?'consegnato':(m.blocco||'serve'))===x[0]});
+  var d=el('section','blocco'),t=el('div','bt '+x[0]);t.appendChild(el('span',null,x[1]));t.appendChild(el('span',null,String(lista.length)));d.appendChild(t);
+  if(!lista.length)d.appendChild(el('div','vuoto','Niente'));
+  lista.forEach(function(m){d.appendChild(card(m))});B.appendChild(d)});
+ $('illeggibili').textContent=ILLEG?ILLEG+' messaggi non leggibili con questa chiave (scritti per un’altra chiave).':'';
+ stampaDato();conta();
+}
+function stampaDato(){
+ var D=$('dato'),vecchio=false,t;
+ if(!ARRIVATI){D.textContent=ERRORE?'NON RIESCO A LEGGERE I MESSAGGI (rete o pagina non aggiornata)':'Dati: in caricamento';D.className='dato'+(ERRORE?' vecchio':'');return}
+ var eta=(Date.now()-ULTIMO.getTime())/1000;vecchio=ERRORE||eta>180;
+ D.className='dato'+(vecchio?' vecchio':'');D.textContent='';
+ D.appendChild(document.createTextNode((vecchio?'DATI VECCHI: ':'')+'dato delle '+hms(ULTIMO)));
+ D.appendChild(el('small',null,ERRORE?'Ultimo tentativo fallito. Riprovo ogni 60 secondi.':'Si aggiorna da solo ogni 60 secondi.'));
+}
+function fermaAgg(){if(TIMER){clearInterval(TIMER);TIMER=null}if(window._T2){clearInterval(window._T2);window._T2=null}}
+function avvia(nuova){
+ mostra('main');$('pubtxt').textContent=JSON.stringify(PUB);
+ $('avviso-nuova').hidden=!nuova;if(nuova)$('imp').open=true;
+ MSG={};ARRIVATI=false;ERRORE=false;fermaAgg();disegna();aggiorna();
+ TIMER=setInterval(aggiorna,60000);window._T2=setInterval(stampaDato,10000);
+}
+function iniz(){
+ if(!(window.crypto&&crypto.subtle)){document.body.insertBefore(el('div','dato vecchio','Serve https o un browser recente: la cifratura non è disponibile.'),$('setup'));return}
+ var s=LS.get('bc_chiave');try{STORE=s?JSON.parse(s):null}catch(e){STORE=null}
+ mostra(STORE?'blocca':'setup');
+ $('b-crea').onclick=crea;$('b-sbl').onclick=sblocca;
+ $('fs').onkeydown=function(e){if(e.key==='Enter')sblocca()};
+ ['b-imp0','b-imp1','b-imp2'].forEach(function(i){$(i).onclick=chiediFile});
+ $('file').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){importa(String(r.result))};r.readAsText(f)};
+ $('b-salva').onclick=salvaCopia;$('b-cpub').onclick=function(){copia($('pubtxt').textContent,$('b-cpub'))};
+ $('b-agg').onclick=aggiorna;$('b-lock').onclick=function(){location.reload()};
+}
+iniz();
+</script>
+</body>
+</html>
