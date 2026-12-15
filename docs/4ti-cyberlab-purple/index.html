@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cyber Lab: Purple team (4TI)</title><style>
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0f172a;color:#e2e8f0;font-size:16px}
+header{padding:14px 18px;background:#1e293b;border-bottom:3px solid #38bdf8}h1{margin:0;font-size:21px}.v{color:#94a3b8;font-size:12px}
+main{max-width:1100px;margin:auto;padding:14px}.card{background:#1e293b;border-radius:10px;padding:14px;margin:12px 0}
+.steps{display:flex;gap:8px;flex-wrap:wrap}.step{padding:8px 12px;border-radius:8px;background:#334155;cursor:pointer;font-weight:bold}
+.step.on{background:#38bdf8;color:#0f172a}.step.ok{outline:2px solid #22c55e}
+label{display:inline-block;margin:4px 10px 4px 0;font-size:14px;color:#cbd5e1}select,input{font-size:15px;padding:5px;border-radius:6px;border:1px solid #475569;background:#0f172a;color:#e2e8f0}
+input[type=number]{width:70px}input[type=text]{width:190px}
+button{font-size:15px;padding:9px 14px;border:0;border-radius:8px;background:#38bdf8;color:#0f172a;font-weight:bold;cursor:pointer;margin:4px 6px 4px 0}
+button.sec{background:#475569;color:#e2e8f0}button.big{background:#22c55e;font-size:17px}
+.rule{border:1px solid #475569;border-radius:8px;padding:8px;margin:8px 0}.log{max-height:340px;overflow:auto;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:#020617;border-radius:8px}
+.log div{padding:2px 8px;white-space:nowrap}.log .a{background:#7f1d1d}.log .f{background:#78350f}.log .h{background:#14532d}
+.res{font-size:17px}.good{color:#4ade80}.bad{color:#f87171}.warn{color:#fbbf24}small{color:#94a3b8}
+.bar{height:10px;background:#334155;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#22c55e}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+
+.mail{border:1px solid #475569;border-radius:8px;padding:10px;margin:8px 0;background:#0f172a}.mail b{color:#93c5fd}
+table.m{border-collapse:collapse;width:100%}table.m td,table.m th{border:1px solid #475569;padding:5px;font-size:14px;text-align:center}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:13px}.okp{background:#14532d}.kop{background:#7f1d1d}
+pre{background:#020617;padding:8px;border-radius:8px;overflow:auto;font-size:13px;white-space:pre-wrap}
+</style></head><body>
+<header><h1>Cyber Lab · Purple team</h1><div class="v">Versione 0.1 · 4TI · tutto finto: nomi, indirizzi e dati sono inventati e non si collega a nessuna rete vera · <a href="../4ti-cyberlab/" style="color:#38bdf8">tutti i simulatori</a></div></header><main>
+
+<div class="card"><b>Il tuo lavoro:</b> lancia gli 8 attacchi finti uno alla volta e guarda se il SIEM li ha visti. Per ognuno non visto, scegli una regola da aggiungere e rilancia. Ogni regola costa «rumore» (falsi allarmi): non puoi aggiungerle tutte.<br><small>Copertura: <b id="cop">0</b>/8 · Rumore: <b id="rum">0</b>/8</small><div class="bar"><i id="barra" style="width:0"></i></div></div>
+<div class="card"><table class="m" id="tb"></table></div><div class="card" id="fine" style="display:none"></div></main><script>
+const T=[["T1110","Forza bruta sulle password","R1"],["T1566","Phishing con allegato","R2"],["T1059","Comandi di script sospetti","R3"],["T1078","Account valido usato da un paese strano","R4"],["T1046","Scansione delle porte","R5"],["T1021","Spostamento tra PC con desktop remoto","R6"],["T1003","Furto di credenziali dalla memoria","R7"],["T1486","Cifratura di molti file","R8"]];
+const RG=[["R1","Più di 10 accessi falliti da un indirizzo in 5 minuti",1],["R2","Allegato eseguibile ricevuto da fuori",1],["R3","powershell con comando codificato",0],["R4","Accesso da paese non abituale",2],["R5","Un indirizzo contatta 50 porte in 1 minuto",1],["R6","Desktop remoto da PC a PC fuori orario",1],["R7","Accesso alla memoria del processo di login",1],["R8","Più di 100 file rinominati in 1 minuto",0],["R9","Qualsiasi accesso fuori orario (regola larga)",4],["R10","Qualsiasi uso di powershell (regola larga)",4]];
+const att=new Set(["R3","R8"]),pronte=new Set(),lan={};let rum=0;
+function disegna(){let h="<tr><th>Tecnica</th><th>Attacco</th><th>Esito</th><th>Regola</th></tr>";T.forEach((t,i)=>{const v=lan[i];const reg=RG.filter(r=>att.has(r[0])).find(r=>r[0]==t[2]);
+ h+="<tr><td>"+t[0]+"</td><td>"+t[1]+"</td><td>"+(v==null?'<button onclick="lancia('+i+')">Lancia</button>':v?'<span class="pill okp">rilevato</span>':'<span class="pill kop">NON visto</span>')+"</td><td>"+(att.has(t[2])?"✓ "+t[2]:(v==0?'<select onchange="agg('+i+',this.value)"><option value="">scegli…</option>'+RG.filter(r=>!att.has(r[0])).map(r=>'<option value="'+r[0]+'">'+r[0]+": "+r[1]+" (rumore "+r[2]+")</option>").join("")+"</select>":"—"))+"</td></tr>"});
+ document.getElementById("tb").innerHTML=h;const c=Object.values(lan).filter(x=>x).length;cop.textContent=c}
+function lancia(i){lan[i]=att.has(T[i][2])?1:0;disegna();ag()}
+function agg(i,v){if(!v)return;const r=RG.find(x=>x[0]==v);att.add(v);rum+=r[2];lan[i]=v==T[i][2]?1:(v=="R9"&&T[i][0]=="T1021"||v=="R10"&&T[i][0]=="T1059"?1:0);disegna();ag()}
+function ag(){const c=Object.values(lan).filter(x=>x).length;document.getElementById("cop").textContent=c;document.getElementById("rum").textContent=rum;document.getElementById("barra").style.width=(c*100/8)+"%";
+ const f=document.getElementById("fine");if(c==8){f.style.display="block";f.innerHTML="<b>Copertura completa"+(rum>8?", ma con troppo rumore (limite 8)":" con poco rumore")+"!</b><p>Deliverable: in un Documento Google fai la «matrice MITRE ATT&CK»: tecnica, rilevata sì/no, regola aggiunta. Spiega perché una regola larga (R9, R10) copre molto ma disturba.</p>"}else f.style.display="none"}
+disegna();</script></body></html>

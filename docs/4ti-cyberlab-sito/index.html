@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cyber Lab: Sito con falle (simulato) (4TI)</title><style>
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0f172a;color:#e2e8f0;font-size:16px}
+header{padding:14px 18px;background:#1e293b;border-bottom:3px solid #38bdf8}h1{margin:0;font-size:21px}.v{color:#94a3b8;font-size:12px}
+main{max-width:1100px;margin:auto;padding:14px}.card{background:#1e293b;border-radius:10px;padding:14px;margin:12px 0}
+.steps{display:flex;gap:8px;flex-wrap:wrap}.step{padding:8px 12px;border-radius:8px;background:#334155;cursor:pointer;font-weight:bold}
+.step.on{background:#38bdf8;color:#0f172a}.step.ok{outline:2px solid #22c55e}
+label{display:inline-block;margin:4px 10px 4px 0;font-size:14px;color:#cbd5e1}select,input{font-size:15px;padding:5px;border-radius:6px;border:1px solid #475569;background:#0f172a;color:#e2e8f0}
+input[type=number]{width:70px}input[type=text]{width:190px}
+button{font-size:15px;padding:9px 14px;border:0;border-radius:8px;background:#38bdf8;color:#0f172a;font-weight:bold;cursor:pointer;margin:4px 6px 4px 0}
+button.sec{background:#475569;color:#e2e8f0}button.big{background:#22c55e;font-size:17px}
+.rule{border:1px solid #475569;border-radius:8px;padding:8px;margin:8px 0}.log{max-height:340px;overflow:auto;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:#020617;border-radius:8px}
+.log div{padding:2px 8px;white-space:nowrap}.log .a{background:#7f1d1d}.log .f{background:#78350f}.log .h{background:#14532d}
+.res{font-size:17px}.good{color:#4ade80}.bad{color:#f87171}.warn{color:#fbbf24}small{color:#94a3b8}
+.bar{height:10px;background:#334155;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#22c55e}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+
+.mail{border:1px solid #475569;border-radius:8px;padding:10px;margin:8px 0;background:#0f172a}.mail b{color:#93c5fd}
+table.m{border-collapse:collapse;width:100%}table.m td,table.m th{border:1px solid #475569;padding:5px;font-size:14px;text-align:center}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:13px}.okp{background:#14532d}.kop{background:#7f1d1d}
+pre{background:#020617;padding:8px;border-radius:8px;overflow:auto;font-size:13px;white-space:pre-wrap}
+</style></head><body>
+<header><h1>Cyber Lab · Sito con falle (simulato)</h1><div class="v">Versione 0.1 · 4TI · tutto finto: nomi, indirizzi e dati sono inventati e non si collega a nessuna rete vera · <a href="../4ti-cyberlab/" style="color:#38bdf8">tutti i simulatori</a></div></header><main>
+
+<div class="card"><b>Il tuo lavoro:</b> un negozio finto ha due falle classiche. Trovale, poi correggi il codice e controlla che l'attacco non funzioni più. Tutto avviene <b>dentro questa pagina</b>: non c'è nessun server vero.<div class="bar"><i id="barra" style="width:0"></i></div></div>
+<div class="grid"><div class="card"><b>Falla 1 · L'accesso</b><p><small>Il sito costruisce la domanda al database incollando il testo scritto. Prova a entrare come «admin» senza conoscere la password.</small></p>
+<label>Utente <input type="text" id="u" value="admin"></label><label>Password <input type="text" id="p" value="sbagliata"></label><button onclick="login()">Accedi</button>
+<pre id="q"></pre><div id="r1" class="res"></div>
+<label><input type="checkbox" id="fix1" onchange="login()"> Correzione: query parametrizzata (il testo non è mai codice)</label></div>
+<div class="card"><b>Falla 2 · La ricerca</b><p><small>Il sito mostra «Hai cercato: …» senza filtrare. Prova a far comparire un avviso con una scritta HTML speciale (la pagina ti dirà se un browser vero l'avrebbe eseguita).</small></p>
+<label>Cerca <input type="text" id="s" value="scarpe" style="width:240px"></label><button onclick="cerca()">Cerca</button>
+<pre id="o"></pre><div id="r2" class="res"></div>
+<label><input type="checkbox" id="fix2" onchange="cerca()"> Correzione: escape dell'output (i simboli diventano testo)</label></div></div>
+<div class="card" id="fine" style="display:none"></div></main><script>
+const f=[0,0];
+function login(){const u=document.getElementById("u").value,p=document.getElementById("p").value;const fix=document.getElementById("fix1").checked;
+ if(fix){q.textContent="SELECT * FROM utenti WHERE nome = ? AND pass = ?\n   ?1 = ["+u+"]  ?2 = ["+p+"]";const ok=u=="admin"&&p=="Tr3n!ta";r1.innerHTML=ok?'<span class="good">Accesso corretto (password giusta).</span>':'<span class="good">Accesso negato: il testo è stato trattato solo come dato.</span>';f[0]=1}
+ else{q.textContent="SELECT * FROM utenti WHERE nome = '"+u+"' AND pass = '"+p+"'";const inj=/'\s*or\s*'?1'?\s*=\s*'?1/i.test(u+" "+p)||/--/.test(u)||/'\s*or\s+1\s*=\s*1/i.test(u+" "+p);
+  r1.innerHTML=inj?'<span class="bad">⚠ ENTRATO come primo utente senza password: la condizione è diventata sempre vera.</span><br><small>Questa è una «SQL injection».</small>':(u=="admin"&&p=="Tr3n!ta"?"Accesso corretto.":"Accesso negato.")}
+ agg()}
+function cerca(){const t=document.getElementById("s").value;const fix=document.getElementById("fix2").checked;const sp=/<\s*(script|img|svg|iframe)|on\w+\s*=/i.test(t);
+ if(fix){o.textContent="Hai cercato: "+t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");r2.innerHTML=sp?'<span class="good">Bloccato: il testo si vede ma non viene eseguito.</span>':"Risultati per «"+t.replace(/</g,"&lt;")+"»";f[1]=1}
+ else{o.textContent="Hai cercato: "+t;r2.innerHTML=sp?'<span class="bad">⚠ Un browser vero avrebbe ESEGUITO il codice del visitatore (XSS). Qui lo mostriamo soltanto come testo.</span>':"Risultati per «"+t.replace(/</g,"&lt;")+"»"}
+ agg()}
+let prov=[0,0];function agg(){const A=/'\s*or\s*'?1/i.test(u.value+p.value)||/--/.test(u.value);const B=/<\s*(script|img|svg|iframe)|on\w+\s*=/i.test(s.value);
+ if(!document.getElementById("fix1").checked&&A)prov[0]=1;if(!document.getElementById("fix2").checked&&B)prov[1]=1;
+ let n=0;if(prov[0]&&document.getElementById("fix1").checked&&A)n++;if(prov[1]&&document.getElementById("fix2").checked&&B)n++;document.getElementById("barra").style.width=(n*50)+"%";
+ const fi=document.getElementById("fine");if(n==2){fi.style.display="block";fi.innerHTML="<b>Due falle trovate e corrette!</b><p>Deliverable: in un Documento Google descrivi le 2 falle (cosa scrivevi, cosa succedeva, come l'hai corretta). Sono le prime due delle «5 vulnerabilità documentate con correzione».</p>"}}
+login();cerca();</script></body></html>

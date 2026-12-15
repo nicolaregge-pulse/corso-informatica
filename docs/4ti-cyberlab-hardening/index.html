@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cyber Lab: Hardening di un PC finto (4TI)</title><style>
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0f172a;color:#e2e8f0;font-size:16px}
+header{padding:14px 18px;background:#1e293b;border-bottom:3px solid #38bdf8}h1{margin:0;font-size:21px}.v{color:#94a3b8;font-size:12px}
+main{max-width:1100px;margin:auto;padding:14px}.card{background:#1e293b;border-radius:10px;padding:14px;margin:12px 0}
+.steps{display:flex;gap:8px;flex-wrap:wrap}.step{padding:8px 12px;border-radius:8px;background:#334155;cursor:pointer;font-weight:bold}
+.step.on{background:#38bdf8;color:#0f172a}.step.ok{outline:2px solid #22c55e}
+label{display:inline-block;margin:4px 10px 4px 0;font-size:14px;color:#cbd5e1}select,input{font-size:15px;padding:5px;border-radius:6px;border:1px solid #475569;background:#0f172a;color:#e2e8f0}
+input[type=number]{width:70px}input[type=text]{width:190px}
+button{font-size:15px;padding:9px 14px;border:0;border-radius:8px;background:#38bdf8;color:#0f172a;font-weight:bold;cursor:pointer;margin:4px 6px 4px 0}
+button.sec{background:#475569;color:#e2e8f0}button.big{background:#22c55e;font-size:17px}
+.rule{border:1px solid #475569;border-radius:8px;padding:8px;margin:8px 0}.log{max-height:340px;overflow:auto;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:#020617;border-radius:8px}
+.log div{padding:2px 8px;white-space:nowrap}.log .a{background:#7f1d1d}.log .f{background:#78350f}.log .h{background:#14532d}
+.res{font-size:17px}.good{color:#4ade80}.bad{color:#f87171}.warn{color:#fbbf24}small{color:#94a3b8}
+.bar{height:10px;background:#334155;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#22c55e}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+
+.mail{border:1px solid #475569;border-radius:8px;padding:10px;margin:8px 0;background:#0f172a}.mail b{color:#93c5fd}
+table.m{border-collapse:collapse;width:100%}table.m td,table.m th{border:1px solid #475569;padding:5px;font-size:14px;text-align:center}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:13px}.okp{background:#14532d}.kop{background:#7f1d1d}
+pre{background:#020617;padding:8px;border-radius:8px;overflow:auto;font-size:13px;white-space:pre-wrap}
+</style></head><body>
+<header><h1>Cyber Lab · Hardening di un PC finto</h1><div class="v">Versione 0.1 · 4TI · tutto finto: nomi, indirizzi e dati sono inventati e non si collega a nessuna rete vera · <a href="../4ti-cyberlab/" style="color:#38bdf8">tutti i simulatori</a></div></header><main>
+
+<div class="card"><b>Il tuo lavoro:</b> questo server finto ha 12 impostazioni pericolose. Correggile una per una e poi lancia la scansione: vedi il punteggio di sicurezza <b>prima</b> e <b>dopo</b>.<div class="bar"><i id="barra" style="width:0"></i></div></div>
+<div class="card"><div id="imp"></div><button class="big" onclick="scansiona()">▶ Scansiona</button><p id="ris" class="res"></p></div></main><script>
+const I=[["Lunghezza minima della password",["4 caratteri","8 caratteri","14 caratteri"],2,"Le password corte si indovinano in secondi."],
+["Account «guest»",["attivo","disattivato"],1,"Un account senza password è una porta aperta."],
+["Desktop remoto (RDP)",["aperto a tutta Internet","solo dalla VPN"],1,"RDP esposto è tra i bersagli più attaccati."],
+["Accesso SSH come root",["permesso","vietato"],1,"Meglio un utente normale con sudo."],
+["Firewall del sistema",["spento","acceso"],1,"Chiude le porte che non servono."],
+["Aggiornamenti",["manuali","automatici"],1,"Le falle note vengono sfruttate presto."],
+["Cartella condivisa «dati»",["tutti possono scrivere","solo il gruppo Amministrazione"],1,"Meno permessi, meno danni."],
+["Password dell'utente admin",["admin","una frase lunga e unica"],1,"«admin» è la prima che provano."],
+["Antivirus / EDR",["assente","attivo"],1,"Vede i programmi sospetti."],
+["Backup",["nessuno","giornaliero con ripristino provato"],1,"Un backup mai provato non è un backup."],
+["Database (porta 3306)",["aperto a tutta la rete","solo da localhost"],1,"Il database non deve parlare con tutti."],
+["Registri (log)",["disattivati","attivi e inviati al SIEM"],1,"Senza log non si scopre nulla."]];
+const V=I.map(x=>0);
+function disegna(){document.getElementById("imp").innerHTML=I.map((x,i)=>'<div class="rule"><b>'+x[0]+'</b> <select onchange="V['+i+']=+this.value">'+x[1].map((o,j)=>'<option value="'+j+'"'+(V[i]==j?" selected":"")+">"+o+"</option>").join("")+"</select><br><small>"+x[3]+"</small></div>").join("")}
+function punti(v){let p=0;I.forEach((x,i)=>{if(v[i]==x[2])p++;else if(x[1].length==3&&v[i]==1)p+=.5});return Math.round(p*100/I.length)}
+function scansiona(){const prima=punti(I.map(x=>0)),ora=punti(V);let sbagli=I.filter((x,i)=>V[i]!=x[2]).map(x=>x[0]);
+ document.getElementById("barra").style.width=ora+"%";document.getElementById("ris").innerHTML="Prima: <b class='bad'>"+prima+"</b>/100 → Ora: <b class='"+(ora==100?"good":"warn")+"'>"+ora+"</b>/100"+(sbagli.length?"<br><small>Ancora da sistemare: "+sbagli.join(", ")+"</small>":"<br><span class='good'><b>Server messo in sicurezza!</b></span> Deliverable: scrivi in un Documento Google la «checklist di hardening applicata» (impostazione, valore di prima, valore di ora, perché).")}
+disegna();</script></body></html>

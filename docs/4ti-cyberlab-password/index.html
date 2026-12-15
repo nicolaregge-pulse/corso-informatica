@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cyber Lab: Password e hash (4TI)</title><style>
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0f172a;color:#e2e8f0;font-size:16px}
+header{padding:14px 18px;background:#1e293b;border-bottom:3px solid #38bdf8}h1{margin:0;font-size:21px}.v{color:#94a3b8;font-size:12px}
+main{max-width:1100px;margin:auto;padding:14px}.card{background:#1e293b;border-radius:10px;padding:14px;margin:12px 0}
+.steps{display:flex;gap:8px;flex-wrap:wrap}.step{padding:8px 12px;border-radius:8px;background:#334155;cursor:pointer;font-weight:bold}
+.step.on{background:#38bdf8;color:#0f172a}.step.ok{outline:2px solid #22c55e}
+label{display:inline-block;margin:4px 10px 4px 0;font-size:14px;color:#cbd5e1}select,input{font-size:15px;padding:5px;border-radius:6px;border:1px solid #475569;background:#0f172a;color:#e2e8f0}
+input[type=number]{width:70px}input[type=text]{width:190px}
+button{font-size:15px;padding:9px 14px;border:0;border-radius:8px;background:#38bdf8;color:#0f172a;font-weight:bold;cursor:pointer;margin:4px 6px 4px 0}
+button.sec{background:#475569;color:#e2e8f0}button.big{background:#22c55e;font-size:17px}
+.rule{border:1px solid #475569;border-radius:8px;padding:8px;margin:8px 0}.log{max-height:340px;overflow:auto;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:#020617;border-radius:8px}
+.log div{padding:2px 8px;white-space:nowrap}.log .a{background:#7f1d1d}.log .f{background:#78350f}.log .h{background:#14532d}
+.res{font-size:17px}.good{color:#4ade80}.bad{color:#f87171}.warn{color:#fbbf24}small{color:#94a3b8}
+.bar{height:10px;background:#334155;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#22c55e}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+
+.mail{border:1px solid #475569;border-radius:8px;padding:10px;margin:8px 0;background:#0f172a}.mail b{color:#93c5fd}
+table.m{border-collapse:collapse;width:100%}table.m td,table.m th{border:1px solid #475569;padding:5px;font-size:14px;text-align:center}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:13px}.okp{background:#14532d}.kop{background:#7f1d1d}
+pre{background:#020617;padding:8px;border-radius:8px;overflow:auto;font-size:13px;white-space:pre-wrap}
+</style></head><body>
+<header><h1>Cyber Lab · Password e hash</h1><div class="v">Versione 0.1 · 4TI · tutto finto: nomi, indirizzi e dati sono inventati e non si collega a nessuna rete vera · <a href="../4ti-cyberlab/" style="color:#38bdf8">tutti i simulatori</a></div></header><main>
+
+<div class="card"><b>Parte 1 · Quanto resiste?</b> Scrivi una password finta (non una vera tua!) e guarda quanto ci vorrebbe a indovinarla.<br><input type="text" id="pw" oninput="stima()" placeholder="prova: ciao2024" style="width:260px"><div id="st" class="res"></div></div>
+<div class="card"><b>Parte 2 · Lo stesso hash senza sale.</b> Un hash è l'impronta della password. Con lo stesso testo senza sale viene sempre uguale; con il sale cambia.<br>
+<button onclick="hh()">Calcola hash per la password sopra</button><pre id="hs"></pre></div>
+<div class="card"><b>Parte 3 · Rompi gli hash.</b> Il database finto del lab contiene 4 hash (SHA-256, senza sale). Scrivi le password che pensi sia, oppure lancia la lista delle password più comuni.<div id="cr"></div><button class="big" onclick="lista()">▶ Prova la lista delle 40 password comuni</button><p id="rc" class="res"></p></div></main><script>
+const COMUNI=["123456","password","qwerty","ciao","admin","12345678","letmein","juventus","milan","inter","roma","123456789","password1","iloveyou","abc123","111111","amore","dragon","monkey","azerty","welcome","sunshine","football","princess","master","login","passw0rd","secret","ciao123","pizza","napoli","estate","inverno","1234","0000","qwertyuiop","computer","scuola","michele","bologna"];
+const SEGRETI=[["marta","qwerty"],["luca","juventus"],["admin","Tr3n!taDue-Azzurri_9"],["paolo","ciao123"]];
+async function H(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function stima(){const p=document.getElementById("pw").value;let pool=0;if(/[a-z]/.test(p))pool+=26;if(/[A-Z]/.test(p))pool+=26;if(/\d/.test(p))pool+=10;if(/[^A-Za-z0-9]/.test(p))pool+=32;
+ if(!p){st.innerHTML="";return}const comune=COMUNI.includes(p.toLowerCase());const comb=Math.pow(pool||1,p.length);const t=comune?0.001:comb/2/1e10;
+ function d(s){if(s<1)return"meno di un secondo";if(s<60)return Math.round(s)+" secondi";if(s<3600)return Math.round(s/60)+" minuti";if(s<86400)return Math.round(s/3600)+" ore";if(s<3.15e7)return Math.round(s/86400)+" giorni";if(s<3.15e9)return Math.round(s/3.15e7)+" anni";return"più di 100 anni"}
+ st.innerHTML=(comune?'<span class="bad">È nella lista delle password comuni!</span><br>':"")+"Lunghezza "+p.length+", simboli possibili "+pool+".<br>Con un computer che prova 10 miliardi di password al secondo (hash veloce, database rubato): <b class='"+(t<86400?"bad":"good")+"'>"+d(t)+"</b>.<br><small>Stima semplificata e inventata per il gioco: serve a confrontare, non è una misura vera.</small>"}
+async function hh(){const p=pw.value||"ciao";const s1=Math.random().toString(36).slice(2,8),s2=Math.random().toString(36).slice(2,8);
+ hs.textContent="Senza sale (utente A): "+await H(p)+"\nSenza sale (utente B): "+await H(p)+"\n→ uguali: chi ruba il database vede subito chi usa la stessa password.\n\nCon sale (utente A, sale "+s1+"): "+await H(s1+p)+"\nCon sale (utente B, sale "+s2+"): "+await H(s2+p)+"\n→ diversi anche con la stessa password."}
+let HASH=[],ris=[];
+(async()=>{for(const s of SEGRETI)HASH.push(await H(s[1]));drawCr()})();
+function drawCr(){cr.innerHTML=SEGRETI.map((s,i)=>'<div class="rule"><b>'+s[0]+'</b>: <code>'+HASH[i].slice(0,24)+"…</code> "+(ris[i]?'<span class="pill okp">rotta: '+ris[i]+"</span>":'<input type="text" id="g'+i+'" placeholder="password"> <button class="sec" onclick="prova('+i+')">Prova</button>')+"</div>").join("")}
+async function prova(i){const g=document.getElementById("g"+i).value;if(await H(g)==HASH[i]){ris[i]=g;drawCr();fine()}else alert("No, hash diverso.")}
+async function lista(){let n=0;for(let i=0;i<SEGRETI.length;i++){if(ris[i])continue;for(const c of COMUNI){if(await H(c)==HASH[i]){ris[i]=c;n++;break}}}drawCr();fine(n)}
+function fine(n){const r=ris.filter(Boolean).length;rc.innerHTML="Password rotte: <b>"+r+"</b>/4."+(r==3?'<br><span class="good">Hanno resistito solo quelle lunghe e uniche (quella di admin).</span> Deliverable: scrivi in un Documento Google perché la lista ha rotto 3 password su 4 e cosa cambieresti (lunghezza, sale, MFA).':"")}
+stima();</script></body></html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cyber Lab: Incidente: cosa fai? (4TI)</title><style>
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0f172a;color:#e2e8f0;font-size:16px}
+header{padding:14px 18px;background:#1e293b;border-bottom:3px solid #38bdf8}h1{margin:0;font-size:21px}.v{color:#94a3b8;font-size:12px}
+main{max-width:1100px;margin:auto;padding:14px}.card{background:#1e293b;border-radius:10px;padding:14px;margin:12px 0}
+.steps{display:flex;gap:8px;flex-wrap:wrap}.step{padding:8px 12px;border-radius:8px;background:#334155;cursor:pointer;font-weight:bold}
+.step.on{background:#38bdf8;color:#0f172a}.step.ok{outline:2px solid #22c55e}
+label{display:inline-block;margin:4px 10px 4px 0;font-size:14px;color:#cbd5e1}select,input{font-size:15px;padding:5px;border-radius:6px;border:1px solid #475569;background:#0f172a;color:#e2e8f0}
+input[type=number]{width:70px}input[type=text]{width:190px}
+button{font-size:15px;padding:9px 14px;border:0;border-radius:8px;background:#38bdf8;color:#0f172a;font-weight:bold;cursor:pointer;margin:4px 6px 4px 0}
+button.sec{background:#475569;color:#e2e8f0}button.big{background:#22c55e;font-size:17px}
+.rule{border:1px solid #475569;border-radius:8px;padding:8px;margin:8px 0}.log{max-height:340px;overflow:auto;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:#020617;border-radius:8px}
+.log div{padding:2px 8px;white-space:nowrap}.log .a{background:#7f1d1d}.log .f{background:#78350f}.log .h{background:#14532d}
+.res{font-size:17px}.good{color:#4ade80}.bad{color:#f87171}.warn{color:#fbbf24}small{color:#94a3b8}
+.bar{height:10px;background:#334155;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#22c55e}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+
+.mail{border:1px solid #475569;border-radius:8px;padding:10px;margin:8px 0;background:#0f172a}.mail b{color:#93c5fd}
+table.m{border-collapse:collapse;width:100%}table.m td,table.m th{border:1px solid #475569;padding:5px;font-size:14px;text-align:center}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:13px}.okp{background:#14532d}.kop{background:#7f1d1d}
+pre{background:#020617;padding:8px;border-radius:8px;overflow:auto;font-size:13px;white-space:pre-wrap}
+</style></head><body>
+<header><h1>Cyber Lab · Incidente: cosa fai?</h1><div class="v">Versione 0.1 · 4TI · tutto finto: nomi, indirizzi e dati sono inventati e non si collega a nessuna rete vera · <a href="../4ti-cyberlab/" style="color:#38bdf8">tutti i simulatori</a></div></header><main>
+
+<div class="card"><b>Il tuo lavoro:</b> sei il tecnico di turno. Compare un problema: a ogni passo scegli cosa fare. Alla fine vedi cosa è costato e scrivi il playbook di una pagina.<br><small>Danni: <b id="dn">0</b> · Minuti persi: <b id="mn">0</b></small></div><div class="card" id="sc"></div></main><script>
+const N={s:{t:"Lunedì, 09:10. Un collega dice che sul suo PC i file hanno strane estensioni e c'è un messaggio che chiede soldi. Cosa fai per prima cosa?",o:[["Spengo subito il PC dal pulsante",{d:1,m:5,n:"a"}],["Scollego il PC dalla rete (cavo e Wi-Fi) e lo lascio acceso",{d:0,m:5,n:"a"}],["Pago il riscatto per fare in fretta",{d:3,m:10,n:"x1"}]]},
+a:{t:"Il PC è isolato. Hai notato che altri due colleghi hanno lo stesso messaggio. Cosa fai?",o:[["Avviso il responsabile e isolo anche gli altri due PC",{d:0,m:10,n:"b"}],["Aspetto di capire meglio prima di dire qualcosa",{d:2,m:20,n:"b"}]]},
+b:{t:"Il responsabile chiede: da dove è entrato? Dove guardi?",o:[["Guardo i log del SIEM e l'ora della prima segnalazione",{d:0,m:15,n:"c"}],["Riformatto subito tutti i PC, si vedrà dopo",{d:2,m:30,n:"c2"}]]},
+c:{t:"I log mostrano un allegato aperto alle 08:55. I PC sono isolati. Come torni al lavoro?",o:[["Ripristino dai backup, dopo averli controllati; cambio le password",{d:0,m:60,n:"fine"}],["Ripristino subito dall'ultimo backup senza controllare",{d:2,m:40,n:"fine"}]]},
+c2:{t:"Hai riformattato tutto: hai perso le prove su come è entrato. Il responsabile non sa se è già successo. Cosa fai ora?",o:[["Ripristino dai backup e cambio le password",{d:1,m:60,n:"fine"}]]},
+x1:{t:"Hai pagato e non è arrivata la chiave. I dati restano bloccati e l'azienda ha finanziato i criminali. Ricominci?",o:[["Riparto da capo",{d:0,m:0,n:"s",r:1}]]}};
+let D=0,Mn=0,C="s",storia=[];
+function vai(o){D+=o[1].d;Mn+=o[1].m;storia.push(o[0]);if(o[1].r){D=0;Mn=0;storia=[]}C=o[1].n;draw()}
+function draw(){dn.textContent=D;mn.textContent=Mn;if(C=="fine"){const v=D==0?"Ottima gestione: poca perdita e prove conservate.":D<=2?"Buona gestione, con qualche passo migliorabile.":"Gestione da rivedere.";sc.innerHTML="<b>Fine.</b> "+v+"<p>Danni: <b>"+D+"</b> · Minuti persi: <b>"+Mn+"</b></p><p>Le tue scelte:</p><ul>"+storia.map(x=>"<li>"+x+"</li>").join("")+"</ul><p>Deliverable: scrivi in un Documento Google un playbook di UNA pagina: 1) isola, 2) avvisa, 3) cerca le prove, 4) ripristina, 5) cambia le password, 6) cosa migliorare.</p><button onclick=\"C='s';D=0;Mn=0;storia=[];draw()\">Riprova</button>";return}
+ const n=N[C];sc.innerHTML="<p>"+n.t+"</p>"+n.o.map((o,i)=>'<button class="sec" onclick="vai(N[\''+C+'\'].o['+i+'])" style="display:block;width:100%;text-align:left">'+o[0]+"</button>").join("")}
+draw();</script></body></html>
