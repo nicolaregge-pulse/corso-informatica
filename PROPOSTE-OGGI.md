@@ -1,5 +1,15 @@
 # Proposte di lezione di oggi
 
+**Versione 1.21** — 16/12/2026 (notte, prima: 1.20, 15/12/2026). Mercoledi 16 dicembre 2026. **Orario NON PROVATO, da confermare:** non c'e l'orario del 16/12 (ultimo file `orario/settimana-2026-12-07.md`); si usa `PROSSIME-LEZIONI.md` v5.6: prima informatica 8-9 libera (recuperi) e 9-10 RAM sul PC guasto. Seconda in orario non nota (prossima giovedi 17/12), terza in stage, quarta senza ore in bozza (non provato). Nessuna ora di Sicurezza nota (i titoli li mette la direzione). Titoli del registro al massimo 65 caratteri. Lavoro assegnato = scheda o documento, mai pagina web non richiesta (decisione del docente, 14/12). Nulla mostrato ai ragazzi, niente Classroom; la scelta non e registrata.
+
+Prima informatica, ora 8-9 (libera). Proposta 1 (preferita): recupero del quiz di ripasso del 14/12 e delle consegne dei cavi interni del 15/12. Proposta 2: recupero guidato di cavi e pannello frontale sul PC guasto. Proposta 3: mini prova a coppie sul glossario dei cavi.
+
+Prima informatica, ora 9-10. Proposta 1 (preferita): RAM sul PC guasto, inserirla nel verso giusto. Proposta 2: riconoscere la RAM da etichetta, tacca e tipo. Proposta 3: caccia alla RAM sbagliata e primo avvio.
+
+Piano nel cruscotto: `docs/cruscotto/piano/1inf-2026-12-16.json`, scelta vuota.
+
+Versione precedente (15/12/2026), conservata sotto.
+
 **Versione 1.20** — 15/12/2026 (notte, prima: 1.19, 14/12/2026). Martedi 15 dicembre 2026. **Orario NON PROVATO, da confermare:** non c'e l'orario del 15/12 (ultimo file `orario/settimana-2026-12-07.md`); si usa `PROSSIME-LEZIONI.md` v5.5: prima informatica 8-10, quarta 10-13. Seconda in orario non nota (prossima giovedi 17/12), terza in stage. Nessuna ora di Sicurezza nota (i titoli li mette la direzione). Titoli del registro al massimo 65 caratteri. Lavoro assegnato = scheda o documento, mai pagina web non richiesta (decisione del docente, 14/12). Nulla sviluppato, niente Classroom, niente bacheca; la scelta non e registrata.
 
 Prima informatica, ora 8-9. Proposta 1 (preferita): cavi interni, 24 pin, 4+4 CPU, SATA. Proposta 2: recupero del quiz di ripasso del 14/12 e cavi solo guardati. Proposta 3: caccia al cavo sbagliato su un PC gia montato.

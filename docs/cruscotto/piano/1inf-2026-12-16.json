@@ -1,0 +1,49 @@
+{
+ "classe": "1INF",
+ "giorno": "2026-12-16",
+ "modalita": [
+  "teoria-quiz",
+  "guidato"
+ ],
+ "proposte": [
+  {
+   "n": 1,
+   "titolo": "Recupero quiz di ripasso e consegne dei cavi interni",
+   "descrizione": "Ore 8-9 (libera). Chiudere le domande aperte del quiz di ripasso del 14/12 e recuperare la scheda dei cavi interni del 15/12. Voce piu vicina S1-C13-I-009 r.203.",
+   "preferita": true
+  },
+  {
+   "n": 2,
+   "titolo": "Recupero guidato di cavi e pannello frontale",
+   "descrizione": "Ore 8-9 (libera). Chi non ha finito il 15/12 rifa a passi sul PC guasto i cavi interni e il pannello frontale. Voce piu vicina S1-C13-I-009 r.203.",
+   "preferita": false
+  },
+  {
+   "n": 3,
+   "titolo": "Mini prova a coppie sul glossario dei cavi",
+   "descrizione": "Ore 8-9 (libera). Coppie di allievi: riconoscere sul PC aperto 24 pin, 4+4 CPU, SATA e dire a che servono. Voce piu vicina S1-C13-I-009 r.203.",
+   "preferita": false
+  },
+  {
+   "n": 4,
+   "titolo": "RAM sul PC guasto: inserirla nel verso giusto",
+   "descrizione": "Ore 9-10. Inserire il modulo RAM nello slot con la tacca nel verso giusto fino allo scatto, con scheda guidata. Voce S1-C13-I-009 r.203. Registro: RAM sul PC guasto: inserirla nel verso giusto.",
+   "preferita": true
+  },
+  {
+   "n": 5,
+   "titolo": "Riconoscere la RAM: etichetta, tacca e tipo",
+   "descrizione": "Ore 9-10. Leggere l'etichetta dei moduli, trovare la tacca e dire quale RAM entra in quale slot. Voce piu vicina S1-C13-I-009 r.203.",
+   "preferita": false
+  },
+  {
+   "n": 6,
+   "titolo": "Caccia alla RAM sbagliata e primo avvio",
+   "descrizione": "Ore 9-10. Trovare su un PC preparato la RAM messa male, correggerla e controllare che il PC parta. Voce piu vicina S1-C13-I-009 r.203.",
+   "preferita": false
+  }
+ ],
+ "scelta": null,
+ "link": [],
+ "mancanze": "Orario NON PROVATO (da confermare): fonte PROSSIME-LEZIONI v5.6 (L17 ore 8-9 libera, L18 ore 9-10 RAM) e settimana tipo; nessun file orario oltre l'11/12. Nessuna ora di Sicurezza nota (i titoli li mette la direzione). 2INF: nessuna ora il mercoledi nella bozza (prossima gio 17/12 8-11); 4TI: nessuna ora in bozza (non provato); 3INF in stage. Nulla mostrato ai ragazzi; nessuna pubblicazione. Lavoro assegnato = scheda o documento, mai pagina web non richiesta (decisione del docente, 14/12). Mancanze per allievo nel riservato."
+}
