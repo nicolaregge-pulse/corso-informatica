@@ -1,6 +1,6 @@
 {
- "aggiornato": "2026-12-16T12:34",
- "aggiornato_txt": "16/12/2026 ore 12:34",
+ "aggiornato": "2026-12-16T13:18",
+ "aggiornato_txt": "16/12/2026 ore 13:18",
  "changelog": [
   {
    "quando": "18/11/2026 ore 09:37",
@@ -29,9 +29,16 @@
     "2INF: «Sostituzione e aggiornamento dei componenti» da DA FARE a FATTO"
    ],
    "versione": "1.2"
+  },
+  {
+   "quando": "16/12/2026 ore 13:18",
+   "righe": [
+    "cambiate note o fonti, nessuna voce ha cambiato stato"
+   ],
+   "versione": "1.3"
   }
  ],
- "impronta": "7fbed5fb858c869e",
+ "impronta": "3f9034387675af9e",
  "riepilogo": {
   "1INF": {
    "da_fare": 27,
@@ -50,7 +57,7 @@
    "fatto": 6
   }
  },
- "versione": "1.2",
+ "versione": "1.3",
  "voci": {
   "1INF": [
    {
@@ -1161,14 +1168,14 @@
      {
       "fonte": "",
       "liv": 1,
-      "nota": "da confermare: svolto il 02/11 (registro delle attività), titolo firmato non letto",
+      "nota": "da confermare: svolto il 02/11 (registro delle attività), titolo firmato non letto; titolo sul registro del 16/12 (ipconfig); firma non provata, da confermare",
       "stato": "DA FARE",
       "testo": "Indirizzo IP, indirizzo MAC, gateway"
      },
      {
       "fonte": "",
       "liv": 1,
-      "nota": "da confermare: svolto il 02/11 (registro delle attività), titolo firmato non letto",
+      "nota": "da confermare: svolto il 02/11 (registro delle attività), titolo firmato non letto; parziale: DHCP nel titolo del 16/12; DNS da confermare",
       "stato": "DA FARE",
       "testo": "Servizi DHCP e DNS"
      },

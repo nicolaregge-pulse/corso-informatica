@@ -1,6 +1,6 @@
 # Argomenti Svolti 2026-27 — Registro delle attività (per Allegato A)
 
-**Versione 1.30** — 09/12/2026 (v1.30: righe 1INF del 09/12 ore 8-9 e 9-10, Impresa simulata (LAB), dibattito e tema sull'intelligenza artificiale, titoli del registro firmati (screenshot DIDAweb del 09/12 ore 09:22, non riletto da me); voce dell'Allegato A da confermare dal docente, nessuna voce aggiunta (R5.2); senza nomi; la v1.29 è in `archivio/ARGOMENTI-SVOLTI-2026-27-v1.29.md`; prima **v1.29**, 02/12/2026: v1.29: congruenza DIDAweb v0.2, voci 4 e 6: voti 2INF Agile del 30/11 letti sul registro; 4b.1 righe 16/10 e 02/11 corrette; prima v1.28: righe 02/12 e capitolo 4f corretti: i titoli 1INF ore 8-10 sono LETTI dallo screenshot DIDAweb delle 9:26 (riferito dal supervisore, non rivisto da me), non proposti da me; prima v1.27: righe del 02/12 per 1INF ore 8-10 con i titoli del registro, presenti e assenti in numeri (nuovo capitolo 4f), senza nomi; nessuna voce dell'Allegato A aggiunta e nessuna evidenziazione toccata; prima **v1.26**, 01/12/2026: v1.26: righe del 01/12 per 1INF ore 8-10 e 4TI ore 10-13 con i titoli firmati del registro, presenti e assenti in numeri (nuovo capitolo 4e), senza nomi; nessuna voce dell'Allegato A aggiunta; prima v1.25: v1.25: nuovo capitolo 7, DIARIO delle voci evidenziate non svolte per classe e anno, con l'archivio delle voci dei programmi; prima v1.24: nuovo capitolo 4d, presenti e assenti di oggi in numeri e colonne di voti Sicurezza inserite sul registro; prima v1.23: nuovo capitolo 4c, 106 titoli del registro DIDAweb letti il 19/11 per le date che non avevano riga, audit dei dati di registro; prima v1.22: 2INF ore 4-6 del 30/11 con i titoli del registro, firmate, retrospettiva Agile; prima v1.21: righe 2INF ore 4-6 del 30/11, proposte non confermate; prima v1.20: presenti 18 su 22 in elenco alle 08:55 per le ore 8-9 e 9-10 del 30/11; prima v1.19: titoli esatti del registro per le ore 8-9 e 9-10 del 30/11, letti alle 08:40; prima v1.18: riga 1INF del 30/11 ora 8-9; prima v1.17, 20/11: righe del 20/11, 2INF ore 1-2 e 1INF ore 4-6, titoli del registro; prima v1.16)
+**Versione 1.31** — 16/12/2026 (v1.31: sezione 4g, argomenti letti da DIDAweb dalle esportazioni del docente del 16/12, dal 26/11 al 16/12, senza nomi, firme non provate; nessuna voce dell'Allegato A aggiunta (R5.2); la v1.30 è in `archivio/ARGOMENTI-SVOLTI-2026-27-v1.30.md`; prima v1.30: righe 1INF del 09/12 ore 8-9 e 9-10, Impresa simulata (LAB), dibattito e tema sull'intelligenza artificiale, titoli del registro firmati (screenshot DIDAweb del 09/12 ore 09:22, non riletto da me); voce dell'Allegato A da confermare dal docente, nessuna voce aggiunta (R5.2); senza nomi; la v1.29 è in `archivio/ARGOMENTI-SVOLTI-2026-27-v1.29.md`; prima **v1.29**, 02/12/2026: v1.29: congruenza DIDAweb v0.2, voci 4 e 6: voti 2INF Agile del 30/11 letti sul registro; 4b.1 righe 16/10 e 02/11 corrette; prima v1.28: righe 02/12 e capitolo 4f corretti: i titoli 1INF ore 8-10 sono LETTI dallo screenshot DIDAweb delle 9:26 (riferito dal supervisore, non rivisto da me), non proposti da me; prima v1.27: righe del 02/12 per 1INF ore 8-10 con i titoli del registro, presenti e assenti in numeri (nuovo capitolo 4f), senza nomi; nessuna voce dell'Allegato A aggiunta e nessuna evidenziazione toccata; prima **v1.26**, 01/12/2026: v1.26: righe del 01/12 per 1INF ore 8-10 e 4TI ore 10-13 con i titoli firmati del registro, presenti e assenti in numeri (nuovo capitolo 4e), senza nomi; nessuna voce dell'Allegato A aggiunta; prima v1.25: v1.25: nuovo capitolo 7, DIARIO delle voci evidenziate non svolte per classe e anno, con l'archivio delle voci dei programmi; prima v1.24: nuovo capitolo 4d, presenti e assenti di oggi in numeri e colonne di voti Sicurezza inserite sul registro; prima v1.23: nuovo capitolo 4c, 106 titoli del registro DIDAweb letti il 19/11 per le date che non avevano riga, audit dei dati di registro; prima v1.22: 2INF ore 4-6 del 30/11 con i titoli del registro, firmate, retrospettiva Agile; prima v1.21: righe 2INF ore 4-6 del 30/11, proposte non confermate; prima v1.20: presenti 18 su 22 in elenco alle 08:55 per le ore 8-9 e 9-10 del 30/11; prima v1.19: titoli esatti del registro per le ore 8-9 e 9-10 del 30/11, letti alle 08:40; prima v1.18: riga 1INF del 30/11 ora 8-9; prima v1.17, 20/11: righe del 20/11, 2INF ore 1-2 e 1INF ore 4-6, titoli del registro; prima v1.16)
 *Il registro di quello che facciamo DAVVERO in aula, anno per anno, agganciato
 alle competenze dell'Allegato A. Si aggiorna a ogni lezione: una riga per
 attività svolta, con la classe, il materiale usato e la competenza corrispondente.
@@ -327,6 +327,56 @@ Fonte: screenshot DIDAweb delle 09:26 del docente, riferito dal supervisore e no
 2INF, 3INF e 4TI: nessun dato del 02/12 nei file che ho (non provato). Il registro ha 22 righe in elenco per la 1INF.
 
 ---
+
+## 4g. Argomenti letti da DIDAweb il 16/12/2026 (dal 26/11, senza nomi)
+
+Fonte: 5 esportazioni «Argomenti lezioni» di DIDAweb mandate dal docente il 16/12/2026 (1INF Laboratorio professionale e Impresa simulata (LAB), 2INF Laboratorio professionale e Informatica, 3INF Laboratorio professionale). NON ci sono: 1INF Tecnologia professionale e Sicurezza, 2INF Sicurezza, 4TI. La firma NON è provata da queste esportazioni: sono i titoli salvati sul registro.
+
+| Classe | Data | Ora | Argomento sul registro |
+|---|---|---|---|
+| 2INF | 26/11/2026 | 1 | Prosecuzione lavoro assegnato |
+| 2INF | 26/11/2026 | 2 | Prosecuzione lavoro assegnato |
+| 2INF | 26/11/2026 | 3 | Prosecuzione lavoro assegnato |
+| 1INF | 27/11/2026 | 4 | Prosecuzione lavoro assegnato |
+| 1INF | 27/11/2026 | 5 | Prosecuzione lavoro assegnato |
+| 1INF | 27/11/2026 | 6 | Prosecuzione lavoro assegnato |
+| 2INF | 27/11/2026 | 1 | Prosecuzione lavoro assegnato |
+| 2INF | 27/11/2026 | 2 | Prosecuzione lavoro assegnato |
+| 2INF | 30/11/2026 | 4 | Metodologia Agile: retrospettiva di classe |
+| 2INF | 30/11/2026 | 5 | Metodologia Agile: priorità del programma |
+| 2INF | 30/11/2026 | 6 | Metodologia Agile: piano del prossimo periodo |
+| 1INF | 01/12/2026 | 1 | Dai pixel ai byte: binario, pixel, peso di un'immagine e di un video |
+| 1INF | 01/12/2026 | 2 | Dalla rete al tempo: MB e Mbps, tempo di download, streaming e banda |
+| 1INF | 02/12/2026 | 1 | Bit, byte e multipli: peso di un'immagine |
+| 1INF | 02/12/2026 | 2 | Bit, byte e multipli: peso e velocità di un video |
+| 2INF | 03/12/2026 | 1 | Smontaggio di un PC |
+| 2INF | 03/12/2026 | 2 | Scaletta di rimontaggio di un PC |
+| 2INF | 03/12/2026 | 3 | Assemblaggio di un PC |
+| 1INF | 04/12/2026 | 4 | Assemblaggio PC: montaggio guidato per tutti |
+| 1INF | 04/12/2026 | 5 | Assemblaggio PC: ricontrollo e correzioni dei passi |
+| 1INF | 04/12/2026 | 6 | Assemblaggio PC: scheda «Come ho assemblato il PC» |
+| 2INF | 04/12/2026 | 1 | Assemblaggio PC: seconda prova di montaggio |
+| 2INF | 04/12/2026 | 2 | Assemblaggio PC: controllo del montaggio e accensione |
+| 1INF | 09/12/2026 | 1 | 9/12 Ora 1-2: Dibattito sull'intelligenza artificiale  |
+| 1INF | 09/12/2026 | 2 | Tema sull'intelligenza artificiale e il tuo uso |
+| 2INF | 10/12/2026 | 1 | Ricerca guasti e riparazione |
+| 2INF | 10/12/2026 | 2 | Diagnosi dei guasti hardware e software |
+| 2INF | 10/12/2026 | 3 | Sostituzione e aggiornamento dei componenti |
+| 1INF | 11/12/2026 | 4 | Cifrare un messaggio: cifrario di Cesare e chiave segreta |
+| 1INF | 11/12/2026 | 5 | Chiave pubblica e privata: il gioco dei lucchetti |
+| 1INF | 11/12/2026 | 6 | Trasmissione sicura dei dati: HTTPS, certificati e impronta |
+| 2INF | 11/12/2026 | 1 | MD5 e impronta digitale |
+| 2INF | 11/12/2026 | 2 | AI e hardware |
+| 2INF | 14/12/2026 | 4 | BIOS, il tasto e il primo menu |
+| 2INF | 14/12/2026 | 5 | BIOS, il tasto e il primo menu |
+| 2INF | 14/12/2026 | 6 | Motherboard |
+| 1INF | 15/12/2026 | 1 | I cavi interni del PC: 24 pin, 4+4 CPU e SATA |
+| 1INF | 15/12/2026 | 2 | Pannello frontale e chiusura del PC |
+| 1INF | 16/12/2026 | 1 | Lab: RAM, tipi DDR e inserimento negli slot |
+| 1INF | 16/12/2026 | 2 | Lab: accensione, BIOS/UEFI, POST e manuale scheda madre |
+| 2INF | 16/12/2026 | 3 | Lab: IP, MAC, gateway e DHCP con ipconfig |
+
+26 e 27/11: «Prosecuzione lavoro assegnato» (nessun contenuto nuovo). 3INF: ultimo argomento il 18/11 (stage dal 23/11, non provato).
 
 ## 5. Collegamenti
 1. `ARGOMENTI-SVOLTI` — lo svolto dell'anno precedente (2025/26), riorganizzato per macro-argomento.

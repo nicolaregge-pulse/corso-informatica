@@ -1,6 +1,6 @@
 {
  "_nota": "Quali lezioni (firmate o svolte) coprono quali voci dell'Allegato A. NESSUNA voce nuova (R5.2). Ogni lezione deve essere scritta in FIRME-REGISTRO-2026-27.md (file «firme», cerca «titolo») o in ARGOMENTI-SVOLTI-2026-27.md (file «argomenti», cerca = frase). stato «fatto»: la voce passa a FATTO quando TUTTE le sue lezioni sono trovate e finite; stato «nota»: resta DA FARE con la nota. Le voci già in svolto-2026-27.json sono FATTO (confermate dal docente) e qui hanno solo data e fonte. Lo strumento strumenti/aggiorna_allegato_a_stato.py elenca i titoli firmati non ancora qui.",
- "versione": "1.2 (16/12/2026)",
+ "versione": "1.3 (16/12/2026)",
  "_changelog_1_1": "18/11/2026 (audit residuo 06.3: versione bumpata dopo le modifiche del 18/11). 4TI 17/11 ora 11-12: la voce più vicina è «Relazione tecnica» (Comp. 13), come in ARGOMENTI-SVOLTI v1.16; nessuna voce aggiunta (R5.2).",
  "lezioni": [
   {
@@ -572,6 +572,16 @@
    "file": "firme",
    "fonte": "firmata secondo la dichiarazione del docente (01/12), non provata da screenshot, FIRME-REGISTRO",
    "ora": "12-13"
+  },
+  {
+   "id": "2inf-1216",
+   "classe": "2INF",
+   "data": "2026-12-16",
+   "titolo": "Lab: IP, MAC, gateway e DHCP con ipconfig",
+   "file": "argomenti",
+   "fonte": "titolo sul registro letto il 16/12, firma non provata, ARGOMENTI-SVOLTI",
+   "cerca": "Lab: IP, MAC, gateway e DHCP con ipconfig",
+   "ora": "10-11"
   }
  ],
  "copertura": [
@@ -1046,7 +1056,26 @@
     "4ti-1201c"
    ],
    "nota": "parziale: collaudo con il ping firmato il 01/12 (firma dichiarata, non provata); documentazione da confermare"
+  },
+  {
+   "classe": "2INF",
+   "voce": "Indirizzo IP, indirizzo MAC, gateway",
+   "stato": "nota",
+   "lezioni": [
+    "2inf-1216"
+   ],
+   "nota": "titolo sul registro del 16/12 (ipconfig); firma non provata, da confermare"
+  },
+  {
+   "classe": "2INF",
+   "voce": "Servizi DHCP e DNS",
+   "stato": "nota",
+   "lezioni": [
+    "2inf-1216"
+   ],
+   "nota": "parziale: DHCP nel titolo del 16/12; DNS da confermare"
   }
  ],
- "_changelog_1_2": "16/12/2026: aggiunte le lezioni 01-10/12 (1INF assemblaggio e diagnosi, 2INF diagnosi e sostituzione, 4TI firewall e ping) con le firme di FIRME-REGISTRO; nessuna voce aggiunta all'Allegato A (R5.2). Restano fuori, da mappare dal docente: 11/12, 14/12 e 15/12 (non firmati sul registro in modo provato) e le altre ore del 30/11-09/12."
+ "_changelog_1_2": "16/12/2026: aggiunte le lezioni 01-10/12 (1INF assemblaggio e diagnosi, 2INF diagnosi e sostituzione, 4TI firewall e ping) con le firme di FIRME-REGISTRO; nessuna voce aggiunta all'Allegato A (R5.2). Restano fuori, da mappare dal docente: 11/12, 14/12 e 15/12 (non firmati sul registro in modo provato) e le altre ore del 30/11-09/12.",
+ "_changelog_1_3": "16/12/2026: 2INF 16/12 ora 10-11 (titolo sul registro) su due voci della Comp. 16 come nota «da confermare»; nessuna voce aggiunta (R5.2)."
 }
