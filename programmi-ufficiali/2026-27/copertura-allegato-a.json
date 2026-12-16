@@ -1,6 +1,6 @@
 {
  "_nota": "Quali lezioni (firmate o svolte) coprono quali voci dell'Allegato A. NESSUNA voce nuova (R5.2). Ogni lezione deve essere scritta in FIRME-REGISTRO-2026-27.md (file «firme», cerca «titolo») o in ARGOMENTI-SVOLTI-2026-27.md (file «argomenti», cerca = frase). stato «fatto»: la voce passa a FATTO quando TUTTE le sue lezioni sono trovate e finite; stato «nota»: resta DA FARE con la nota. Le voci già in svolto-2026-27.json sono FATTO (confermate dal docente) e qui hanno solo data e fonte. Lo strumento strumenti/aggiorna_allegato_a_stato.py elenca i titoli firmati non ancora qui.",
- "versione": "1.1 (18/11/2026)",
+ "versione": "1.2 (16/12/2026)",
  "_changelog_1_1": "18/11/2026 (audit residuo 06.3: versione bumpata dopo le modifiche del 18/11). 4TI 17/11 ora 11-12: la voce più vicina è «Relazione tecnica» (Comp. 13), come in ARGOMENTI-SVOLTI v1.16; nessuna voce aggiunta (R5.2).",
  "lezioni": [
   {
@@ -482,6 +482,96 @@
    "file": "firme",
    "fonte": "firmata il 17/11 alle 11:19, FIRME-REGISTRO",
    "ora": "12-13"
+  },
+  {
+   "id": "1inf-1203a",
+   "classe": "1INF",
+   "data": "2026-12-03",
+   "titolo": "Smonto il PC",
+   "file": "firme",
+   "fonte": "firmata il 03/12 alle 13:21, FIRME-REGISTRO",
+   "ora": "12-13"
+  },
+  {
+   "id": "1inf-1203b",
+   "classe": "1INF",
+   "data": "2026-12-03",
+   "titolo": "Rimonto il PC",
+   "file": "firme",
+   "fonte": "firmata il 03/12 alle 13:43, FIRME-REGISTRO",
+   "ora": "13-14"
+  },
+  {
+   "id": "1inf-1204a",
+   "classe": "1INF",
+   "data": "2026-12-04",
+   "titolo": "Assemblaggio PC: montaggio guidato per tutti",
+   "file": "firme",
+   "fonte": "firmata il 04/12 alle 07:52, FIRME-REGISTRO",
+   "ora": "11-12"
+  },
+  {
+   "id": "1inf-1204b",
+   "classe": "1INF",
+   "data": "2026-12-04",
+   "titolo": "Assemblaggio PC: ricontrollo e correzioni dei passi",
+   "file": "firme",
+   "fonte": "firmata il 04/12 alle 07:52, FIRME-REGISTRO",
+   "ora": "12-13"
+  },
+  {
+   "id": "1inf-1210",
+   "classe": "1INF",
+   "data": "2026-12-10",
+   "titolo": "Diagnosi dei guasti: metodo e fasi",
+   "file": "firme",
+   "fonte": "firmata il 10/12 alle 13:49, FIRME-REGISTRO",
+   "ora": "12-13"
+  },
+  {
+   "id": "2inf-1210a",
+   "classe": "2INF",
+   "data": "2026-12-10",
+   "titolo": "Diagnosi dei guasti hardware e software",
+   "file": "firme",
+   "fonte": "firmata il 10/12 alle 10:24, FIRME-REGISTRO",
+   "ora": "9-10"
+  },
+  {
+   "id": "2inf-1210b",
+   "classe": "2INF",
+   "data": "2026-12-10",
+   "titolo": "Sostituzione e aggiornamento dei componenti",
+   "file": "firme",
+   "fonte": "firmata il 10/12 alle 10:24, FIRME-REGISTRO",
+   "ora": "10-11"
+  },
+  {
+   "id": "4ti-1201a",
+   "classe": "4TI",
+   "data": "2026-12-01",
+   "titolo": "Firewall, DMZ, porte e protocolli HTTP e HTTPS",
+   "file": "firme",
+   "fonte": "firmata secondo la dichiarazione del docente (01/12), non provata da screenshot, FIRME-REGISTRO",
+   "ora": "10-11"
+  },
+  {
+   "id": "4ti-1201b",
+   "classe": "4TI",
+   "data": "2026-12-01",
+   "titolo": "Dispositivi di rete: switch e firewall",
+   "file": "firme",
+   "fonte": "firmata secondo la dichiarazione del docente (01/12), non provata da screenshot, FIRME-REGISTRO",
+   "ora": "11-12"
+  },
+  {
+   "id": "4ti-1201c",
+   "classe": "4TI",
+   "data": "2026-12-01",
+   "titolo": "Packet Tracer: collaudo con il ping",
+   "file": "firme",
+   "fonte": "firmata secondo la dichiarazione del docente (01/12), non provata da screenshot, FIRME-REGISTRO",
+   "ora": "12-13"
   }
  ],
  "copertura": [
@@ -902,6 +992,61 @@
     "4ti-1117c"
    ],
    "nota": "voce più vicina a «Presentazione del progetto individuale» (17/11): da confermare"
+  },
+  {
+   "classe": "1INF",
+   "voce": "Assemblaggio e disassemblaggio di un PC",
+   "stato": "fatto",
+   "lezioni": [
+    "1inf-1203a",
+    "1inf-1203b",
+    "1inf-1204a",
+    "1inf-1204b"
+   ]
+  },
+  {
+   "classe": "1INF",
+   "voce": "Diagnosi dei guasti: metodo e fasi",
+   "stato": "fatto",
+   "lezioni": [
+    "1inf-1210"
+   ]
+  },
+  {
+   "classe": "2INF",
+   "voce": "Diagnosi dei guasti hardware e software",
+   "stato": "fatto",
+   "lezioni": [
+    "2inf-1210a"
+   ]
+  },
+  {
+   "classe": "2INF",
+   "voce": "Sostituzione e aggiornamento dei componenti",
+   "stato": "fatto",
+   "lezioni": [
+    "2inf-1210b"
+   ]
+  },
+  {
+   "classe": "4TI",
+   "voce": "Firewall e segmentazione della rete",
+   "stato": "nota",
+   "lezioni": [
+    "4ti-1201a",
+    "4ti-1201b"
+   ],
+   "nota": "parziale: firewall, DMZ e switch firmati il 01/12 (firma dichiarata dal docente, non provata da screenshot); segmentazione da confermare"
+  },
+  {
+   "classe": "4TI",
+   "voce": "Collaudo con il ping e documentazione",
+   "stato": "nota",
+   "lezioni": [
+    "4ti-1201c"
+   ],
+   "nota": "parziale: collaudo con il ping firmato il 01/12 (firma dichiarata, non provata); documentazione da confermare"
   }
- ]
+ ],
+ "_changelog_1_2": "16/12/2026: aggiunte le lezioni 01-10/12 (1INF assemblaggio e diagnosi, 2INF diagnosi e sostituzione, 4TI firewall e ping) con le firme di FIRME-REGISTRO; nessuna voce aggiunta all'Allegato A (R5.2). Restano fuori, da mappare dal docente: 11/12, 14/12 e 15/12 (non firmati sul registro in modo provato) e le altre ore del 30/11-09/12."
 }

@@ -1,6 +1,6 @@
 {
- "aggiornato": "2026-11-18T14:44",
- "aggiornato_txt": "18/11/2026 ore 14:44",
+ "aggiornato": "2026-12-16T12:34",
+ "aggiornato_txt": "16/12/2026 ore 12:34",
  "changelog": [
   {
    "quando": "18/11/2026 ore 09:37",
@@ -19,17 +19,27 @@
     "4TI: «Intelligenza artificiale: usi e limiti nel lavoro» spostata dalla Comp. 7 alla Comp. 15 (stesso stato)"
    ],
    "versione": "1.1"
+  },
+  {
+   "quando": "16/12/2026 ore 12:34",
+   "righe": [
+    "1INF: «Assemblaggio e disassemblaggio di un PC» da DA FARE a FATTO",
+    "1INF: «Diagnosi dei guasti: metodo e fasi» da DA FARE a FATTO",
+    "2INF: «Diagnosi dei guasti hardware e software» da DA FARE a FATTO",
+    "2INF: «Sostituzione e aggiornamento dei componenti» da DA FARE a FATTO"
+   ],
+   "versione": "1.2"
   }
  ],
- "impronta": "5d3e8b574baf4882",
+ "impronta": "7fbed5fb858c869e",
  "riepilogo": {
   "1INF": {
-   "da_fare": 29,
-   "fatto": 27
+   "da_fare": 27,
+   "fatto": 29
   },
   "2INF": {
-   "da_fare": 44,
-   "fatto": 17
+   "da_fare": 42,
+   "fatto": 19
   },
   "3INF": {
    "da_fare": 26,
@@ -40,7 +50,7 @@
    "fatto": 6
   }
  },
- "versione": "1.1",
+ "versione": "1.2",
  "voci": {
   "1INF": [
    {
@@ -73,7 +83,7 @@
       "testo": "Sistema esadecimale"
      },
      {
-      "fonte": "30/10 ore 8-9 · firmata il 30/10 alle 08:42, FIRME-REGISTRO",
+      "fonte": "30/10 ore 8-9 · firmata il 30/10 alle 08:42, FIRME-REGISTRO · confermato dal docente",
       "liv": 1,
       "nota": "",
       "stato": "FATTO",
@@ -264,7 +274,7 @@
       "testo": "Architettura del PC: componenti, configurazione a budget, assemblaggio e disassemblaggio"
      },
      {
-      "fonte": "12/11 ore 13-14 · firmata il 12/11 alle 13:49, FIRME-REGISTRO",
+      "fonte": "12/11 ore 13-14 · firmata il 12/11 alle 13:49, FIRME-REGISTRO · confermato dal docente",
       "liv": 1,
       "nota": "",
       "stato": "FATTO",
@@ -278,17 +288,17 @@
       "testo": "Standard hardware: form factor, socket, slot PCIe, RAM DDR"
      },
      {
-      "fonte": "18/11 ore 8-9 · firmata il 18/11 alle 08:28, FIRME-REGISTRO; 18/11 ore 9-10 · firmata il 18/11 alle 08:28, FIRME-REGISTRO",
+      "fonte": "18/11 ore 8-9 · firmata il 18/11 alle 08:28, FIRME-REGISTRO; 18/11 ore 9-10 · firmata il 18/11 alle 08:28, FIRME-REGISTRO · confermato dal docente",
       "liv": 1,
       "nota": "",
       "stato": "FATTO",
       "testo": "Configurazione di un PC a budget e documentazione tecnica"
      },
      {
-      "fonte": "",
+      "fonte": "03/12 ore 12-13 · firmata il 03/12 alle 13:21, FIRME-REGISTRO; 03/12 ore 13-14 · firmata il 03/12 alle 13:43, FIRME-REGISTRO; 04/12 ore 11-12 · firmata il 04/12 alle 07:52, FIRME-REGISTRO; 04/12 ore 12-13 · firmata il 04/12 alle 07:52, FIRME-REGISTRO",
       "liv": 1,
       "nota": "",
-      "stato": "DA FARE",
+      "stato": "FATTO",
       "testo": "Assemblaggio e disassemblaggio di un PC"
      },
      {
@@ -303,17 +313,17 @@
       "testo": "Dispositivi di rete: modem, router, access point Wi-Fi"
      },
      {
-      "fonte": "18/11 ore 10-11 · firmata il 18/11 alle 08:29, FIRME-REGISTRO",
+      "fonte": "18/11 ore 10-11 · firmata il 18/11 alle 08:29, FIRME-REGISTRO · confermato dal docente",
       "liv": 1,
       "nota": "",
       "stato": "FATTO",
       "testo": "Manutenzione ordinaria e preventiva"
      },
      {
-      "fonte": "",
+      "fonte": "10/12 ore 12-13 · firmata il 10/12 alle 13:49, FIRME-REGISTRO",
       "liv": 1,
       "nota": "",
-      "stato": "DA FARE",
+      "stato": "FATTO",
       "testo": "Diagnosi dei guasti: metodo e fasi"
      }
     ]
@@ -456,7 +466,7 @@
       "testo": "Architettura del PC: componenti, configurazione a budget, assemblaggio e disassemblaggio"
      },
      {
-      "fonte": "12/11 ore 13-14 · firmata il 12/11 alle 13:49, FIRME-REGISTRO",
+      "fonte": "12/11 ore 13-14 · firmata il 12/11 alle 13:49, FIRME-REGISTRO · confermato dal docente",
       "liv": 1,
       "nota": "",
       "stato": "FATTO",
@@ -470,17 +480,17 @@
       "testo": "Standard hardware: form factor, socket, slot PCIe, RAM DDR"
      },
      {
-      "fonte": "18/11 ore 8-9 · firmata il 18/11 alle 08:28, FIRME-REGISTRO; 18/11 ore 9-10 · firmata il 18/11 alle 08:28, FIRME-REGISTRO",
+      "fonte": "18/11 ore 8-9 · firmata il 18/11 alle 08:28, FIRME-REGISTRO; 18/11 ore 9-10 · firmata il 18/11 alle 08:28, FIRME-REGISTRO · confermato dal docente",
       "liv": 1,
       "nota": "",
       "stato": "FATTO",
       "testo": "Configurazione di un PC a budget e documentazione tecnica"
      },
      {
-      "fonte": "",
+      "fonte": "03/12 ore 12-13 · firmata il 03/12 alle 13:21, FIRME-REGISTRO; 03/12 ore 13-14 · firmata il 03/12 alle 13:43, FIRME-REGISTRO; 04/12 ore 11-12 · firmata il 04/12 alle 07:52, FIRME-REGISTRO; 04/12 ore 12-13 · firmata il 04/12 alle 07:52, FIRME-REGISTRO",
       "liv": 1,
       "nota": "",
-      "stato": "DA FARE",
+      "stato": "FATTO",
       "testo": "Assemblaggio e disassemblaggio di un PC"
      },
      {
@@ -513,7 +523,7 @@
       "testo": "Programmazione a eventi con Lazarus (Free Pascal): form, componenti, proprietà, gestori di evento"
      },
      {
-      "fonte": "28/10 ore 8-11 · ARGOMENTI-SVOLTI; 30/10 ore 12-13 · firmata il 30/10 alle 08:43, FIRME-REGISTRO",
+      "fonte": "28/10 ore 8-11 · ARGOMENTI-SVOLTI; 30/10 ore 12-13 · firmata il 30/10 alle 08:43, FIRME-REGISTRO · confermato dal docente",
       "liv": 1,
       "nota": "",
       "stato": "FATTO",
@@ -566,7 +576,7 @@
       "testo": "Archiviazione locale, in rete e in cloud"
      },
      {
-      "fonte": "13/11 ore 11-12 · firmata il 13/11 alle 12:19, FIRME-REGISTRO",
+      "fonte": "13/11 ore 11-12 · firmata il 13/11 alle 12:19, FIRME-REGISTRO · confermato dal docente",
       "liv": 1,
       "nota": "",
       "stato": "FATTO",
@@ -590,17 +600,17 @@
       "testo": "Dispositivi di rete: modem, router, access point Wi-Fi"
      },
      {
-      "fonte": "18/11 ore 10-11 · firmata il 18/11 alle 08:29, FIRME-REGISTRO",
+      "fonte": "18/11 ore 10-11 · firmata il 18/11 alle 08:29, FIRME-REGISTRO · confermato dal docente",
       "liv": 1,
       "nota": "",
       "stato": "FATTO",
       "testo": "Manutenzione ordinaria e preventiva"
      },
      {
-      "fonte": "",
+      "fonte": "10/12 ore 12-13 · firmata il 10/12 alle 13:49, FIRME-REGISTRO",
       "liv": 1,
       "nota": "",
-      "stato": "DA FARE",
+      "stato": "FATTO",
       "testo": "Diagnosi dei guasti: metodo e fasi"
      }
     ]
@@ -642,7 +652,7 @@
       "testo": "Archiviazione locale, in rete e in cloud"
      },
      {
-      "fonte": "13/11 ore 11-12 · firmata il 13/11 alle 12:19, FIRME-REGISTRO",
+      "fonte": "13/11 ore 11-12 · firmata il 13/11 alle 12:19, FIRME-REGISTRO · confermato dal docente",
       "liv": 1,
       "nota": "",
       "stato": "FATTO",
@@ -812,24 +822,24 @@
       "testo": "Assemblaggio, riparazione e manutenzione del PC: diagnosi dei guasti, sostituzione dei componenti, scheda di intervento"
      },
      {
-      "fonte": "05/11 ore 8-9 · firmata il 05/11 alle 08:21, FIRME-REGISTRO; 05/11 ore 9-10 · firmata il 05/11 alle 10:47, FIRME-REGISTRO",
+      "fonte": "05/11 ore 8-9 · firmata il 05/11 alle 08:21, FIRME-REGISTRO; 05/11 ore 9-10 · firmata il 05/11 alle 10:47, FIRME-REGISTRO · confermato dal docente",
       "liv": 1,
       "nota": "",
       "stato": "FATTO",
       "testo": "Assemblaggio e smontaggio di un PC"
      },
      {
-      "fonte": "",
+      "fonte": "10/12 ore 9-10 · firmata il 10/12 alle 10:24, FIRME-REGISTRO",
       "liv": 1,
       "nota": "",
-      "stato": "DA FARE",
+      "stato": "FATTO",
       "testo": "Diagnosi dei guasti hardware e software"
      },
      {
-      "fonte": "",
+      "fonte": "10/12 ore 10-11 · firmata il 10/12 alle 10:24, FIRME-REGISTRO",
       "liv": 1,
       "nota": "",
-      "stato": "DA FARE",
+      "stato": "FATTO",
       "testo": "Sostituzione e aggiornamento dei componenti"
      },
      {
@@ -1075,7 +1085,7 @@
       "testo": "Sistema operativo: installazione, configurazione, utenti e risorse condivise"
      },
      {
-      "fonte": "05/11 ore 10-11 · firmata il 05/11 alle 09:01, FIRME-REGISTRO",
+      "fonte": "05/11 ore 10-11 · firmata il 05/11 alle 09:01, FIRME-REGISTRO · confermato dal docente",
       "liv": 1,
       "nota": "",
       "stato": "FATTO",
@@ -1174,24 +1184,24 @@
       "testo": "Assemblaggio, riparazione e manutenzione del PC: diagnosi dei guasti, sostituzione dei componenti, scheda di intervento"
      },
      {
-      "fonte": "05/11 ore 8-9 · firmata il 05/11 alle 08:21, FIRME-REGISTRO; 05/11 ore 9-10 · firmata il 05/11 alle 10:47, FIRME-REGISTRO",
+      "fonte": "05/11 ore 8-9 · firmata il 05/11 alle 08:21, FIRME-REGISTRO; 05/11 ore 9-10 · firmata il 05/11 alle 10:47, FIRME-REGISTRO · confermato dal docente",
       "liv": 1,
       "nota": "",
       "stato": "FATTO",
       "testo": "Assemblaggio e smontaggio di un PC"
      },
      {
-      "fonte": "",
+      "fonte": "10/12 ore 9-10 · firmata il 10/12 alle 10:24, FIRME-REGISTRO",
       "liv": 1,
       "nota": "",
-      "stato": "DA FARE",
+      "stato": "FATTO",
       "testo": "Diagnosi dei guasti hardware e software"
      },
      {
-      "fonte": "",
+      "fonte": "10/12 ore 10-11 · firmata il 10/12 alle 10:24, FIRME-REGISTRO",
       "liv": 1,
       "nota": "",
-      "stato": "DA FARE",
+      "stato": "FATTO",
       "testo": "Sostituzione e aggiornamento dei componenti"
      },
      {
@@ -1539,7 +1549,7 @@
       "testo": "Navigazione multipagina e menu"
      },
      {
-      "fonte": "16/11 ore 10-11 · firmata il 16/11 alle 09:41, FIRME-REGISTRO",
+      "fonte": "16/11 ore 10-11 · firmata il 16/11 alle 09:41, FIRME-REGISTRO · confermato dal docente",
       "liv": 1,
       "nota": "",
       "stato": "FATTO",
@@ -1770,7 +1780,7 @@
      {
       "fonte": "",
       "liv": 1,
-      "nota": "",
+      "nota": "parziale: collaudo con il ping firmato il 01/12 (firma dichiarata, non provata); documentazione da confermare",
       "stato": "DA FARE",
       "testo": "Collaudo con il ping e documentazione"
      },
@@ -1819,7 +1829,7 @@
      {
       "fonte": "",
       "liv": 1,
-      "nota": "",
+      "nota": "parziale: firewall, DMZ e switch firmati il 01/12 (firma dichiarata dal docente, non provata da screenshot); segmentazione da confermare",
       "stato": "DA FARE",
       "testo": "Firewall e segmentazione della rete"
      },
@@ -1898,14 +1908,14 @@
       "testo": "Indirizzamento IPv4 e subnetting: maschera, gateway, DHCP, DNS"
      },
      {
-      "fonte": "10/11 ore 11-13 · firmata il 10/11 alle 10:25, FIRME-REGISTRO",
+      "fonte": "10/11 ore 11-13 · firmata il 10/11 alle 10:25, FIRME-REGISTRO · confermato dal docente",
       "liv": 1,
       "nota": "",
       "stato": "FATTO",
       "testo": "Indirizzo IPv4 e maschera di rete"
      },
      {
-      "fonte": "10/11 ore 11-13 · firmata il 10/11 alle 10:25, FIRME-REGISTRO",
+      "fonte": "10/11 ore 11-13 · firmata il 10/11 alle 10:25, FIRME-REGISTRO · confermato dal docente",
       "liv": 1,
       "nota": "",
       "stato": "FATTO",
@@ -1939,7 +1949,7 @@
      {
       "fonte": "",
       "liv": 1,
-      "nota": "",
+      "nota": "parziale: collaudo con il ping firmato il 01/12 (firma dichiarata, non provata); documentazione da confermare",
       "stato": "DA FARE",
       "testo": "Collaudo con il ping e documentazione"
      },
