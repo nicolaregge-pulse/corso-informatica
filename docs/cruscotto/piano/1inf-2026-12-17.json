@@ -1,0 +1,49 @@
+{
+ "classe": "1INF",
+ "giorno": "2026-12-17",
+ "modalita": [
+  "teoria-quiz",
+  "guidato"
+ ],
+ "proposte": [
+  {
+   "n": 1,
+   "titolo": "Recuperi su quiz, cavi e RAM",
+   "descrizione": "Ore 12-13 (libera). Chiudere le domande aperte del quiz di ripasso del 14/12, della scheda dei cavi del 15/12 e della RAM del 16/12. Voce piu vicina S1-C13-I-009 r.203.",
+   "preferita": true
+  },
+  {
+   "n": 2,
+   "titolo": "Mini prova a coppie sulle parti del PC",
+   "descrizione": "Ore 12-13 (libera). A coppie: riconoscere sul PC aperto le parti montate in questi giorni e dire a che servono. Voce piu vicina S1-C13-I-009 r.203.",
+   "preferita": false
+  },
+  {
+   "n": 3,
+   "titolo": "Verifica breve su Moduli sull'assemblaggio",
+   "descrizione": "Ore 12-13 (libera). Quiz su Moduli di 10 domande su cavi, RAM e montaggio, con piu risposte permesse (e una prova per il quadrimestre). Voce piu vicina S1-C13-I-009 r.203.",
+   "preferita": false
+  },
+  {
+   "n": 4,
+   "titolo": "Monitor affidabilita: l'indice di stabilita",
+   "descrizione": "Ore 13-14. Aprire Monitor affidabilita e leggere l'indice giorno per giorno, in sola lettura. Voce S1-C16-I-004 r.257. Registro: Monitor affidabilita: indice di stabilita giorno per giorno.",
+   "preferita": true
+  },
+  {
+   "n": 5,
+   "titolo": "Un calo dell'indice: trovare l'evento",
+   "descrizione": "Ore 13-14. Scegliere un giorno con il calo dell'indice e leggere l'evento collegato nel Monitor. Voce S1-C16-I-004 r.257.",
+   "preferita": false
+  },
+  {
+   "n": 6,
+   "titolo": "Due PC a confronto: chi e piu stabile",
+   "descrizione": "Ore 13-14. Confrontare l'indice di due PC dell'aula e scrivere quale e piu stabile e perche. Voce S1-C16-I-004 r.257.",
+   "preferita": false
+  }
+ ],
+ "scelta": null,
+ "link": [],
+ "mancanze": "Orario NON PROVATO (da confermare): fonte PROSSIME-LEZIONI v5.7 (settimana tipo) e orario/settimana-2026-12-07.md (ultimo file, giovedi 10/12: 2INF 8-11, 1INF 12-14); nessun file orario oltre l'11/12. Nessuna ora di Sicurezza nota: se c'e, il titolo lo mette la direzione e fa fede il registro. Nulla mostrato ai ragazzi; nessuna pubblicazione su Classroom (R2). Lavoro assegnato = scheda o documento, mai pagina web non richiesta. Mancanze per allievo nel riservato. 1INF: it, ar, zh (R6); materiali ar e zh da fare solo per la proposta scelta."
+}

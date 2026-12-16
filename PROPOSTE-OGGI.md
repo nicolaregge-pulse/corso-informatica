@@ -1,5 +1,21 @@
 # Proposte di lezione di oggi
 
+**Versione 1.22** — 17/12/2026 (notte, prima: 1.21, 16/12/2026). Giovedi 17 dicembre 2026. **Orario NON PROVATO, da confermare:** ultimo file `orario/settimana-2026-12-07.md` (giovedi 10/12: seconda 8-11, prima 12-14), fonte `PROSSIME-LEZIONI.md` v5.7: seconda 8-9 RAM in dual channel, 9-10 dischi su slitte e M.2, 10-11 caccia al guasto; prima 12-13 libera, 13-14 Monitor affidabilita. Terza in stage, quarta senza ore in bozza (non provato). Nessuna ora di Sicurezza nota (i titoli li mette la direzione). Titoli del registro al massimo 65 caratteri. Lavoro assegnato = scheda o documento (decisione del docente, 14/12). Nulla mostrato ai ragazzi, niente Classroom; la scelta non e registrata.
+
+Seconda informatica, ora 8-9. Proposta 1 (preferita): RAM in dual channel, slot giusti e scatto. Proposta 2: riconoscere il tipo di RAM dalla tacca. Proposta 3: caccia alla RAM messa male e primo avvio.
+
+Seconda informatica, ora 9-10. Proposta 1 (preferita): dischi su slitte e M.2 sul PC guasto. Proposta 2: riconoscere SATA, NVMe e M.2. Proposta 3: scheda di montaggio dei dischi.
+
+Seconda informatica, ora 10-11. Proposta 1 (preferita): caccia al guasto messo apposta. Proposta 2: caccia al guasto a coppie. Proposta 3: diagnosi dai segnali, LED e beep.
+
+Prima informatica, ora 12-13 (libera). Proposta 1 (preferita): recuperi su quiz, cavi e RAM. Proposta 2: mini prova a coppie. Proposta 3: verifica breve su Moduli.
+
+Prima informatica, ora 13-14. Proposta 1 (preferita): Monitor affidabilita, indice di stabilita. Proposta 2: un calo dell'indice e l'evento. Proposta 3: due PC a confronto.
+
+Piani nel cruscotto: `docs/cruscotto/piano/2inf-2026-12-17.json` e `docs/cruscotto/piano/1inf-2026-12-17.json`, scelta vuota.
+
+Versione precedente (16/12/2026), conservata sotto.
+
 **Versione 1.21** — 16/12/2026 (notte, prima: 1.20, 15/12/2026). Mercoledi 16 dicembre 2026. **Orario NON PROVATO, da confermare:** non c'e l'orario del 16/12 (ultimo file `orario/settimana-2026-12-07.md`); si usa `PROSSIME-LEZIONI.md` v5.6: prima informatica 8-9 libera (recuperi) e 9-10 RAM sul PC guasto. Seconda in orario non nota (prossima giovedi 17/12), terza in stage, quarta senza ore in bozza (non provato). Nessuna ora di Sicurezza nota (i titoli li mette la direzione). Titoli del registro al massimo 65 caratteri. Lavoro assegnato = scheda o documento, mai pagina web non richiesta (decisione del docente, 14/12). Nulla mostrato ai ragazzi, niente Classroom; la scelta non e registrata.
 
 Prima informatica, ora 8-9 (libera). Proposta 1 (preferita): recupero del quiz di ripasso del 14/12 e delle consegne dei cavi interni del 15/12. Proposta 2: recupero guidato di cavi e pannello frontale sul PC guasto. Proposta 3: mini prova a coppie sul glossario dei cavi.

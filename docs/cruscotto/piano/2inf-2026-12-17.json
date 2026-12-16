@@ -1,0 +1,67 @@
+{
+ "classe": "2INF",
+ "giorno": "2026-12-17",
+ "modalita": [
+  "guidato",
+  "teoria-quiz"
+ ],
+ "proposte": [
+  {
+   "n": 1,
+   "titolo": "RAM in dual channel: slot giusti e scatto",
+   "descrizione": "Ore 8-9. Montare i due moduli negli slot alternati del PC guasto fino allo scatto, con scheda guidata. Voce S2-C13-II-004 r.405 (2INF). Registro: RAM: dual channel, tacca asimmetrica, scatto.",
+   "preferita": true
+  },
+  {
+   "n": 2,
+   "titolo": "Tacca asimmetrica: riconoscere il tipo di RAM",
+   "descrizione": "Ore 8-9. Guardare tacca ed etichetta di moduli diversi e dire quale entra in quale slot. Voce piu vicina S2-C13-II-004 r.405.",
+   "preferita": false
+  },
+  {
+   "n": 3,
+   "titolo": "Caccia alla RAM messa male e primo avvio",
+   "descrizione": "Ore 8-9. Su un PC preparato trovare la RAM messa male, correggerla e vedere che il PC parte. Voce piu vicina S2-C13-II-004 r.405.",
+   "preferita": false
+  },
+  {
+   "n": 4,
+   "titolo": "Dischi su slitte e M.2 sul PC guasto",
+   "descrizione": "Ore 9-10. Montare un disco sulla slitta e un M.2 sulla scheda madre, con le slitte di scorta. Voce S2-C13-II-004 r.405 (2INF). Registro: Dischi su slitte e M.2 sui PC guasti.",
+   "preferita": true
+  },
+  {
+   "n": 5,
+   "titolo": "SATA, NVMe e M.2: riconoscerli dall'etichetta",
+   "descrizione": "Ore 9-10. Leggere le etichette dei dischi, dire il tipo e controllarlo in Gestione disco in sola lettura. Voce piu vicina S2-C13-II-004 r.405.",
+   "preferita": false
+  },
+  {
+   "n": 6,
+   "titolo": "Cavi e viti dei dischi: la scheda di montaggio",
+   "descrizione": "Ore 9-10. Compilare la scheda di montaggio dei dischi, passo per passo, e fotografare il risultato sul PC. Voce piu vicina S2-C13-II-004 r.405.",
+   "preferita": false
+  },
+  {
+   "n": 7,
+   "titolo": "Caccia al guasto: un guasto messo apposta",
+   "descrizione": "Ore 10-11. Un guasto messo apposta sul PC: trovarlo con la scheda di diagnosi e scrivere che cosa si e visto. Voce S2-C13-II-003 r.404 (2INF). Registro: Caccia al guasto: diagnosi su un PC.",
+   "preferita": true
+  },
+  {
+   "n": 8,
+   "titolo": "Caccia al guasto a coppie con scambio",
+   "descrizione": "Ore 10-11. Ogni coppia prepara un guasto semplice e lo fa trovare a un'altra coppia. Voce piu vicina S2-C13-II-003 r.404.",
+   "preferita": false
+  },
+  {
+   "n": 9,
+   "titolo": "Diagnosi dai segnali: LED e beep",
+   "descrizione": "Ore 10-11. Leggere i segnali del PC all'avvio e collegarli alla parte che non va, con tabella. Voce piu vicina S2-C13-II-003 r.404.",
+   "preferita": false
+  }
+ ],
+ "scelta": null,
+ "link": [],
+ "mancanze": "Orario NON PROVATO (da confermare): fonte PROSSIME-LEZIONI v5.7 (settimana tipo) e orario/settimana-2026-12-07.md (ultimo file, giovedi 10/12: 2INF 8-11, 1INF 12-14); nessun file orario oltre l'11/12. Nessuna ora di Sicurezza nota: se c'e, il titolo lo mette la direzione e fa fede il registro. Nulla mostrato ai ragazzi; nessuna pubblicazione su Classroom (R2). Lavoro assegnato = scheda o documento, mai pagina web non richiesta. Mancanze per allievo nel riservato. 2INF: solo italiano (R6)."
+}
