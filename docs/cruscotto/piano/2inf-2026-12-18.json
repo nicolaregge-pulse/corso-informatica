@@ -1,0 +1,55 @@
+{
+ "classe": "2INF",
+ "giorno": "2026-12-18",
+ "modalita": [
+  "guidato",
+  "teoria-quiz"
+ ],
+ "proposte": [
+  {
+   "n": 1,
+   "titolo": "Gestione attività: processi, CPU e memoria",
+   "descrizione": "Ore 8-9. Aprire Gestione attività in sola lettura, trovare il processo che usa più memoria e scrivere 3 righe nella scheda. Voce S2-C15-II-018 r.448 (2INF). Ieri hanno fatto utenti e servizi: qui solo processi e prestazioni.",
+   "preferita": true
+  },
+  {
+   "n": 2,
+   "titolo": "Recupero: utenti e servizi di Windows",
+   "descrizione": "Ore 8-9. Chiudere le domande aperte della lezione di ieri su utenti e servizi, con scheda guidata, solo lettura. Voce piu vicina S2-C15-II-018 r.448.",
+   "preferita": false
+  },
+  {
+   "n": 3,
+   "titolo": "Servizi: avviato, fermo, automatico",
+   "descrizione": "Ore 8-9. Leggere 5 servizi e dire per ciascuno stato e tipo di avvio, senza modificarli. Voce S2-C15-II-018 r.448.",
+   "preferita": false
+  },
+  {
+   "n": 4,
+   "titolo": "Visualizzatore eventi: leggere un errore",
+   "descrizione": "Ore 9-10. Aprire il Visualizzatore eventi, trovare un errore e copiare data, origine e messaggio nella scheda. Voce S2-C13-II-003 r.404 (2INF).",
+   "preferita": true
+  },
+  {
+   "n": 5,
+   "titolo": "Monitor affidabilità: l'indice di stabilità",
+   "descrizione": "Ore 9-10. Leggere l'indice di stabilità giorno per giorno e collegare un calo a un evento. Voce S2-C13-II-003 r.404.",
+   "preferita": false
+  },
+  {
+   "n": 6,
+   "titolo": "Caccia all'errore: evento e causa",
+   "descrizione": "Ore 9-10. A coppie, da un evento del registro risalire al programma o servizio che lo ha causato. Voce piu vicina S2-C13-II-003 r.404.",
+   "preferita": false
+  },
+  {
+   "n": 7,
+   "titolo": "Sicurezza (solo se c'è un'ora): ripasso con quiz",
+   "descrizione": "Una sola proposta di contenuto: ripasso con quiz breve di quanto già svolto in Sicurezza. Il titolo per il registro lo mette la direzione e fa fede il registro: non lo scrivo. Default dichiarato, da confermare.",
+   "preferita": false
+  }
+ ],
+ "scelta": null,
+ "link": [],
+ "mancanze": "Orario NON PROVATO (da confermare): fonte PROSSIME-LEZIONI v5.8 (settimana tipo, righe L17-L18 e L21-L23) e orario/settimana-2026-12-07.md (ultimo file); serve lo screenshot DIDAweb del 18/12. Nessuna ora di Sicurezza nota: se c'e, il titolo lo mette la direzione e fa fede il registro (R5.2bis). Nulla mostrato ai ragazzi; nessuna pubblicazione su Classroom (R2). Lavoro assegnato = scheda o documento, mai pagina web non richiesta. Mancanze per allievo nel riservato."
+}

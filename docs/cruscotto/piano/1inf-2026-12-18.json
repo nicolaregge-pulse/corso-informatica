@@ -1,0 +1,66 @@
+{
+ "classe": "1INF",
+ "giorno": "2026-12-18",
+ "modalita": [
+  "guidato"
+ ],
+ "proposte": [
+  {
+   "n": 1,
+   "titolo": "Pasta termica e dissipatore sul PC",
+   "descrizione": "Ore 11-12. Mettere la pasta termica sulla CPU sciolta a banco e montare il dissipatore, con scheda guidata. Voce S1-C13-I-009 r.203 (1INF).",
+   "preferita": true
+  },
+  {
+   "n": 2,
+   "titolo": "Recupero: componenti e compatibilità",
+   "descrizione": "Ore 11-12. Recuperi della lezione del 17/12 (componenti principali, standard e compatibilità) con mini scheda. Voce piu vicina S1-C13-I-009 r.203.",
+   "preferita": false
+  },
+  {
+   "n": 3,
+   "titolo": "Dissipatore: smontare e rimontare",
+   "descrizione": "Ore 11-12. A coppie smontare e rimontare il dissipatore, controllando la pasta. Voce S1-C13-I-009 r.203.",
+   "preferita": false
+  },
+  {
+   "n": 4,
+   "titolo": "Il PC ricostruito: scheda di consegna",
+   "descrizione": "Ore 12-13. Collaudare il PC ricostruito e compilare la scheda di consegna e collaudo. Voce S1-C13-I-008 r.202 (1INF).",
+   "preferita": true
+  },
+  {
+   "n": 5,
+   "titolo": "Collaudo: primo avvio e controllo",
+   "descrizione": "Ore 12-13. Primo avvio del PC con lista di controllo: ventole, BIOS, disco, RAM. Voce S1-C13-I-008 r.202.",
+   "preferita": false
+  },
+  {
+   "n": 6,
+   "titolo": "Scheda di consegna a coppie",
+   "descrizione": "Ore 12-13. Ogni coppia scrive la scheda del PC dell'altra coppia. Voce S1-C13-I-008 r.202.",
+   "preferita": false
+  },
+  {
+   "n": 7,
+   "titolo": "Il preventivo di un PC nel foglio di calcolo",
+   "descrizione": "Ore 13-14. Costruire nel foglio di calcolo il preventivo di un PC: componenti, prezzi e totale. Voce S1-C13-I-008 r.202 (da confermare la voce esatta di Impresa simulata).",
+   "preferita": true
+  },
+  {
+   "n": 8,
+   "titolo": "Preventivo semplificato",
+   "descrizione": "Ore 13-14. Versione facile: 5 componenti, un totale con la somma. Voce piu vicina S1-C13-I-008 r.202.",
+   "preferita": false
+  },
+  {
+   "n": 9,
+   "titolo": "Due preventivi a confronto",
+   "descrizione": "Ore 13-14. Confrontare due configurazioni e dire quale costa meno. Voce piu vicina S1-C13-I-008 r.202.",
+   "preferita": false
+  }
+ ],
+ "scelta": null,
+ "link": [],
+ "mancanze": "Orario NON PROVATO (da confermare): fonte PROSSIME-LEZIONI v5.8 (settimana tipo, righe L17-L18 e L21-L23) e orario/settimana-2026-12-07.md (ultimo file); serve lo screenshot DIDAweb del 18/12. Nessuna ora di Sicurezza nota: se c'e, il titolo lo mette la direzione e fa fede il registro (R5.2bis). Nulla mostrato ai ragazzi; nessuna pubblicazione su Classroom (R2). Lavoro assegnato = scheda o documento, mai pagina web non richiesta. Mancanze per allievo nel riservato."
+}

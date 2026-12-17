@@ -1,5 +1,24 @@
 # Proposte di lezione di oggi
 
+
+**Versione 1.23** — 18/12/2026 (notte, prima: 1.22, 17/12/2026). Venerdi 18 dicembre 2026. **Orario NON PROVATO, da confermare:** ultimo file `orario/settimana-2026-12-07.md`; fonte `PROSSIME-LEZIONI.md` v5.8 (settimana tipo): seconda 8-9 Gestione attivita e Servizi, 9-10 Visualizzatore eventi e Monitor affidabilita; prima 11-12 pasta termica, 12-13 il PC ricostruito, 13-14 preventivo nel foglio di calcolo. Terza in stage fino al 18/02, quarta senza ore in bozza (non provato). Nessuna ora di Sicurezza nota (i titoli li mette la direzione e fa fede il registro): se c'e, una sola proposta di contenuto. Titoli del registro al massimo 65 caratteri. Lavoro assegnato = scheda o documento. Nulla mostrato ai ragazzi, niente Classroom; la scelta non e registrata.
+
+Seconda informatica, ora 8-9. Proposta 1 (preferita): Gestione attivita, processi, CPU e memoria. Proposta 2: recupero di utenti e servizi di ieri. Proposta 3: servizi avviati, fermi e automatici in sola lettura.
+
+Seconda informatica, ora 9-10. Proposta 1 (preferita): Visualizzatore eventi, leggere un errore. Proposta 2: Monitor affidabilita e indice di stabilita. Proposta 3: caccia all'errore, dall'evento alla causa.
+
+Sicurezza (solo se c'e un'ora): una proposta, ripasso con quiz breve di quanto gia svolto; il titolo lo mette la direzione.
+
+Prima informatica, ora 11-12. Proposta 1 (preferita): pasta termica e dissipatore. Proposta 2: recupero di componenti e compatibilita del 17/12. Proposta 3: smontare e rimontare il dissipatore a coppie.
+
+Prima informatica, ora 12-13. Proposta 1 (preferita): il PC ricostruito, scheda di consegna e collaudo. Proposta 2: primo avvio con lista di controllo. Proposta 3: scheda di consegna a coppie.
+
+Prima informatica, ora 13-14. Proposta 1 (preferita): il preventivo di un PC nel foglio di calcolo. Proposta 2: preventivo semplificato con 5 componenti. Proposta 3: due preventivi a confronto.
+
+Piani nel cruscotto: `docs/cruscotto/piano/2inf-2026-12-18.json` e `docs/cruscotto/piano/1inf-2026-12-18.json`, scelta vuota.
+
+Versione precedente (17/12/2026), conservata sotto.
+
 **Versione 1.22** — 17/12/2026 (notte, prima: 1.21, 16/12/2026). Giovedi 17 dicembre 2026. **Orario NON PROVATO, da confermare:** ultimo file `orario/settimana-2026-12-07.md` (giovedi 10/12: seconda 8-11, prima 12-14), fonte `PROSSIME-LEZIONI.md` v5.7: seconda 8-9 RAM in dual channel, 9-10 dischi su slitte e M.2, 10-11 caccia al guasto; prima 12-13 libera, 13-14 Monitor affidabilita. Terza in stage, quarta senza ore in bozza (non provato). Nessuna ora di Sicurezza nota (i titoli li mette la direzione). Titoli del registro al massimo 65 caratteri. Lavoro assegnato = scheda o documento (decisione del docente, 14/12). Nulla mostrato ai ragazzi, niente Classroom; la scelta non e registrata.
 
 Seconda informatica, ora 8-9. Proposta 1 (preferita): RAM in dual channel, slot giusti e scatto. Proposta 2: riconoscere il tipo di RAM dalla tacca. Proposta 3: caccia alla RAM messa male e primo avvio.
