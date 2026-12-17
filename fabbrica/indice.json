@@ -421,6 +421,11 @@
    "id": "quiz-2inf-1412-bios-primo-menu-it",
    "file": "quiz-2inf-1412-bios-primo-menu-it.txt",
    "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-2inf-sic8-rischi-1812",
+   "file": "quiz-2inf-sic8-rischi-1812.txt",
+   "tipologia_lezione": "quiz"
   }
  ],
  "cruscotto": {
@@ -546,6 +551,12 @@
      "ora": "7",
      "ids": [
       "quiz-2inf-sic7-macc-1911"
+     ]
+    },
+    {
+     "ora": "8",
+     "ids": [
+      "quiz-2inf-sic8-rischi-1812"
      ]
     }
    ],
