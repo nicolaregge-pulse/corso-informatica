@@ -461,6 +461,11 @@
    "id": "quiz-2inf-sicrec6b-1812",
    "file": "quiz-2inf-sicrec6b-1812.txt",
    "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-2inf-sicrec7-1812",
+   "file": "quiz-2inf-sicrec7-1812.txt",
+   "tipologia_lezione": "quiz"
   }
  ],
  "cruscotto": {
@@ -602,7 +607,8 @@
     {
      "ora": "7",
      "ids": [
-      "quiz-2inf-sic7-macc-1911"
+      "quiz-2inf-sic7-macc-1911",
+      "quiz-2inf-sicrec7-1812"
      ]
     },
     {
