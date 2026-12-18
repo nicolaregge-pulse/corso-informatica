@@ -582,6 +582,15 @@
    "fonte": "titolo sul registro letto il 16/12, firma non provata, ARGOMENTI-SVOLTI",
    "cerca": "Lab: IP, MAC, gateway e DHCP con ipconfig",
    "ora": "10-11"
+  },
+  {
+   "id": "2inf-1218",
+   "classe": "2INF",
+   "data": "2026-12-18",
+   "titolo": "Sicurezza 8ª ora: esplosione, rischi chimici, fumi",
+   "file": "firme",
+   "fonte": "firmata il 18/12 alle 08:55, FIRME-REGISTRO (schermata del docente; sì del docente: svolta anche se il titolo non cita le cadute dall'alto)",
+   "cerca": "rischi da esplosione, rischi chimici, nebbie, oli, fumi, vapori, polveri", "ora": "8-9"
   }
  ],
  "copertura": [
@@ -1074,6 +1083,14 @@
     "2inf-1216"
    ],
    "nota": "parziale: DHCP nel titolo del 16/12; DNS da confermare"
+  },
+  {
+   "classe": "2INF",
+   "voce": "8ª ora: cadute dall'alto, esplosione, rischi chimici, nebbie, oli, fumi, vapori, polveri",
+   "stato": "fatto",
+   "lezioni": [
+    "2inf-1218"
+   ]
   }
  ],
  "_changelog_1_2": "16/12/2026: aggiunte le lezioni 01-10/12 (1INF assemblaggio e diagnosi, 2INF diagnosi e sostituzione, 4TI firewall e ping) con le firme di FIRME-REGISTRO; nessuna voce aggiunta all'Allegato A (R5.2). Restano fuori, da mappare dal docente: 11/12, 14/12 e 15/12 (non firmati sul registro in modo provato) e le altre ore del 30/11-09/12.",
