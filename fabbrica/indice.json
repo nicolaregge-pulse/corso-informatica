@@ -426,6 +426,11 @@
    "id": "quiz-2inf-sic8-rischi-1812",
    "file": "quiz-2inf-sic8-rischi-1812.txt",
    "tipologia_lezione": "quiz"
+  },
+  {
+   "id": "quiz-2inf-sicrec1-1812",
+   "file": "quiz-2inf-sicrec1-1812.txt",
+   "tipologia_lezione": "quiz"
   }
  ],
  "cruscotto": {
@@ -521,7 +526,10 @@
    "soglia": 80,
    "ore": [
     {
-     "ora": "1"
+     "ora": "1",
+     "ids": [
+      "quiz-2inf-sicrec1-1812"
+     ]
     },
     {
      "ora": "2"
