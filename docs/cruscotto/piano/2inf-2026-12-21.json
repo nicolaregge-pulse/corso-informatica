@@ -1,0 +1,37 @@
+{
+ "classe": "2INF",
+ "giorno": "2026-12-21",
+ "modalita": [
+  "guidato",
+  "teoria-quiz"
+ ],
+ "proposte": [
+  {
+   "n": 1,
+   "titolo": "Gestione attivita e Servizi in sola lettura",
+   "descrizione": "Ore 11-14 (orario NON PROVATO). Leggere processi, CPU e memoria; poi 5 servizi con stato e tipo di avvio, senza modificarli. Era la proposta del 18/12 non svolta (si e fatta Sicurezza).",
+   "preferita": true
+  },
+  {
+   "n": 2,
+   "titolo": "Visualizzatore eventi e Monitor affidabilita",
+   "descrizione": "Ore 11-14 (orario NON PROVATO). Trovare un errore nel Visualizzatore eventi e collegarlo a un calo dell'indice di stabilita; scheda con data, origine e messaggio.",
+   "preferita": false
+  },
+  {
+   "n": 3,
+   "titolo": "Recupero e ripasso: utenti, servizi e BIOS",
+   "descrizione": "Ore 11-14 (orario NON PROVATO). Chiudere i recuperi aperti (BIOS del 17/12, utenti e servizi) con scheda guidata e ripasso a quiz breve.",
+   "preferita": false
+  },
+  {
+   "n": 4,
+   "titolo": "Sicurezza (solo se c'è un'ora): ripasso con quiz",
+   "descrizione": "Una sola proposta di contenuto: ripasso con quiz breve di quanto già svolto in Sicurezza. Il titolo per il registro lo mette la direzione e fa fede il registro: non lo scrivo.",
+   "preferita": false
+  }
+ ],
+ "scelta": null,
+ "link": [],
+ "mancanze": "Orario del 21/12 NON PROVATO (da confermare): settimana tipo del lunedi (PROSSIME-LEZIONI v5.9); possibili vacanze di Natale dal 21/12, non provato. Serve lo screenshot DIDAweb. Nulla mostrato ai ragazzi; nessuna pubblicazione su Classroom (R2). Lavoro assegnato = scheda o documento. Mancanze per allievo nel riservato."
+}

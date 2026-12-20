@@ -1,0 +1,31 @@
+{
+ "classe": "1INF",
+ "giorno": "2026-12-21",
+ "modalita": [
+  "guidato",
+  "teoria-quiz"
+ ],
+ "proposte": [
+  {
+   "n": 1,
+   "titolo": "Gestione attivita: CPU, memoria e disco",
+   "descrizione": "Ore 8-10 (orario NON PROVATO). Teoria in sola lettura: aprire Gestione attivita, trovare il programma che usa piu memoria e scrivere 3 righe nella scheda. Da confermare che non sia gia stata fatta il 14/12.",
+   "preferita": true
+  },
+  {
+   "n": 2,
+   "titolo": "Il PC ricostruito: scheda di consegna e collaudo",
+   "descrizione": "Ore 8-10 (orario NON PROVATO). Completare la scheda di consegna del PC ricostruito, con collaudo e lista di controllo del primo avvio. Sempre un PC per allievo.",
+   "preferita": false
+  },
+  {
+   "n": 3,
+   "titolo": "Preventivo di un PC nel foglio di calcolo",
+   "descrizione": "Ore 8-10 (orario NON PROVATO). Costruire il preventivo di un PC con 5 componenti compatibili nel foglio di calcolo, ripartendo da compatibilita e configurazione del 18/12.",
+   "preferita": false
+  }
+ ],
+ "scelta": null,
+ "link": [],
+ "mancanze": "Orario del 21/12 NON PROVATO (da confermare): settimana tipo del lunedi (PROSSIME-LEZIONI v5.9); possibili vacanze di Natale dal 21/12, non provato. Serve lo screenshot DIDAweb. Nulla mostrato ai ragazzi; nessuna pubblicazione su Classroom (R2). Lavoro assegnato = scheda o documento. Mancanze per allievo nel riservato."
+}

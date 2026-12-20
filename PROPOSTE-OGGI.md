@@ -1,6 +1,20 @@
 # Proposte di lezione di oggi
 
 
+**Versione 1.24** — 21/12/2026 (notte, prima: 1.23, 18/12/2026; la v1.23 e copiata in `archivio/PROPOSTE-OGGI-v1.23.md`). Lunedi 21 dicembre 2026. **Orario NON PROVATO, da confermare:** ultimo file `orario/settimana-2026-12-07.md` (non contiene lunedi 21/12); `PROSSIME-LEZIONI.md` v5.9 dice solo «orario non noto» e l'ipotesi, non provata, delle vacanze di Natale dal 21/12 al 06/01. Si usa la settimana tipo del lunedi (lunedi 14/12: prima 8-10, seconda 11-14): se il 21/12 e vacanza, queste proposte non servono. Serve lo screenshot DIDAweb del 21/12.
+
+Prima informatica, ora 8-10. Proposta 1 (preferita): Gestione attivita: CPU, memoria e disco. Proposta 2: Il PC ricostruito: scheda di consegna e collaudo. Proposta 3: Preventivo di un PC nel foglio di calcolo.
+
+Seconda informatica, ora 11-14. Proposta 1 (preferita): Gestione attivita e Servizi in sola lettura. Proposta 2: Visualizzatore eventi e Monitor affidabilita. Proposta 3: Recupero e ripasso: utenti, servizi e BIOS.
+
+Sicurezza (solo se c'e un'ora): una sola proposta di contenuto, ripasso con quiz breve di quanto gia svolto. Il titolo per il registro lo mette la direzione e fa fede il registro: non lo scrivo.
+
+Terza in stage fino al 18/02; quarta nessuna ora in bozza; non provato.
+
+Piani nel cruscotto: `docs/cruscotto/piano/1inf-2026-12-21.json` e `docs/cruscotto/piano/2inf-2026-12-21.json`, scelta vuota. Nulla sviluppato per i ragazzi, nulla pubblicato su Classroom.
+
+Versione precedente (18/12/2026), conservata sotto.
+
 **Versione 1.23** — 18/12/2026 (notte, prima: 1.22, 17/12/2026). Venerdi 18 dicembre 2026. **Orario NON PROVATO, da confermare:** ultimo file `orario/settimana-2026-12-07.md`; fonte `PROSSIME-LEZIONI.md` v5.8 (settimana tipo): seconda 8-9 Gestione attivita e Servizi, 9-10 Visualizzatore eventi e Monitor affidabilita; prima 11-12 pasta termica, 12-13 il PC ricostruito, 13-14 preventivo nel foglio di calcolo. Terza in stage fino al 18/02, quarta senza ore in bozza (non provato). Nessuna ora di Sicurezza nota (i titoli li mette la direzione e fa fede il registro): se c'e, una sola proposta di contenuto. Titoli del registro al massimo 65 caratteri. Lavoro assegnato = scheda o documento. Nulla mostrato ai ragazzi, niente Classroom; la scelta non e registrata.
 
 Seconda informatica, ora 8-9. Proposta 1 (preferita): Gestione attivita, processi, CPU e memoria. Proposta 2: recupero di utenti e servizi di ieri. Proposta 3: servizi avviati, fermi e automatici in sola lettura.
