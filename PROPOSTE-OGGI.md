@@ -1,7 +1,7 @@
 # Proposte di lezione di oggi
 
 
-**Versione 1.24** — 21/12/2026 (notte, prima: 1.23, 18/12/2026; la v1.23 e copiata in `archivio/PROPOSTE-OGGI-v1.23.md`). Lunedi 21 dicembre 2026. **Orario NON PROVATO, da confermare:** ultimo file `orario/settimana-2026-12-07.md` (non contiene lunedi 21/12); `PROSSIME-LEZIONI.md` v5.9 dice solo «orario non noto» e l'ipotesi, non provata, delle vacanze di Natale dal 21/12 al 06/01. Si usa la settimana tipo del lunedi (lunedi 14/12: prima 8-10, seconda 11-14): se il 21/12 e vacanza, queste proposte non servono. Serve lo screenshot DIDAweb del 21/12.
+**Versione 1.25** — 22/12/2026 (notte, prima: 1.24, 21/12/2026; la v1.24 e copiata in `archivio/PROPOSTE-OGGI-v1.24.md`). Martedi 22 dicembre 2026. **Orario non provato, ipotesi vacanza:** nessun file in `orario/` (ultimo `settimana-2026-12-07.md`), nessuna riga in `FIRME-REGISTRO-2026-27.md` e nessuna voce in `bacheca/bacheca-sorgente.json` riguarda il 22/12; `PROSSIME-LEZIONI.md` v5.11 dice «Nessuna lezione pianificata» dal 22 al 28/12 (ipotesi vacanze di Natale, non provata). Per questo oggi NON ci sono proposte nuove ne piani nel cruscotto. Se Nicola conferma che si fa lezione (serve lo screenshot DIDAweb), si scelgono gli argomenti tra le proposte di lunedi 21/12 qui sotto, rimaste con scelta vuota.
 
 Prima informatica, ora 8-10. Proposta 1 (preferita): Gestione attivita: CPU, memoria e disco. Proposta 2: Il PC ricostruito: scheda di consegna e collaudo. Proposta 3: Preventivo di un PC nel foglio di calcolo.
 
